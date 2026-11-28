@@ -1,0 +1,223 @@
+"""Figure data and record for the experiment page exps/paper-distance.html on wenhaochai.com.
+Usage: site_data.py SITE_DIR   writes SITE_DIR/assets/data/kyd-figs.js (window.KYD_FIGS) and kyd-record.js (window.KYD_RECORD).
+Reads runs/*, data/memo/scores.csv. Regenerate rather than hand-edit the outputs."""
+import csv, glob, json, math, os, statistics as st, sys, time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kcalib  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = sys.argv[1]
+BLUE, RED, YEL, GRN, GREY, INK = '#1A73E8', '#D93025', '#F9AB00', '#1E8E3E', '#9AA0A6', '#202124'
+N = {'2603.04448': 'SkillNet', '2609.02749': 'Repo-To-Skill', '2607.05394': 'W2S OPD', '2608.31046': 'Does OPD',
+     '2604.20796': 'LLaDA2.0-Uni', '2605.12500': 'SenseNova-U1', '2607.02512': 'PAW', '2609.04199': 'CbT'}
+CLOSE = [('2603.04448', '2609.02749'), ('2607.05394', '2608.31046'), ('2604.20796', '2605.12500'), ('2607.02512', '2609.04199')]
+FAR = [('2603.04448', '2607.05394'), ('2609.02749', '2605.12500'), ('2608.31046', '2607.02512'), ('2604.20796', '2609.04199')]
+MAP = (0.7, 0.5, 0.0, -1.0, 1.0)
+T = lambda en, zh: {'en': en, 'zh': zh}  # noqa: E731
+
+
+def runs(d):
+    out = {}
+    for f in glob.glob(f'{ROOT}/runs/{d}/*.json'):
+        x = json.load(open(f))
+        if x['status'] != 'running':
+            out.setdefault((x['target'], x['context']), {})[x['seed']] = x
+    return out
+
+
+def kv(x):
+    return x['K'] if x['status'] == 'passed' else x.get('K_partial', 0.0)
+
+
+def ticks(vs, fmt='{:g}'):
+    return [[v, fmt.format(v)] for v in vs]
+
+
+V2, V3 = runs('val2'), runs('val3')
+F = {}
+
+# 1. title recall audit
+sc = [int(r['score']) for r in csv.DictReader(open(f'{ROOT}/data/memo/scores.csv'))]
+cnt = [sum(10 * i <= s < 10 * i + 10 or (i == 9 and s == 100) for s in sc) for i in range(10)]
+F['fig-memo'] = {
+    'title': T('Title recall scores of the 127 papers', '127 篇论文的标题回忆分数'),
+    'quantity': T('Papers', '论文数'), 'xlabel': T('Recall score (0 to 100)', '回忆分数（0 到 100）'), 'height': 200,
+    'legend': [[T('Below 80: kept', '低于 80：保留'), BLUE, 'box'], [T('80 or more: excluded', '80 及以上：排除'), RED, 'box']],
+    'panels': [{'xlim': [-0.6, 9.6], 'ylim': [0, max(cnt) * 1.15], 'yticks': ticks(range(0, max(cnt) + 1, 10)),
+                'cats': [f'{10*i}-{10*i+9 if i < 9 else 100}' for i in range(10)],
+                'marks': [{'type': 'bars', 'vals': cnt, 'color': BLUE, 'colors': [RED if i >= 8 else BLUE for i in range(10)],
+                           'name': T('Papers', '论文数'), 'w': 0.7}]}]}
+
+# 2. cumulative cost per turn, val2
+KIND = {'self': (GRN, T('Self (A = B)', '自身（A = B）')), 'close': (BLUE, T('Close paper', '相近论文')),
+        'far': (YEL, T('Far paper', '较远论文')), 'none': (GREY, T('No context', '无上下文'))}
+
+
+def kind(t, c):
+    if c is None: return 'none'
+    if c == t: return 'self'
+    return 'close' if (t, c) in CLOSE or (c, t) in CLOSE else 'far'
+
+
+order = ['2603.04448', '2609.02749', '2607.05394', '2608.31046', '2604.20796', '2605.12500', '2607.02512', '2609.04199']
+panels = []
+for t in order:
+    marks = []
+    for (tt, c), v in sorted(V2.items(), key=lambda kv_: ['none', 'far', 'close', 'self'].index(kind(*kv_[0]))):
+        if tt != t: continue
+        k = kind(tt, c)
+        for x in v.values():
+            pts = [[0, 0]] + [[u['t'], round(u['K'], 1)] for u in x['turns']]
+            marks.append({'type': 'line', 'color': KIND[k][0], 'width': 1.6, 'alpha': 1.0, 'pts': pts})
+            if x['status'] == 'passed':
+                marks.append({'type': 'dots', 'color': KIND[k][0], 'r': 3, 'pts': [pts[-1]]})
+    panels.append({'xlim': [0, 25], 'ylim': [0, 300], 'xticks': ticks([0, 10, 20]), 'yticks': ticks([0, 100, 200]),
+                   'label': T(N[t], N[t]), 'marks': marks})
+F['fig-curves'] = {'title': T('Cost of describing each paper, turn by turn', '描述每篇论文的累计代价'),
+                   'quantity': T('Bits so far', '累计 bits'), 'xlabel': T('Turn', '轮次'), 'cols': 4, 'height': 150,
+                   'legend': [[KIND[k][1], KIND[k][0], 'line'] for k in ('self', 'close', 'far', 'none')], 'panels': panels}
+
+# 3. symmetry
+def m2(t, c, R=V2):
+    return st.mean(kv(x) for x in R[(t, c)].values())
+
+
+LBL = {('raw', '2603.04448', '2609.02749'): (0, -10, 'middle'), ('raw', '2604.20796', '2605.12500'): (0, 17, 'middle'),
+       ('raw', '2609.02749', '2605.12500'): (0, -10, 'middle'), ('raw', '2608.31046', '2607.02512'): (-7, 15, 'end'),
+       ('raw', '2604.20796', '2609.04199'): (0, -10, 'middle'), ('sum', '2603.04448', '2609.02749'): (-7, 4, 'end'),
+       ('sum', '2607.02512', '2609.04199'): (7, 13, 'start')}
+sym = []
+for mode in ('raw', 'sum'):
+    marks = [{'type': 'line', 'color': GREY, 'width': 1.2, 'alpha': 1.0, 'pts': [[4, 4], [400, 400]]}]
+    for kname, ps, col in (('close', CLOSE, BLUE), ('far', FAR, YEL)):
+        pts, labels = [], []
+        for a, b in ps:
+            if mode == 'raw':
+                x, y = m2(b, a), m2(a, b)
+            else:
+                x, y = m2(a, None) + m2(b, a), m2(b, None) + m2(a, b)
+            pts.append([round(x, 1), round(y, 1)]); dx, dy, an = LBL.get((mode, a, b), (None, None, None)); labels.append([f'{N[a]} / {N[b]}', dx, dy, an])
+        marks.append({'type': 'dots', 'color': col, 'r': 4.5, 'pts': pts, 'labels': labels})
+    lim = [5, 400] if mode == 'raw' else [40, 500]
+    tk = [10, 30, 100, 300] if mode == 'raw' else [50, 100, 200, 400]
+    sym.append({'xlim': lim, 'ylim': lim, 'xlog': True, 'ylog': True, 'xticks': ticks(tk), 'yticks': ticks(tk),
+                'label': T('Distance', '距离') if mode == 'raw' else T('Paper plus distance', '论文加距离'), 'marks': marks})
+F['fig-sym'] = {'title': T('Distance in both directions', '两个方向的距离'),
+                'quantity': [T('B to A (bits)', 'B 到 A（bits）'), T('K(B) + d(B to A) (bits)', 'K(B) + d(B 到 A)（bits）')],
+                'xlabel': T('A to B, left; K(A) + d(A to B), right (bits)', '左：A 到 B；右：K(A) + d(A 到 B)（bits）'),
+                'cols': 2, 'height': 240,
+                'legend': [[T('Close pair', '相近的一对'), BLUE, 'dot'], [T('Far pair', '较远的一对'), YEL, 'dot'],
+                           [T('Equal', '相等'), GREY, 'line']], 'panels': sym}
+
+# 4. K(B|A)/K(B) before and after the relation question, val3 directions
+dirs = sorted({k for k in V3}, key=lambda k: m2(*k) / m2(k[0], None))
+cats, r2, r3 = [], [], []
+for t, c in dirs:
+    kb = m2(t, None)
+    cats.append(T(f'{N[c]} → {N[t]}', f'{N[c]} → {N[t]}'))
+    r2.append([len(cats) - 1, round(m2(t, c) / kb, 3)]); r3.append([len(cats) - 1, round(m2(t, c, V3) / kb, 3)])
+F['fig-ratio'] = {'title': T('Cost with a context paper over cost without', '有上下文与无上下文的代价之比'),
+                  'quantity': T('K(B | A) / K(B)', 'K(B | A) / K(B)'), 'height': 230,
+                  'legend': [[T('Generator writes its own relation options', '生成器自己写关系选项'), GREY, 'dot'],
+                             [T('Fixed relation question', '固定的关系问题'), BLUE, 'dot'], [T('No gain, no loss', '不增不减'), INK, 'line']],
+                  'panels': [{'xlim': [-0.6, len(cats) - 0.4], 'ylim': [0.06, 3], 'ylog': True, 'yticks': ticks([0.1, 0.25, 0.5, 1, 2]),
+                              'cats': cats, 'marks': [
+                                  {'type': 'line', 'color': INK, 'width': 1.0, 'alpha': 1.0, 'pts': [[-0.6, 1], [len(cats) - 0.4, 1]]},
+                                  {'type': 'dots', 'color': GREY, 'r': 4.5, 'pts': r2, 'dx': -0.12},
+                                  {'type': 'dots', 'color': BLUE, 'r': 4.5, 'pts': r3, 'dx': 0.12}]}]}
+
+# 5. calibration, val2
+EDGES = [0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0001]
+acc = {'c': [[0, 0, 0] for _ in EDGES[:-1]], 'n': [[0, 0, 0] for _ in EDGES[:-1]]}
+nb = {'c': 0.0, 'n': 0.0}
+for v in V2.values():
+    for x in v.values():
+        for u in x['turns']:
+            for q, a in zip(u['questions'], u.get('answers') or []):
+                o = q['options']
+                if q.get('fixed'): continue
+                isn = 'none of the above' in o[-1]['text'].lower()
+                for i, op in enumerate(o):
+                    key = 'n' if isn and i == len(o) - 1 else 'c'
+                    b = next(j for j in range(len(EDGES) - 1) if EDGES[j] <= op['p'] < EDGES[j + 1])
+                    acc[key][b][0] += 1; acc[key][b][1] += op['p']; acc[key][b][2] += (i == a - 1)
+                    if i == a - 1: nb[key] += -math.log2(op['p'])
+cal = []
+for key, col in (('c', BLUE), ('n', RED)):
+    cal.append({'type': 'dots', 'color': col, 'r': 4.5,
+                'pts': [[round(s / n, 3), round(h / n, 3)] for n, s, h in acc[key] if n >= 20]})
+share_none = nb['n'] / (nb['n'] + nb['c'])
+F['fig-calib'] = {'title': T('Stated probability and how often the option was right', '给出的概率与选项实际为真的频率'),
+                  'quantity': T('Share of options that were the answer', '选项为答案的比例'),
+                  'xlabel': T('Probability the generator stated', '生成器给出的概率'), 'height': 240,
+                  'legend': [[T('Listed option', '列出的选项'), BLUE, 'dot'], [T('None of the above', '以上都不是'), RED, 'dot'],
+                             [T('Calibrated', '校准'), GREY, 'line']],
+                  'panels': [{'xlim': [0, 0.8], 'ylim': [0, 0.8], 'xticks': ticks([0, 0.2, 0.4, 0.6, 0.8]),
+                              'yticks': ticks([0, 0.2, 0.4, 0.6, 0.8]),
+                              'marks': [{'type': 'line', 'color': GREY, 'width': 1.2, 'alpha': 1.0, 'pts': [[0, 0], [0.8, 0.8]]}] + cal}]}
+
+# 6. total bits per protocol, stated prices and the fixed price map
+spec = f'{ROOT}/specs/val3.json'
+vals = []
+for d in ('val2', 'val3'):
+    R = kcalib.load(spec, [f'{ROOT}/runs/{d}'])
+    vals.append((kcalib.total(R, kcalib.ID), kcalib.total(R, MAP)))
+F['fig-bits'] = {'title': T('Total bits for nine directions', '九个方向的总 bits'), 'quantity': T('Bits', 'bits'), 'height': 220,
+                 'legend': [[T('Stated probabilities', '按给出的概率计价'), BLUE, 'box'], [T('Fixed price map', '固定价格映射'), RED, 'box']],
+                 'panels': [{'xlim': [-0.6, 1.6], 'ylim': [0, 1400], 'yticks': ticks([0, 400, 800, 1200]),
+                             'cats': [T('Generator writes relation options', '生成器自己写关系选项'), T('Fixed relation question', '固定的关系问题')],
+                             'marks': [{'type': 'bars', 'vals': [round(v[0]) for v in vals], 'color': BLUE, 'dx': -0.18, 'w': 0.34,
+                                        'labels': [f'{v[0]:,.0f}' for v in vals], 'name': T('Stated', '原价')},
+                                       {'type': 'bars', 'vals': [round(v[1]) for v in vals], 'color': RED, 'dx': 0.18, 'w': 0.34,
+                                        'labels': [f'{v[1]:,.0f}' for v in vals], 'name': T('Mapped', '映射后')}]}]}
+
+# record
+def rowset(d, spec=None):
+    xs = []
+    for f in glob.glob(f'{ROOT}/runs/{d}/*.json'):
+        if os.path.islink(f): continue
+        x = json.load(open(f))
+        if spec and (x['target'], x['context']) not in spec: continue
+        xs.append(x)
+    return xs
+
+
+def iso(t):
+    return time.strftime('%Y-%m-%dT%H:%M', time.localtime(t))
+
+
+def summ(xs, planned):
+    done = [x for x in xs if x['status'] != 'running']
+    t0 = min(x['started'] for x in xs); t1 = max([x.get('finished') or x['started'] for x in done] or [time.time()])
+    return {'games': f'{len(done)} of {planned}', 'passed': sum(x['status'] == 'passed' for x in done),
+            'calls': sum(x['stats'].get('calls', 0) for x in xs), 'start': iso(t0), 'end': iso(t1) if len(done) >= planned else None, 'last': iso(t1)}
+
+
+extra = {(j['target'], j['context']) for j in json.load(open(f'{ROOT}/specs/bench_kpg3_extra.json'))}
+REC = [
+    dict(name=T('Title recall audit, 127 papers', '127 篇论文的标题回忆检查'), proto=T('Recall from title, then judge', '只给标题回忆，再评分'),
+         games='127', passed='', calls=7, start='2026-11-28T00:58', end='2026-11-28T01:42', figs=['fig-memo'], state='Done'),
+    dict(name=T('Validation, one question per turn', '验证，每轮一个问题'), proto=T('One question per turn', '每轮一个问题'),
+         **{**summ(rowset('val1'), 56), 'end': summ(rowset('val1'), 56)['last']}, figs=[], state='Stopped'),
+    dict(name=T('Validation, batched questions', '验证，每轮多个问题'), proto=T('Up to 4 questions per turn', '每轮最多 4 个问题'),
+         **summ(rowset('val2'), 56), figs=['fig-curves', 'fig-sym', 'fig-ratio', 'fig-calib', 'fig-bits'], state='Done'),
+    dict(name=T('Fixed relation question, 9 directions', '固定关系问题，9 个方向'), proto=T('Fixed relation question', '固定的关系问题'),
+         **summ(rowset('val3'), 18), figs=['fig-ratio', 'fig-bits'], state='Done'),
+    dict(name=T('Fixed relation question, 3 more bench directions', '固定关系问题，补 3 个基准方向'), proto=T('Fixed relation question', '固定的关系问题'),
+         **summ(rowset('bench_kpg3', extra), 6), figs=['fig-ratio'], state='Running'),
+    dict(name=T('Calibration hints in the prompt, bench', '提示中加入校准信息，基准集'), proto=T('Relation question, calibration hints, None priced at least 0.2', '关系问题、校准提示、"以上都不是"至少 0.2'),
+         **summ(rowset('bench_kpg4'), 32), figs=[], state='Running'),
+    dict(name=T('Baseline on the held-out set', '留出集上的基线'), proto=T('Up to 4 questions per turn', '每轮最多 4 个问题'),
+         **summ(rowset('heldout_kpg2'), 32), figs=[], state='Running'),
+]
+for r in REC:
+    if r['state'] == 'Running' and r.get('end'):
+        r['state'] = 'Done'
+os.makedirs(f'{SITE}/assets/data', exist_ok=True)
+hdr = '/* Generated by kyd scripts/site_data.py; regenerate rather than hand-edit. */\n'
+open(f'{SITE}/assets/data/kyd-figs.js', 'w').write(hdr + 'window.KYD_FIGS = ' + json.dumps(F, ensure_ascii=False, separators=(',', ':')) + ';\n')
+open(f'{SITE}/assets/data/kyd-record.js', 'w').write(hdr + 'window.KYD_RECORD = ' + json.dumps({'rows': REC}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+print('figs', list(F), 'none share of answer bits %.2f' % share_none)
+for r in REC:
+    print(r['name']['en'], r['games'], r['passed'], r['calls'], r['start'], r['end'], r['state'])

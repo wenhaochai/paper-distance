@@ -1,0 +1,578 @@
+{
+ "protocol": "kpg2-batchq",
+ "target": "2605.12500",
+ "context": "2604.20796",
+ "seed": 1,
+ "max_turns": 25,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1795846631.5536304,
+ "status": "passed",
+ "K": 34.178926877928895,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "A unified discrete diffusion large language model (dLLM) for multimodal understanding and generation that uses shared semantic discrete visual tokens (via a SigLIP-based VQ tokenizer), block-wise masked-diffusion training on an MoE backbone, a separate diffusion decoder to render semantic tokens into high-fidelity images, and training-free KV-pruning/adaptive-unmasking inference acceleration.",
+    "findings": [
+     "Using fully semantic discrete visual tokens enables a unified masked-diffusion model to match specialized VLMs on multimodal understanding.",
+     "The same discrete-token unified model achieves competitive or state-of-the-art text-to-image generation and multi-reference instruction-based image editing.",
+     "Generating explicit reasoning chains prior to visual tokens substantially improves world-knowledge-intensive image generation.",
+     "Modality-aware prefix KV pruning combined with confidence-thresholded unmasking accelerates block-wise diffusion inference with minimal quality loss."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A (LLaDA2.0-Uni)?",
+     "options": [
+      {
+       "text": "B is Paper A itself (LLaDA2.0-Uni).",
+       "p": 0.22
+      },
+      {
+       "text": "B is NOT A, and focuses on discrete/masked diffusion language models (dLLMs) or block diffusion (text-only or multimodal, e.g., training, architecture, RL/post-training, or inference/KV-caching/acceleration).",
+       "p": 0.33
+      },
+      {
+       "text": "B is NOT A, and focuses on unified multimodal understanding & generation or visual tokenization WITHOUT using a discrete diffusion LLM backbone (e.g., autoregressive, continuous diffusion/flow, or hybrid AR+diffusion).",
+       "p": 0.23
+      },
+      {
+       "text": "None of the above (B is unrelated to both diffusion LLMs and unified multimodal understanding+generation).",
+       "p": 0.22
+      }
+     ]
+    },
+    {
+     "question": "What is the primary type of contribution of the target paper B?",
+     "options": [
+      {
+       "text": "A model architecture or foundation-model training recipe/system (new backbone, tokenizer, or pretraining/SFT framework).",
+       "p": 0.45
+      },
+      {
+       "text": "Inference efficiency, decoding algorithm, KV-cache management, distillation, or quantization/compression (often training-free or lightweight).",
+       "p": 0.22
+      },
+      {
+       "text": "Post-training via reinforcement learning, preference alignment, test-time scaling, or reasoning enhancement.",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above (e.g., primarily a benchmark/evaluation study, data curation pipeline, theoretical analysis, or domain-specific application).",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 1: Determine how target paper B relates to context paper A (identical, close relative on diffusion LLMs or unified multimodal modeling, or unrelated) and narrow down the primary contribution type.",
+   "guide_reason": "SenseNova-U1 is a unified multimodal understanding and generation foundation model/architecture using autoregressive text modeling and continuous pixel-space flow matching rather than a discrete diffusion LLM.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1
+   ],
+   "cost": 3.3462979086065388,
+   "K": 3.3462979086065388,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "A unified multimodal understanding and generation foundation model (using an autoregressive or hybrid autoregressive-plus-flow/diffusion architecture rather than discrete diffusion) that reconciles semantic visual understanding and high-fidelity image generation within a single training framework.",
+    "findings": [
+     "Bridges the representation gap between multimodal understanding and visual generation without sacrificing VLM comprehension or image synthesis quality.",
+     "Achieves competitive performance against specialized understanding VLMs and dedicated text-to-image / image-editing generators.",
+     "Supports multi-task multimodal capabilities such as visual question answering, text-to-image generation, and instruction-based image editing."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "What is the primary generative paradigm and main object of paper B?",
+     "options": [
+      {
+       "text": "primarily a new visual tokenizer / autoencoder designed to serve unified or multimodal models (evaluated by plugging into LLM/generative backbones)",
+       "p": 0.22
+      },
+      {
+       "text": "a purely autoregressive (next-token or next-scale prediction) unified multimodal model generating discrete visual and text tokens",
+       "p": 0.26
+      },
+      {
+       "text": "a hybrid unified model combining autoregressive text modeling with continuous diffusion or flow-matching for visual generation (either in one transformer or LLM + diffusion head/decoder)",
+       "p": 0.34
+      },
+      {
+       "text": "a continuous diffusion / flow-matching model that generates or denoises both text and vision (without autoregressive text generation)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are visual representations structured for understanding versus generation in B?",
+     "options": [
+      {
+       "text": "A single shared discrete visual tokenizer (VQ / FSQ / RQ) handles both visual understanding inputs and visual generation targets",
+       "p": 0.26
+      },
+      {
+       "text": "A single shared continuous visual representation space (e.g., unified VAE/ViT latent or semantic continuous features) is used for both understanding and generation",
+       "p": 0.28
+      },
+      {
+       "text": "Dual / decoupled visual pathways or encoders (e.g., semantic ViT features for understanding and VAE/pixel latents or separate visual tokens for generation)",
+       "p": 0.34
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which technical theme best characterizes B's central architectural or training innovation?",
+     "options": [
+      {
+       "text": "Mixture-of-Experts (MoE) or modality-specific expert / transformer routing (e.g., Mixture-of-Transformers, shared-attention dual branches)",
+       "p": 0.22
+      },
+      {
+       "text": "Aligning semantic ViT features with pixel/latent reconstruction inside a unified tokenizer or encoder-decoder (semantic + pixel/detail fusion or distillation)",
+       "p": 0.28
+      },
+      {
+       "text": "Reasoning / Chain-of-Thought or reinforcement learning (RL) integrated into unified multimodal understanding, generation, or editing",
+       "p": 0.18
+      },
+      {
+       "text": "Scaling recipe / pretraining & SFT curriculum converting or extending an existing LLM/VLM (e.g., InternVL, Qwen, Llama) into a unified generator-understander",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B is a unified multimodal understanding & generation system or visual tokenizer (not discrete diffusion LLM) whose primary contribution is a model architecture or training recipe/system. Next, we isolate: (1) the core generative paradigm (pure AR discrete, AR + continuous diffusion/flow hybrid, pure continuous flow/diffusion, or standalone visual tokenizer), (2) how visual inputs and outputs are represented (shared unified tokenizer/encoder vs decoupled dual pathways), and (3) the main technical angle (MoE/mixture-of-transformers, unified tokenizer design, post-training/reasoning/RL, or multi-scale/video unification).",
+   "guide_reason": "The target combines autoregressive text generation with continuous pixel-space flow matching in a Mixture-of-Transformers (MoT) backbone, while operating directly on raw pixels without discrete tokenizers, unified VAE/ViT latents, or dual vision encoders. Candidate is still too generic to submit.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    4,
+    1
+   ],
+   "cost": 6.828857954374898,
+   "K": 10.175155862981438,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "A hybrid unified multimodal foundation model that combines autoregressive next-token prediction for text with continuous flow-matching/diffusion for visual generation within a single Mixture-of-Experts / Mixture-of-Transformers architecture using modality-aware or token-level expert routing and shared self-attention.",
+    "findings": [
+     "Modality-aware expert specialization or routing mitigates gradient conflict and interference between multimodal understanding and continuous visual generation.",
+     "Combining autoregressive language modeling with continuous flow-matching in a shared-attention expert backbone achieves competitive performance with specialized VLM and diffusion models.",
+     "Unified multimodal pretraining unlocks interleaved reasoning, image editing, and context-aware generation."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "How is the Mixture-of-Experts (MoE) or expert routing structured in paper B?",
+     "options": [
+      {
+       "text": "Hard/explicit modality-specific branches (Mixture-of-Transformers / dual or triple expert sets for text, understanding, and/or generation) sharing self-attention",
+       "p": 0.35
+      },
+      {
+       "text": "Fine-grained sparse MoE (top-k token-level learned routing across shared and/or modality-specialized FFN experts, e.g., DeepSeekMoE/Qwen-MoE style)",
+       "p": 0.35
+      },
+      {
+       "text": "Hybrid routing combining explicit modality-specific parameters (e.g., QKV/projections or dedicated experts) with sparse top-k routed FFN experts",
+       "p": 0.16
+      },
+      {
+       "text": "Attention-level MoE or timestep/noise-conditioned expert routing specifically tailored to diffusion steps vs autoregressive tokens",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "How are visual inputs and outputs represented in paper B?",
+     "options": [
+      {
+       "text": "Every input image is encoded into BOTH semantic ViT tokens and VAE latent tokens simultaneously (or switches by task/context in interleaved sequences)",
+       "p": 0.25
+      },
+      {
+       "text": "A newly designed unified continuous visual tokenizer/autoencoder (single encoder aligning semantic ViT features and pixel reconstruction in one continuous latent space)",
+       "p": 0.25
+      },
+      {
+       "text": "Tokenizer-free / VAE-free direct raw pixel-patch representation for diffusion generation (with or without a ViT for understanding)",
+       "p": 0.15
+      },
+      {
+       "text": "Standard ViT for understanding + VAE latents for generation, OR standard VAE latents for both, with an adapter/connector",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What primary problem or capability Beyond basic T2I + VQA motivates B's architecture/recipe?",
+     "options": [
+      {
+       "text": "Resolving task/modality conflict & scaling laws when unifying AR understanding and diffusion generation (e.g., expert specialization, pretraining stability/efficiency)",
+       "p": 0.34
+      },
+      {
+       "text": "Interleaved multimodal reasoning / Chain-of-Thought ('thinking with images' or reasoning-before-generation/editing)",
+       "p": 0.26
+      },
+      {
+       "text": "Expanding beyond static images to unified video, audio, or 3D/world-modeling generation and understanding",
+       "p": 0.18
+      },
+      {
+       "text": "Converting or adapting an existing pretrained LLM/VLM (or separate VLM + DiT) into a unified model without degrading original capabilities",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B is a 2026 unified multimodal model combining autoregressive text modeling with continuous diffusion/flow-matching for visual generation, centered on MoE or modality-specific expert/transformer routing. Q4 (visual representations for understanding vs generation) answered None of the above, suggesting an unusual representation setup (e.g., pixel-space/patchified raw pixels, both ViT and VAE tokens co-existing per image, unified continuous semantic-reconstructive latent, or omni/video modalities). Let's pinpoint (1) the exact MoE/routing architecture, (2) the visual representation setup, and (3) the key capability/motivation.",
+   "guide_reason": "The candidate captures the Mixture-of-Transformers shared-attention hybrid AR + flow-matching backbone, so Q1=1 confirms explicit stream-decoupled MoT routing, while Q2=3 and Q3=5 reveal the still-missing central innovation: operating directly in raw pixel space without a pretrained ViT or VAE to eliminate the semantics-vs-pixel-fidelity representation split.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    3,
+    5
+   ],
+   "cost": 7.9393383043582855,
+   "K": 18.11449416733972,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A unified multimodal understanding and generation architecture based on a Mixture-of-Transformers design (modality-specific parameter branches sharing self-attention) that combines autoregressive text modeling with VAE-free continuous flow-matching/diffusion directly on raw pixel patches for visual generation.",
+    "findings": [
+     "Removing the VAE/tokenizer and performing continuous flow-matching directly in raw pixel-patch space within a shared-attention Mixture-of-Transformers avoids reconstruction bottlenecks and latent-space misalignment.",
+     "Explicit modality-specific transformer branches sharing self-attention prevent cross-modal optimization interference between autoregressive language modeling and pixel-space visual generation.",
+     "The unified encoder/VAE-free pixel-space framework achieves strong multimodal understanding, text-to-image generation, and image editing performance competitive with latent-based unified models."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "How are visual inputs processed for multimodal UNDERSTANDING (and editing conditioning) in paper B?",
+     "options": [
+      {
+       "text": "Fully encoder-free (no ViT and no VAE): raw pixel patches (with a lightweight patch embedding/MLP) are fed directly into a vision/shared transformer branch for BOTH understanding and generation",
+       "p": 0.45
+      },
+      {
+       "text": "Asymmetric encoder-for-understanding, VAE-free-for-generation: a pretrained semantic ViT (e.g., SigLIP/Qwen-ViT) encodes images for understanding, while generation operates directly on raw pixel patches without a VAE",
+       "p": 0.38
+      },
+      {
+       "text": "Dual visual inputs for understanding/editing: both semantic ViT features and raw pixel patches (at t=0/clean) are provided to the shared-attention transformer",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "What key mechanism makes direct raw pixel-space diffusion/flow-matching effective and scalable in paper B?",
+     "options": [
+      {
+       "text": "Large-patch tokenization paired with a lightweight local pixel-level decoder/head (e.g., per-patch MLP, neural field/INR, mini-DiT, or dense pixel head) conditioned on the Mixture-of-Transformers hidden states",
+       "p": 0.34
+      },
+      {
+       "text": "Direct clean-image (x-prediction) or modified velocity/noise parameterization with high-compression linear/conv patchify (inspired by JiT / PixelFlow / Simpler Diffusion) directly inside the main transformer branch",
+       "p": 0.3
+      },
+      {
+       "text": "Multi-scale, pyramidal, or coarse-to-fine resolution progression within the sequence or across stages (generating low-res pixels or progressive scales)",
+       "p": 0.18
+      },
+      {
+       "text": "Frequency/wavelet/DCT or space-to-channel pixel rearrangement with specialized normalization/routing",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are the modality-specific transformer branches (Mixture-of-Transformers) partitioned across tasks in paper B?",
+     "options": [
+      {
+       "text": "Two branches: one text/LLM branch (handling text AR, and ViT tokens if present) and one pixel-generation diffusion branch, coupled via shared multimodal self-attention",
+       "p": 0.42
+      },
+      {
+       "text": "Two branches split strictly by modality: one language branch for all text tokens and one unified vision branch that handles BOTH clean-pixel visual understanding and noisy-pixel diffusion generation",
+       "p": 0.35
+      },
+      {
+       "text": "Three branches: separate expert sets for language, visual understanding, and pixel-space visual generation sharing self-attention",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the central motivating thesis or problem statement highlighted in paper B?",
+     "options": [
+      {
+       "text": "Eliminating external visual encoders and/or VAEs entirely (building a native/monolithic/encoder-free & VAE-free unified model directly from raw pixels and text)",
+       "p": 0.48
+      },
+      {
+       "text": "Overcoming VAE compression loss and fine-grained pixel distortion (e.g., text rendering, faces, faithful pixel preservation in editing) while retaining semantic LLM reasoning",
+       "p": 0.32
+      },
+      {
+       "text": "Scaling laws or systematic architectural comparison showing how pixel-space unified MoT scales vs latent/discrete unified models",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: unified multimodal understanding & generation architecture combining AR text modeling with continuous diffusion/flow-matching in raw pixel-patch space (VAE-free/tokenizer-free for generation), using hard modality-specific branches (Mixture-of-Transformers) sharing self-attention. Need to pinpoint: (1) whether understanding is also encoder-free on raw pixel patches or uses a semantic ViT, (2) how raw pixel-space diffusion handles high-dimensional patches (e.g., patch-level MLP/DiT head, x-prediction, multi-scale/cascaded tokens, frequency/DCT), and (3) exact branch partitioning (2 vs 3 branches) and core motivation.",
+   "guide_reason": "The current candidate omits that visual understanding is also ViT-free on raw pixel patches, mischaracterizes the MoT split as modality-specific rather than understanding-stream (text + clean pixels) vs generation-stream (noisy pixels), and omits high-compression conv patchify with resolution-adaptive noise parameterization. Answering [1, 2, 4, 1] conveys all of these core architectural elements truthfully.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    2,
+    4,
+    1
+   ],
+   "cost": 7.776143137576978,
+   "K": 25.890637304916698,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "A fully native, encoder-free and VAE-free unified multimodal architecture for visual understanding and generation that operates directly on raw pixel patches and text tokens without any external ViT encoder or VAE tokenizer. Built as a Mixture-of-Transformers (modality-specific transformer branches sharing self-attention), it combines autoregressive next-token prediction for text with continuous pixel-space diffusion/flow-matching (using high-compression patchification and JiT-style direct clean-image/x-prediction parameterization) to jointly support multimodal understanding, text-to-image generation, and image editing directly in raw pixel space.",
+    "findings": [
+     "Eliminating both external vision encoders (ViTs) and VAEs allows a single unified Mixture-of-Transformers model to process raw pixel patches directly for both multimodal understanding and high-resolution image generation without representation mismatch or VAE compression bottlenecks.",
+     "Direct pixel-space flow-matching with clean-image (x-prediction) parameterization and lightweight high-compression patch embeddings scales effectively inside the unified transformer without requiring latent autoencoders or multi-stage cascades.",
+     "Cross-modal shared self-attention with specialized transformer pathways prevents interference between autoregressive language modeling, visual perception, and pixel-level denoising while enabling strong text-to-image generation, multimodal understanding, and instruction-based editing."
+    ]
+   },
+   "p_submit": 0.32,
+   "questions": [
+    {
+     "question": "How are the modality-specific transformer branches/parameters partitioned across text, visual understanding, and visual generation?",
+     "options": [
+      {
+       "text": "Understanding (clean image patches + text) uses one shared LLM/understanding branch, while noisy image patches for diffusion generation use a dedicated generation expert branch (sharing self-attention)",
+       "p": 0.35
+      },
+      {
+       "text": "Two branches (Text vs. Vision) with asymmetric dimensions/depths or layer-subset routing (e.g., narrower/wider vision expert, or modality separation only in subset of layers / FFN-only split)",
+       "p": 0.25
+      },
+      {
+       "text": "Two pre-trained models fused via shared attention: a pre-trained AR LLM/VLM backbone paired with a pre-trained pixel-space diffusion transformer (e.g., JiT) expert branch",
+       "p": 0.22
+      },
+      {
+       "text": "Fine-grained or task-conditioned adapters/LoRA/routing on top of a mostly shared transformer rather than full parallel transformer stacks",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What key training-time supervision or initialization strategy enables strong semantics and pixel fidelity without a ViT or VAE at inference?",
+     "options": [
+      {
+       "text": "Training-time feature alignment / distillation (REPA-style) aligning internal pixel-branch states to frozen vision encoders (e.g., SigLIP/DINOv2), which are discarded at inference",
+       "p": 0.38
+      },
+      {
+       "text": "Initializing from a pretrained LLM (or encoder-free VLM) and/or a pretrained pixel-space diffusion transformer (JiT), followed by joint/staged multimodal alignment without teacher distillation",
+       "p": 0.28
+      },
+      {
+       "text": "Purely end-to-end multi-stage curriculum from raw pixels and text (plus optional perceptual/LPIPS pixel loss) with NO teacher ViT feature distillation",
+       "p": 0.22
+      },
+      {
+       "text": "Self-supervised visual pretraining (e.g., MAE / JEPA / contrastive loss on raw pixels) integrated alongside AR and diffusion objectives",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Which specific formulation characterizes the pixel-space diffusion / patch interface in paper B?",
+     "options": [
+      {
+       "text": "JiT-style ('Just image Transformers') linear bottleneck patch embedding on large raw pixel patches (e.g., 16x16 or 32x32) predicting clean image patches (x-prediction) trained with velocity / v-loss",
+       "p": 0.48
+      },
+      {
+       "text": "Standard flow-matching velocity prediction (v-prediction) in raw pixel space with multi-scale or convolutional patchify/unpatchify heads and perceptual/frequency loss",
+       "p": 0.22
+      },
+      {
+       "text": "2D spatial/frequency transform (e.g., DCT / wavelet / space-to-depth) applied to raw pixels before linear projection and x- or v-prediction",
+       "p": 0.15
+      },
+      {
+       "text": "Per-patch local diffusion head / MLP denoiser conditioned on transformer hidden states (MAR-style in pixel space)",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: native encoder-free and VAE-free unified multimodal model operating directly on raw pixels and text, combining AR text modeling with continuous pixel-space diffusion/flow-matching (JiT-like clean-image/x-prediction with patchify) inside a shared-attention Mixture-of-Transformers architecture. Q11 ruled out standard branch splits, so we must pinpoint (1) exact branch/parameter partitioning across text, clean images, and noisy images, (2) whether training uses teacher representation alignment (e.g., REPA/SigLIP/DINO distillation discarded at inference) or pretrained component initialization, and (3) exact pixel-diffusion parameterization.",
+   "guide_reason": "Q1=1 accurately captures the MoT split between the understanding stream (clean image patches + text) and the generation stream (noisy image patches) with shared self-attention. Q2=2 matches Stage 1-4 initialization from the pretrained encoder-free VLM (NEO) followed by staged/joint alignment without teacher distillation, while Q3=5 is required because the model uses 2-layer conv 32x32 patch encoding, an MLP pixel-prediction head, and resolution-adaptive noise scaling rather than JiT linear bottlenecks, perceptual losses, transforms, or MAR heads; submit=false until the stream routing and pixel interface are corrected.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    2,
+    5
+   ],
+   "cost": 7.551323978845989,
+   "K": 33.44196128376269,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "A fully encoder-free and VAE-free unified multimodal model for visual understanding, text generation, and image generation/editing that operates directly on raw pixel patches and text tokens without any external ViT encoder or VAE tokenizer. Built as a Mixture-of-Transformers sharing self-attention across two modality/task-specialized branches: (1) a shared autoregressive LLM/understanding branch (initialized from a pretrained LLM or encoder-free VLM) that processes text tokens and projected clean raw pixel patches for multimodal understanding and conditioning, and (2) a dedicated visual generation expert branch (initialized from or following a JiT-style pixel-space diffusion transformer) that denoises high-compression noisy raw pixel patches via continuous flow-matching / diffusion using direct clean-image (x-prediction) or modified velocity parameterization.",
+    "findings": [
+     "Eliminating both external vision encoders (ViTs) and VAEs via a dual-branch shared-attention Mixture-of-Transformers achieves strong unified multimodal understanding and high-fidelity raw-pixel image generation within a single end-to-end transformer.",
+     "Using direct clean-image (x-prediction) / pixel-space flow-matching with lightweight patch projection in the generation expert branch enables scalable high-resolution synthesis directly on raw pixel patches without latent compression.",
+     "Feeding clean raw pixel patches through the shared understanding/LLM branch alongside noisy patches in the generation branch naturally supports instruction-based image editing and interleaved/multi-image conditioning via shared self-attention.",
+     "Initializing the two branches from pretrained language/encoder-free-VLM and pixel-space diffusion weights followed by staged multimodal alignment enables effective convergence without external visual teacher distillation."
+    ]
+   },
+   "p_submit": 0.6,
+   "questions": [
+    {
+     "question": "How are the two transformer branches specifically initialized and architecturally coupled?",
+     "options": [
+      {
+       "text": "Asymmetric/heterogeneous coupling of a pretrained LLM (or encoder-free VLM) branch and a pretrained pixel-space diffusion (JiT) branch (potentially differing in width/depth, bridged via projections in shared attention)",
+       "p": 0.42
+      },
+      {
+       "text": "Homogeneous dual-branch Mixture-of-Transformers where both the understanding/LLM branch and the pixel-generation branch are initialized from the same pretrained LLM backbone",
+       "p": 0.33
+      },
+      {
+       "text": "A pretrained encoder-free VLM backbone kept mostly frozen for text/understanding while only the newly added/cloned pixel-diffusion generation expert is trained (LMFusion/Transfusion style)",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What specific detail defines the raw-pixel patch interface and pixel-space diffusion objective in B?",
+     "options": [
+      {
+       "text": "Network predicts clean pixel patches (x-prediction) via a low-rank/bottleneck linear patch embedding, while the flow-matching training loss is computed in velocity (v) space (following JiT)",
+       "p": 0.42
+      },
+      {
+       "text": "Pixel-space flow-matching/diffusion augmented with an auxiliary perceptual, frequency, or pixel-level structural loss (e.g., LPIPS / ConvNeXt / wavelet) without a VAE",
+       "p": 0.2
+      },
+      {
+       "text": "Different patch sizes or multi-scale/hierarchical pixel patching between the clean understanding pathway and the noisy generation pathway",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: B is an encoder-free and VAE-free unified multimodal understanding and generation architecture built on a Mixture-of-Transformers with shared self-attention. Clean raw pixel patches and text tokens are processed by a shared LLM/understanding branch (autoregressive text modeling), while noisy raw pixel patches are processed by a dedicated generation expert branch performing continuous pixel-space diffusion/flow-matching (JiT-style x-prediction / modified parameterization with patchify). Initialized from pretrained LLM/encoder-free VLM and/or pixel-space DiT (JiT) without teacher distillation. Our candidate captures the core essence; p_submit=0.60 balances immediate acceptance against refining exact branch initialization and pixel-diffusion formulation.",
+   "guide_reason": "The candidate already captures the core encoder-free, VAE-free shared-attention Mixture-of-Transformers architecture routing text and clean raw pixel patches to an autoregressive understanding stream and noisy pixel patches to a pixel-space flow-matching generation stream. For Q1 and Q2, all concrete options make false assumptions (JiT initialization/bottleneck linear patchify, frozen-only VLM training, perceptual losses, or multi-scale patch sizes), so None of the above is required for both.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate recovers the essential setting and defining architectural mechanism\u2014a native encoder-free and VAE-free unified multimodal model built on a single shared-attention Mixture-of-Transformers with decoupled token-routed branches that jointly perform autoregressive understanding on text/clean pixel patches and pixel-space flow matching on high-compression noisy pixel patches via lightweight projections\u2014while omitting secondary specifics like the resolution-adaptive noise-scaling schedule and exact patch/mask configurations."
+   },
+   "cost": 0.7369655941662062,
+   "K": 34.178926877928895,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 13,
+  "in_tok": 44795,
+  "out_tok": 7597,
+  "latency_s": 683.3513038158417
+ },
+ "K_partial": 33.44196128376269,
+ "final": {
+  "setting_and_object": "A fully encoder-free and VAE-free unified multimodal model for visual understanding, text generation, and image generation/editing that operates directly on raw pixel patches and text tokens without any external ViT encoder or VAE tokenizer. Built as a Mixture-of-Transformers sharing self-attention across two modality/task-specialized branches: (1) a shared autoregressive LLM/understanding branch (initialized from a pretrained LLM or encoder-free VLM) that processes text tokens and projected clean raw pixel patches for multimodal understanding and conditioning, and (2) a dedicated visual generation expert branch (initialized from or following a JiT-style pixel-space diffusion transformer) that denoises high-compression noisy raw pixel patches via continuous flow-matching / diffusion using direct clean-image (x-prediction) or modified velocity parameterization.",
+  "findings": [
+   "Eliminating both external vision encoders (ViTs) and VAEs via a dual-branch shared-attention Mixture-of-Transformers achieves strong unified multimodal understanding and high-fidelity raw-pixel image generation within a single end-to-end transformer.",
+   "Using direct clean-image (x-prediction) / pixel-space flow-matching with lightweight patch projection in the generation expert branch enables scalable high-resolution synthesis directly on raw pixel patches without latent compression.",
+   "Feeding clean raw pixel patches through the shared understanding/LLM branch alongside noisy patches in the generation branch naturally supports instruction-based image editing and interleaved/multi-image conditioning via shared self-attention.",
+   "Initializing the two branches from pretrained language/encoder-free-VLM and pixel-space diffusion weights followed by staged multimodal alignment enables effective convergence without external visual teacher distillation."
+  ]
+ },
+ "finished": 1795847314.9142356
+}

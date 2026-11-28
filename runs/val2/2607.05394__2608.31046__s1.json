@@ -1,0 +1,1106 @@
+{
+ "protocol": "kpg2-batchq",
+ "target": "2607.05394",
+ "context": "2608.31046",
+ "seed": 1,
+ "max_turns": 25,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1795846631.5556536,
+ "status": "passed",
+ "K": 84.30076424434141,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Diagnostic analysis of on-policy distillation (OPD) for LLM reasoning and a resulting supervision-free token-level on-policy RL algorithm (On-Policy Self-Adaptation, OPSA). Finding that OPD teacher advantages on student rollouts are heavily noisy yet improve the student via negative updates on low-log-probability tokens, OPSA removes teachers and rewards altogether: it restricts updates to the lowest-log-probability sampled tokens (e.g., bottom 20%) and assigns them negative advantages scaled positively by within-rollout relative token entropy, suppressing tail tokens while redistributing probability among head tokens at high-entropy reasoning forks.",
+    "findings": [
+     "OPD teacher token-level advantages frequently disagree in sign with verifiable rewards (worsening with larger teachers), yet training only on noisy trajectories matches clean or full OPD.",
+     "OPD gains come almost entirely from applying negative advantages to low-log-probability student tokens rather than teacher knowledge transfer; positive fixed advantages on those tokens cause collapse.",
+     "Scaling negative advantage magnitude positively with within-rollout token entropy significantly outperforms standard OPD and fixed-negative baselines.",
+     "Without any teacher, reward, or hints, OPSA substantially outperforms GRPO, OPD, and self-distillation baselines on math reasoning while increasing reflective reasoning length and preserving rollout diversity."
+    ]
+   },
+   "p_submit": 0.25,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A (OPSA / 'Does On-Policy Distillation Really Distill?')?",
+     "options": [
+      {
+       "text": "B is Paper A itself.",
+       "p": 0.25
+      },
+      {
+       "text": "B studies on-policy distillation or self-distillation for LLMs (e.g., teacher-student token/trajectory scoring, hint/context-conditioned self-teacher, or fixing OPD mismatch/noise), but is not Paper A.",
+       "p": 0.3
+      },
+      {
+       "text": "B studies RL for LLM reasoning (e.g., RLVR/GRPO, entropy/token-level credit assignment, negative-sample RL, or label-free/test-time RL) without centering on distillation.",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above (B is in a different area of deep learning or LLM research).",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "What is the main type of object or mechanism introduced by the target paper B?",
+     "options": [
+      {
+       "text": "A token-level or step-level RL / policy-optimization objective or advantage-shaping rule for autoregressive language models.",
+       "p": 0.42
+      },
+      {
+       "text": "A distillation or teacher-student training framework (using an external teacher or context/hint-conditioned self-teacher) for language models.",
+       "p": 0.26
+      },
+      {
+       "text": "An inference-time, decoding, routing, or test-time scaling / adaptation method rather than standard weight-update training.",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above (e.g., architecture, pretraining data/optimizer, multimodal/vision/diffusion method, or pure empirical benchmark/theory).",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "On Turn 1, Paper B could be Paper A itself, a close relative (on-policy distillation, RLVR, or label-free LLM self-improvement), or unrelated. Setting the initial candidate to Paper A captures the exact target immediately if B=A, so p_submit=0.25 balances the submission cost (~2 bits) against the non-submission tax (~0.42 bits). I will ask two orthogonal questions: first, how B relates to Paper A; second, the primary contribution type and mechanism domain of B.",
+   "guide_reason": "The target paper introduces Direct On-Policy Distillation, a weak-to-strong teacher-student distillation framework for LLMs using an external weak teacher checkpoint pair rather than Paper A's teacher-free OPSA.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2
+   ],
+   "cost": 4.095419565078682,
+   "K": 4.095419565078682,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "On-Policy Self-Distillation (OPSD) for LLM reasoning post-training: a framework where a single language model acts as both student and teacher on student-generated on-policy rollouts, with the teacher conditioned on privileged information (such as ground-truth answers, reference solutions, or hints) while the student sees only the problem prompt, minimizing token-level divergence between the student and the privileged self-teacher.",
+    "findings": [
+     "Conditioning the model on privileged reference information provides dense token-level supervision on student on-policy trajectories without requiring a larger external teacher.",
+     "On-policy self-distillation outperforms standard SFT and RLVR baselines like GRPO in sample efficiency and reasoning accuracy.",
+     "Training on student-sampled rollouts avoids the train-test distribution mismatch of off-policy SFT while providing denser credit assignment than outcome-only rewards."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "What serves as the teacher in Paper B's framework?",
+     "options": [
+      {
+       "text": "The same model (or frozen/EMA copy of it) conditioned on privileged context, such as ground-truth answers, reference solutions, hints, or environment feedback (self-distillation)",
+       "p": 0.42
+      },
+      {
+       "text": "A separate, stronger or larger pretrained/instruct/reasoning external teacher model (standard teacher-student distillation)",
+       "p": 0.38
+      },
+      {
+       "text": "The same model conditioned on different prompts, system instructions, tool outputs, or multi-turn hindsight without ground-truth task labels",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary problem or capability targeted by Paper B?",
+     "options": [
+      {
+       "text": "Improving reasoning (e.g., math, coding, logic) or general post-training efficiency/performance over RLVR (like GRPO) or SFT",
+       "p": 0.52
+      },
+      {
+       "text": "Continual learning / mitigating catastrophic forgetting while learning new tasks or domains",
+       "p": 0.16
+      },
+      {
+       "text": "Agentic, multi-turn, tool-use, or long-horizon interactive tasks",
+       "p": 0.14
+      },
+      {
+       "text": "Compressing long chain-of-thought / test-time compute or internalizing prompts/context into weights",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Where does the main technical novelty of Paper B's distillation mechanism lie?",
+     "options": [
+      {
+       "text": "Constructing a privileged/hindsight-conditioned self-teacher to provide dense token-level KL/logit supervision on student on-policy rollouts",
+       "p": 0.32
+      },
+      {
+       "text": "Combining or unifying on-policy teacher distillation (dense token-level signals) with verifiable/outcome RL rewards (RLVR)",
+       "p": 0.2
+      },
+      {
+       "text": "Fixing teacher-student distribution/tokenizer/trajectory mismatch in OPD via rollout mixing, prefix/intervention sampling, or selective token/step masking",
+       "p": 0.22
+      },
+      {
+       "text": "Redesigning the divergence objective, advantage estimator, or reward/value formulation for on-policy distillation",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Paper B introduces an on-policy distillation or self-distillation training framework for LLMs using either an external teacher or a context/hint-conditioned self-teacher (like OPSD mentioned in Paper A, or a 2026 OPD variant). To pinpoint the exact mechanism cheaply, we ask independently about: (1) the nature of the teacher, (2) the core algorithmic mechanism in rollouts/loss, and (3) the primary problem or application setting.",
+   "guide_reason": "The candidate describes privileged self-distillation rather than Direct-OPD from a weak pre/post-RL teacher checkpoint pair. Q1 is None of the above because the teacher is a weaker/smaller checkpoint pair rather than a stronger/larger teacher or self-teacher, Q2=1 matches math reasoning and RLVR post-training efficiency, and Q3=4 matches redesigning the reward/objective formulation via the teacher-reference log-ratio implicit reward.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    4
+   ],
+   "cost": 7.351423084900794,
+   "K": 11.446842649979477,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "An on-policy distillation framework for LLM reasoning post-training that redesigns the divergence objective, advantage estimator, or reward/value formulation between teacher and student on student-sampled trajectories to overcome limitations of standard token-level reverse-KL on-policy distillation and outperform RLVR (such as GRPO) and SFT.",
+    "findings": [
+     "Standard on-policy distillation objectives suffer from biased, noisy, or miscalibrated token-level supervision on student rollouts.",
+     "Redesigning the divergence, advantage, or value formulation stabilizes training and improves reasoning accuracy and sample/compute efficiency over GRPO and standard OPD."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "What serves as the teacher (or target distribution) in Paper B's distillation framework?",
+     "options": [
+      {
+       "text": "A fixed external stronger/larger pretrained or post-trained teacher LLM (standard teacher-student setup, applicable to any teacher LLM)",
+       "p": 0.32
+      },
+      {
+       "text": "The student/base model itself conditioned on privileged information (e.g., ground-truth answer, reference solution, hint, rubric, or few-shot examples)",
+       "p": 0.22
+      },
+      {
+       "text": "A combination of a teacher LLM's token probabilities and a verifiable outcome reward (hybrid RLVR + on-policy distillation)",
+       "p": 0.18
+      },
+      {
+       "text": "A reasoning/thinking-mode model (or long-CoT teacher) distilling into a non-thinking, shorter-CoT, or different-tokenizer model",
+       "p": 0.1
+      },
+      {
+       "text": "Multiple teachers (ensemble/routing) or an evolving/EMA/co-evolving teacher updated during training",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What core flaw or limitation of standard On-Policy Distillation (e.g., token-level reverse KL / immediate log-prob difference log pi_T - log pi_S) motivates Paper B?",
+     "options": [
+      {
+       "text": "Myopic / zero-horizon credit assignment: immediate token-level log-prob differences ignore future trajectory consequences (lack of multi-step return, value function, or Bellman/GAE propagation)",
+       "p": 0.26
+      },
+      {
+       "text": "Mode-seeking / diversity collapse or mismatch of reverse KL (e.g., penalizing valid student reasoning paths or misweighting tail vs head tokens, motivating generalized f-divergence, forward/JS/skew KL, or Renyi/alpha divergence)",
+       "p": 0.24
+      },
+      {
+       "text": "Distribution mismatch / off-policy teacher calibration error: teacher probabilities on student-generated prefixes are noisy, uncalibrated, or confounded by length/prefix bias without normalization or baseline correction",
+       "p": 0.2
+      },
+      {
+       "text": "Conflict or gap between dense teacher imitation and sparse task/outcome correctness: imitating the teacher blindly can copy errors or suppress student exploration beyond the teacher",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which best describes the mathematical novelty in Paper B's objective, reward, or advantage formulation?",
+     "options": [
+      {
+       "text": "Formulating OPD as multi-step RL (e.g., MaxEnt RL / soft Q-learning / GAE / discounted cumulative log-ratio return or learned/MC value baseline over future tokens)",
+       "p": 0.25
+      },
+      {
+       "text": "Replacing reverse KL with another divergence family or loss (e.g., forward KL, Jensen-Shannon, skewed/interpolated KL, alpha/Renyi/f-divergence, optimal transport, or direct preference/DPO-style pairwise loss)",
+       "p": 0.23
+      },
+      {
+       "text": "Combining verifiable outcome rewards (RLVR/GRPO group-relative advantages) with dense token-level teacher log-ratio rewards/advantages or KL shaping",
+       "p": 0.22
+      },
+      {
+       "text": "Rescaling, baseline-centering, clipping, or gating the token-level teacher-student log-ratio (e.g., group/batch baseline subtraction, entropy/confidence weighting, or importance ratio correction)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Does Paper B require ground-truth answers / verifiable rewards during training?",
+     "options": [
+      {
+       "text": "No: it is purely supervision-free / reward-free with respect to ground-truth answers (uses only prompts and the teacher LLM)",
+       "p": 0.45
+      },
+      {
+       "text": "Yes: it uses ground-truth answers, reference solutions, or a reward verifier alongside prompts during training",
+       "p": 0.45
+      },
+      {
+       "text": "It proposes a unified framework explicitly evaluated in both reward-free (pure distillation) and reward-guided (with verifiable rewards/answers) regimes",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know Paper B introduces a distillation/teacher-student framework for LLM reasoning/post-training (improving over RLVR/GRPO or SFT), and its main technical novelty lies in redesigning the divergence objective, advantage estimator, or reward/value formulation for on-policy distillation. Since Q3's prior options aren't shown and hit 'None of the above', we should clarify the exact teacher setup alongside pinpointing the specific mathematical flaw of standard OPD addressed and the exact form of the new divergence, advantage, or reward/value formulation.",
+   "guide_reason": "The candidate has not yet identified weak-to-strong transfer or using the weak teacher's post-RL vs. pre-RL policy log-ratio shift as a dense implicit reward. None of the concrete options in Q1-Q3 match this checkpoint-pair policy-shift mechanism and weak-teacher ceiling motivation, while Q4 option 1 accurately reflects that Direct-OPD distillation itself uses only prompts without ground-truth outcome rewards.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    5,
+    1
+   ],
+   "cost": 10.620864912099066,
+   "K": 22.067707562078542,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "An on-policy distillation framework for LLM reasoning and post-training that requires only prompts and a teacher LLM (no ground-truth labels or verifiable rewards), introducing a redesigned divergence objective and advantage/reward formulation on student-generated rollouts to overcome limitations of standard token-level reverse-KL on-policy distillation.",
+    "findings": [
+     "Standard on-policy distillation suffers from suboptimal supervision or optimization dynamics when matching student rollouts to the teacher.",
+     "The proposed objective/advantage formulation stabilizes on-policy distillation and improves reasoning transfer without verifiable rewards.",
+     "The method outperforms standard on-policy distillation, SFT, and/or RL baselines across math, coding, or general reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "What is the relationship between the teacher model and the student model in Paper B?",
+     "options": [
+      {
+       "text": "Standard cross-model distillation: the teacher is a separate, stronger/larger pre-existing LLM (e.g., an instruct/reasoning model distilling into a smaller or base student)",
+       "p": 0.5
+      },
+      {
+       "text": "Self-distillation from the same model (or its frozen initial/EMA copy) conditioned differently on prompt/context/rollouts (e.g., multi-turn self-refinement, in-context examples, system prompt, or self-generated context, without ground-truth answers)",
+       "p": 0.25
+      },
+      {
+       "text": "Self-distillation where the teacher is derived from aggregating, Best-of-N filtering, temperature-scaling, or ensembling the student's own predictions/checkpoints",
+       "p": 0.12
+      },
+      {
+       "text": "Co-evolving / mutual distillation or multi-teacher distillation involving multiple distinct models",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "How does Paper B's objective use the teacher's probabilities along student-sampled rollouts?",
+     "options": [
+      {
+       "text": "It evaluates probabilities ONLY on the actually sampled tokens y_t (e.g., functions of log pi_T(y_t|x,y_<t) and log pi_S(y_t|x,y_<t) used in a policy-gradient, PPO/GRPO, DPO, or trajectory-balance loss)",
+       "p": 0.42
+      },
+      {
+       "text": "It computes a token-level divergence over the full next-token vocabulary (or top-K vocabulary subset) at each step (using full logit distributions pi_T(.|x,y_<t) and pi_S(.|x,y_<t))",
+       "p": 0.35
+      },
+      {
+       "text": "It combines BOTH full-vocabulary (or top-K) token distributions AND sampled-token / sequence-level trajectory signals (or dynamically switches between them)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which mathematical paradigm best characterizes Paper B's redesigned objective, reward, or advantage?",
+     "options": [
+      {
+       "text": "RL credit assignment / variance reduction / normalization: e.g., cumulative future reward/KL (discounted returns, GAE/critic), group-relative normalization (GRPO-style across K rollouts), or baseline subtraction",
+       "p": 0.26
+      },
+      {
+       "text": "Generalized divergence / distribution matching: e.g., f-divergence, alpha/Renyi/skew-KL/JS divergence, Wasserstein/optimal transport, or decoupled top-k / tail divergence",
+       "p": 0.24
+      },
+      {
+       "text": "Direct preference / contrastive / ranking or GFlowNet / energy-based / path-consistency formulation (e.g., DPO-style pairwise/listwise teacher scoring, trajectory/detailed balance, soft Bellman consistency)",
+       "p": 0.22
+      },
+      {
+       "text": "Ratio clipping / trust-region / importance-weighted off-policy or token-selective / uncertainty-weighted / entropy-regularized policy optimization",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Does Paper B sample a single rollout per prompt or multiple rollouts (a group K > 1) per prompt at each training step?",
+     "options": [
+      {
+       "text": "Multiple rollouts per prompt (K > 1) are central to the method (e.g., for group-relative baselines, pairwise/listwise comparison, or multi-sample estimation)",
+       "p": 0.42
+      },
+      {
+       "text": "Single rollout per prompt suffices for the core formulation (the mechanism acts per-trajectory or per-token without requiring cross-rollout comparison)",
+       "p": 0.48
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Paper B introduces an on-policy distillation / self-distillation framework for LLM reasoning/post-training, requires NO ground-truth answers or verifiable rewards (uses only prompts and a teacher LLM), and its core novelty is redesigning the divergence objective, advantage estimator, or reward/value formulation for OPD. Since earlier questions hit 'None of the above', I must use exhaustive, clean partitions on: (1) exact nature of the teacher, (2) full-vocabulary distribution matching vs sampled-token/trajectory RL scoring, (3) the mathematical family of the objective/advantage, and (4) the key failure mode of standard OPD it resolves.",
+   "guide_reason": "The paper studies weak-to-strong transfer via Direct-OPD, using a weak teacher's RL-induced policy shift (log pi_T - log pi_T_ref) as a dense per-token implicit reward evaluated over the student's top-k support with KL regularization to the student's own reference, so Q1, Q2, and Q3 are None of the above while Q4 is option 2 since the objective acts per-token without cross-rollout comparison.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    4,
+    5,
+    2
+   ],
+   "cost": 12.212253681979655,
+   "K": 34.2799612440582,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "An answer-free on-policy distillation framework for post-training language models on reasoning and general tasks using only prompts and a single student rollout per prompt, introducing a redesigned divergence, reward, or advantage formulation between the teacher and student policies.",
+    "findings": [
+     "Standard on-policy distillation suffers from a structural flaw in its token-level divergence or advantage formulation when aligning a student with a teacher along student-sampled trajectories.",
+     "Redesigning the on-policy distillation objective/advantage resolves this limitation using only prompts and a single rollout per prompt without requiring ground-truth answers or verifiable rewards.",
+     "The proposed method outperforms standard on-policy distillation, SFT, and/or RLVR baselines on mathematical reasoning and post-training benchmarks."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which category exhaustively describes the teacher policy pi_T in Paper B?",
+     "options": [
+      {
+       "text": "A fixed, separate pretrained/post-trained LLM (e.g., stronger/larger or specialized model, same or different tokenizer) conditioned on the same prompt x",
+       "p": 0.38
+      },
+      {
+       "text": "The student model itself (or frozen/EMA copy of it) conditioned on a modified input/context derived without ground-truth answers (e.g., self-reflection, multi-turn critique, thinking-mode, or prompt augmentation)",
+       "p": 0.3
+      },
+      {
+       "text": "A co-evolving / online-updated separate teacher model, ensemble of teachers, or interpolated/annealed mixture policy between teacher and student",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Along a student-generated trajectory y ~ pi_S(.|x), what exact quantity is extracted from the teacher at each token step t?",
+     "options": [
+      {
+       "text": "Only the scalar log-probability log pi_T(y_t | x, y_<t) of the actually sampled student token y_t (token-level bandit/RL scoring, no full-vocab sum)",
+       "p": 0.34
+      },
+      {
+       "text": "The full (or top-k) next-token distribution pi_T(. | x, y_<t) over the vocabulary at step t (used to compute step-wise KL/f-divergence, entropy, or expected value over V)",
+       "p": 0.42
+      },
+      {
+       "text": "Teacher-generated continuation rollouts, Hidden states / representations, or a learned Value / Q-function head",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are gradients computed to update the student parameters theta on the sampled student rollout?",
+     "options": [
+      {
+       "text": "RL policy gradient (REINFORCE / PPO-clipped ratio) where log pi_S(y_t | x, y_<t) is weighted by a scalar advantage/return A_t (stop-gradient on the reward/advantage)",
+       "p": 0.44
+      },
+      {
+       "text": "Direct token-wise differentiable distribution matching over the vocabulary at visited states (backpropagating through sum_v D(pi_S(v|s_t), pi_T(v|s_t)) without trajectory-return RL)",
+       "p": 0.24
+      },
+      {
+       "text": "A hybrid / generalized objective combining both a local per-step vocabulary gradient term AND a trajectory-level / future-return policy-gradient term (e.g., path-consistency, GFlowNet, soft actor-critic / PCL / max-ent RL)",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "At a high level, what issue with standard on-policy distillation does Paper B diagnose and fix?",
+     "options": [
+      {
+       "text": "Myopic / horizon mismatch: optimizing per-step token divergence ignores future trajectory consequences (missing credit assignment, discounting, or future value / multistep lookahead)",
+       "p": 0.3
+      },
+      {
+       "text": "Asymmetry / tail or mode behavior of the divergence: reverse KL vs forward KL (e.g., mode/entropy collapse, zero-forcing vs mass-covering, support mismatch, or large noisy log-ratios)",
+       "p": 0.3
+      },
+      {
+       "text": "Exposure / prefix mismatch or teacher off-policyness: the teacher is evaluated on out-of-distribution student prefixes y_<t where teacher predictions/advantages become miscalibrated or uninformative",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Previous questions hit 'None of the above' on teacher identity, OPD flaw, and objective math, and we cannot see prior rejected options. However, we know: B is an on-policy distillation / self-distillation framework for LLM reasoning/post-training (Q1, Q2, Q4), uses NO ground-truth answers (prompts only + teacher LLM, Q9), acts on a single student rollout per prompt (Q13), and redesigns the divergence objective, advantage estimator, or reward/value formulation (Q5). To avoid 'None of the above', I will use clean, near-exhaustive partitions on (1) teacher setup, (2) what teacher output is queried, (3) student loss class, and (4) the core failure mode of standard OPD.",
+   "guide_reason": "All concrete options miss the target's defining mechanism: supervision comes from the log-ratio policy shift between a post-RL weak checkpoint and its pre-RL reference (not a single teacher distribution), evaluated over the student's top-k support via a Rao-Blackwellized token-level policy gradient with KL regularization to the student's initialization, addressing weak-to-strong distillation rather than horizon, divergence-shape, or prefix-mismatch issues.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "cost": 13.697680509149897,
+   "K": 47.9776417532081,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "A supervision-free on-policy distillation framework for post-training language models on reasoning tasks using only prompts and a teacher LLM, introducing a redesigned divergence, advantage, or value formulation that operates on single rollouts per prompt without requiring ground-truth verifiable rewards.",
+    "findings": [
+     "Standard on-policy distillation objectives suffer from mismatch or instability when distilling reasoning capabilities onto student models.",
+     "The proposed redesigned on-policy distillation objective enables stable, label-free transfer from the teacher LLM using a single rollout per prompt.",
+     "The method outperforms standard SFT, off-policy distillation, standard on-policy distillation, and/or RLVR baselines on reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "Which broad category describes the relationship between the teacher LLM and the student LLM in Paper B?",
+     "options": [
+      {
+       "text": "A fixed, separate stronger/larger pretrained or post-trained LLM sharing the same tokenizer/vocabulary as the student",
+       "p": 0.25
+      },
+      {
+       "text": "A fixed, separate stronger/larger LLM that has a different tokenizer/vocabulary (cross-tokenizer) or is accessed without matching vocab logits",
+       "p": 0.2
+      },
+      {
+       "text": "Constructed from the student model itself (e.g., differently prompted/conditioned self-teacher, thinking vs non-thinking mode, EMA/checkpoint, or iterative self-evolution)",
+       "p": 0.25
+      },
+      {
+       "text": "A teacher that is jointly updated / co-evolving alongside the student (e.g., mutual/online distillation, learned critic/value/reward network, or multi-teacher)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "During a training step, how is the training trajectory (or trajectories) generated?",
+     "options": [
+      {
+       "text": "Sampled purely from the current student policy y ~ pi_S(. | x)",
+       "p": 0.35
+      },
+      {
+       "text": "Sampled from a mixture, interpolation, or token/prefix-level switch between the student policy and teacher policy (e.g., roll-in/roll-out, speculative, or beta-mixture)",
+       "p": 0.3
+      },
+      {
+       "text": "The student generates an initial response/prefix and the teacher generates a continuation, revision, critique, or parallel trajectory",
+       "p": 0.2
+      },
+      {
+       "text": "Sampled purely from the teacher policy (or an off-policy buffer) and reweighted/corrected to estimate an on-policy objective",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "What form of supervision signal is extracted from the teacher LLM?",
+     "options": [
+      {
+       "text": "Token-level next-token probabilities, logits, or log-probabilities (over the full vocabulary, top-k subset, or the sampled token)",
+       "p": 0.45
+      },
+      {
+       "text": "Teacher-generated text tokens (e.g., natural language critique, verification, hint, correction, or continuation) rather than direct probability matching on student tokens",
+       "p": 0.2
+      },
+      {
+       "text": "Internal hidden states, embeddings, attention representations, or an auxiliary value/Q-head output",
+       "p": 0.15
+      },
+      {
+       "text": "Sequence-level or span/step-level scalar likelihoods, perplexities, or generative reward scores",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How is the student loss structured mathematically to compute parameter gradients?",
+     "options": [
+      {
+       "text": "Policy-gradient / PPO-style loss where log pi_S(y_t | x, y_<t) on sampled tokens is weighted by a detached scalar reward or advantage",
+       "p": 0.3
+      },
+      {
+       "text": "Token-level full-vocabulary (or top-k) differentiable divergence (e.g., f-divergence, generalized JSD, skew-KL, Renyi/alpha-divergence, TVD, or forward/reverse KL mixture) differentiating through pi_S(. | x, y_<t)",
+       "p": 0.32
+      },
+      {
+       "text": "Trajectory-balance, detailed-balance, or log-ratio regression/squared-error loss (e.g., GFlowNet, PCL, DPO/IPO-like implicit value/Q matching)",
+       "p": 0.2
+      },
+      {
+       "text": "Cross-entropy / SFT-like negative log-likelihood on teacher-generated, resampled, or filtered/edited tokens",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Many prior questions hit 'None of the above', likely because earlier options assumed standard single-teacher same-vocab student-rollout token-logprob setups or missed specific categories. Confirmed facts: B is an on-policy distillation/self-distillation framework for LLM reasoning/post-training (Q1, Q2, Q4), supervision-free w.r.t. ground-truth labels using only prompts and a teacher LLM (Q9), redesigning the divergence/advantage/reward/value formulation (Q5), and requiring only a single rollout per prompt (Q13). I will now ask 4 broad, nearly exhaustive MECE partition questions covering: (1) teacher-student relationship, (2) rollout generation policy, (3) modality of teacher signal, and (4) gradient/loss structure.",
+   "guide_reason": "The teacher is a pair of fixed weaker/smaller checkpoints (pre-RL and post-RL), trajectories are sampled on-policy from the student using token-level log-probabilities over top-k support, and updates use a Rao-Blackwellized stop-gradient-weighted token-level policy gradient over top-k rather than sampled-token PG or a standard divergence.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    1,
+    1,
+    5
+   ],
+   "cost": 9.646860120632011,
+   "K": 57.62450187384011,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "A supervision-free on-policy distillation framework for post-training LLM reasoning, where trajectories are sampled on-policy from the student model (a single rollout per prompt suffices) and supervised purely via token-level probability/logit signals from a teacher LLM, introducing a redesigned divergence, reward, or advantage objective that overcomes limitations of standard token-level reverse-KL on-policy distillation.",
+    "findings": [
+     "Standard on-policy distillation suffers from suboptimal supervision or optimization dynamics along student-sampled reasoning rollouts.",
+     "Redesigning the on-policy distillation objective/advantage using token-level teacher distributions significantly improves training stability and reasoning performance without requiring ground-truth verifiable rewards.",
+     "The proposed on-policy distillation method outperforms standard OPD, SFT, and RLVR baselines on mathematical and general reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "Which configuration best describes the model(s) providing target/reference probabilities in Paper B's training objective?",
+     "options": [
+      {
+       "text": "A single fixed stronger external teacher LLM sharing the student's tokenizer/vocabulary (with no extra reference/anchor model in the target formulation)",
+       "p": 0.28
+      },
+      {
+       "text": "An external teacher LLM combined with a reference/base anchor model (e.g., student initial model pi_ref or teacher base model to regularize drift or transfer delta log-ratios)",
+       "p": 0.24
+      },
+      {
+       "text": "An external teacher LLM with a different tokenizer/vocabulary from the student (cross-tokenizer on-policy distillation)",
+       "p": 0.14
+      },
+      {
+       "text": "A self-teacher derived from the student itself (e.g., EMA, checkpoint, different prompt/system-context, or test-time compute/search)",
+       "p": 0.14
+      },
+      {
+       "text": "Multiple external teachers (ensemble, mixture, or routing across teachers)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "At token position t of a student-sampled rollout y ~ pi_S(.|x), what probability information from the teacher is used in the objective?",
+     "options": [
+      {
+       "text": "Only the teacher's scalar probability / log-probability on the single sampled token y_t, i.e., pi_T(y_t | x, y_<t)",
+       "p": 0.3
+      },
+      {
+       "text": "The teacher's distribution across the vocabulary (full vocabulary or top-k tokens) at step t, i.e., pi_T(. | x, y_<t), without a separate sampled-token-only term",
+       "p": 0.36
+      },
+      {
+       "text": "Both the vocabulary-level distribution pi_T(. | x, y_<t) at step t AND sampled-token probabilities pi_T(y_k | x, y_<k) along the trajectory",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are token positions coupled temporally in Paper B's loss or advantage at step t?",
+     "options": [
+      {
+       "text": "Strictly token-local given prefix y_<t: the loss/update at position t depends only on step-t probabilities/logits, with no dependence on future steps k > t or full-sequence aggregates",
+       "p": 0.36
+      },
+      {
+       "text": "Future-dependent (RL / multi-step credit assignment): step t's update depends on future tokens k > t (e.g., cumulative/discounted future divergences/rewards, value function, or score-function future terms)",
+       "p": 0.3
+      },
+      {
+       "text": "Prefix- or sequence-aggregated: step t's update depends on prefix products/ratios (k <= t) or whole-trajectory sums/means/normalizations across all tokens in the rollout",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which core mathematical mechanism best describes Paper B's redesigned on-policy distillation objective?",
+     "options": [
+      {
+       "text": "Changing or interpolating the divergence family (e.g., forward vs reverse KL mixture, skew-KL, JSD, alpha/f-divergence, TV distance, or entropy/temperature-modulated divergence)",
+       "p": 0.28
+      },
+      {
+       "text": "Multi-step RL credit assignment or unbiased sequence-gradient estimation (e.g., discounted returns gamma > 0, GAE/critic, hybrid local + score-function gradient, or trajectory Bellman consistency)",
+       "p": 0.22
+      },
+      {
+       "text": "Token- or trajectory-level weighting, clipping, masking, or rectification based on probability ratios, confidence, uncertainty, or off-policy mismatch",
+       "p": 0.24
+      },
+      {
+       "text": "Reference-anchored reward/advantage shaping (e.g., implicit reward log(pi_T/pi_ref), KL anchor to pi_ref, or within-trajectory advantage baseline/normalization)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Prior questions narrowed Paper B to reward-free on-policy distillation for LLM reasoning where single rollouts are sampled from the student y ~ pi_S(.|x) and supervised by teacher token-level probabilities/logits, redesigning the divergence/advantage/reward formulation. Previous narrow enumerations hit 'None of the above' on teacher relation and gradient structure. I now ask four orthogonal, near-exhaustive structural splits: (1) teacher/reference model configuration, (2) sampled-token scalar vs vocabulary-distribution query, (3) token-local vs future/sequence temporal coupling, and (4) core mathematical mechanism category.",
+   "guide_reason": "Direct-OPD uses an external post-RL teacher with its pre-RL reference and student initial reference, evaluates top-k token distributions locally at each step, and shapes the objective via the implicit reward log(pi_T/pi_T_ref) with KL regularization to the student's reference.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2,
+    1,
+    4
+   ],
+   "cost": 7.857756903130629,
+   "K": 65.48225877697074,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "An on-policy distillation framework for LLM reasoning post-training (requiring only prompts and no ground-truth rewards, with a single student rollout per prompt) that replaces standard token-level KL distillation toward an external teacher with a strictly token-local, reference-anchored vocabulary-level objective combining the external teacher distribution pi_T(.|x,y_<t) and a reference/base anchor distribution pi_ref(.|x,y_<t).",
+    "findings": [
+     "Standard on-policy distillation directly toward pi_T suffers from distribution drift, capacity/style mismatch, or entropy collapse because it lacks reference-model anchoring.",
+     "Evaluating a token-local reference-anchored objective over the full vocabulary (or top-k tokens) along student-sampled trajectories stabilizes training without requiring verifiable rewards or multi-rollout groups.",
+     "The proposed reference-anchored on-policy distillation outperforms standard OPD, SFT, and RLVR baselines such as GRPO on mathematical and general reasoning benchmarks with higher sample efficiency."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which exact models make up the teacher + reference/anchor configuration in Paper B's objective?",
+     "options": [
+      {
+       "text": "Three models: external post-trained teacher pi_T, the teacher's own base/reference model pi_T_ref, and the student's initial/base model pi_S_ref (transferring log-ratio / reward deltas across scales or families)",
+       "p": 0.36
+      },
+      {
+       "text": "Two models (plus trainable student pi_S): one external teacher pi_T and the student's frozen initial/reference model pi_S_ref",
+       "p": 0.44
+      },
+      {
+       "text": "Two models (plus trainable student pi_S): an external post-trained teacher pi_T and the teacher's frozen base/pre-RL model pi_T_ref (extracting implicit DPO/RL reward log(pi_T / pi_T_ref))",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What is the exact form of the strictly token-local vocabulary-level loss at position t (given prefix x, y_<t)?",
+     "options": [
+      {
+       "text": "KL divergence (forward or reverse) between pi_S(.|x,y_<t) and a closed-form tilted/interpolated target distribution built from pi_T and pi_ref (e.g., proportional to pi_ref * (pi_T / pi_T_ref)^beta or pi_S_ref^(1-alpha) * pi_T^alpha)",
+       "p": 0.35
+      },
+      {
+       "text": "Linear combinations of per-step vocabulary KL divergences: e.g., KL(pi_S || pi_T) + beta * KL(pi_S || pi_ref) or KL(pi_T || pi_S) + beta * KL(pi_S || pi_ref)",
+       "p": 0.25
+      },
+      {
+       "text": "Expected advantage / policy-gradient over all vocabulary tokens v at step t (analytical sum over v of pi_S(v) or clipped ratio * A_t(v)), where token reward/advantage A_t(v) uses log pi_T(v) and log pi_ref(v) with a vocabulary-mean baseline",
+       "p": 0.28
+      },
+      {
+       "text": "Squared / Huber regression error over vocabulary logits or log-probability ratios (e.g., matching log(pi_S / pi_S_ref) to beta * log(pi_T / pi_T_ref) across tokens at step t)",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What primary limitation of standard on-policy distillation (OPD) motivates introducing the reference/anchor model in Paper B?",
+     "options": [
+      {
+       "text": "Forcing a smaller or different student to directly match raw teacher probabilities pi_T transfers teacher base-prior/style mismatch rather than isolating the teacher's post-training/RL reasoning delta",
+       "p": 0.34
+      },
+      {
+       "text": "Unregularized OPD drifts too far from the student's initial distribution pi_S_ref (causing catastrophic forgetting, mode/entropy collapse, or reward hacking on OOD prefixes)",
+       "p": 0.32
+      },
+      {
+       "text": "Sampled-token-only OPD / RL estimators suffer from high gradient variance or poor credit assignment on unselected tokens compared to an analytical full-vocabulary / baseline-anchored token update",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are gradients backpropagated through the student rollout y ~ pi_S(.|x) in Paper B?",
+     "options": [
+      {
+       "text": "Stop-gradient on the sampled trajectory prefix y_<t, differentiating only the step-t distribution pi_S(.|x, y_<t) directly in closed form over the vocabulary (no sampled-trajectory REINFORCE score-function term)",
+       "p": 0.55
+      },
+      {
+       "text": "Proximal / clipped policy optimization over vocabulary tokens at step t using old rollout policy pi_S_old(.|x, y_<t) (e.g., PPO/GRPO-style importance ratio pi_S(v)/pi_S_old(v) summed over v)",
+       "p": 0.25
+      },
+      {
+       "text": "Combines the local step-t vocabulary derivative with a trajectory-level REINFORCE / score-function correction term for how pi_S affects state visitation d^{pi_S}",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q22-Q25 narrowed the mechanism dramatically: rollouts are sampled on-policy from the student pi_S, and at each token step t a strictly token-local loss over the vocabulary uses an external teacher pi_T combined with a reference/base anchor model (Q22, Q23, Q24, Q25). Earlier 'None of the above' answers on teacher relationship and gradient computation point to either (a) delta/log-ratio transfer using teacher + teacher-base + student-base (e.g., target proportional to pi_S_ref * (pi_T / pi_T_base)^beta), or (b) KL-regularized RL / analytical token-level policy optimization with implicit reward from pi_T and KL anchor to pi_S_ref. Next questions pinpoint the exact models, formula, motivation, and optimization form.",
+   "guide_reason": "The candidate still misses weak-to-strong generalization (transferring a weak teacher's RL policy shift log(pi_T/pi_T_ref) to a stronger student regularized toward pi_S_ref) and the Rao-Blackwellized stop-gradient-weighted policy gradient over the student's top-k support. Q1 option 1 is completely true, while Q2, Q3, and Q4 all miss key aspects (top-k stop-gradient policy gradient and the weak-teacher capacity ceiling in weak-to-strong transfer), requiring None of the above.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    4,
+    4
+   ],
+   "cost": 12.279518103801871,
+   "K": 77.76177688077262,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "Reward-free on-policy distillation for LLM reasoning and post-training using three reference-anchored models: an external post-trained teacher pi_T, the teacher's base/reference model pi_T_ref, and the student's initial/base model pi_S_ref. On single trajectories sampled purely from the current student y ~ pi_S(.|x) using prompts alone, the method applies a strictly token-local vocabulary-level objective at each step t that isolates the teacher's post-training implicit reward / log-ratio delta log(pi_T(.|x,y_<t)/pi_T_ref(.|x,y_<t)) and transfers it onto the student's base prior pi_S_ref(.|x,y_<t), optimizing pi_S(.|x,y_<t) via KL-regularized expected implicit reward (equivalently divergence toward the logit-shifted target distribution proportional to pi_S_ref * (pi_T / pi_T_ref)^alpha).",
+    "findings": [
+     "Standard on-policy distillation directly pushes the student toward pi_T, conflating the teacher's post-training behavioral improvement (pi_T over pi_T_ref) with pretraining base-prior discrepancies (pi_T_ref vs pi_S_ref) and biasing supervision on student-sampled trajectories.",
+     "Isolating the teacher's post-training log-ratio delta log(pi_T / pi_T_ref) and anchoring the student update to pi_S_ref enables clean on-policy transfer of reasoning and alignment gains across model scales and families using prompts alone.",
+     "The token-local vocabulary-level reference-anchored objective outperforms standard on-policy distillation, SFT, and reward-based RLVR baselines like GRPO in post-training efficiency and downstream reasoning accuracy while preserving student base capabilities."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "At step t (given prefix s_t = (x, y_<t)), how do pi_T, pi_T_ref, and pi_S_ref combine mathematically to define the supervision signal?",
+     "options": [
+      {
+       "text": "Logit-delta / probability-ratio transfer: combining log pi_S_ref(v|s_t) + alpha * (log pi_T(v|s_t) - log pi_T_ref(v|s_t)) to form either a target distribution pi_tilde(.|s_t) or implicit token reward alpha*log(pi_T/pi_T_ref) with KL anchor to pi_S_ref",
+       "p": 0.68
+      },
+      {
+       "text": "Direct log-ratio regression or ranking: directly fitting student log-ratios beta_S*log(pi_S(v|s_t)/pi_S_ref(v|s_t)) to teacher log-ratios beta_T*log(pi_T(v|s_t)/pi_T_ref(v|s_t)) via MSE, Huber, or ranking loss without KL/PG",
+       "p": 0.1
+      },
+      {
+       "text": "Sign/agreement gating or selective interpolation: using discrepancies among pi_T, pi_T_ref, and pi_S_ref to gate, mask, or interpolate standard distillation rather than additive logit-delta transfer",
+       "p": 0.1
+      },
+      {
+       "text": "Optimal transport or rank/quantile coupling: using pi_T_ref and pi_S_ref to define a transport map or quantile alignment between teacher and student distributions",
+       "p": 0.04
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How is the student loss and parameter gradient wrt theta computed at position t of the student rollout y ~ pi_S(.|x) (with stop-gradient on prefix y_<t)?",
+     "options": [
+      {
+       "text": "Analytic Reverse-KL (or expected implicit reward minus KL) gradient wrt pi_S(.|s_t) over vocabulary/top-k: minimizing D_KL(pi_S(.|s_t) || pi_tilde(.|s_t)), i.e. maximizing E_{v~pi_S}[alpha*log(pi_T/pi_T_ref) - beta*log(pi_S/pi_S_ref)] (with or without rollout IS weighting)",
+       "p": 0.36
+      },
+      {
+       "text": "Analytic Forward-KL / Cross-Entropy or JSD / skewed-KL gradient wrt pi_S(.|s_t) over vocabulary/top-k: minimizing D_KL(pi_tilde(.|s_t) || pi_S(.|s_t)) or a generalized JSD/alpha-divergence mixture between pi_tilde(.|s_t) and pi_S(.|s_t)",
+       "p": 0.28
+      },
+      {
+       "text": "Sampled-token Policy Gradient (REINFORCE / PPO / clipped ratio on sampled token y_t) using a stop-gradient scalar advantage A_t derived from vocab-level normalization or vocab-expected baseline (optionally plus a separate vocab KL penalty to pi_S_ref)",
+       "p": 0.18
+      },
+      {
+       "text": "Vocabulary-wide PPO clipped surrogate summed across candidate tokens v, or analytic gradient of a direct MSE/Huber/ranking regression loss on log-ratios across vocabulary/top-k",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary model-scale / transfer regime motivating the three-model (pi_T, pi_T_ref, pi_S_ref) framework?",
+     "options": [
+      {
+       "text": "Teacher larger than or equal to student (strong-to-weak / cross-base distillation): fixing base-model prior mismatch (pi_T_ref != pi_S_ref across scales, families, or versions) that corrupts standard OPD",
+       "p": 0.38
+      },
+      {
+       "text": "Teacher smaller than student (weak-to-strong / small-to-large RL transfer): running expensive RL/post-training on a small teacher (pi_T_ref -> pi_T) and transferring its delta on-policy to scale up a larger base student pi_S_ref",
+       "p": 0.24
+      },
+      {
+       "text": "Explicitly bidirectional across scales (both small-to-large weak-to-strong AND large-to-small strong-to-weak / cross-family): framed as general cross-model post-training delta transfer",
+       "p": 0.22
+      },
+      {
+       "text": "Continual skill injection / specialist-to-generalist merging: absorbing a domain-specialist teacher's post-training delta into an already capable/post-trained student pi_S_ref without catastrophic forgetting",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Does Paper B's token-level mechanism include a critical vocabulary-support, tail-stabilization, adaptive-weight, or cross-tokenizer component?",
+     "options": [
+      {
+       "text": "Standard shared-tokenizer full-vocabulary computation with fixed scalar weights/temperatures (no special top-k plausibility masking, ratio clipping, or cross-tokenizer mapping as a core novelty)",
+       "p": 0.34
+      },
+      {
+       "text": "Top-k / top-p plausibility truncation or tail log-ratio clipping/regularization to prevent noise amplification / explosion of log(pi_T/pi_T_ref) on low-probability tail tokens (or cut memory/logit cost)",
+       "p": 0.32
+      },
+      {
+       "text": "Adaptive per-token or per-step modulation of the transfer weight/temperature/KL coefficient (e.g., based on token entropy, model divergence/confidence, or training schedule)",
+       "p": 0.16
+      },
+      {
+       "text": "Cross-tokenizer alignment bridging different vocabularies between (pi_T, pi_T_ref) and (pi_S, pi_S_ref) (e.g., byte/span/subword alignment or vocabulary projection)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q26 revealed the core three-model architecture: external post-trained teacher pi_T, teacher base pi_T_ref, and student initial/base pi_S_ref, combined strictly token-locally at step t over the vocabulary on student rollouts y ~ pi_S(.|x) without ground-truth rewards. Q27 and Q28 failed in Turn 8 because they were asked simultaneously with Q26 under a two-model assumption. We now pinpoint: (1) exact 3-model signal combination, (2) exact loss direction and parameter gradient estimator, (3) scale/transfer regime (strong-to-weak vs weak-to-strong vs bidirectional), and (4) tail truncation/clipping/cross-tokenizer handling.",
+   "guide_reason": "The current candidate accurately captures the three-model policy-shift implicit reward and KL-anchored on-policy distillation, but omits the defining weak-to-strong RL transfer setting (distilling a small post-RL teacher's shift into a stronger student). Answering [1, 1, 2, 2] confirms the exact objective, top-k support, and weak-to-strong motivation so the generator can submit next round.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "cost": 5.917498986822518,
+   "K": 83.67927586759514,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "Weak-to-strong (small-to-large) post-training and RL transfer for LLMs via reference-anchored on-policy delta distillation, using only prompts and no ground-truth rewards during student training. Instead of running expensive RLVR directly on a large base model (pi_S_ref) or applying standard on-policy distillation (OPD) directly from a smaller post-trained teacher (pi_T)\u2014which caps or degrades the larger student's superior base capabilities\u2014the method post-trains/RL-tunes a small model (pi_T_ref -> pi_T) and transfers its token-level log-probability shift on-policy to scale up the larger base student (pi_S_ref -> pi_S). On single rollouts sampled purely from the current student y ~ pi_S(.|x), at each token step t (strictly token-local given prefix s_t = (x, y_<t) with stop-gradient on the prefix), the student is updated via the analytic Reverse-KL gradient minimizing D_KL(pi_S(.|s_t) || pi_tilde(.|s_t)) toward the logit-delta target log pi_tilde(v|s_t) = log pi_S_ref(v|s_t) + alpha * (log pi_T(v|s_t) - log pi_T_ref(v|s_t)) - log Z(s_t)\u2014equivalently maximizing expected implicit token reward E_{v~pi_S}[alpha * log(pi_T(v|s_t)/pi_T_ref(v|s_t)) - beta * log(pi_S(v|s_t)/pi_S_ref(v|s_t))]\u2014combined with top-k/plausibility vocabulary truncation or tail log-ratio clipping to prevent extreme log(pi_T/pi_T_ref) noise on low-probability tail tokens.",
+    "findings": [
+     "Direct weak-to-strong on-policy distillation from a smaller post-trained teacher pi_T degrades or bottlenecks a larger student by overwriting pi_S_ref's stronger pretrained priors, whereas reference-anchored log-ratio transfer log(pi_T/pi_T_ref) preserves the large student's base capabilities while transferring reasoning/alignment gains.",
+     "Training on student-sampled on-policy rollouts y ~ pi_S(.|x) substantially outperforms off-policy distillation/SFT and inference-time logit-delta (proxy) decoding, while internalizing the three-model delta combination into a single standalone large model with no multi-model inference overhead.",
+     "Truncating to plausible/top-k vocabulary tokens or clipping/regularizing tail log-ratios log(pi_T/pi_T_ref) is essential to prevent gradient/reward explosion where the small reference model assigns near-zero probability (and reduces vocabulary-transfer overhead).",
+     "Transferring RL post-training deltas from a small model to a larger student on-policy approaches or matches running RLVR (e.g., GRPO) directly on the large model at a fraction of total compute and without needing verifiable rewards during student training."
+    ]
+   },
+   "p_submit": 0.65,
+   "questions": [
+    {
+     "question": "How specifically does Paper B implement the tail-stabilization / vocabulary-support mechanism from Q33 on log pi_S_ref + alpha*(log pi_T - log pi_T_ref)?",
+     "options": [
+      {
+       "text": "Top-k or top-p vocabulary subset truncation: computing and normalizing the Reverse-KL / target distribution only over a top-k (or top-p) token subset (selected from pi_S, pi_S_ref, or pi_T), without separate numeric log-ratio clipping",
+       "p": 0.42
+      },
+      {
+       "text": "Explicit numeric clipping / bounding or probability smoothing of the log-ratio log(pi_T(v|s_t)/pi_T_ref(v|s_t)) across tokens (without restricting the loss to a top-k subset of the vocabulary, or as the primary stabilizer over full vocab)}{\"",
+       "p": 0.24
+      },
+      {
+       "text": "Plausibility / confidence masking: zeroing out the delta log(pi_T/pi_T_ref) on tokens whose probability under pi_T_ref, pi_T, or pi_S_ref falls below a threshold, while still keeping pi_S_ref over the vocabulary",
+       "p": 0.18
+      },
+      {
+       "text": "Combining BOTH top-k/top-p vocabulary subset restriction AND explicit log-ratio clipping (or adaptive per-position alpha_t scaling based on entropy/divergence) as joint components",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "Which conceptual framing and primary comparison best captures how Paper B presents its method?",
+     "options": [
+      {
+       "text": "On-policy internalization of inference-time proxy-tuning / logit-delta decoding (log pi_S_ref + log pi_T - log pi_T_ref): turning a slow 3-model test-time ensemble into a single model that beats both inference-time proxy-tuning and off-policy distillation",
+       "p": 0.42
+      },
+      {
+       "text": "Dense implicit token-level reward / inverse-RL transfer: extracting dense process/token rewards r_t = log(pi_T/pi_T_ref) from a small RL-trained model to train a KL-anchored larger student on-policy, framed primarily as compute-efficient RL scaling rather than proxy-tuning",
+       "p": 0.38
+      },
+      {
+       "text": "Weak-to-strong / cross-scale on-policy delta distillation overcoming the weak-teacher ceiling of standard OPD, without centering the presentation on either inference-time proxy-tuning or inverse-RL reward extraction",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q30-Q33 pinned down the exact mechanism: weak-to-strong (small-to-large) RL/post-training transfer via on-policy delta distillation. Expensive RL/post-training is performed on a small model (pi_T_ref -> pi_T), and on student rollouts y ~ pi_S(.|x), the larger student pi_S minimizes token-local analytic Reverse-KL to log pi_tilde(v|s_t) = log pi_S_ref(v|s_t) + alpha*(log pi_T(v|s_t) - log pi_T_ref(v|s_t)) (equivalently maximizing expected implicit reward alpha*log(pi_T/pi_T_ref) minus KL to pi_S_ref), stabilized by top-k/plausibility truncation or tail log-ratio clipping. Our candidate likely already passes (p_submit=0.65); we ask two surgical questions on the exact tail-stabilization operator and framing in case further specificity is required.",
+   "guide_reason": "The candidate already captures the defining mechanism of on-policy weak-to-strong RL policy-shift transfer via the teacher log-ratio implicit token reward and student KL anchor over top-k support, so we set submit=true. For Q1 and Q2, Direct-OPD evaluates the objective over the student's top-k support without log-ratio clipping and frames the log-ratio via the inverse KL-RL/DPO identity as a dense per-token implicit reward for compute-efficient RL transfer.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate accurately recovers both the weak-to-strong RLVR transfer setting and the defining mechanism of on-policy distilling the small teacher's policy-reference log-ratio shift as an implicit per-token reward on student rollouts (evaluated token-locally over top-k vocabulary support with KL regularization to the student's initialization), omitting only secondary details like the adaptive KL controller."
+   },
+   "cost": 0.6214883767462701,
+   "K": 84.30076424434141,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 21,
+  "in_tok": 76117,
+  "out_tok": 15777,
+  "latency_s": 1499.5031068325043,
+  "errors": 2
+ },
+ "K_partial": 83.67927586759514,
+ "final": {
+  "setting_and_object": "Weak-to-strong (small-to-large) post-training and RL transfer for LLMs via reference-anchored on-policy delta distillation, using only prompts and no ground-truth rewards during student training. Instead of running expensive RLVR directly on a large base model (pi_S_ref) or applying standard on-policy distillation (OPD) directly from a smaller post-trained teacher (pi_T)\u2014which caps or degrades the larger student's superior base capabilities\u2014the method post-trains/RL-tunes a small model (pi_T_ref -> pi_T) and transfers its token-level log-probability shift on-policy to scale up the larger base student (pi_S_ref -> pi_S). On single rollouts sampled purely from the current student y ~ pi_S(.|x), at each token step t (strictly token-local given prefix s_t = (x, y_<t) with stop-gradient on the prefix), the student is updated via the analytic Reverse-KL gradient minimizing D_KL(pi_S(.|s_t) || pi_tilde(.|s_t)) toward the logit-delta target log pi_tilde(v|s_t) = log pi_S_ref(v|s_t) + alpha * (log pi_T(v|s_t) - log pi_T_ref(v|s_t)) - log Z(s_t)\u2014equivalently maximizing expected implicit token reward E_{v~pi_S}[alpha * log(pi_T(v|s_t)/pi_T_ref(v|s_t)) - beta * log(pi_S(v|s_t)/pi_S_ref(v|s_t))]\u2014combined with top-k/plausibility vocabulary truncation or tail log-ratio clipping to prevent extreme log(pi_T/pi_T_ref) noise on low-probability tail tokens.",
+  "findings": [
+   "Direct weak-to-strong on-policy distillation from a smaller post-trained teacher pi_T degrades or bottlenecks a larger student by overwriting pi_S_ref's stronger pretrained priors, whereas reference-anchored log-ratio transfer log(pi_T/pi_T_ref) preserves the large student's base capabilities while transferring reasoning/alignment gains.",
+   "Training on student-sampled on-policy rollouts y ~ pi_S(.|x) substantially outperforms off-policy distillation/SFT and inference-time logit-delta (proxy) decoding, while internalizing the three-model delta combination into a single standalone large model with no multi-model inference overhead.",
+   "Truncating to plausible/top-k vocabulary tokens or clipping/regularizing tail log-ratios log(pi_T/pi_T_ref) is essential to prevent gradient/reward explosion where the small reference model assigns near-zero probability (and reduces vocabulary-transfer overhead).",
+   "Transferring RL post-training deltas from a small model to a larger student on-policy approaches or matches running RLVR (e.g., GRPO) directly on the large model at a fraction of total compute and without needing verifiable rewards during student training."
+  ]
+ },
+ "finished": 1795848286.1642375
+}

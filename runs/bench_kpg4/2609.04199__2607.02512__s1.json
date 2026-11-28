@@ -1,0 +1,2226 @@
+{
+ "protocol": "kpg4-calib",
+ "target": "2609.04199",
+ "context": "2607.02512",
+ "seed": 1,
+ "max_turns": 25,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1795886271.7508814,
+ "status": "passed",
+ "K": 145.73132658555457,
+ "relation": 2,
+ "context_dropped": false,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "A compiler-interpreter paradigm for fuzzy natural-language functions in which a language-model hypernetwork compiles each task specification once into a hybrid program\u2014a discrete rewritten pseudo-program with examples plus continuous LoRA weights mixed over shared bases\u2014executed locally by a tiny frozen interpreter LM.",
+    "findings": [
+     "A tiny frozen interpreter executing compiled per-specification LoRA + pseudo-program artifacts outperforms direct prompting of much larger LMs and fixed-LoRA or full fine-tuning on the same base model.",
+     "The discrete pseudo-program acts as a specification denoiser under heavy prompt noise.",
+     "Swapping only the compiler to a vision-language model extends the paradigm to image-conditioned tasks while keeping the text interpreter frozen."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.05
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.08
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.07
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.18
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.62
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and domain of the models or tasks studied in the target paper?",
+     "options": [
+      {
+       "text": "Text / code / reasoning with language models or LLM agents (purely textual tasks, coding, math, tool use)",
+       "p": 0.3536842105263158
+      },
+      {
+       "text": "Multimodal vision-language understanding or VLM agents (image/video + text inputs, GUI agents, OCR/documents)",
+       "p": 0.15157894736842104
+      },
+      {
+       "text": "Visual generation, editing, 3D, or world models (diffusion/flow/autoregressive image, video, or 3D synthesis)",
+       "p": 0.11789473684210529
+      },
+      {
+       "text": "Robotics, embodied control, or reinforcement learning in physical/simulated environments (VLA, locomotion, manipulation)",
+       "p": 0.07578947368421052
+      },
+      {
+       "text": "Audio, speech, music, time-series, tabular, graph, or scientific/biological data (proteins, molecules, weather, PDEs)",
+       "p": 0.058947368421052644
+      },
+      {
+       "text": "Modality-agnostic deep learning (general optimization, architecture, scaling, or theory tested on Toy/Vision/LM benchmarks)",
+       "p": 0.04210526315789475
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Where in the machine-learning lifecycle does the target paper's primary technical contribution lie?",
+     "options": [
+      {
+       "text": "Model architecture, representation, or pretraining objective/dynamics (new layers, attention/SSM, tokenization, optimizers)",
+       "p": 0.1739130434782609
+      },
+      {
+       "text": "Post-training, alignment, RL, or parameter-efficient adaptation/distillation (SFT, RLVR/RLHF, LoRA/hypernetworks, continual learning)",
+       "p": 0.22608695652173913
+      },
+      {
+       "text": "Inference-time methods, decoding, test-time compute, or agentic workflows/memory/prompting without training base weights",
+       "p": 0.1739130434782609
+      },
+      {
+       "text": "Systems, compression, quantization, pruning, KV-cache, or hardware-efficient serving/training",
+       "p": 0.08695652173913045
+      },
+      {
+       "text": "Evaluation benchmark, dataset/data curation pipeline, safety/robustness auditing, or mechanistic interpretability",
+       "p": 0.1391304347826087
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 1: Most papers are unrelated to A, so relation_p puts high mass on category 5 while candidate states Paper A in case B=A with low p_submit (0.02). Ask two broad, orthogonal questions that partition the deep-learning research space by modality/domain and by lifecycle stage/contribution type, keeping honest mass on None of the above.",
+   "guide_reason": "Target B is a direct follow-up extension to PAW (A) sharing its .paw LoRA-on-frozen-interpreter paradigm while introducing compile-by-training via teacher data synthesis and LoRA gradient adaptation on purely textual tasks.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1,
+    2
+   ],
+   "cost": 7.317519148677074,
+   "K": 7.317519148677074,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "A hypernetwork-based parameter-efficient adaptation method that compiles textual inputs (such as long documents, contexts, or task instructions) directly into LoRA weights for a frozen base language model in a single forward pass, internalizing context or task behavior into parameters without inference-time prompt overhead.",
+    "findings": [
+     "A single forward pass of the trained hypernetwork generates LoRA adapters that match or approach full-context prompting or per-task fine-tuning at much lower inference cost.",
+     "Compiling long contexts or instructions into LoRA weights dramatically reduces KV-cache memory and decoding latency across repeated queries.",
+     "The hypernetwork generalizes zero-shot to unseen documents or tasks not encountered during training."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What is primarily compiled or mapped into the generated LoRA / PEFT weights in a forward pass?",
+     "options": [
+      {
+       "text": "Documents, long contexts, retrieved passages, or conversation history (internalizing factual context/memory into weights so queries run without the context in the prompt)",
+       "p": 0.3
+      },
+      {
+       "text": "Task descriptions, system prompts, rubrics, or user personas (zero-shot task or behavioral adaptation of a base LM)",
+       "p": 0.24
+      },
+      {
+       "text": "Per-problem inputs or intermediate reasoning states at test time (instance-specific dynamic weight adaptation for math, code, or reasoning)",
+       "p": 0.16
+      },
+      {
+       "text": "Modular skills, tools, or sub-programs that are composed, routed, or merged for multi-step or agentic execution",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "What is the primary training objective used to train the weight generator / hypernetwork?",
+     "options": [
+      {
+       "text": "Context or prompt distillation: matching the output distribution/logits (e.g., via KL divergence) of a teacher LM that sees the full context/prompt in-context",
+       "p": 0.28
+      },
+      {
+       "text": "End-to-end supervised cross-entropy (next-token / QA / SFT loss) backpropagated through the frozen adapted LM, without a teacher LM or pre-trained LoRA targets",
+       "p": 0.24
+      },
+      {
+       "text": "Supervision in parameter space using a collection of pre-trained LoRA checkpoints (weight reconstruction, diffusion, or flow matching, alone or with task loss)",
+       "p": 0.14
+      },
+      {
+       "text": "Reinforcement learning from task rewards or verifiers (e.g., GRPO, PPO, RLVR) optimizing the weight generator",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "What is the core architecture of the module that produces the LoRA / adapter parameters?",
+     "options": [
+      {
+       "text": "A Perceiver-style or cross-attention resampler reading hidden states/activations of an LM (optionally chunking long inputs along the rank dimension)",
+       "p": 0.25
+      },
+      {
+       "text": "An LM compiler backbone whose pooled or learned-prefix hidden states pass through an MLP/linear head or mix shared LoRA bases",
+       "p": 0.25
+      },
+      {
+       "text": "A separate lightweight text encoder mapping prompt/task embeddings directly to LoRA matrices or basis coefficients",
+       "p": 0.16
+      },
+      {
+       "text": "A parameter-space generative model (diffusion, flow matching, or autoregressive weight token generator) conditioned on text",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B shares PAW's core mechanism (hypernetwork/compiler generating PEFT/LoRA weights from text in a forward pass to adapt a frozen LM) in the text/code/reasoning domain under post-training/PEFT/distillation. Key candidates include context/document internalization into LoRA (e.g., Doc-to-LoRA via context distillation and Perceiver cross-attention), zero-shot task/instruction-to-LoRA, RL-trained dynamic LoRA generators for reasoning, or weight-space LoRA generation from adapter checkpoints. I will partition: (1) what input information is compiled into weights, (2) the training objective of the weight generator, and (3) the generator architecture.",
+   "guide_reason": "The target paper replaces single-forward-pass hypernetwork weight prediction with compile-time gradient training of a LoRA adapter on teacher-synthesized input-output examples (warm-started from the amortized predictor), so all options assuming a forward-pass weight generator module or hypernetwork training objective are false.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5
+   ],
+   "cost": 6.872224108499749,
+   "K": 14.189743257176822,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "A parameter-efficient adaptation method for language models on text, coding, or reasoning tasks that internalizes task specifications, context, or skills directly into compact model weight updates (such as LoRA modules or basis mixtures) for efficient execution without relying on large prompts or giant models.",
+    "findings": [
+     "Internalizing task information into compact weight updates substantially improves small or base LM performance over direct prompting and standard fine-tuning.",
+     "The proposed weight-adaptation mechanism generalizes to unseen tasks or contexts at low inference overhead."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which core mechanism or main object from Paper A does Paper B actually build upon?",
+     "options": [
+      {
+       "text": "A neural weight generator / hypernetwork / meta-network that maps an input (text, states, or embeddings) directly to adapter or model weights without per-task gradient descent at test time",
+       "p": 0.3499999999999999
+      },
+      {
+       "text": "Composing, routing, or linearly mixing a shared bank/library of LoRA bases or expert adapters",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Context distillation / prompt-to-weights internalization via gradient-based optimization, test-time training, RL, or closed-form updates (no forward-pass hypernetwork)",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Generative modeling over weight space (e.g., diffusion, flow matching, or autoregressive generation of LoRA / neural weights)",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "What form do the dynamically produced or adapted parameters take in the target language model?",
+     "options": [
+      {
+       "text": "Low-rank weight updates (LoRA or rank-1 / SVD-style / VeRA / DoRA adapters on linear layers)",
+       "p": 0.45
+      },
+      {
+       "text": "KV-cache entries, soft prompts, prefix tokens, or activation/steering vectors rather than weight matrices",
+       "p": 0.15
+      },
+      {
+       "text": "Full or subset layer weights (e.g., MLP / attention matrices or gating parameters, not low-rank LoRA)",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "No weights are dynamically produced per input/task; a single fixed model or discrete program/code artifact is produced instead",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "What is the main problem or capability targeted by Paper B?",
+     "options": [
+      {
+       "text": "Zero-shot / on-the-fly task or instruction adaptation (adapting an LM to new tasks, instructions, or user personas without per-task fine-tuning)",
+       "p": 0.24
+      },
+      {
+       "text": "Long-context compression, memory, or knowledge internalization (turning documents, retrieved passages, or interaction history into weights)",
+       "p": 0.24
+      },
+      {
+       "text": "Multi-step reasoning, math, or code generation improvement (e.g., RL / test-time compute / latent or weight-space reasoning)",
+       "p": 0.22
+      },
+      {
+       "text": "Continual / lifelong learning, model merging, or multi-task interference mitigation",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q4, Q5, and Q6 all returned None of the above, likely because they presupposed a trained forward-pass LoRA hypernetwork or missed the actual form of weight generation/adaptation. While B shares A's core mechanism or main object (text/code/reasoning LMs, post-training/PEFT/RL/distillation), the shared mechanism could be: (1) hypernetwork/amortized generation of non-LoRA or full/KV/prefix parameters, or diffusion-based weight generation; (2) mixing/routing over a bank of LoRA bases without a text-encoder hypernetwork; (3) compiling/internalizing context or prompts into weights via optimization, RL, or closed-form updates rather than a supervised forward-pass hypernetwork; or (4) compiling tasks into executable artifacts/programs. Let's broadly partition the shared core mechanism and how weights/adapters are obtained.",
+   "guide_reason": "Paper B builds upon Paper A's amortized hypernetwork weight predictor (warm-starting from it) and adapts a frozen small LM via LoRA adapters, so Q1=1 and Q2=1 are true. For Q3, all concrete options are false\u2014in particular Option 1 specifies 'without per-task fine-tuning', whereas Paper B's core contribution is 'compile by training' (per-specification synthetic data generation and gradient LoRA fine-tuning), so Q3=5 and submit=false.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    5
+   ],
+   "cost": 5.017650706821687,
+   "K": 19.20739396399851,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A post-training / adaptation method for language models on text, code, or reasoning tasks, centered on a neural hypernetwork or weight generator that maps conditioning inputs directly into low-rank linear-layer weight updates (LoRA-style adapters) in a forward pass without test-time gradient descent.",
+    "findings": [
+     "Directly generating low-rank adapter weights via a learned neural generator adapts the language model effectively without per-instance gradient optimization at test time.",
+     "The generated low-rank updates outperform static parameter-efficient fine-tuning or prompting baselines on downstream reasoning, coding, or text tasks."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "At a broad level, what input conditions the weight generator when it produces a low-rank weight update?",
+     "options": [
+      {
+       "text": "The current input prompt, problem statement, or task/instruction text (or base-LM activations on that input)",
+       "p": 0.25
+      },
+      {
+       "text": "External context, documents, interaction history, trajectories, or episodic/knowledge text to be internalized into weights",
+       "p": 0.22
+      },
+      {
+       "text": "Intermediate reasoning tokens, chain-of-thought steps, or token-by-token / chunk-by-chunk hidden states during generation",
+       "p": 0.16
+      },
+      {
+       "text": "Weight-space / task-representation inputs (e.g., existing LoRAs, gradients, dataset statistics, latent noise, or discrete task IDs/preference vectors)",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "When and how often are the low-rank weight updates generated and applied during inference?",
+     "options": [
+      {
+       "text": "Once before generating the response for a given task, document, user, or input query (static across output tokens of that query)",
+       "p": 0.3499999999999999
+      },
+      {
+       "text": "Dynamically multiple times during a single rollout/inference (e.g., per token, per chunk/step, per turn, or per layer on the fly)",
+       "p": 0.28
+      },
+      {
+       "text": "Offline or once per domain/skill/checkpoint before deployment (synthesizing, composing, or transferring a reusable adapter)",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Which broad family describes the primary training objective of the weight-generating module?",
+     "options": [
+      {
+       "text": "Reinforcement learning / policy optimization (e.g., GRPO, PPO, REINFORCE, RLVR with verifiable or preference rewards)",
+       "p": 0.25
+      },
+      {
+       "text": "End-to-end differentiable language-modeling / cross-entropy / KL distillation loss through the adapted LM outputs (no RL, no target weights)",
+       "p": 0.27
+      },
+      {
+       "text": "Supervised regression, flow matching, diffusion, or reconstruction in weight space using pre-trained/reference LoRA checkpoints",
+       "p": 0.16
+      },
+      {
+       "text": "Bilevel / meta-learning, contrastive, or hybrid multi-stage training combining weight-space and output-space losses",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Which broad problem space best captures the central motivation of Paper B?",
+     "options": [
+      {
+       "text": "Reasoning, math, coding, or agentic problem solving (e.g., test-time adaptation, RL reasoning, dynamic skill/compute allocation)",
+       "p": 0.25
+      },
+      {
+       "text": "Memory, context compression, knowledge editing/injection, or continual/lifelong learning (turning context/experience into weights)",
+       "p": 0.24
+      },
+      {
+       "text": "Zero-shot task generalization, multi-task adaptation, personalization, controllable alignment, or model/adapter transfer across models",
+       "p": 0.21
+      },
+      {
+       "text": "Architectural expressivity or efficiency (e.g., input-dependent dynamic linear layers, hyper-connections, MoE/routing alternative)",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Paper B uses a neural weight generator/hypernetwork that maps an input directly to low-rank weight updates (LoRA-like adapters on linear layers) for text/code/reasoning LMs in post-training/RL/PEFT, without test-time gradient descent. Since earlier specific guesses on input, objective, generator architecture, and problem hit None-of-the-above, I must ask clean, exhaustive coarse-grained partitions covering: (1) what input conditions the weight generator, (2) the granularity/timing of weight generation and generator-target relationship, (3) the broad training signal, and (4) the overarching problem/motivation.",
+   "guide_reason": "The target paper replaces single-pass hypernetwork weight generation with compile-time teacher data synthesis and gradient training of a reusable LoRA adapter per specification before deployment, so Q1, Q3, and Q4 are None of the above while Q2 matches synthesizing/composing a reusable adapter before deployment. The current candidate still wrongly assumes forward-pass weight generation without gradient training, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    3,
+    5,
+    5
+   ],
+   "cost": 9.551323978845987,
+   "K": 28.7587179428445,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "A hypernetwork / neural weight-generation framework for language model post-training that synthesizes reusable low-rank (LoRA-style) adapter weights offline in a forward pass\u2014without per-task test-time gradient descent\u2014to adapt, transfer, or compose capabilities across skills, domains, or checkpoints.",
+    "findings": [
+     "Synthesizing low-rank adapters via the learned weight generator matches or outperforms standard gradient-tuned LoRA baselines at orders-of-magnitude lower adaptation cost.",
+     "Generated adapters generalize zero-shot to unseen target settings before deployment without requiring per-target optimization."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "What is the primary raw information fed into the weight-generating network to specify the low-rank adapter it outputs?",
+     "options": [
+      {
+       "text": "Natural-language text: task descriptions, instructions, prompts, rubrics, or skills specifications",
+       "p": 0.16
+      },
+      {
+       "text": "Factual or reference text: documents, corpora, codebases, or knowledge entries to internalize into weights",
+       "p": 0.14
+      },
+      {
+       "text": "Existing neural weights or checkpoints: source LoRA adapters, fine-tuned weight deltas, or base-model layer weights/representations",
+       "p": 0.22
+      },
+      {
+       "text": "Empirical task data or model signals: labeled/unlabeled I/O examples, hidden activations, gradients, or loss statistics",
+       "p": 0.16
+      },
+      {
+       "text": "Low-dimensional control/latent variables: preference/reward trade-off vectors, random noise/latents, or discrete skill/graph IDs",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "How is the weight-generating network trained (what provides the learning signal to its parameters)?",
+     "options": [
+      {
+       "text": "End-to-end differentiable supervision through the adapted LM on target data (e.g., token cross-entropy, SFT, distillation KL, or preference DPO loss)",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Direct supervision in weight space using pre-collected LoRA checkpoints via generative modeling (diffusion, flow matching, VAE, or autoregressive loss)",
+       "p": 0.22
+      },
+      {
+       "text": "Direct deterministic regression or alignment in weight/activation space against target checkpoints or adapters (e.g., MSE, cosine, subspace, or functional matching)",
+       "p": 0.18000000000000002
+      },
+      {
+       "text": "Reinforcement learning, evolutionary/zeroth-order search, or reward-weighted policy optimization without differentiating through weights",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.25
+      }
+     ]
+    },
+    {
+     "question": "What concrete capability or problem does generating this offline low-rank adapter solve?",
+     "options": [
+      {
+       "text": "Cross-model or cross-checkpoint transfer: translating/upgrading adapters across different base models, sizes, architectures, or pretraining versions",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Task/domain adaptation or multi-task skill composition: creating task-specific or composed LoRAs for unseen tasks, domains, or reasoning skills",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Alignment, personalization, safety, or unlearning: steering rewards/preferences, persona, or removing/editing concepts and knowledge",
+       "p": 0.18000000000000002
+      },
+      {
+       "text": "Context/knowledge compression or continual learning: baking long documents, tool APIs, or sequential tasks into parametric memory",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.25
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: text/code/reasoning LMs; post-training/PEFT; neural weight generator/hypernetwork producing low-rank (LoRA-like) adapters without test-time gradient descent, run offline/once per domain/skill/checkpoint before deployment. Many earlier questions hit 'None of the above', likely because standard text-prompt-to-LoRA + CE/MSE assumptions missed the true input, objective, or goal (e.g., cross-model weight/LoRA transfer, generative diffusion/flow-matching over weights, multi-objective/preference vector conditioning, dataset/activation conditioning, or unlearning/editing/merging). I will use broad, exhaustive partitions across (1) conditioning input type, (2) training signal family, and (3) primary task/application.",
+   "guide_reason": "The target paper compiles natural-language specifications into task-specific local LoRA adapters via teacher-synthesized data and gradient training rather than training or relying on a weight-generating network, so Q1 and Q2 are None of the above while Q3 is option 2. The candidate still falsely claims adapter synthesis without per-task gradient training, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    2
+   ],
+   "cost": 6.673002535434241,
+   "K": 35.43172047827874,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "An offline neural weight-generation (hypernetwork) framework for language models that synthesizes or composes reusable low-rank adapters (LoRA-style updates) in a forward pass\u2014without per-task gradient descent at deployment\u2014to adapt frozen LMs or compose skills across unseen text, coding, or reasoning tasks and domains.",
+    "findings": [
+     "Synthesizing task-specific or skill-composed low-rank adapters offline via a learned weight generator enables strong zero-shot generalization to unseen tasks and domains without per-task fine-tuning.",
+     "Generated low-rank adapters match or outperform standard per-task LoRA fine-tuning, adapter merging, or prompting baselines at substantially lower adaptation cost.",
+     "The learned adapter generation and composition mechanism effectively combines complementary reasoning or domain skills into a single compact low-rank update."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which category best describes the input(s) fed into the weight generator at synthesis time to specify the target task, domain, or composed skill?",
+     "options": [
+      {
+       "text": "Only natural-language text specifying the task/skill/domain (e.g., task descriptions, prompts, instructions, or skill names, without target-task data samples or existing LoRAs as input Retrieve-free/data-free text conditioning)",
+       "p": 0.16
+      },
+      {
+       "text": "Target-task data samples, corpus text, or model rollouts/activations on task examples (labeled I/O pairs, unlabeled domain documents, or base-LM hidden states/gradients on task data, without existing LoRAs)",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Only existing adapter/model weights or discrete skill/layer identifiers (e.g., a set of pre-trained LoRAs, task vectors, checkpoints, or latent/noise vectors, without free-form text or task examples)",
+       "p": 0.14
+      },
+      {
+       "text": "A multi-source combination of inputs (e.g., natural-language task/skill descriptions or task examples COMBINED WITH a library of retrieved/existing LoRAs, base-model states, or layer coordinates)",
+       "p": 0.32
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Which category best characterizes how the weight-generating network is trained?",
+     "options": [
+      {
+       "text": "Purely weight-space supervision or generative modeling on a bank of pre-trained LoRAs (regression/reconstruction MSE/cosine, subspace alignment, or diffusion/flow/VAE training on saved adapters, without backpropagating through the target LM)",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Purely end-to-end differentiable backpropagation of a language-modeling or distillation loss through the adapted target LM (e.g., SFT cross-entropy, KL distillation, or DPO, without pre-trained target LoRAs or RL)",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Reinforcement learning, policy-gradient, evolutionary, or reward-driven optimization using task evaluation metrics or rollouts from the adapted LM (alone or after warm-up)",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Hybrid or multi-stage training combining BOTH pre-trained LoRA weight-space supervision/encoding AND downstream target-LM task/distillation loss",
+       "p": 0.26
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "How does the weight generator architecturally parameterize and output the low-rank adapter weights?",
+     "options": [
+      {
+       "text": "It predicts mixing/routing coefficients or low-dimensional codes that combine a shared bank of learnable or pre-trained LoRA bases / SVD components / rank-1 atoms",
+       "p": 0.28
+      },
+      {
+       "text": "It encodes/decodes via a learned weight-space autoencoder (VAE/AE) or iterative generative model (diffusion, flow matching, or autoregressive weight-token generation)",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "It directly outputs full LoRA A/B matrix slices via MLP, cross-attention, or Transformer heads conditioned on task/layer embeddings (without a shared LoRA basis bank or AE/diffusion decoder)",
+       "p": 0.32
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q7, Q8, Q11, Q16 establish an offline neural hypernetwork/weight-generator producing task-specific or skill-composed low-rank adapters (LoRA-style) for unseen text/code/reasoning tasks without test-time SGD. Because earlier questions on input, training objective, and generator architecture repeatedly hit None-of-the-above, prior option lists likely missed hybrid/multi-input or multi-stage designs, latent/autoencoder pipelines, or specific supervision types. I will ask three exhaustive, mutually exclusive partitions covering (1) conditioning input modality/combination, (2) training supervision/objective family including hybrids, and (3) generator architecture/parameterization.",
+   "guide_reason": "All concrete options in Q1-Q3 falsely presuppose that the paper's central contribution is designing and training a forward-pass weight-generating network, whereas the paper compiles natural-language specifications via teacher-LLM dataset synthesis and per-specification gradient training of a LoRA adapter (warm-started from an amortized predictor). The candidate still misses compile-time data synthesis and gradient training, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    4
+   ],
+   "cost": 6.994930630321603,
+   "K": 42.426651108600346,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "An offline neural weight-generation (hypernetwork) framework for language models on text, code, or reasoning tasks that synthesizes reusable low-rank (LoRA) adapters once per target task, domain, or composed skill set without test-time per-task gradient descent.",
+    "findings": [
+     "Synthesizes task-specific or multi-skill composed LoRA adapters in a single offline synthesis pass, avoiding costly per-task fine-tuning at deployment.",
+     "Generalizes effectively to unseen tasks, domains, or reasoning skill combinations on language models.",
+     "Matches or outperforms standard per-task LoRA fine-tuning, prompting, or naive adapter merging baselines at substantially lower adaptation cost."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "How is the weight-generating module trained with respect to pre-trained LoRA checkpoints versus target-model task performance?",
+     "options": [
+      {
+       "text": "Trained purely on a library/zoo of pre-trained LoRA adapters in weight space (reconstruction, diffusion/flow matching, or weight prediction), without backpropagating or RL-optimizing task loss through the target LM",
+       "p": 0.25
+      },
+      {
+       "text": "Trained WITHOUT any ground-truth LoRA checkpoints, solely by optimizing target-LM task performance (via SFT/distillation backprop, RL, or evolutionary/zero-order updates)",
+       "p": 0.28
+      },
+      {
+       "text": "Trained using BOTH pre-trained LoRA adapters (weight-space supervision, initialization, or autoencoder pretraining) AND target-LM task performance optimization (task loss, distillation, or RL)",
+       "p": 0.22
+      },
+      {
+       "text": "The synthesis module requires NO training of a weight generator at all (training-free closed-form, SVD, or off-the-shelf LLM synthesis)",
+       "p": 0.05000000000000001
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "At synthesis time, what type of target-task or skill information is provided as input to produce the new low-rank adapter?",
+     "options": [
+      {
+       "text": "Purely a textual specification (task/domain description, system prompt, skill rubric, or tool schema), with NO task examples/corpus and NO existing LoRA weights",
+       "p": 0.25
+      },
+      {
+       "text": "Target-task or domain data\u2014such as labeled I/O examples, unlabeled inputs/documents/code corpus, or model activations/gradients computed on them (with or without a text prompt)",
+       "p": 0.28
+      },
+      {
+       "text": "One or more existing LoRA adapters or model weight deltas to be composed, transferred, edited, or merged (alone or conditioned on text/examples)",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Latent skill vectors, task IDs, or unconditional/search-based sampling in a learned adapter latent space without encoding text, data, or existing LoRAs",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Which model family best describes the architecture of the weight-generating network?",
+     "options": [
+      {
+       "text": "A pretrained Transformer LM (or encoder-decoder LM) mapped directly via linear/MLP/attention heads to low-rank weights (without diffusion, flow-matching, or VAE weight decoding)",
+       "p": 0.22
+      },
+      {
+       "text": "A generative model over parameter or latent space\u2014such as Diffusion, Flow Matching, a VAE/Autoencoder, or an autoregressive weight-token generator (without an LLM backbone)",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "A hybrid combining a pretrained LM / text encoder WITH a generative weight decoder (e.g., text/LLM-conditioned diffusion, flow matching, VAE, or autoregressive weight generator)",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "A standalone non-LLM deterministic neural network (e.g., MLP, cross-attention/Perceiver, hypernetwork over layer embeddings, or graph/set network)",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "How is the produced low-rank weight update algebraically parameterized at the output of the generator?",
+     "options": [
+      {
+       "text": "Full factor generation: the generator outputs all entries of both low-rank factors A and B for each adapted layer (directly, chunk-wise, or via a latent decoder), without a basis bank or fixed outer factors",
+       "p": 0.28
+      },
+      {
+       "text": "Basis or expert combination: the generator outputs mixing coefficients, gates, or routing matrices that combine a shared bank of learned basis matrices or existing expert LoRAs",
+       "p": 0.26
+      },
+      {
+       "text": "Subspace/spectral modulation or single-factor generation: one or both outer matrices are fixed, shared, or SVD-derived from the base model, and the generator outputs only an inner core/diagonal scaling or one factor",
+       "p": 0.26
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Earlier narrow guesses on inputs, training, and architecture all hit None-of-the-above, likely due to hybrid mechanisms (e.g., LLM + diffusion/VAE, or combining weight-space supervision with task losses) or unconsidered input types (documents/corpora or existing LoRAs). Confirmed: shares PAW's weight-generating hypernetwork mechanism, text/code/reasoning LMs, offline synthesis of low-rank updates for unseen task/domain adaptation or skill composition without test-time gradient descent. I now use four orthogonal, exhaustive coarse partitions covering: (1) training signal vs. LoRA zoo usage, (2) synthesis-time conditioning data type, (3) generator model family including hybrids, and (4) algebraic structure of the low-rank output.",
+   "guide_reason": "The current candidate wrongly assumes single-pass hypernetwork weight generation without per-task gradient training, whereas the target compiles a purely textual specification by synthesizing I/O examples with teacher LLMs and gradient-training a LoRA adapter (warm-started from PAW). Thus Q1, Q3, and Q4 (which assume a weight-generating network architecture/training) are None of the above, while Q2 Option 1 truthfully identifies the pure textual specification input.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    1,
+    5,
+    4
+   ],
+   "cost": 8.994930630321603,
+   "K": 51.42158173892195,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "Offline zero-shot task and skill adaptation for language models via a neural text-to-weight generator (hypernetwork) that maps purely a natural-language task, domain, or skill specification directly into reusable low-rank linear-layer weight updates (LoRA-style or spectral/subspace low-rank adapters) without test-time gradient descent, task examples, or existing adapter checkpoints.",
+    "findings": [
+     "Synthesizing task-specific low-rank adapters offline directly from textual task or skill specifications improves unseen task, domain, and reasoning performance without per-task fine-tuning data.",
+     "Internalizing or compiling natural-language specifications into compact low-rank weight updates provides reusable modular skill adapters with negligible deployment overhead.",
+     "Structured low-rank parameterization allows a compact weight generator to scale cleanly across target language model layers while generalizing to unseen textual specifications."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which category best describes the training objective used to optimize the weight-generating system?",
+     "options": [
+      {
+       "text": "Purely supervised next-token cross-entropy (SFT) through the adapted target LLM on task/text data (no distillation, no RL, no pre-trained LoRA checkpoint zoo)",
+       "p": 0.14
+      },
+      {
+       "text": "Context distillation or teacher-student distillation (KL, logit, or activation matching, alone or with SFT) through the target LLM, with no RL and no pre-trained LoRA zoo",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Reinforcement learning, preference optimization, or reward-based search (e.g., GRPO, PPO, RLVR, DPO, ES, alone or after SFT/distillation) on target LLM rollouts, with no LoRA zoo",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Weight-space learning on a collection of pre-trained LoRA checkpoints ONLY (e.g., reconstruction, diffusion/flow matching, or contrastive alignment, without target-LLM rollout/task loss)",
+       "p": 0.13
+      },
+      {
+       "text": "Hybrid or multi-stage training combining BOTH a collection of pre-trained LoRA checkpoints AND target-LLM task optimization (SFT, distillation, or RL)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Which model encodes the input textual specification into representations used for weight synthesis?",
+     "options": [
+      {
+       "text": "The target LLM itself processes the textual specification, and its own hidden states, KV cache, or internal activations are mapped to the adapter weights",
+       "p": 0.3
+      },
+      {
+       "text": "A separate FROZEN pre-trained text encoder or LLM (distinct from the target LLM) encodes the textual specification without running the specification through the target LLM for synthesis",
+       "p": 0.28
+      },
+      {
+       "text": "A separate FINE-TUNED / TRAINED pre-trained text encoder or LLM (distinct from the target LLM) encodes the textual specification without running it through the target LLM for synthesis",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Downstream of text encoding, what is the core architecture of the module that maps representations to low-rank adapter parameters?",
+     "options": [
+      {
+       "text": "Single-pass feedforward / MLP / linear / bilinear hypernetwork (conditioned on specification features and optional layer/module embeddings, without attention weight-decoders or diffusion)",
+       "p": 0.25
+      },
+      {
+       "text": "Single-pass attention / Transformer / Perceiver module (e.g., learned layer/weight queries cross-attending to specification tokens or base weights, or autoregressive weight generation)",
+       "p": 0.27
+      },
+      {
+       "text": "Iterative generative denoising model (diffusion model or flow-matching / ODE network operating in weight space or latent adapter space)",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Analytical / closed-form / non-parametric operator (e.g., direct outer-product, SVD projection, or activation statistics with minimal or no learned hypernetwork layers)",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "For each adapted linear layer in the target LLM, how is the low-rank weight update Delta W algebraically parameterized?",
+     "options": [
+      {
+       "text": "Both low-rank factor matrices A and B in Delta W = B A (including rank-1 b a^T or DoRA magnitude+direction) are generated per specification, directly or via a weight decoder",
+       "p": 0.18
+      },
+      {
+       "text": "Asymmetric single-factor generation: one factor matrix (A or B) is fixed, random, or shared across tasks, and the generator outputs ONLY the other full factor matrix",
+       "p": 0.18
+      },
+      {
+       "text": "Core-matrix, diagonal, or basis-mixing modulation (Delta W = B C A, B diag(d) A, or sum_i alpha_i B_i A_i) over learned or random projections NOT taken from SVD of base weight W_0",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Base-weight SVD / spectral subspace adaptation: outer projections come from SVD/decomposition of frozen base weight W_0, and the generator outputs singular-value scalings or a small core matrix",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: B builds on A's weight-generation paradigm in text/code/reasoning LMs. It uses a neural weight generator/hypernetwork to synthesize low-rank linear-layer updates offline (once per task/skill before deployment) for unseen task/domain adaptation or multi-task skill composition, taking purely a textual specification (no examples, no existing LoRAs). Earlier mechanism questions hit None-of-the-above likely due to narrow or bundled options. This turn uses four orthogonal, mutually exclusive partitions with >=0.20 on None-of-the-above to pinpoint: (1) training objective family, (2) which model encodes the text specification, (3) weight-synthesis module architecture, and (4) exact algebraic low-rank parameterization.",
+   "guide_reason": "The generator falsely assumes the target trains a forward-pass hypernetwork to output adapter weights, whereas the target compiles specifications by having teacher LLMs synthesize input-output examples and gradient-training a LoRA adapter (plus prompt scaffold) initialized from the amortized PAW predictor. All concrete options in Q1-Q4 presuppose hypernetwork weight synthesis/decoding or mismatched training losses, so 'None of the above' is the only truthful choice for each.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    4,
+    5,
+    5
+   ],
+   "cost": 9.19415220338711,
+   "K": 60.61573394230906,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "A parameter-efficient LLM adaptation framework that uses a neural hypernetwork / weight generator to compile a purely textual task, domain, or skill specification (with no task examples and no pre-existing LoRA checkpoints at test time) offline in a single synthesis pass into reusable low-rank linear-layer weight updates (LoRA-family adapters) for unseen tasks, domains, or composed reasoning skills.",
+    "findings": [
+     "Synthesizing task-specific low-rank adapters directly from natural-language task or skill specifications enables strong zero-shot generalization to unseen tasks and domains without per-task gradient descent at deployment time.",
+     "Offline compilation of textual specifications into compact low-rank weights matches or outperforms prompting and parameter-matched PEFT baselines while eliminating per-query specification overhead.",
+     "Structuring the weight generator's low-rank parameterization and training objective improves cross-task transfer and multi-skill composition over naive hypernetwork baselines."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which training paradigm best describes how the weight-generating network's parameters are learned?",
+     "options": [
+      {
+       "text": "Trained exclusively on pre-existing LoRA checkpoints (e.g., weight regression, autoencoding, or diffusion/flow matching in weight space) without evaluating the target LLM on task tokens during generator training",
+       "p": 0.16
+      },
+      {
+       "text": "Trained via teacher, context, or self-distillation\u2014matching logits, probabilities, or internal states of a prompt-conditioned or teacher LLM using the unprompted LoRA-adapted LLM, without pre-existing LoRAs",
+       "p": 0.22
+      },
+      {
+       "text": "Trained end-to-end via ground-truth task supervision or RL rewards on the LoRA-adapted target LLM (e.g., cross-entropy, RLVR/preference optimization, or bilevel meta-learning), without distillation or pre-existing LoRAs",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Multi-stage or hybrid objective combining two or more distinct signals (e.g., pre-existing LoRA supervision plus task/distillation/RL loss, SFT plus RL, or primary loss plus essential structural/alignment losses)",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "How does the generator obtain target-LLM and per-layer context alongside the textual specification when synthesizing each layer's adapter?",
+     "options": [
+      {
+       "text": "Base-weight-conditioned: the generator explicitly reads or decomposes the target layer's pretrained weight matrix W0 (e.g., its SVD/singular vectors, weight chunks, or statistics) to form or modulate the update",
+       "p": 0.22
+      },
+      {
+       "text": "Target-LLM-encoded: the textual specification is passed through the target LLM itself (using its hidden states, KV cache, activations, or gradients) to produce layer-wise updates without decomposing W0",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Separate encoder with learned layer/module queries: an external encoder or compiler LM encodes the text and maps it via learned layer/module embeddings or heads without reading W0 or running the target LLM at compile time",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Multi-step or hybrid pipeline: the text specification is first expanded/rewritten or combined across both an external model and target-LLM states/weights before weight synthesis",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Which parts of each adapted linear layer's low-rank update are dynamically predicted per task versus shared or fixed?",
+     "options": [
+      {
+       "text": "Both full low-rank factor matrices (both A and B per adapted layer, without shared basis banks) are dynamically output by the generator",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Only one low-rank factor matrix (only A or only B) is dynamically output per task, while the other factor is fixed, random, or shared across tasks/layers",
+       "p": 0.16
+      },
+      {
+       "text": "Only a small set of coefficients, singular-value scales, or a compact core matrix (much smaller than full A and B) is dynamically output to combine or scale fixed, shared, or W0-derived basis matrices/vectors",
+       "p": 0.26
+      },
+      {
+       "text": "A modified low-rank structure beyond standard BA or basis scaling (e.g., DoRA magnitude-direction, Kronecker/Hadamard factors, gated/routed multi-branch LoRAs, or cross-layer tied factors)",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "What is the primary functional goal of compiling the textual specification into an offline low-rank adapter in this paper?",
+     "options": [
+      {
+       "text": "Prompt/context internalization: compressing a detailed system prompt, persona, rubric, or tool schema into weights so the target LLM behaves as if prompted without inference-time context cost",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Zero-shot task or domain adaptation: generating a task-specific adapter from a brief natural-language task/domain description to improve accuracy on unseen downstream benchmarks, coding, or reasoning tasks",
+       "p": 0.24
+      },
+      {
+       "text": "Modular multi-skill composition: decomposing or combining multiple textual skill/task descriptions to synthesize composed multi-capability adapters",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Cross-model or scalable zero-shot weight synthesis: generating adapters transferable across multiple target LLM sizes/architectures or scaling text-to-adapter generation with RL/reasoning",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: B builds on A's neural weight-generation paradigm in text/code/reasoning LLMs, mapping purely a textual specification (no examples, no existing LoRAs) offline once per task/skill into low-rank linear-layer updates for unseen task/domain adaptation or skill composition. Previous mechanism questions repeatedly hit None-of-the-above likely due to narrow single-mechanism options missing hybrid/multi-stage training, context/prompt distillation, base-weight conditioning, or core/asymmetric low-rank factorizations. This turn uses broad, mutually exclusive partitions across training paradigm, layer/model conditioning, low-rank parameterization, and specific functional focus, keeping honest ~0.20 mass on None-of-the-above.",
+   "guide_reason": "The generator wrongly assumes a single-pass neural hypernetwork, whereas the target compiles specifications by synthesizing teacher I/O examples and gradient-training a PAW-initialized LoRA into a local neural function; all concrete options across Q1-Q4 rely on false hypernetwork premises or mischaracterize the goal.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "cost": 9.331655727137045,
+   "K": 69.94738966944611,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "An offline text-to-LoRA adaptation framework for language models that maps purely a natural-language task, domain, or skill specification directly into reusable low-rank linear-layer weight updates in a forward pass without test-time gradient descent, enabling rapid task adaptation and skill composition on unseen tasks.",
+    "findings": [
+     "Synthesizing task-specific low-rank adapters directly from textual specifications improves unseen task and reasoning performance over zero-shot prompting without per-task fine-tuning.",
+     "Offline adapter generation amortizes adaptation cost into a single synthesis pass before deployment while preserving standard base-model inference efficiency.",
+     "Generated low-rank adapters generalize effectively across unseen task descriptions and support modular skill adaptation."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "During training of the weight-generating system, what is the source of supervision used to optimize its parameters?",
+     "options": [
+      {
+       "text": "Only weight-space supervision from a collection of pre-trained LoRA adapters (e.g., regression, reconstruction, or generative modeling on adapter checkpoints, without running task losses through the target LLM)",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Only task-level supervision through the adapted target LLM (e.g., SFT likelihood, distillation, or RL rewards evaluated with generated adapters injected, using no pre-trained LoRA zoo)",
+       "p": 0.25
+      },
+      {
+       "text": "Both pre-trained LoRA weight-space supervision AND task-level supervision through the adapted target LLM (e.g., multi-stage pretraining + fine-tuning/RL, or a combined objective)",
+       "p": 0.25
+      },
+      {
+       "text": "Training-free or closed-form synthesis (no hypernetwork parameters are trained to generate adapters)",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "At adapter synthesis time, how is the input textual specification initially processed?",
+     "options": [
+      {
+       "text": "The target LLM itself directly processes the textual specification in a forward pass, providing its own internal hidden states, embeddings, or KV states to form its own adapter",
+       "p": 0.3
+      },
+      {
+       "text": "A separate pre-trained text encoder or separate LLM directly encodes the textual specification (without first generating synthetic task examples or intermediate text)",
+       "p": 0.25
+      },
+      {
+       "text": "An LLM first expands or transforms the textual specification into intermediate text (e.g., synthetic examples, rubrics, reasoning traces, or sub-skill descriptions) before mapping to weights",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "A dedicated encoder trained from scratch directly encodes the textual specification",
+       "p": 0.05000000000000001
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "How is each adapted linear layer's low-rank update Delta W structurally formed by the generator?",
+     "options": [
+      {
+       "text": "Direct generation of low-rank factor matrices: the generator directly outputs the entries of both A and B (or one factor matrix while the other is fixed/shared)",
+       "p": 0.22
+      },
+      {
+       "text": "Subspace/basis modulation: outer bases or singular vectors (learned globally or derived via SVD of base weights W0) are shared/fixed, and the generator predicts small mixing coefficients, diagonal scales, or an r x r core matrix",
+       "p": 0.28
+      },
+      {
+       "text": "Latent weight decoding or tensor/chunk generation: a learned weight-space autoencoder/decoder, hyper-convolution, or autoregressive/diffusion module decodes compact latents into parameter chunks",
+       "p": 0.15
+      },
+      {
+       "text": "Direct algebraic/local conversion from forward-pass activations, attention/KV states, or representation outer products on the specification",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Many prior fine-grained questions hit None of the above, likely due to bundled assumptions or missing key paradigms (e.g., two-stage weight+task training, self-encoding by the target LLM itself, intermediate text expansion, or SVD/inner-matrix/KV-derived low-rank updates). Confirmed: shares Paper A's hypernetwork/weight-generator concept for text/code/reasoning LMs, producing offline reusable low-rank adapters for unseen tasks/skills from purely a textual specification. I now ask three orthogonal, exhaustive coarse partitions covering training supervision, specification reader, and low-rank parameterization.",
+   "guide_reason": "The target system does not train a hypernetwork or synthesize weights in a single forward pass; instead, at compile time teacher LLMs synthesize input-output examples from the textual specification and gradient-train a standard LoRA adapter warm-started from PAW. Thus Q2 option 3 is true while Q1 and Q3 require None of the above, and the candidate is not ready to submit.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    3,
+    5
+   ],
+   "cost": 7.0097276322496835,
+   "K": 76.95711730169579,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "An offline specification-to-LoRA compilation method for task/domain adaptation of LLMs from a pure textual task specification without task examples or test-time gradient descent: an LLM first expands the textual specification into intermediate text (such as synthetic demonstrations or rubrics), whose representations or target-model forward-pass states are mapped directly into reusable low-rank adapter weights for the target LLM.",
+    "findings": [
+     "Compiling a pure textual task specification via intermediate LLM-expanded text into low-rank adapter weights outperforms zero-shot prompting of the base model without requiring curated task data.",
+     "Synthesizing the offline LoRA adapter avoids per-query context overhead at inference time while retaining task-specific adaptation.",
+     "The intermediate text expansion step substantially improves the quality and robustness of the synthesized low-rank adapter compared to mapping the raw short specification directly."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "How are the parameters (if any) of the mapping from intermediate text/states to low-rank adapter weights obtained?",
+     "options": [
+      {
+       "text": "Training-free / closed-form / analytical construction (e.g., algebraic conversion, SVD, ridge/least-squares solver, or outer products on model states/weights with NO meta-trained hypernetwork)",
+       "p": 0.3499999999999999
+      },
+      {
+       "text": "Meta-trained / pre-trained neural weight generator whose parameters are learned across many tasks/specifications prior to synthesis time",
+       "p": 0.25
+      },
+      {
+       "text": "Hybrid: combines closed-form/analytical matrix estimation (e.g., SVD, least squares, or activation statistics) with a learned module or lightweight synthesis-time optimization",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "What intermediate text does the LLM primarily generate from the input textual specification before weight mapping?",
+     "options": [
+      {
+       "text": "Synthetic task examples / input-output pairs / demonstrations / synthetic corpus or queries for the target task or domain",
+       "p": 0.38000000000000006
+      },
+      {
+       "text": "Expanded or diverse instructions / system prompts / paraphrases / behavioral rubrics (without synthetic task input-output examples)",
+       "p": 0.16
+      },
+      {
+       "text": "Reasoning traces / chain-of-thought solutions or contrastive (preferred vs. dispreferred) response pairs on synthetic prompts",
+       "p": 0.14
+      },
+      {
+       "text": "Decomposed sub-skills, atomic task descriptions, or structured specifications",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Which model processes the expanded intermediate text to produce the internal states, activations, or features used to construct the low-rank weights?",
+     "options": [
+      {
+       "text": "The target base LLM itself (e.g., running forward passes on the intermediate text to collect hidden states, attention/KV states, or layer inputs/outputs)",
+       "p": 0.34
+      },
+      {
+       "text": "Both a stronger/prompted teacher LLM (or the spec-conditioned base LLM) and the unconditioned target base LLM (e.g., matching activation/logit differences on synthetic inputs)",
+       "p": 0.24
+      },
+      {
+       "text": "A dedicated weight-generator / compiler model (distinct from the target LLM's forward pass on task inputs) that encodes the intermediate text",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q33 revealed a crucial two-stage pipeline: an LLM first expands/transforms the pure textual specification into intermediate text before mapping to low-rank weights. The repeated 'None of the above' answers on training objectives and hypernetwork architectures strongly suggest either a training-free/closed-form weight construction (e.g., algebraic/SVD/least-squares conversion of target-LLM states/activations on synthetic text) or a hybrid/teacher-student formulation. We partition: (1) whether weight synthesis is training-free/analytical vs. learned vs. hybrid, (2) what intermediate text is synthesized, and (3) which model processes that intermediate text.",
+   "guide_reason": "The compiler synthesizes task-specific input-output pairs via teacher LLMs (Q2=1) and then runs compile-time gradient training of a LoRA adapter plus prompt scaffold warm-started from the amortized PAW hypernetwork, rather than using a closed-form/hypernetwork mapping or feature-state construction (Q1=4, Q3=4). The current candidate still assumes gradient-free weight mapping, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    4
+   ],
+   "cost": 6.08372821369346,
+   "K": 83.04084551538925,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "Offline zero-shot task adaptation and skill composition for language models from a pure textual task specification: an LLM first expands the task description into synthetic input-output examples or queries, and a neural weight generator maps this synthetic task data directly into reusable low-rank (LoRA) adapter weights for the target LLM without test-time gradient descent.",
+    "findings": [
+     "Expanding a bare task description into synthetic demonstrations before neural weight synthesis yields substantially stronger task adapters than conditioning a text-to-LoRA generator directly on the raw description alone.",
+     "Synthesizing a reusable low-rank adapter offline matches or approaches per-task fine-tuning while avoiding test-time optimization overhead and context-window consumption.",
+     "The synthesized low-rank adapters generalize effectively to unseen textual, coding, and reasoning tasks and support multi-skill composition."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which broad paradigm describes how the neural weight-generating module is trained?",
+     "options": [
+      {
+       "text": "Generative modeling over adapter weights or weight latents (diffusion, flow matching, score matching, VAE, or autoregressive next-token weight generation) trained on a collection of adapters",
+       "p": 0.28
+      },
+      {
+       "text": "Reinforcement learning or preference optimization (e.g., GRPO, PPO, REINFORCE, DPO) using task reward or model performance of the generated adapter",
+       "p": 0.16
+      },
+      {
+       "text": "Supervised end-to-end training with task/distillation loss through the target LLM or direct regression/matching to reference adapters/gradients",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Contrastive, self-supervised, or representation-alignment learning between task/example representations and weight representations",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "No learned weight-generator training (training-free / closed-form / analytical construction using pre-trained LLM states)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "How are the LLM-generated synthetic task examples converted into inputs for weight synthesis?",
+     "options": [
+      {
+       "text": "The target LLM (or a teacher LLM) runs forward passes on the synthetic examples to extract hidden states, KV caches, attention activations, or output logits",
+       "p": 0.28
+      },
+      {
+       "text": "One or a few backward passes on the synthetic examples compute raw weight gradients or Jacobian/Fisher statistics that are fed into the generator",
+       "p": 0.14
+      },
+      {
+       "text": "A text/sentence/set encoder embeds the synthetic input-output pairs into dense conditioning vectors without running the target LLM",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "The tokenized synthetic examples are fed directly as prompt/context tokens into an end-to-end sequence-to-weight Transformer or LLM",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "How does the weight-generating module produce the final low-rank adapter parameters at synthesis time?",
+     "options": [
+      {
+       "text": "Iterative denoising, flow integration, or autoregressive token generation in weight space or a learned autoencoder latent space of LoRA weights",
+       "p": 0.28
+      },
+      {
+       "text": "Single forward pass predicting a compact latent code or mixing coefficients that a learned decoder/basis expands into LoRA matrices",
+       "p": 0.22
+      },
+      {
+       "text": "Single forward pass directly outputting per-layer low-rank factor matrices or singular values/vectors without iterative sampling or a pretrained weight VAE",
+       "p": 0.16
+      },
+      {
+       "text": "Closed-form / least-squares / SVD matrix solve over activation or prompt-vs-unprompted state pairs, optionally modulated by learned gates/scales",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Paper B builds on neural weight generation/hypernetworks producing offline reusable low-rank (LoRA-style) adapters for text/code/reasoning task adaptation or skill composition. At synthesis time, the user provides ONLY a textual task specification; an LLM first expands this specification into synthetic task examples/input-output demonstrations/queries, which are then mapped to low-rank weights without test-time gradient descent. Many prior standard hypernetwork/SFT/regression guesses hit None-of-the-above, pointing strongly toward generative weight modeling (diffusion/flow-matching/VAE/autoregressive), RL post-training, gradient/activation-difference features on synthetic data, or closed-form/hybrid solvers. We partition these dimensions broadly.",
+   "guide_reason": "The target paper does not map synthetic examples through a neural weight generator at compile time; instead, it warm-starts from the amortized PAW hypernetwork and runs multi-step gradient training of a LoRA adapter and prompt scaffold directly on the teacher-synthesized input-output dataset. Therefore all concrete options assuming a weight-generating network produces the final adapter are false, and the candidate is not ready to submit.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    5
+   ],
+   "cost": 6.994930630321603,
+   "K": 90.03577614571086,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "Zero-shot task-to-adapter synthesis for language models: given only a natural-language task or skill specification (with no real task dataset and no existing LoRA checkpoints), an LLM first expands the specification into synthetic task examples/input-output demonstrations or queries, and a neural weight-generating module maps those synthesized examples offline in a forward pass into low-rank linear-layer weight updates (LoRA-style adapters) for a target LLM without per-task gradient descent.",
+    "findings": [
+     "Expanding a bare textual specification into synthetic task examples before weight generation bridges the gap between underspecified task descriptions and example-conditioned adapter synthesis.",
+     "Synthesized low-rank adapters outperform direct zero-shot prompting and baseline text-to-LoRA approaches on unseen downstream text, coding, or reasoning tasks without requiring per-task gradient optimization at test time.",
+     "Offline adapter compilation amortizes synthesis cost once per task/domain while preserving parameter-efficient deployment on the target language model."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which broad category describes how the weight-generating mapping gets its parameters (or avoids training)?",
+     "options": [
+      {
+       "text": "Logit, probability, or internal-state distillation/matching (e.g., KL divergence on output distributions or matching hidden states/KV caches/layer outputs between a context-prompted or teacher LLM and the LoRA-adapted target LLM), with no reference LoRA checkpoints",
+       "p": 0.22
+      },
+      {
+       "text": "Token-level cross-entropy (NLL) on discrete target text sequences through the LoRA-adapted target LLM (predicting human or LLM-synthesized target completions), with no logit/state distillation and no reference LoRA checkpoints",
+       "p": 0.16
+      },
+      {
+       "text": "Reinforcement learning or preference optimization (e.g., GRPO, PPO, REINFORCE, DPO, verifiable rewards) through the LoRA-adapted target LLM, with no reference LoRA checkpoints",
+       "p": 0.08
+      },
+      {
+       "text": "Purely weight-space learning on a collection of reference LoRA checkpoints (e.g., MSE/cosine regression, VAE/autoencoding, diffusion/flow matching, or contrastive loss on LoRA weights, without running the target LLM in the loss)",
+       "p": 0.16
+      },
+      {
+       "text": "Multi-stage or joint hybrid training combining weight-space reference LoRA checkpoints with target-LLM function-space losses, OR combining multiple distinct function-space stages (e.g., SFT + RL)",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "Training-free / closed-form weight construction: NO neural weight-generator parameters are trained via gradient descent to output weights; Delta W is computed analytically from pretrained LLM states, gradients, or embeddings",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "At adapter synthesis time, how are internal representations or signals extracted from the LLM-generated synthetic examples?",
+     "options": [
+      {
+       "text": "A forward/backward pass of ONLY the frozen target base LLM itself over the text/synthetic examples (using its own activations, KV cache, logits, or single-pass sensitivities, with no separate encoder or compiler LLM)",
+       "p": 0.22
+      },
+      {
+       "text": "A forward pass of a trained/fine-tuned encoder or compiler LLM whose parameters were specifically learned/updated as part of the weight-generation pipeline",
+       "p": 0.16
+      },
+      {
+       "text": "A forward pass of a frozen external text encoder or frozen separate LLM distinct from the target base LLM (e.g., an off-the-shelf embedding model or frozen teacher LLM)",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Passes through BOTH the target base LLM and a separate encoder or teacher LLM jointly to provide combined or comparative features/signals",
+       "p": 0.12
+      },
+      {
+       "text": "Single-pass generation-and-extraction: the LLM call that autoregressively generates the synthetic examples directly supplies its own hidden states/KV cache from that generation pass without re-encoding the generated text",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "For each adapted linear layer, which mathematical structure forms the low-rank weight update Delta W?",
+     "options": [
+      {
+       "text": "Direct neural output of full factors A and B (Delta W = B A, optionally with DoRA norm scaling) via linear/MLP heads, convolutional/Transformer/Perceiver decoders, or diffusion, with NO basis-bank mixing, NO shared/fixed A or B, and NO closed-form SVD/regression",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Linear combination or routing over a bank of multiple shared or pre-trained low-rank / LoRA bases (e.g., summing weighted B_i A_i experts or weighting shared A/B basis banks)",
+       "p": 0.14
+      },
+      {
+       "text": "Predicting only a small core (diagonal vector d or small r x r matrix M) multiplying fixed or shared matrices B and A (such as SVD factors of base weight W_0, frozen random VeRA matrices, or single task-shared learned B, A per layer)",
+       "p": 0.16
+      },
+      {
+       "text": "Asymmetric single-factor prediction (only A or only B is predicted per task while the other is fixed/shared) OR multiplicative projection of the base weight W_0 (e.g., B A W_0 or W_0 B A)",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "Closed-form / per-example matrix construction (e.g., summing per-example rank-1 outer products across the K synthetic examples, closed-form least-squares/ridge regression, or SVD truncation of aggregated states/updates)",
+       "p": 0.14
+      },
+      {
+       "text": "Structured tensor, Kronecker, or Hadamard factorization (e.g., LoHa, LoKr, Tucker, CP, Tensor-Train, or Monarch across dimensions/layers)",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "At test/deployment time on a target task, how is the synthesized low-rank adapter primarily applied to the target LLM?",
+     "options": [
+      {
+       "text": "As a standalone single adapter on raw task inputs ONLY, omitting the task specification and synthetic examples from the inference context, with NO test-time gradient fine-tuning",
+       "p": 0.28
+      },
+      {
+       "text": "As a single adapter applied TOGETHER with the task specification (or rewritten prompt/examples) kept in the target LLM's context window, with NO test-time gradient fine-tuning",
+       "p": 0.22
+      },
+      {
+       "text": "By composing, merging, or routing MULTIPLE text-synthesized adapters together to solve multi-skill or composite tasks without gradient fine-tuning",
+       "p": 0.15
+      },
+      {
+       "text": "As a warm-start parameter initialization that undergoes subsequent gradient-based fine-tuning/RL (or evaluated centrally as both zero-shot adapter and fine-tuning initialization)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Earlier turns hit many 'None of the above' answers likely due to narrow or bundled options. Confirmed facts: B builds on A's neural weight-generation mechanism for text/code/reasoning LLMs; given purely a textual task specification (no real examples or existing LoRAs), an LLM first expands it into synthetic task examples/I/O pairs/queries, and a weight generator maps these offline into a reusable low-rank adapter for unseen tasks/skills without test-time gradient descent. Turn 13 uses four clean, mutually exclusive, exhaustive partitions covering: (1) training objective vs. training-free construction, (2) which model encodes the synthetic examples, (3) algebraic form of Delta W, and (4) inference-time usage.",
+   "guide_reason": "The generator still assumes synthetic examples are mapped to LoRA weights in a forward pass without per-task gradient descent, whereas the target compiles each spec by multi-step gradient training of a LoRA adapter plus prompt scaffold on teacher-synthesized pairs (warm-started from the amortized PAW predictor). All concrete options in Q1-Q4 contain false assumptions about forward-pass weight generation, closed-form/head parameterization, or standalone adapter-only raw-input inference.",
+   "submit_flag": false,
+   "answers": [
+    7,
+    6,
+    7,
+    5
+   ],
+   "cost": 9.316858725208965,
+   "K": 99.35263487091981,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "An offline text-to-weights adaptation framework for language models on text, code, and reasoning tasks that compiles a purely textual task, domain, or skill specification (with no real task examples or pre-existing adapters) into reusable low-rank linear-layer weight updates (LoRA-style adapters). At synthesis time, an LLM first expands the input specification into synthetic task examples or input-output demonstrations, from which a neural weight-generation mechanism synthesizes the target LLM's low-rank adapter parameters without per-task gradient-based fine-tuning on real downstream data.",
+    "findings": [
+     "Expanding a bare textual specification into synthetic task examples before weight synthesis substantially improves zero-shot task and domain adaptation over direct prompting or unexpanded text-to-adapter generation.",
+     "Synthesized low-rank adapters enable reusable offline specialization and skill composition for unseen tasks, domains, and reasoning skills without requiring labeled target-task datasets.",
+     "Parameterizing task knowledge into low-rank weight updates reduces inference-time prompt/context overhead or improves downstream target-LLM performance relative to baseline adaptation methods."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "Once the LLM has generated synthetic task examples from the textual specification at synthesis time, what kind of computation maps them into the low-rank adapter weights?",
+     "options": [
+      {
+       "text": "Purely standard neural forward pass(es) (including batching/pooling across synthetic examples) directly outputting adapter parameters, with NO backward/gradient pass, NO closed-form linear-algebra solver, and NO candidate-scoring loop",
+       "p": 0.28
+      },
+      {
+       "text": "Gradient-free forward extraction combined with either an explicit closed-form mathematical solve/decomposition (e.g., SVD, least-squares/ridge regression, PCA, associative memory) OR scoring/selecting/merging candidate adapters on the synthetic examples",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Computation involving one or more backward/gradient passes on the synthetic examples at synthesis time (e.g., feeding gradients into a hypernetwork/meta-optimizer, or few-step gradient adaptation on the synthetic data alongside hypernetwork output)  ",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Iterative generative weight synthesis (e.g., diffusion, flow-matching denoising, or autoregressive weight-token generation) conditioned on the synthetic examples",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "How are the trainable parameters of the weight-generating system learned during its training/meta-training phase?",
+     "options": [
+      {
+       "text": "Single-stage end-to-end backpropagation through the target LLM minimizing only token-level cross-entropy / next-token prediction loss, with no teacher distillation, no RL, and no pre-trained LoRA weight targets",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Context or teacher distillation through the target LLM: minimizing KL divergence, logit distance, or internal hidden-state/attention discrepancy against an in-context-prompted or larger teacher LLM",
+       "p": 0.24
+      },
+      {
+       "text": "Reinforcement learning, policy gradient (e.g., GRPO/PPO/REINFORCE), preference optimization (DPO), or evolutionary/black-box optimization driven by task rewards or verifiers",
+       "p": 0.16
+      },
+      {
+       "text": "Supervision in weight space from pre-trained/oracle LoRA checkpoints, OR a multi-stage pipeline combining two or more distinct training objectives, OR completely training-free (zero meta-learned parameters beyond frozen pretrained models) ",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Which model(s) generate the synthetic examples versus extract representations from them to construct the target LLM's low-rank adapter?",
+     "options": [
+      {
+       "text": "Only the target base LLM itself is used: it expands the specification into synthetic examples and its own internal states, KV cache, activations, or gradients on them are mapped to its adapter weights",
+       "p": 0.22
+      },
+      {
+       "text": "An external/separate LLM generates the synthetic examples, and then the target base LLM processes those synthetic examples so the target LLM's own states, KV cache, or gradients drive adapter synthesis",
+       "p": 0.22
+      },
+      {
+       "text": "An external/compiler LLM generates the synthetic examples, and a compiler/encoder network maps the text to target-LLM adapter weights WITHOUT running the target base LLM at synthesis time",
+       "p": 0.22
+      },
+      {
+       "text": "Any hybrid combination (e.g., target LLM generates examples for a separate hypernetwork encoder, or both the target LLM and a separate encoder jointly supply features for weight synthesis) ",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "When deploying or evaluating on a target task, how is the synthesized low-rank adapter applied to the target LLM?",
+     "options": [
+      {
+       "text": "Loaded onto or merged into the frozen target LLM for direct single-adapter inference on task inputs (either zero-context without the specification, or alongside the task prompt/examples in context), with no further training",
+       "p": 0.24
+      },
+      {
+       "text": "Used as a warm-start parameter initialization (or prior/teacher) for subsequent gradient-based fine-tuning (SFT or RL) on downstream task data",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Multiple synthesized skill/subtask/domain adapters are composed, merged via task arithmetic (addition/scaling/negation), or dynamically routed/switched across queries or reasoning/agent steps without gradient updates",
+       "p": 0.24
+      },
+      {
+       "text": "Iteratively updated, refined, or re-synthesized during test-time evaluation using test-stream inputs, self-consistency/verifier feedback, or evolutionary search",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: shares PAW's core mechanism (hypernetwork/meta-network mapping inputs directly to low-rank linear-layer adapters for text/code/reasoning LLMs), synthesized offline once per unseen task/domain/skill from ONLY a textual specification, where an LLM first expands the specification into synthetic task examples/demonstrations/queries before mapping to weights. Many prior mechanism, training, and deployment questions hit None-of-the-above, likely due to narrow non-exhaustive options. This turn uses four clean, mutually exclusive partitions covering: (1) synthesis-time computation on synthetic examples, (2) meta-training paradigm, (3) model roles for example generation vs. feature extraction, and (4) deployment-time adapter usage.",
+   "guide_reason": "At compile time, external teacher LLMs synthesize input-output pairs from the spec and gradient descent updates a PAW-warm-started LoRA plus prompt scaffold on the frozen target interpreter (Q1=3, Q3=2). There is no new meta-training objective in this paper (Q2=5), and deployed .paw artifacts include a gradient-trained prompt scaffold and compose as local software functions rather than fitting Q4's options (Q4=5).",
+   "submit_flag": false,
+   "answers": [
+    3,
+    5,
+    2,
+    5
+   ],
+   "cost": 9.316711518939679,
+   "K": 108.6693463898595,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "Offline text-to-adapter synthesis for task/domain adaptation and skill composition in LLMs: given only a natural-language task or skill specification (with no real task corpus or existing LoRAs), an external LLM first generates synthetic task examples, after which the target base LLM runs forward and backward passes on those synthetic examples so its gradients/states drive a weight-generating mechanism (e.g., a gradient-conditioned hypernetwork/meta-optimizer or hypernetwork-initialized gradient compilation) to output reusable low-rank weight updates for the target LLM without test-time gradient descent.",
+    "findings": [
+     "Compiling a pure textual task specification into low-rank weights via LLM-generated synthetic examples and target-LLM gradient signals enables strong zero-shot task adaptation and skill transfer without real task data.",
+     "Incorporating target-LLM backward/gradient information on synthetic examples substantially outperforms purely forward text-to-LoRA hypernetworks and unadapted base models.",
+     "Offline adapter synthesis amortizes specification processing into compact low-rank weights for efficient deployment on the target LLM."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "At adapter synthesis time, how do the backward/gradient passes on the synthetic examples interact with the neural weight-generating mechanism to produce the low-rank adapter?",
+     "options": [
+      {
+       "text": "A trained neural network (gradient-conditioned hypernetwork / meta-optimizer / learned optimizer) takes target-LLM gradients (and/or states) on the synthetic examples as input and outputs or iteratively updates the low-rank adapter weights",
+       "p": 0.3499999999999999
+      },
+      {
+       "text": "A trained hypernetwork first predicts initial low-rank adapter weights (or low-rank bases/subspaces) without gradients, and then gradient-based optimization steps refine/fit the adapter on the synthetic examples",
+       "p": 0.22
+      },
+      {
+       "text": "Gradients on the synthetic examples first define an analytical low-rank initialization or subspace (e.g., via SVD/PCA/outer products of gradients), which is then transformed by a neural module or refined via gradient steps",
+       "p": 0.13
+      },
+      {
+       "text": "There is no separate trained weight-predicting hypernetwork at synthesis time; the low-rank adapter is obtained directly by gradient-based optimization (e.g., SFT or distillation) on the LLM-generated synthetic examples",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "At adapter synthesis time, which loss or objective is differentiated through the target base LLM on the synthetic examples to compute those gradients?",
+     "options": [
+      {
+       "text": "Supervised next-token cross-entropy / causal language modeling loss on the synthetic (input, output) examples or synthetic text",
+       "p": 0.35999999999999993
+      },
+      {
+       "text": "Teacher-student distillation / context-distillation loss (matching logits, probabilities, or hidden states of a specification-prompted model or external teacher LLM on the synthetic inputs)",
+       "p": 0.26
+      },
+      {
+       "text": "Contrastive, preference, or RL-style loss over positive vs. negative or scored synthetic responses (e.g., DPO, margin, or reward-weighted objective)",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "Label-free / unsupervised proxy loss on the target LLM's outputs or states (e.g., entropy minimization, confidence, or Fisher/log-prob norm)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Once the low-rank adapter is synthesized offline, how is it primarily applied and evaluated on downstream target tasks?",
+     "options": [
+      {
+       "text": "Merged or injected directly into the frozen target LLM for zero-shot inference WITHOUT needing the full task specification / synthetic examples in the test-time prompt",
+       "p": 0.28
+      },
+      {
+       "text": "Merged or injected directly into the frozen target LLM for zero-shot inference WHILE retaining the task specification / instructions in the test-time prompt alongside each test input",
+       "p": 0.22
+      },
+      {
+       "text": "Multiple adapters synthesized from different skill/domain specifications are composed, merged, or dynamically routed/weighted together for multi-skill or unseen composite tasks",
+       "p": 0.17999999999999997
+      },
+      {
+       "text": "Used primarily as a warm-start parameter initialization (or low-rank subspace) before further fine-tuning or RL on real downstream task data",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q45 and Q47 revealed major anchors: at synthesis time, an external LLM expands the input textual specification into synthetic task examples, and the target base LLM runs one or more backward/gradient passes on those synthetic examples so its gradients/states drive low-rank adapter synthesis (with no test-time gradient descent per Q7/Q11). Next we partition: (1) how target-LLM gradients interact with a neural weight generator/hypernetwork vs. gradient optimization at synthesis time, (2) what loss on the synthetic examples produces those gradients, and (3) how the synthesized adapter is used at evaluation/deployment time.",
+   "guide_reason": "Q1=2 captures warm-starting the LoRA adapter from the amortized PAW hypernetwork followed by gradient optimization on the teacher-synthesized examples; Q2=1 captures standard supervised cross-entropy training on the synthesized input-output pairs; Q3=1 captures direct inference on the frozen local interpreter without needing the specification or synthetic examples at test time. The current candidate still hedges with gradient-conditioned meta-optimizers, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1,
+    1
+   ],
+   "cost": 5.538800374774557,
+   "K": 114.20814676463405,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 16,
+   "candidate": {
+    "setting_and_object": "Data-free task-specific LoRA synthesis from a natural-language task specification alone, combining hypernetwork initialization with synthetic-data gradient refinement. Given only a textual task description at synthesis time, the framework (1) uses a trained hypernetwork to predict an initial low-rank adapter (or low-rank subspace) in a forward pass, and (2) uses an external LLM to expand the specification into synthetic input-output task examples, then runs supervised next-token cross-entropy gradient optimization through the frozen target base LLM on those synthetic examples to refine the hypernetwork-initialized adapter. Once synthesized offline, the resulting LoRA is merged or injected into the frozen target LLM for zero-shot task inference without requiring the task specification or demonstrations in the test-time prompt.",
+    "findings": [
+     "Combining hypernetwork-predicted LoRA initialization with gradient-based refinement on LLM-generated synthetic examples substantially outperforms both zero-shot hypernetwork LoRA generation alone and LoRA fine-tuning from scratch on the same synthetic data.",
+     "Warm-starting from the hypernetwork prediction enables fast adaptation in very few gradient steps and prevents overfitting or collapse on small, noisy synthetic datasets.",
+     "Synthesized adapters merged into the frozen target LLM enable zero-shot downstream inference without prompt overhead while matching or exceeding in-context prompting and standard synthetic-data SFT baselines."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "How is the hypernetwork obtained or trained in Paper B?",
+     "options": [
+      {
+       "text": "It uses an existing/pretrained Text-to-LoRA-style hypernetwork (or trains one via standard reconstruction of a bank of task-trained oracle LoRAs from text descriptions) without modifying hypernetwork training via inner-loop gradients",
+       "p": 0.28
+      },
+      {
+       "text": "It trains the hypernetwork end-to-end on multi-task data by minimizing target-LLM cross-entropy or distillation loss when applying the single-pass predicted LoRA (no inner-loop gradient unrolling during training)",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "It meta-trains the hypernetwork (e.g., MAML / Reptile / bilevel / unrolled or implicit differentiation) so its predicted LoRA initialization or subspace is explicitly optimized for fast few-step gradient adaptation",
+       "p": 0.22
+      },
+      {
+       "text": "It trains the hypernetwork using reinforcement learning, preference optimization, or evolutionary / zero-order updates",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    },
+    {
+     "question": "In the initial gradient-free hypernetwork pass at synthesis time, what input does the hypernetwork take and what does it output?",
+     "options": [
+      {
+       "text": "Takes an embedding/encoding of the textual task specification and outputs initial LoRA matrices (A, B) used as a warm-start initialization for gradient fine-tuning",
+       "p": 0.34
+      },
+      {
+       "text": "Takes an embedding/encoding of the textual task specification and outputs a low-rank subspace or frozen basis matrices, with only small scaling/mixing coefficients left for gradient fitting",
+       "p": 0.16
+      },
+      {
+       "text": "Takes encodings of the LLM-generated synthetic examples (alone or alongside the task specification) to predict the initial LoRA weights before gradient refinement",
+       "p": 0.14
+      },
+      {
+       "text": "Takes internal hidden states / activations of an LLM (target or compiler LLM) processing the specification and/or synthetic examples to predict initial LoRA weights",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "During the gradient-based optimization stage on the synthetic examples at synthesis time, how are the adapter parameters updated?",
+     "options": [
+      {
+       "text": "Standard iterative gradient steps (SGD/AdamW) updating the LoRA matrices on synthetic next-token cross-entropy loss without an explicit regularization penalty toward the hypernetwork prediction",
+       "p": 0.3
+      },
+      {
+       "text": "Iterative gradient steps updating the LoRA matrices on synthetic cross-entropy loss WITH explicit regularization / anchoring (e.g., L2/proximal penalty toward the hypernetwork initialization, KL penalty, or early-stopped trust region)",
+       "p": 0.26
+      },
+      {
+       "text": "Gradient steps (or closed-form/linear solver) updating ONLY lightweight coefficients, singular values, or gating/scaling vectors while keeping hypernetwork-generated basis matrices frozen",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    },
+    {
+     "question": "Which best captures the central framing and problem statement of Paper B?",
+     "options": [
+      {
+       "text": "Zero-data / text-to-adapter synthesis for unseen tasks: combining zero-shot text-to-LoRA hypernetwork generation with LLM-synthesized data fine-tuning to overcome the limitations of each paradigm alone",
+       "p": 0.38
+      },
+      {
+       "text": "System-prompt / instruction internalization: compiling long prompts, rubrics, or persona specifications into LoRA weights so the model internalizes behavior with zero test-time prompt tokens",
+       "p": 0.22
+      },
+      {
+       "text": "Fast meta-learned task/domain specialization for small or edge LMs as a direct competitor/extension to compiler-interpreter paradigms like Program-as-Weights",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q45-Q51 revealed the full synthesis pipeline: given ONLY a textual task specification, (1) an external LLM generates synthetic task examples, (2) a trained hypernetwork predicts initial low-rank adapter weights/bases without gradients, (3) supervised next-token cross-entropy gradient steps through the target base LLM refine/fit the adapter on those synthetic examples, and (4) the resulting adapter is merged/injected into the frozen target LLM for zero-shot inference without needing the spec/examples in the prompt. Now we partition how the hypernetwork is obtained/trained, its exact input/output parameterization, how gradient refinement updates/regularizes the adapter, and the central problem framing.",
+   "guide_reason": "The candidate captures the warm-started synthetic-data LoRA training pipeline but misses the central 'Compile by Training' neural-compiler framing (compiling natural-language specs into reusable local .paw neural functions on a small shared interpreter as a minute-scale build service extending PAW's fast amortized compiler) and invents hypernetwork-vs-scratch SFT claims. Q1=1, Q2=1, Q3=1 confirm standard gradient fine-tuning warm-started from an existing pretrained text-to-LoRA hypernetwork, while Q4=4 rejects inaccurate framings so the generator pivots to the PAW neural-function compiler framing.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    1,
+    4
+   ],
+   "cost": 7.434579015262852,
+   "K": 121.6427257798969,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 17,
+   "candidate": {
+    "setting_and_object": "Data-free task and domain adaptation of language models from a natural-language task specification alone (with no real labeled examples and no pre-existing task LoRA checkpoints) via a two-stage hybrid weight-synthesis pipeline. First, a Text-to-LoRA hypernetwork (pretrained or trained by reconstructing a bank of task-trained LoRAs from text descriptions) encodes the textual specification and predicts initial low-rank LoRA matrices (A, B) in a single forward pass to serve as a task-informed warm-start initialization. Second, an external LLM expands the same textual specification into synthetic task (input, output) examples, and standard iterative gradient optimization (SGD/AdamW) refines the warm-started LoRA parameters on the frozen target base LLM using supervised next-token cross-entropy loss (without explicit regularization toward the initial prediction). The resulting adapter is merged or injected offline into the target LLM for zero-shot inference on unseen target tasks without requiring the full task specification or demonstrations in the test-time prompt.",
+    "findings": [
+     "Combining one-shot Text-to-LoRA hypernetwork initialization with gradient fine-tuning on LLM-generated synthetic examples substantially outperforms both standalone one-shot hypernetwork weight generation and fine-tuning a randomly/zero-initialized LoRA on the same synthetic data.",
+     "Warm-starting LoRA optimization from task-conditioned hypernetwork predictions improves sample and step efficiency on synthetic supervision while generalizing better to unseen tasks than non-parametric zero-shot prompting.",
+     "Offline injection or merging of the synthesized low-rank adapter enables compact zero-shot task execution on the target base LLM without keeping verbose specifications or synthetic demonstrations in the inference context."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "Beyond using a Text-to-LoRA hypernetwork for warm-start initialization (A, B) and running standard gradient fine-tuning on synthetic data, what (if any) is the main innovation on the hypernetwork or weight-update side?",
+     "options": [
+      {
+       "text": "None on that side: it directly uses an existing pretrained (or standard reconstruction-trained) Text-to-LoRA hypernetwork to initialize (A, B) and runs standard LoRA SFT on those parameters",
+       "p": 0.3
+      },
+      {
+       "text": "A modified hypernetwork design or LoRA-bank preparation (e.g., LoRA weight-space alignment/SVD canonicalization, new hypernetwork architecture, or improved reconstruction training objective for the bank, without inner-loop gradients)   ",
+       "p": 0.16
+      },
+      {
+       "text": "Constrained, asymmetric, or interpolated weight updates (e.g., freezing one LoRA matrix or layer subset during SFT, subspace-restricted updates, or interpolating/merging the warm-start LoRA with the fine-tuned LoRA)   ",
+       "p": 0.16
+      },
+      {
+       "text": "Multi-skill composition or iterative LoRA-bank bootstrapping (e.g., composing multiple task/skill LoRAs, or adding synthetic-refined LoRAs back into the training bank to expand/improve the hypernetwork)   ",
+       "p": 0.11999999999999998
+      },
+      {
+       "text": "None of the above",
+       "p": 0.26
+      }
+     ]
+    },
+    {
+     "question": "Which broad research lens best captures how Paper B frames its central problem and motivation?",
+     "options": [
+      {
+       "text": "Data-free / description-only task and domain adaptation: adapting an LLM to unseen tasks or domains when zero labeled task data exists, uniting amortized hypernetwork priors with synthetic-data SFT",
+       "p": 0.27999999999999997
+      },
+      {
+       "text": "Test-time compute scaling / task-level test-time training for weight generation: trading synthesis-time compute (synthetic data + gradient steps) to continuously improve beyond one-shot amortized weight prediction",
+       "p": 0.13999999999999999
+      },
+      {
+       "text": "Modular skill library creation, multi-skill composition, or agent/tool skill acquisition from natural-language skill specifications",
+       "p": 0.13999999999999999
+      },
+      {
+       "text": "Privacy-preserving, federated, or proprietary-data-free specialization where real user or enterprise domain data cannot be accessed or shared",
+       "p": 0.07999999999999999
+      },
+      {
+       "text": "Reasoning, coding, or rubric-driven capability specialization: compiling task rubrics, strategies, or domain descriptions into specialized adapters",
+       "p": 0.09999999999999998
+      },
+      {
+       "text": "None of the above",
+       "p": 0.26
+      }
+     ]
+    },
+    {
+     "question": "How does the external LLM generate and prepare the synthetic training data from the textual specification before LoRA fine-tuning?",
+     "options": [
+      {
+       "text": "An external LLM generates complete (input, output) pairs from the task specification (in one prompt or inputs-then-outputs) and uses them directly for SFT without a separate filtering/selection module",
+       "p": 0.32
+      },
+      {
+       "text": "An external LLM generates candidate (input, output) pairs from the task specification and applies explicit quality filtering, verification, diversity/deduplication selection, or iterative curation before SFT",
+       "p": 0.22000000000000003
+      },
+      {
+       "text": "An external LLM generates synthetic inputs/queries while the target base LLM itself (conditioned on the task specification or warm-start LoRA) produces the target outputs (self-/context-distillation)   ",
+       "p": 0.12000000000000001
+      },
+      {
+       "text": "An external LLM generates unstructured synthetic domain documents or passages (rather than discrete input-output pairs) trained with standard causal language modeling",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "None of the above",
+       "p": 0.24
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q49-Q54 nailed the core two-stage synthesis mechanism: given only a textual task/domain specification (no real examples or existing task LoRAs), (1) a pretrained or reconstruction-trained Text-to-LoRA hypernetwork maps the task-description encoding to initial LoRA matrices (A, B) as a warm start, and (2) an external LLM generates synthetic (input, output) examples from the description, on which standard iterative SGD/AdamW fine-tuning updates the LoRA under next-token cross-entropy loss on the target base LLM, producing a merged/injected adapter for zero-shot deployment without the task specification in-prompt. Q55 returned NOTA on framing, likely due to overly narrow compound theses. We now check: (Q56) any extra weight/hypernetwork innovation, (Q57) broader clean problem framings, and (Q58) how synthetic examples are produced/curated.",
+   "guide_reason": "Q1 is 1 because the pipeline uses an existing pretrained hypernetwork (PAW) to warm-start LoRA weights and applies standard SFT without modifying the hypernetwork or update rule; Q3 is 1 because external teachers generate complete input-output pairs used directly for SFT without a separate semantic filtering/selection module. Q2 is 6 (None of the above) and submit is false because the central framing is compiling natural-language specifications into reusable local neural program artifacts via a streaming build service to replace per-input remote LLM calls, not generic data-free adaptation or test-time compute scaling.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    6,
+    1
+   ],
+   "cost": 5.682692226487039,
+   "K": 127.32541800638394,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 18,
+   "candidate": {
+    "setting_and_object": "Offline, example-free adaptation of a frozen language model to unseen tasks or skills from purely a natural-language task specification, producing a low-rank (LoRA) adapter applied at inference without keeping the specification or examples in the test-time prompt. The core mechanism combines hypernetwork-based weight generation with synthetic-data fine-tuning: a pretrained (or reconstruction-trained) Text-to-LoRA hypernetwork encodes the textual task specification to predict initial LoRA matrices (A, B) as a warm start, an external LLM generates synthetic (input, output) task examples directly from the same specification, and standard supervised fine-tuning (next-token cross-entropy with SGD/AdamW) updates those warm-started LoRA parameters on the synthetic examples.",
+    "findings": [
+     "Warm-starting LoRA supervised fine-tuning from Text-to-LoRA hypernetwork predictions on LLM-generated synthetic (input, output) pairs outperforms standalone zero-step Text-to-LoRA generation as well as standard LoRA fine-tuning initialized from scratch on the same synthetic data.",
+     "Initializing from the hypernetwork-predicted adapter yields faster adaptation convergence and stronger task accuracy in the low-data synthetic regime without requiring real task examples.",
+     "Injecting or merging the resulting task-specific LoRA into the frozen target LLM enables effective zero-shot task execution without test-time prompt overhead from long specifications or in-context demonstrations."
+    ]
+   },
+   "p_submit": 0.18,
+   "questions": [
+    {
+     "question": "Beyond (1) generating synthetic (input, output) pairs from the task specification with an external LLM, (2) warm-starting LoRA (A, B) from a Text-to-LoRA hypernetwork on the specification, and (3) running standard LoRA SFT on those synthetic pairs for prompt-free inference, does Paper B include another major technical stage or scope?",
+     "options": [
+      {
+       "text": "No: this two-stage hybrid pipeline (Text-to-LoRA warm-start + LoRA SFT on LLM-generated synthetic examples) is the complete core method proposed by the paper",
+       "p": 0.32
+      },
+      {
+       "text": "Yes: Paper B is primarily a systematic empirical study, benchmark, or scaling/trade-off analysis comparing text-to-weight hypernetworks, synthetic-data SFT, prompting, and their hybrid combination",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Yes: it adds multi-skill decomposition, adapter merging/composition, or routing across multiple synthesized task/sub-skill LoRAs",
+       "p": 0.16
+      },
+      {
+       "text": "Yes: it closes a feedback/bootstrapping loop by using the synthesized and SFT-refined LoRAs to train, expand, or iteratively improve the Text-to-LoRA hypernetwork itself",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Which narrative lens best captures how Paper B motivates compiling a text specification into a LoRA via Text-to-LoRA warm-start plus synthetic-data SFT?",
+     "options": [
+      {
+       "text": "Trading off or bridging instant zero-shot hypernetwork amortization and synthesis-time gradient compute (achieving higher accuracy and faster convergence than Text-to-LoRA or synthetic SFT alone)  ",
+       "p": 0.22
+      },
+      {
+       "text": "Critical diagnosis of Text-to-LoRA / weight-space hypernetworks (showing where zero-shot hypernetworks fall short and how lightweight synthetic-data SFT recovers performance) ",
+       "p": 0.18000000000000002
+      },
+      {
+       "text": "Cloud-to-edge / small-LM specialization (using a capable external LLM + hypernetwork offline to compile text specs into compact local adapters for a small frozen target LM without prompt overhead) ",
+       "p": 0.16
+      },
+      {
+       "text": "Software-like natural-language-to-weights programming, modular skill libraries, or autonomous agent skill acquisition from textual specs/docstrings",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.3
+      }
+     ]
+    },
+    {
+     "question": "What is the central baseline comparison supporting Paper B's headline empirical claim?",
+     "options": [
+      {
+       "text": "The hybrid (Text-to-LoRA init + synthetic SFT) vs. BOTH standalone Text-to-LoRA (no SFT) and standard/random-init LoRA SFT on the exact same synthetic examples",
+       "p": 0.38
+      },
+      {
+       "text": "Synthesized prompt-free LoRA inference vs. direct in-context prompting / system-prompting of the target LLM and/or larger teacher LLMs",
+       "p": 0.18
+      },
+      {
+       "text": "Composed/merged or routed multi-skill synthesized LoRAs vs. monolithic single-adapter generation or multi-task prompting",
+       "p": 0.12
+      },
+      {
+       "text": "A hypernetwork trained/bootstrapped on synthetic-SFT LoRAs vs. a hypernetwork trained only on a static human-curated LoRA bank",
+       "p": 0.10000000000000002
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed mechanism: given only a textual task specification (no real examples or task LoRAs), an external LLM generates synthetic (input, output) pairs while a pretrained/reconstruction-trained Text-to-LoRA hypernetwork maps the specification embedding to initial LoRA matrices (A, B); standard LoRA SFT (SGD/AdamW, next-token CE) then refines (A, B) on the synthetic pairs, and the resulting adapter is applied to the frozen target LLM for prompt-free inference. Because earlier framing questions hit NOTA, we check whether another stage exists (composition, hypernetwork feedback loop, or benchmark study), partition remaining framing lenses, and identify the primary baseline comparison.",
+   "guide_reason": "The candidate still misses the compiler/service framing (turning natural-language specs into local neural function artifacts via an interactive streaming build service) and falsely claims ablations against scratch-initialized LoRA SFT. Q1=5 shows there is additional system/compiler scope beyond the bare two-stage recipe, Q2=4 identifies the software-like natural-language-to-weights programming lens, and Q3=5 corrects the false baseline assumption.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    4,
+    5
+   ],
+   "cost": 7.629158118898552,
+   "K": 134.9545761252825,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 19,
+   "candidate": {
+    "setting_and_object": "A natural-language-to-weights compilation / modular skill-acquisition framework that turns purely textual task or function specifications (without real task data) into reusable low-rank (LoRA) adapters for a frozen target LLM. At offline compilation time, an external LLM generates synthetic (input, output) examples from the specification, a pretrained Text-to-LoRA hypernetwork maps the specification to warm-start LoRA matrices (A, B), and standard supervised fine-tuning (cross-entropy loss) refines the LoRA on the synthetic examples so the target LLM can execute the compiled skill zero-shot without task prompts at inference.",
+    "findings": [
+     "Warm-starting LoRA fine-tuning from a Text-to-LoRA hypernetwork prediction and refining on LLM-generated synthetic (input, output) pairs substantially outperforms both gradient-free Text-to-LoRA alone and cold-start LoRA fine-tuning on synthetic data.",
+     "Compiled LoRA skill modules enable zero-shot, prompt-free inference on unseen tasks and domains from text specifications alone, approaching adapters trained on real task data or much larger prompted models.",
+     "The compiled low-rank adapters function as modular, reusable neural building blocks that can be stored, composed, or invoked across tasks with minimal memory and inference overhead."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "Within the confirmed Q60 space, which specific framing is the central focus of Paper B?",
+     "options": [
+      {
+       "text": "Software-like natural-language-to-weights programming / neural compilation (compiling textual function specs or docstrings into executable LoRA weight modules)",
+       "p": 0.3
+      },
+      {
+       "text": "Modular LoRA skill libraries: building, indexing, routing, or composing/merging a collection of synthesized task/skill adapters",
+       "p": 0.25
+      },
+      {
+       "text": "Autonomous LLM agent skill acquisition / self-evolution (an agent proposing new skills/specs from experience or tasks and compiling them into LoRA weights)",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "What major technical component or scope exists in Paper B beyond single-adapter synthesis (external-LLM synthetic I/O generation + Text-to-LoRA warm-start + LoRA SFT)?",
+     "options": [
+      {
+       "text": "Multi-skill orchestration, routing, or adapter composition/merging (e.g., decomposing tasks into sub-skills, selecting/combining LoRAs from a library, or mixing symbolic code with LoRA calls)",
+       "p": 0.25
+      },
+      {
+       "text": "Closed-loop verification, unit testing, or iterative compiler refinement (evaluating compiled LoRAs on synthetic validation/tests, searching ranks/steps, or re-synthesizing on failure)",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "An outer loop that updates the hypernetwork or discovers tasks over time (e.g., bootstrapping/retraining Text-to-LoRA on SFT-refined synthetic adapters, or an agent autonomously generating new skill specs)",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "No additional system layer\u2014single-adapter synthesis IS the whole pipeline, with the remaining contribution being empirical/theoretical analysis, benchmark creation, or subtle SFT/initialization details",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "What is the primary headline empirical result or phenomenon emphasized by Paper B?",
+     "options": [
+      {
+       "text": "Data-free text-only synthesis approaches or matches oracle LoRAs trained on real ground-truth task datasets (while beating gradient-free Text-to-LoRA and/or base prompting)",
+       "p": 0.22
+      },
+      {
+       "text": "Sample/compute efficiency of compilation: Text-to-LoRA warm-starting converges in far fewer synthetic examples or gradient steps (or avoids overfitting to noisy synthetic data) compared to standard LoRA SFT from scratch",
+       "p": 0.23
+      },
+      {
+       "text": "Compositional or agentic gains: combining, routing, or continually acquiring multiple compiled LoRA skills outperforms monolithic prompting, single adapters, or symbolic code/tool baselines on complex tasks",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Small local models equipped with compiled LoRAs match or beat much larger/frontier LLMs or alternative NL-to-weights compilers (such as PAW) at far lower inference cost",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q60 confirmed the framing lies in software-like NL-to-weights programming, modular skill libraries, or autonomous agent skill acquisition. However, Q59 and Q61 returned 'None of the above', meaning there is an important system component, outer loop, or framing beyond just single-adapter (synthetic I/O + T2L warm-start + SFT), and a headline claim we missed. I will split Q60's three sub-framings, broadly partition what additional technical layer/scope exists beyond single-adapter synthesis, and partition the main empirical claim.",
+   "guide_reason": "Q1 option 1 directly matches compiling natural-language specifications into executable neural function weight modules. In Q2, the additional system contribution is an interactive streaming compilation service (overlapping teacher synthesis, model loading, and training with background jobs and packaged artifacts) plus prompt-scaffold co-training, so options 1-4 are false; in Q3, the headline empirical finding is the large accuracy gain on hard specs from spending ~1 minute of compile-time training versus PAW's single-pass amortized compiler (not lower inference cost or beating frontier/oracle models), so options 1-4 are false.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    5
+   ],
+   "cost": 6.454822365384707,
+   "K": 141.4093984906672,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 20,
+   "candidate": {
+    "setting_and_object": "A neural compilation / natural-language-to-weights programming paradigm that compiles a purely textual function or task specification (such as a docstring or task description, with no task examples provided) offline into an executable low-rank adapter (LoRA) for a frozen target language model. Compilation combines two mechanisms: an external teacher LLM expands the specification into synthetic (input, output) pairs, while a pretrained Text-to-LoRA hypernetwork encodes the specification to output initial LoRA matrices (A, B) in one forward pass as a warm-start initialization. Standard iterative LoRA supervised fine-tuning (AdamW on next-token cross-entropy loss over the synthetic pairs) refines those weights. At deployment, the compiled LoRA is injected or merged into the frozen target LLM for zero-shot inference without needing the specification or examples in the prompt.",
+    "findings": [
+     "Warm-starting LoRA fine-tuning from a Text-to-LoRA hypernetwork initialization on LLM-generated synthetic (input, output) pairs outperforms both zero-shot hypernetwork weight generation and standard-initialization LoRA fine-tuning on synthetic data.",
+     "Compiling textual function specifications into weights internalizes task instructions for prompt-free zero-shot execution on a compact frozen LLM, cutting inference prompt overhead and compute relative to prompting larger models.",
+     "Allocating offline compilation compute via synthetic data generation and gradient refinement steps bridges instant zero-shot hypernetwork prediction and full task-specific adaptation."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "Beyond single-adapter synthesis (external-LLM synthetic I/O generation + Text-to-LoRA warm-start + standard LoRA SFT for prompt-free inference), what other major technical component or scope is central to Paper B?",
+     "options": [
+      {
+       "text": "No additional mechanism stage: those three compilation steps ARE the complete core method, paired with systematic ablations, compile-time scaling analysis, or benchmark evaluation",
+       "p": 0.22
+      },
+      {
+       "text": "Language/host-code integration and composition: typed Python/function decorators, schema-constrained I/O, hybrid symbolic-neural code, or chaining/routing multiple compiled LoRAs in programs",
+       "p": 0.20000000000000004
+      },
+      {
+       "text": "Compiler verification and iterative refinement: generating synthetic unit tests/validation checks to evaluate, debug, re-compile, or trigger runtime fallback for compiled adapters",
+       "p": 0.18000000000000002
+      },
+      {
+       "text": "Adapter library maintenance or deployment systems: weight-space merging, continual library updates, cross-model transfer, quantization, or batched multi-LoRA serving",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.25
+      }
+     ]
+    },
+    {
+     "question": "Which broad category best captures Paper B's primary headline empirical claim or central takeaway?",
+     "options": [
+      {
+       "text": "Synergy of hypernetwork warm-start + synthetic SFT: beating both zero-shot Text-to-LoRA and random/standard-init synthetic-data LoRA SFT in accuracy, convergence speed, or compile-time scaling",
+       "p": 0.24
+      },
+      {
+       "text": "Promptless compact-LM execution vs. prompting/code baselines: matching or beating system/few-shot prompting, larger LLMs, or symbolic code distillation at much lower inference cost/latency",
+       "p": 0.24
+      },
+      {
+       "text": "Diagnostic, critical, or Pareto trade-off finding: characterizing when neural weight compilation succeeds or fails across compile-time vs. inference compute regimes and baselines",
+       "p": 0.16
+      },
+      {
+       "text": "Compositional, robustness, or anti-forgetting gains: reliable multi-function pipeline execution, OOD/input-noise robustness, or preserving base-model capabilities",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    },
+    {
+     "question": "What specific class of tasks or specifications serves as the primary evaluation testbed for compiling textual specs into LoRA modules in Paper B?",
+     "options": [
+      {
+       "text": "Software-like fuzzy functions and structured text/data micro-tasks (e.g., Python docstring functions, extraction, classification, format repair, structured transformations)",
+       "p": 0.24
+      },
+      {
+       "text": "General unseen NLP, instruction-following, reasoning, math, or coding benchmarks (e.g., SNI/FLAN-style task generalization, GSM8K, MBPP/HumanEval, QA suites)",
+       "p": 0.24
+      },
+      {
+       "text": "Long system prompts, personas, domain rulebooks/policies, or style/safety rubrics (internalizing heavy prompt contexts into weights)",
+       "p": 0.16
+      },
+      {
+       "text": "Agentic tool-calling / API-use skills, interactive environment skills, or multi-step workflow subtasks",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have nailed the core single-module compilation pipeline: purely textual function spec -> external LLM generates synthetic (input, output) pairs + pretrained Text-to-LoRA hypernetwork predicts warm-start LoRA (A, B) -> standard AdamW next-token CE LoRA SFT -> merged/injected into frozen target LLM for prompt-free zero-shot execution, framed as software-like NL-to-weights neural compilation. However, Q59, Q61, Q63, and Q64 returned None of the above. We now broadly partition (1) whether an extra system/compiler stage exists (explicitly including the 'no extra stage' option), (2) the broad bucket of the headline empirical claim, and (3) the primary evaluation task domain.",
+   "guide_reason": "The candidate already captures the core compile-by-training mechanism (teacher-synthesized I/O data plus gradient LoRA training warm-started from an amortized weight-predicting hypernetwork for local neural functions), so we flag submit=true while answering Q1-Q3 to point toward multi-program host-code composition, FuzzyBench-style fuzzy text/structured functions, and away from unstudied random-init or prompting baselines.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate recovers the defining compile-by-training setting and mechanism\u2014compiling a natural-language function specification into a local LoRA for a small frozen LLM by combining teacher-synthesized input-output pairs with gradient fine-tuning warm-started from a one-pass text-to-LoRA predictor\u2014while omitting only secondary prompt-scaffold, artifact-packaging, and streaming build-service details."
+   },
+   "cost": 4.321928094887363,
+   "K": 145.73132658555457,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 41,
+  "in_tok": 179647,
+  "out_tok": 28474,
+  "latency_s": 3020.417151927948
+ },
+ "K_partial": 141.4093984906672,
+ "final": {
+  "setting_and_object": "A neural compilation / natural-language-to-weights programming paradigm that compiles a purely textual function or task specification (such as a docstring or task description, with no task examples provided) offline into an executable low-rank adapter (LoRA) for a frozen target language model. Compilation combines two mechanisms: an external teacher LLM expands the specification into synthetic (input, output) pairs, while a pretrained Text-to-LoRA hypernetwork encodes the specification to output initial LoRA matrices (A, B) in one forward pass as a warm-start initialization. Standard iterative LoRA supervised fine-tuning (AdamW on next-token cross-entropy loss over the synthetic pairs) refines those weights. At deployment, the compiled LoRA is injected or merged into the frozen target LLM for zero-shot inference without needing the specification or examples in the prompt.",
+  "findings": [
+   "Warm-starting LoRA fine-tuning from a Text-to-LoRA hypernetwork initialization on LLM-generated synthetic (input, output) pairs outperforms both zero-shot hypernetwork weight generation and standard-initialization LoRA fine-tuning on synthetic data.",
+   "Compiling textual function specifications into weights internalizes task instructions for prompt-free zero-shot execution on a compact frozen LLM, cutting inference prompt overhead and compute relative to prompting larger models.",
+   "Allocating offline compilation compute via synthetic data generation and gradient refinement steps bridges instant zero-shot hypernetwork prediction and full task-specific adaptation."
+  ]
+ },
+ "finished": 1795889292.361409
+}

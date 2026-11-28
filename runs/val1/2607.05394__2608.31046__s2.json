@@ -1,0 +1,390 @@
+{
+ "target": "2607.05394",
+ "context": "2608.31046",
+ "seed": 2,
+ "max_turns": 40,
+ "started": 1795848100.98118,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "status": "passed",
+ "K": 19.185885311175827,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Diagnostic analysis of on-policy distillation (OPD) for LLM reasoning and On-Policy Self-Adaptation (OPSA), a supervision-free token-level on-policy RL objective requiring no teacher, verifiable reward, or hints. OPSA restricts policy updates to the lowest-log-probability sampled tokens (e.g., bottom 20%) and assigns them purely negative advantages whose magnitude scales positively with within-rollout relative token entropy, suppressing noisy tail tokens while redistributing probability mass among competing head tokens at high-entropy reasoning forks.",
+    "findings": [
+     "OPD teacher token advantages on student-sampled trajectories are heavily noisy (increasingly disagreeing with verifiable rewards as teacher size grows), yet student gains are largely insensitive to this noise.",
+     "OPD improvements arise primarily from applying negative advantages to low-log-probability student tokens rather than genuine teacher knowledge transfer; training only on bottom-log-probability tokens with fixed negative advantages matches full OPD.",
+     "Modulating the negative advantage magnitude positively with token entropy significantly outperforms standard OPD and fixed-negative baselines, whereas inverse entropy scaling causes instability.",
+     "Without any external supervision, OPSA outperforms teacher-based distillation and verifiable-reward RL baselines on math reasoning benchmarks while increasing reflective reasoning length and preserving generation diversity."
+    ]
+   },
+   "p_submit": 0.22,
+   "question": "Assuming the target paper is NOT Paper A itself, what is its primary area and relationship to Paper A?",
+   "options": [
+    {
+     "text": "On-policy distillation, self-distillation, or teacher-student distillation for LLMs (closely related to Paper A's distillation topic)",
+     "p": 0.26
+    },
+    {
+     "text": "RL for LLM reasoning (e.g., RLVR, label-free/unsupervised RL, entropy control, or token-level credit assignment) WITHOUT distillation as the central object",
+     "p": 0.22
+    },
+    {
+     "text": "Other LLM post-training, test-time scaling/search, agents, or alignment/safety (neither distillation nor reasoning-RL algorithm design)",
+     "p": 0.11
+    },
+    {
+     "text": "LLM pretraining, model architecture, attention/memory mechanisms, quantization, or training/inference systems",
+     "p": 0.08
+    },
+    {
+     "text": "Multimodal models, computer vision, video/image generation (diffusion/autoregressive), audio, or robotics/embodied AI",
+     "p": 0.08
+    },
+    {
+     "text": "None of the above",
+     "p": 0.03
+    }
+   ],
+   "gen_analysis": "On Turn 1, the target B may be Paper A itself, a close relative in on-policy distillation or LLM reasoning RL, or an unrelated 2026 deep learning paper. I state Paper A's core idea clearly as the initial candidate with p_submit=0.22 so the guide can immediately submit cheaply if B=A, while partitioning the remaining probability mass across closely related topics and broad deep learning areas.",
+   "previews": [],
+   "guide_reason": "The target paper's central object is Direct On-Policy Distillation (Direct-OPD), an on-policy teacher-student distillation method for LLMs.",
+   "choice": 1,
+   "answer": "On-policy distillation, self-distillation, or teacher-student distillation for LLMs (closely related to Paper A's distillation topic)",
+   "cost": 1.9434164716336324,
+   "K": 1.9434164716336324
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "On-Policy Self-Distillation (OPSD) for LLM reasoning: an on-policy self-distillation algorithm where a single model acts as both student and teacher by conditioning the teacher distribution on privileged information (such as ground-truth solutions, hints, or reference answers) while evaluating on student-sampled on-policy rollouts.",
+    "findings": [
+     "Conditioning the same model on privileged hints/solutions provides dense token-level teacher supervision on student-generated trajectories without requiring a larger external teacher.",
+     "On-policy self-distillation outperforms or matches token-sparse verifiable-reward RL (such as GRPO) while being significantly more sample-efficient.",
+     "Training on student-sampled on-policy trajectories avoids the distribution mismatch of off-policy SFT/distillation."
+    ]
+   },
+   "p_submit": 0.12,
+   "question": "In the target paper, what is the nature of the teacher and supervision signal?",
+   "options": [
+    {
+     "text": "Self-distillation using privileged context: the SAME model (or a copy/EMA of it) serves as teacher by conditioning on privileged information such as ground-truth answers, reference solutions, hints, or execution feedback that the student does not see",
+     "p": 0.264
+    },
+    {
+     "text": "Self-distillation WITHOUT privileged ground-truth answers/hints: the model distills from its own transformed, multi-sample aggregated, best-of-N, Critique/revision, or test-time-compute-scaled predictions",
+     "p": 0.1408
+    },
+    {
+     "text": "External separate teacher model (larger, stronger, or specialized LLM) distilling into a smaller/weaker student via on-policy (or hybrid on/off-policy) distillation, without combining with verifiable-reward RL",
+     "p": 0.1936
+    },
+    {
+     "text": "Combining an external teacher's distillation signal WITH verifiable outcome rewards / RLVR (e.g., unifying or balancing OPD and GRPO/RL)",
+     "p": 0.132
+    },
+    {
+     "text": "Teacher-free / supervision-free method showing distillation is unnecessary or replacing the teacher with an intrinsic token/trajectory statistic (different from Paper A)",
+     "p": 0.06160000000000001
+    },
+    {
+     "text": "None of the above",
+     "p": 0.08800000000000001
+    }
+   ],
+   "gen_analysis": "Target B is not Paper A, and focuses on on-policy distillation, self-distillation, or teacher-student distillation for LLMs. Notice Paper A explicitly cites OPSD (hint-conditioned self-teacher / on-policy self-distillation) among baselines, alongside works on OPD with stronger external teachers, OPD+RLVR hybrids, or divergence/mismatch fixes in distillation. Asking about the teacher's nature and source of supervision cleanly partitions the hypothesis space.",
+   "previews": [],
+   "guide_reason": "None of options 1-5 hold: the target transfers the RL-induced log-ratio shift from a smaller/weaker external teacher checkpoint pair into a larger/stronger student via on-policy distillation, without privileged self-distillation or outcome rewards during transfer.",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 3.5063526660247897,
+   "K": 5.449769137658422
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "An algorithm or analysis for LLM distillation (such as on-policy distillation or self-distillation) that modifies or diagnoses how teacher distributions supervise student-generated or off-policy trajectories.",
+    "findings": [
+     "Standard distillation supervision exhibits suboptimal signal or mismatch on student rollouts.",
+     "Modifying the distillation objective, trajectory sampling, or teacher conditioning significantly improves student reasoning and downstream performance."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Which of the following best describes the relationship to Paper A and the teacher-student setup in the target paper?",
+   "options": [
+    {
+     "text": "The target paper IS Paper A itself (On-Policy Self-Adaptation / OPSA with no teacher, applying entropy-scaled negative advantages to low-logp tokens).",
+     "p": 0.1176
+    },
+    {
+     "text": "Self-distillation where the same model (or an EMA / earlier / fine-tuned copy of the student) acts as teacher via different conditioning (e.g., privileged context, ground-truth hints, reference solutions, system prompts, or multi-turn feedback).",
+     "p": 0.245
+    },
+    {
+     "text": "Single fixed stronger pretrained/instruct/reasoning teacher LLM distilling into a smaller student LLM, where the novelty is in trajectory sampling, divergence/loss formulation, token weighting, or RL+distillation hybridization.",
+     "p": 0.245
+    },
+    {
+     "text": "Cross-tokenizer, cross-vocabulary, or cross-modality/architecture distillation between teacher and student LLMs.",
+     "p": 0.098
+    },
+    {
+     "text": "Multi-teacher, peer/mutual distillation, or dynamic/adaptive teacher routing/updating (teacher also trained or selected dynamically).",
+     "p": 0.1176
+    },
+    {
+     "text": "Purely diagnostic, theoretical, or empirical study of distillation dynamics without proposing a new teacher structure (or teacher-free distillation).",
+     "p": 0.0588
+    },
+    {
+     "text": "None of the above",
+     "p": 0.098
+    }
+   ],
+   "gen_analysis": "Q1 confirmed the topic is on-policy distillation, self-distillation, or teacher-student distillation for LLMs. Q2 on the nature of the teacher/supervision answered 'None of the above'. Because Q2's exact options aren't shown, we should carefully partition the space of teacher/student setups, including the possibility that the target IS Paper A itself (since Q1 conditioned on 'Assuming NOT Paper A'), as well as multi-teacher/ensemble, co-evolving/EMA teacher, cross-tokenizer/cross-architecture teacher, hints/context-distillation, and diagnostic/theoretical analysis of standard distillation.",
+   "previews": [],
+   "guide_reason": "Options 1-6 miss the target's core weak-to-strong setup, where the RL-induced log-ratio shift between a weak post-RL model and its pre-RL reference is distilled on-policy into a stronger, larger student.",
+   "choice": 7,
+   "answer": "None of the above",
+   "cost": 3.3510744405468786,
+   "K": 8.800843578205301
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "An on-policy distillation or self-distillation method for large language model post-training that improves reasoning or alignment by aligning student token distributions on student-generated rollouts with a structured teacher or self-generated target distribution.",
+    "findings": [
+     "On-policy trajectory generation avoids exposure bias and distribution mismatch compared to off-policy supervised distillation.",
+     "Carefully structuring the teacher signal or token-level distillation objective substantially improves reasoning benchmark performance over standard distillation and RL baselines."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "In the target paper's main proposed method (or primary analyzed distillation setup), what serves as the teacher providing the target signal?",
+   "options": [
+    {
+     "text": "One or more distinct external teacher LLMs (e.g., a stronger/larger model, specialized model, or cross-family/cross-tokenizer teacher)",
+     "p": 0.294
+    },
+    {
+     "text": "Self-distillation from the student (or its frozen/EMA copy) conditioned on extra or modified input context (e.g., hints, reference answers, critiques, environment/execution feedback, or demonstrations)",
+     "p": 0.245
+    },
+    {
+     "text": "Self-distillation from the student (or its frozen/EMA copy) WITHOUT extra privileged input context (e.g., distilling from thinking/long-CoT mode, multi-sample search/aggregation, modified decoding, or checkpoints)",
+     "p": 0.1568
+    },
+    {
+     "text": "Mutual/collaborative co-distillation among co-evolving peer models, OR weak-to-strong distillation from a smaller/weaker teacher to a larger/stronger student",
+     "p": 0.10779999999999999
+    },
+    {
+     "text": "There is NO separate teacher forward pass at all\u2014updates rely solely on the student's own single-pass token probabilities/entropies (including if the target is Paper A itself)",
+     "p": 0.0784
+    },
+    {
+     "text": "None of the above",
+     "p": 0.098
+    }
+   ],
+   "gen_analysis": "Q1 confirmed the target is in LLM on-policy distillation, self-distillation, or teacher-student distillation closely related to Paper A. Both Q2 and Q3 hit 'None of the above', meaning prior narrow guesses missed the true teacher/supervision paradigm. To avoid another miss and cleanly partition the entire space, I will ask a mutually exclusive, exhaustive question about what serves as the teacher in the target paper's main method or primary analyzed setup, covering: (1) no teacher pass / Paper A itself, (2) distinct external teacher LLM(s), (3) context-conditioned self-teacher, (4) context-free self-teacher, and (5) mutual/co-distillation or weak-to-strong.",
+   "previews": [],
+   "guide_reason": "Option 4 accurately captures the target paper's core setup of weak-to-strong distillation from a smaller/weaker teacher (a pre/post-RL checkpoint pair) to a larger/stronger student, moving the generator directly toward the defining mechanism.",
+   "choice": 4,
+   "answer": "Mutual/collaborative co-distillation among co-evolving peer models, OR weak-to-strong distillation from a smaller/weaker teacher to a larger/stronger student",
+   "cost": 3.213570916796944,
+   "K": 12.014414495002246
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "On-policy weak-to-strong or mutual co-distillation for large language models, where either a smaller specialized/RL-trained teacher supervises a larger student on student-sampled rollouts, or multiple peer LLMs mutually distill from each other during on-policy training.",
+    "findings": [
+     "On-policy supervision from a smaller/weaker teacher or peer model effectively improves a larger or peer student's reasoning performance without requiring a massive frontier teacher.",
+     "Evaluating token-level log-probabilities or KL divergence on the student's own sampled trajectories avoids distribution mismatch while transferring behavioral or reasoning priors.",
+     "The approach outperforms standard off-policy SFT distillation and direct RL baselines in compute efficiency and downstream accuracy."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Which specific paradigm describes the teacher-student configuration in the target paper?",
+   "options": [
+    {
+     "text": "Weak-to-strong distillation where a smaller/weaker teacher (e.g., small post-trained, RL-trained, or domain-specialized model) distills into a larger/stronger student ON-POLICY (scoring student-generated rollouts)",
+     "p": 0.3528
+    },
+    {
+     "text": "Weak-to-strong distillation where a smaller/weaker teacher distills into a larger/stronger student WITHOUT standard student-rollout on-policy distillation (e.g., off-policy data generation, logit mixing, proxy tuning, or hybrid RL)",
+     "p": 0.13720000000000002
+    },
+    {
+     "text": "Mutual / collaborative co-distillation among two or more HETEROGENEOUS peer models (e.g., different model families, sizes, or complementary domains/capabilities teaching each other)",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "Mutual / collaborative co-distillation among HOMOGENEOUS co-evolving peer models (same initial model/architecture, e.g., multi-agent / ensemble / peer on-policy distillation)",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0588
+    }
+   ],
+   "gen_analysis": "Q4 narrowed the teacher setup to EITHER mutual/collaborative co-distillation among co-evolving peer models OR weak-to-strong distillation from a smaller/weaker teacher to a larger/stronger student. Let's split this cleanly into distinct setups: (1) weak-to-strong on-policy distillation where a smaller/weaker (e.g., RL-trained or specialized) teacher supervises a larger/stronger student, (2) weak-to-strong off-policy/trajectory distillation or reverse/generalized distillation, (3) mutual/co-distillation among homogeneous co-evolving peer models (same architecture/base), (4) mutual/collaborative co-distillation among heterogeneous models (different model families or complementary strengths).",
+   "previews": [],
+   "guide_reason": "The target paper proposes Direct On-Policy Distillation for weak-to-strong generalization, where a smaller RL-trained teacher (specifically its post-RL vs. pre-RL policy log-ratio) provides dense per-token supervision evaluated on the larger/stronger student's own on-policy rollouts.",
+   "choice": 1,
+   "answer": "Weak-to-strong distillation where a smaller/weaker teacher (e.g., small post-trained, RL-trained, or domain-specialized model) distills into a larger/stronger student ON-POLICY (scoring student-generated rollouts)",
+   "cost": 1.503077533991929,
+   "K": 13.517492028994175
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "Weak-to-strong on-policy distillation for LLMs, where a smaller post-trained or RL-trained teacher model provides token-level on-policy supervision on trajectories sampled from a larger student model, transferring alignment, reasoning, or post-training behaviors efficiently without requiring expensive large-model RL or a stronger teacher.",
+    "findings": [
+     "On-policy weak-to-strong distillation enables a larger student model to surpass both its initial capability and the smaller teacher model despite the teacher having weaker overall capacity.",
+     "Evaluating the smaller teacher on student-generated on-policy trajectories avoids the capability degradation and distribution mismatch seen when training a large student off-policy on small-teacher generations.",
+     "Weak-to-strong on-policy distillation transfers reasoning or post-training behaviors at substantially lower compute cost than direct RL post-training on the large model."
+    ]
+   },
+   "p_submit": 0.05,
+   "question": "In this weak-to-strong on-policy distillation setup, how is the teacher supervision constructed and applied to the larger student's rollouts?",
+   "options": [
+    {
+     "text": "Proxy/delta teacher signal: using the log-probability shift (or KL/logit difference) between a small post-trained/RL model and its corresponding small base model to guide the large student on-policy",
+     "p": 0.266
+    },
+    {
+     "text": "Selective/filtered token-level supervision: masking, weighting, or gating which tokens/trajectories receive the weak teacher's on-policy distillation signal (e.g., via confidence, entropy, capability gap, or advantage sign) so the weak teacher doesn't degrade the strong student",
+     "p": 0.266
+    },
+    {
+     "text": "Direct standard on-policy distillation (e.g., reverse KL / token-level log-prob matching without delta-reference or special token masking) as a study/framework showing small post-trained/RL teachers effectively elicit or post-train larger students",
+     "p": 0.19
+    },
+    {
+     "text": "Hybrid RL + weak-teacher on-policy distillation: combining verifiable/outcome RL rewards on the large student with dense token-level guidance or regularization from a smaller teacher",
+     "p": 0.133
+    },
+    {
+     "text": "None of the above",
+     "p": 0.095
+    }
+   ],
+   "gen_analysis": "Q5 confirmed weak-to-strong on-policy distillation: a smaller/weaker teacher (e.g., post-trained, RL-trained, or specialized) scores rollouts generated on-policy by a larger/stronger student. Next, let's pinpoint the exact role/state of the teacher and student (e.g., small post-trained/RL teacher -> large base student vs. small weaker general teacher -> stronger student) AND whether the teacher signal is used directly, as a delta/log-ratio with a small base reference, selectively filtered/gated per token, or combined with RL rewards.",
+   "previews": [],
+   "guide_reason": "The current candidate still misses the core log-ratio policy-shift mechanism and mistakenly attributes the gain to standard on-policy teacher matching. Option 1 accurately describes the target's defining mechanism: guiding the large student on-policy using the log-probability shift between a small post-RL teacher and its pre-RL reference model.",
+   "choice": 1,
+   "answer": "Proxy/delta teacher signal: using the log-probability shift (or KL/logit difference) between a small post-trained/RL model and its corresponding small base model to guide the large student on-policy",
+   "cost": 1.9105018491608974,
+   "K": 15.427993878155073
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "Weak-to-strong on-policy post-training / distillation for large language models: transferring post-training or RL capabilities (such as reasoning or alignment) from a small post-trained model to a much larger base/student model without running expensive RL or full post-training directly on the large model. Instead of distilling directly from the weaker small model (which would degrade the large student's stronger pretraining knowledge) or decoding-time proxy tuning (which incurs multi-model inference overhead and stays off-policy), the method constructs a proxy teacher / delta supervision signal on rollouts sampled on-policy from the large student using the log-probability (or logit) difference between the small post-trained model and its corresponding small base model, combined with the large student's base reference model.",
+    "findings": [
+     "Direct weak-to-strong distillation from a small post-trained teacher harms or caps the large student due to capacity mismatch, whereas transferring the small model's post-training delta on-policy preserves the large model's pretraining strengths while instilling the post-trained behaviors.",
+     "On-policy distillation with the proxy/delta teacher outperforms inference-time proxy tuning (eliminating multi-model serving overhead) as well as off-policy SFT/distillation on small-model trajectories.",
+     "The method achieves substantial gains on reasoning and/or alignment benchmarks for large models at a fraction of the compute cost of running RLVR or full post-training directly on the large model."
+    ]
+   },
+   "p_submit": 0.12,
+   "question": "How is the small-model delta signal mathematically formulated into the large student's on-policy training objective, and are there key stabilizing mechanisms?",
+   "options": [
+    {
+     "text": "Constructs an explicit token-level proxy teacher distribution (adding the small post-vs-base logit difference to the large base/reference model's logits) and minimizes token-level on-policy KL / reverse-KL divergence between the large student and this proxy teacher",
+     "p": 0.308
+    },
+    {
+     "text": "Uses the small post-vs-base log-probability ratio directly as a dense token-level (or step/sequence-level) implicit reward / advantage in an on-policy RL objective (PPO/GRPO/REINFORCE) with KL regularization to the large reference model",
+     "p": 0.264
+    },
+    {
+     "text": "Uses the small post-vs-base log-prob/logit delta WITH a selective token/confidence gating, clipping, or vocabulary/distribution alignment mechanism to filter out noisy mismatch tokens where small and large models diverge",
+     "p": 0.1936
+    },
+    {
+     "text": "None of the above",
+     "p": 0.1144
+    }
+   ],
+   "gen_analysis": "Q6 nailed the core mechanism: weak-to-strong on-policy distillation using a proxy/delta teacher signal\u2014specifically the log-probability/logit shift between a small post-trained/RL model and its small base model\u2014evaluated on rollouts sampled from the large student. Next, let's clarify the exact mathematical objective/mechanism (e.g., proxy teacher distribution combining large reference + scaled small logit delta with reverse-KL / on-policy distillation loss, vs. dense implicit token/trajectory reward in PPO/GRPO, plus whether there are critical stabilizers like token filtering/clipping or cross-vocabulary alignment) and the primary task domain.",
+   "previews": [],
+   "guide_reason": "Direct-OPD treats the weak checkpoint pair's log-probability ratio directly as a dense per-token implicit reward in a token-level policy gradient objective regularized by KL to the student's own initialization, matching option 2 and costing fewer bits than submitting now.",
+   "choice": 2,
+   "answer": "Uses the small post-vs-base log-probability ratio directly as a dense token-level (or step/sequence-level) implicit reward / advantage in an on-policy RL objective (PPO/GRPO/REINFORCE) with KL regularization to the large reference model",
+   "cost": 1.9213901653036336,
+   "K": 17.349384043458706
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "Weak-to-strong on-policy distillation / post-training transfer for LLMs: transferring post-training (alignment, SFT, or RL reasoning) gains from a small post-trained model to a larger base/reference student model without re-running expensive large-scale post-training or requiring ground-truth rewards for the large model. The main object is an on-policy RL / distillation framework that samples rollouts from the large student and uses the log-probability ratio between the small post-trained model and its corresponding small base model as a dense token-level implicit reward (inherited from the inverse-RL / DPO reward parameterization) within a KL-regularized policy gradient objective (e.g., PPO/GRPO/REINFORCE anchored to the large reference model).",
+    "findings": [
+     "Directly distilling a small post-trained teacher into a larger student degrades the large model's pre-trained capabilities, whereas transferring the small model's post-vs-base log-probability ratio on-policy preserves and unlocks the large student's stronger latent capacity.",
+     "Maximizing the small model's log-ratio implicit reward under KL regularization to the large reference model theoretically recovers the optimal post-trained policy for the large model under shared reward assumptions (equivalent to on-policy distillation toward a delta-tilted target policy).",
+     "Dense token-level on-policy reward transfer from a small RL/post-trained model enables a much larger base model to achieve strong reasoning and alignment gains\u2014often surpassing the small teacher and matching or approaching direct large-model RL/post-training at a fraction of the compute cost.",
+     "On-policy rollout sampling from the large student is crucial compared to off-policy SFT/DPO or inference-time proxy tuning (emulator/logit arithmetic), avoiding distribution mismatch and inference-time dual-model overhead."
+    ]
+   },
+   "p_submit": 0.28,
+   "question": "Which specific formulation detail and problem framing best characterizes the target paper's method?",
+   "options": [
+    {
+     "text": "Purely reward-free/label-free transfer during large-model training: token-level log(pi_small_post / pi_small_base) acts as the sole dense reward (with KL to pi_large_ref, i.e., on-policy reverse-KL to the tilted target distribution), transferring general post-training or RL reasoning without any external reward/verifier for the large model",
+     "p": 0.324
+    },
+    {
+     "text": "Hybrid dense-plus-outcome RLVR: the small model's post-vs-base log-probability ratio provides dense token-level process shaping alongside sparse verifiable outcome rewards (0/1) in GRPO/PPO for large-model reasoning",
+     "p": 0.144
+    },
+    {
+     "text": "Clipped / filtered / gated delta-reward transfer: a key algorithmic contribution is clipping, thresholding, entropy/confidence gating, or advantage normalization on the small model's log-ratio to prevent reward hacking or noisy tail-token updates on large-model rollouts",
+     "p": 0.144
+    },
+    {
+     "text": "Cross-tokenizer / cross-family transfer: aligning token- or span-level log-probability ratios across different model families or vocabularies to transfer small-model post-training on-policy",
+     "p": 0.0504
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0576
+    }
+   ],
+   "gen_analysis": "Q7 confirmed the core mechanism: the log-probability ratio between a small post-trained/RL model and its small base model serves directly as an implicit reward/advantage in an on-policy RL objective (with KL regularization to the large reference model) on rollouts sampled from the large student. Note that optimizing token-level reward log(pi_s+/pi_s-) minus beta*KL(pi_L || pi_L_ref) is equivalent to on-policy reverse-KL distillation toward a reward-transferred target distribution pi_L_ref * (pi_s+/pi_s-)^(1/beta). Let's pinpoint whether this implicit reward is strictly token-level supervision-free vs combined with outcome rewards, and clarify the exact formulation/problem focus before pushing p_submit high.",
+   "previews": [
+    {
+     "guide_reason": "The generator's current candidate accurately captures the defining mechanism of Direct On-Policy Distillation: weak-to-strong on-policy transfer of a small teacher's post-vs-reference log-probability ratio as a dense token-level implicit reward (via the inverse-RL/DPO identity) under KL regularization to the student's initialization, beating direct distillation and matching large-model RL cheaply.",
+     "recovered": true,
+     "judge_reason": "The candidate accurately captures both the weak-to-strong post-training transfer setting and the defining mechanism of using the weak teacher's post-vs-base log-probability ratio (via the inverse DPO/KL-RL identity) as a dense token-level implicit reward optimized on the student's on-policy rollouts with KL regularization to the student's reference model, omitting only secondary estimator details like top-k Rao-Blackwellization and the adaptive KL controller."
+    }
+   ],
+   "choice": "SUBMIT",
+   "cost": 1.8365012677171204,
+   "K": 19.185885311175827
+  }
+ ],
+ "stats": {
+  "calls": 17,
+  "in_tok": 46225,
+  "out_tok": 6765,
+  "latency_s": 618.2913446426392,
+  "errors": 1
+ },
+ "K_partial": 17.349384043458706,
+ "final": {
+  "setting_and_object": "Weak-to-strong on-policy distillation / post-training transfer for LLMs: transferring post-training (alignment, SFT, or RL reasoning) gains from a small post-trained model to a larger base/reference student model without re-running expensive large-scale post-training or requiring ground-truth rewards for the large model. The main object is an on-policy RL / distillation framework that samples rollouts from the large student and uses the log-probability ratio between the small post-trained model and its corresponding small base model as a dense token-level implicit reward (inherited from the inverse-RL / DPO reward parameterization) within a KL-regularized policy gradient objective (e.g., PPO/GRPO/REINFORCE anchored to the large reference model).",
+  "findings": [
+   "Directly distilling a small post-trained teacher into a larger student degrades the large model's pre-trained capabilities, whereas transferring the small model's post-vs-base log-probability ratio on-policy preserves and unlocks the large student's stronger latent capacity.",
+   "Maximizing the small model's log-ratio implicit reward under KL regularization to the large reference model theoretically recovers the optimal post-trained policy for the large model under shared reward assumptions (equivalent to on-policy distillation toward a delta-tilted target policy).",
+   "Dense token-level on-policy reward transfer from a small RL/post-trained model enables a much larger base model to achieve strong reasoning and alignment gains\u2014often surpassing the small teacher and matching or approaching direct large-model RL/post-training at a fraction of the compute cost.",
+   "On-policy rollout sampling from the large student is crucial compared to off-policy SFT/DPO or inference-time proxy tuning (emulator/logit arithmetic), avoiding distribution mismatch and inference-time dual-model overhead."
+  ]
+ },
+ "finished": 1795848727.6081417
+}

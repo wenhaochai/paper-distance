@@ -1,0 +1,520 @@
+{
+ "target": "2604.20796",
+ "context": "2605.12500",
+ "seed": 2,
+ "max_turns": 40,
+ "started": 1795848864.8150105,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "status": "passed",
+ "K": 24.380741558089614,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "A native unified multimodal architecture (SenseNova-U1 / NEO-unify) that operates directly on raw pixels and text tokens without a pretrained vision encoder, VAE, or deep diffusion head, using lightweight conv patchify and an MLP pixel-prediction head on a Mixture-of-Transformers backbone with decoupled understanding and generation streams trained via autoregressive cross-entropy for text and resolution-adaptive pixel-space flow matching for images.",
+    "findings": [
+     "An encoder-free, VAE-free architecture with 32x patch compression simultaneously matches strong VLMs on multimodal understanding and top image generators on text-to-image benchmarks.",
+     "Direct pixel-space modeling achieves state-of-the-art text rendering and text-rich/infographic generation.",
+     "Unified training yields bidirectional synergy between understanding and generation that is further amplified by chain-of-thought reasoning.",
+     "Stream-decoupled Mixture-of-Transformers routing keeps understanding and generation nearly conflict-free during joint training while preserving high pixel reconstruction fidelity."
+    ]
+   },
+   "p_submit": 0.15,
+   "question": "Assuming the target paper is NOT SenseNova-U1 itself, what is the target paper's primary domain and relation to Paper A?",
+   "options": [
+    {
+     "text": "A multimodal model architecture for vision-language understanding, visual generation, or unified understanding-and-generation (e.g., encoder-free VLM like NEO, NEO-unify, MoT, or latent/pixel unified model).",
+     "p": 0.357
+    },
+    {
+     "text": "Image/video generation, editing, diffusion/flow-matching training, distillation, or RL post-training (without proposing a unified VLM architecture).",
+     "p": 0.136
+    },
+    {
+     "text": "Multimodal understanding, reasoning, spatial/agentic VLM, data curation, or benchmark/evaluation (without visual generation as a core modeling target).",
+     "p": 0.11900000000000001
+    },
+    {
+     "text": "Language modeling, general transformer/MoE architecture, optimization, RL for LLMs, or inference/systems outside vision-language multimodal models.",
+     "p": 0.153
+    },
+    {
+     "text": "None of the above.",
+     "p": 0.085
+    }
+   ],
+   "gen_analysis": "Start with Paper A as the initial candidate (giving p_submit=0.15 in case Target B is Paper A itself). Partition the remaining probability space by how Target B relates to Paper A: (1) a closely related native/unified multimodal understanding-and-generation or encoder-free vision-language architecture (such as NEO, NEO-unify, or a competitor/follow-up), (2) multimodal training/post-training/evaluation/diffusion without being a unified encoder-free architecture, or (3) another area of deep learning unrelated to multimodal vision-language generation/understanding.",
+   "previews": [],
+   "guide_reason": "LLaDA2.0-Uni is a unified multimodal model architecture for both vision-language understanding and visual generation, making Option 1 completely true and the lowest-cost choice.",
+   "choice": 1,
+   "answer": "A multimodal model architecture for vision-language understanding, visual generation, or unified understanding-and-generation (e.g., encoder-free VLM like NEO, NEO-unify, MoT, or latent/pixel unified model).",
+   "cost": 1.4860040206329874,
+   "K": 1.4860040206329874
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "NEO-unify: a native encoder-free and VAE-free unified multimodal architecture that processes raw pixels and text tokens within a single Mixture-of-Transformers (or shared-attention) backbone, using lightweight patchified pixel projection and an MLP pixel-prediction head trained jointly with autoregressive text prediction and pixel-space flow matching.",
+    "findings": [
+     "Eliminating both pretrained vision encoders and latent VAEs avoids the semantic-vs-pixel-fidelity bottleneck while retaining near-VAE reconstruction quality.",
+     "Jointly training autoregressive text modeling and pixel-space flow matching with modality-decoupled parameters or hybrid attention enables strong multimodal understanding, image generation, and image editing in one native model.",
+     "The visual interface supports high-fidelity image editing even when the understanding pathway is frozen."
+    ]
+   },
+   "p_submit": 0.08,
+   "question": "What is the target architecture's task scope and visual representation?",
+   "options": [
+    {
+     "text": "Unified multimodal understanding AND visual generation operating directly on raw pixels (both encoder-free and VAE/tokenizer-free, e.g., NEO-unify style)",
+     "p": 0.3128
+    },
+    {
+     "text": "Unified multimodal understanding AND visual generation that uses at least one pretrained vision encoder, VAE, VQ tokenizer, or separate diffusion head",
+     "p": 0.25760000000000005
+    },
+    {
+     "text": "Multimodal understanding ONLY (vision-language model without image generation, e.g., native encoder-free VLM like NEO or a novel VLM architecture)",
+     "p": 0.1656
+    },
+    {
+     "text": "Visual generation / editing ONLY (image or video generator without VLM text generation, e.g., pixel-space diffusion/flow or new tokenizer/backbone)",
+     "p": 0.12880000000000003
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0552
+    }
+   ],
+   "gen_analysis": "Target is a 2026 multimodal architecture paper (not SenseNova-U1). Strong candidates include NEO-unify itself (the encoder-free, VAE-free unified architecture SenseNova-U1 scales up), NEO (native encoder-free VLM), or another unified/understanding/generation architecture (e.g., OneCAT, Mogao, Ovis-U1, pixel-space generator). Let's first pinpoint the exact task scope and whether it eliminates pretrained vision encoders and/or VAEs.",
+   "previews": [],
+   "guide_reason": "LLaDA2.0-Uni is a unified multimodal understanding and visual generation architecture that relies on a SigLIP-VQ tokenizer and a separate diffusion decoder rather than operating directly on raw pixels.",
+   "choice": 2,
+   "answer": "Unified multimodal understanding AND visual generation that uses at least one pretrained vision encoder, VAE, VQ tokenizer, or separate diffusion head",
+   "cost": 1.9567955014348322,
+   "K": 3.4427995220678196
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "A unified multimodal understanding and visual generation architecture that combines text autoregressive modeling with visual understanding and generation using pretrained visual encoders, latent VAEs/tokenizers, or diffusion heads while mitigating task conflict between semantic understanding and visual synthesis.",
+    "findings": [
+     "Decoupling or bridging semantic understanding representations and generative latent representations avoids optimization conflict while enabling bidirectional synergy.",
+     "The unified model achieves competitive or state-of-the-art performance across multimodal understanding, text-to-image generation, and image editing benchmarks."
+    ]
+   },
+   "p_submit": 0.01,
+   "question": "How is visual generation formulated and architecturally coupled with multimodal understanding in the target model?",
+   "options": [
+    {
+     "text": "Single Transformer or Mixture-of-Transformers backbone jointly doing text autoregression and continuous diffusion / flow matching over VAE or encoder latents (without a separate external DiT generator)",
+     "p": 0.3366
+    },
+    {
+     "text": "Autoregressive (next-token or next-scale/VAR) prediction over discrete VQ/FSQ visual tokens within the unified Transformer",
+     "p": 0.2178
+    },
+    {
+     "text": "VLM/LLM backbone connected (via learnable queries, hidden states, or conditioning adapter) to a separate diffusion/flow-matching DiT generator or per-token diffusion head",
+     "p": 0.2178
+    },
+    {
+     "text": "Masked discrete diffusion or MaskGIT-style parallel discrete token generation (for vision only, or unified discrete diffusion for both text and vision)",
+     "p": 0.1386
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0792
+    }
+   ],
+   "gen_analysis": "Confirmed: 2026 unified multimodal understanding AND visual generation architecture using at least one pretrained vision encoder, VAE, VQ tokenizer, or separate diffusion head. Next best split is the visual generation paradigm and how understanding and generation are architecturally coupled (in-backbone continuous diffusion/flow matching, discrete autoregressive/next-scale tokens, masked discrete diffusion, or VLM coupled to an external/per-token diffusion head).",
+   "previews": [],
+   "guide_reason": "LLaDA2.0-Uni is a unified discrete diffusion LLM trained with a block-wise masked-diffusion objective over text and semantic discrete visual tokens, directly matching option 4.",
+   "choice": 4,
+   "answer": "Masked discrete diffusion or MaskGIT-style parallel discrete token generation (for vision only, or unified discrete diffusion for both text and vision)",
+   "cost": 2.8510008374122355,
+   "K": 6.293800359480056
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A unified multimodal understanding and visual generation architecture based on fully discrete masked diffusion (discrete diffusion language-vision modeling), where both text tokens and discrete VQ-tokenized visual tokens are modeled within a single bidirectional Transformer trained with masked discrete token prediction for multimodal understanding, text-to-image generation, and image editing.",
+    "findings": [
+     "Unified discrete masked diffusion enables bidirectional context modeling and parallel iterative decoding across both text and visual modalities without autoregressive sequential bottlenecks.",
+     "The unified discrete diffusion model achieves competitive or state-of-the-art performance across multimodal understanding, text-to-image generation, and image editing benchmarks.",
+     "Iterative parallel unmasking substantially accelerates visual generation and supports flexible multi-modal conditioning and inpainting/editing."
+    ]
+   },
+   "p_submit": 0.05,
+   "question": "How are text generation and visual input representations structured in the target unified model?",
+   "options": [
+    {
+     "text": "Both text and visual tokens use discrete diffusion / masked token prediction in a single Transformer, using a single discrete visual tokenizer (VQ/FSQ) for both understanding and generation (no separate continuous vision encoder)",
+     "p": 0.323
+    },
+    {
+     "text": "Both text and visual tokens use discrete diffusion / masked token prediction in a single Transformer, using BOTH a pretrained semantic vision encoder (for understanding/conditioning) AND a discrete visual tokenizer (for generation)",
+     "p": 0.22799999999999998
+    },
+    {
+     "text": "Text is generated autoregressively (causal next-token prediction), while visual tokens use masked discrete diffusion / MaskGIT-style parallel generation, with a single shared discrete visual tokenizer",
+     "p": 0.133
+    },
+    {
+     "text": "Text is generated autoregressively (causal next-token prediction), while visual tokens use masked discrete diffusion / MaskGIT-style parallel generation, with separate semantic vision encoder (understanding) and discrete VQ tokenizer (generation)",
+     "p": 0.17099999999999999
+    },
+    {
+     "text": "None of the above",
+     "p": 0.095
+    }
+   ],
+   "gen_analysis": "We know the target is a 2026 unified multimodal understanding and visual generation architecture using pretrained vision encoder/VQ tokenizer and formulated via masked discrete diffusion or MaskGIT-style parallel discrete token generation. Notice Lumina-DiMOO is cited in Paper A! Other possibilities: unified discrete diffusion over both text and discrete visual tokens (e.g., Lumina-DiMOO, MMaDA, FUDOKI) vs. autoregressive LLM text coupled with MaskGIT/masked discrete visual generation, and whether understanding and generation share a single discrete VQ tokenizer or use separate semantic vision encoder + VQ tokenizer. Let's split simultaneously by text modeling (discrete diffusion vs autoregressive) and visual tokenization (single VQ vs dual encoder+VQ).",
+   "previews": [],
+   "guide_reason": "Both understanding and generation operate on the same discrete visual tokens from a single SigLIP-VQ tokenizer within a single discrete masked-diffusion Transformer backbone, without a separate continuous vision encoder for understanding.",
+   "choice": 1,
+   "answer": "Both text and visual tokens use discrete diffusion / masked token prediction in a single Transformer, using a single discrete visual tokenizer (VQ/FSQ) for both understanding and generation (no separate continuous vision encoder)",
+   "cost": 1.630393929968162,
+   "K": 7.924194289448217
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "A native unified multimodal understanding and generation architecture built on a single discrete diffusion Transformer (masked discrete token prediction) operating jointly over text tokens and discrete visual tokens from a single VQ/FSQ image tokenizer without a separate continuous vision encoder, enabling bidirectional parallel decoding across modalities for image understanding, text-to-image generation, and image editing.",
+    "findings": [
+     "Unifying text and discrete visual tokens under masked discrete diffusion in one bidirectional Transformer matches or exceeds autoregressive and hybrid unified models on both multimodal understanding and visual generation.",
+     "Parallel iterative unmasking substantially accelerates inference (fewer forward passes) compared to token-by-token autoregressive unified models while preserving high semantic alignment and visual fidelity.",
+     "Using a single discrete visual tokenizer without a separate continuous vision encoder still achieves strong multimodal reasoning, text rendering, and instruction-guided image editing.",
+     "Post-training (such as SFT or reinforcement learning tailored to discrete diffusion trajectories) further improves cross-modal alignment and reasoning."
+    ]
+   },
+   "p_submit": 0.08,
+   "question": "What is the primary defining architectural or algorithmic novelty of the target unified discrete diffusion model?",
+   "options": [
+    {
+     "text": "Fully discrete masked diffusion unified model (e.g., Lumina-DiMOO / MMaDA style) pairing a single VQ tokenizer and bidirectional Transformer with multi-stage training, specialized caching/sampling, or RL post-training across understanding, generation, and editing",
+     "p": 0.2944
+    },
+    {
+     "text": "Semi-autoregressive / block-wise discrete diffusion (causal across blocks or turns, masked discrete diffusion within blocks) to combine KV-cache/streaming text efficiency with parallel token generation",
+     "p": 0.2024
+    },
+    {
+     "text": "Modality-decoupled parameters or Mixture-of-Experts / Mixture-of-Transformers routing inside a unified discrete diffusion Transformer to prevent understanding-vs-generation interference",
+     "p": 0.1472
+    },
+    {
+     "text": "Extending unified discrete diffusion beyond static images to video/audio/any-to-any omni-modal sequences or hierarchical/multi-scale discrete visual tokens",
+     "p": 0.1104
+    },
+    {
+     "text": "Non-masking discrete diffusion formulation (e.g., uniform/hybrid transition kernels, discrete flow matching, or continuous-time Concrete/simplex diffusion) instead of pure absorbing-mask prediction",
+     "p": 0.0736
+    },
+    {
+     "text": "None of the above",
+     "p": 0.09200000000000001
+    }
+   ],
+   "gen_analysis": "Confirmed: unified multimodal understanding and visual generation in a single Transformer where BOTH text and visual tokens use discrete diffusion / masked token prediction over a single discrete visual tokenizer (VQ/FSQ), with no separate continuous vision encoder. Note Paper A cites Lumina-DiMOO; other possibilities in 2025-2026 include block/semi-autoregressive discrete diffusion, flow-matching over discrete simplices, Mixture-of-Experts/MoT discrete diffusion, RL/distillation for unified discrete diffusion, or scaling/architectural recipes like Lumina-DiMOO / MMaDA. Let's pinpoint the core defining contribution beyond basic masked discrete diffusion.",
+   "previews": [],
+   "guide_reason": "None of options 1-5 captures the target's primary defining novelty, which is unifying understanding and generation on fully-semantic discrete visual tokens (SigLIP-VQ) rendered back to pixels via a separate diffusion decoder (built atop a pretrained block-wise MoE dLLM backbone with SPRINT acceleration, rather than bidirectional attention, modality-decoupled MoE, or streaming-focused block diffusion as the sole core novelty).",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 3.442222328605074,
+   "K": 11.366416618053291
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "A unified multimodal understanding and visual generation model built on a single Transformer that models both text and discrete visual tokens (from a shared VQ/FSQ image tokenizer, with no separate continuous vision encoder) via unified masked discrete diffusion.",
+    "findings": [
+     "Unifying text and visual tokens under a single discrete diffusion objective and shared discrete visual tokenizer supports both multimodal understanding and image generation/editing in one model.",
+     "Parallel iterative decoding in discrete diffusion enables competitive generation quality and faster inference than autoregressive token-by-token generation.",
+     "The unified discrete diffusion formulation transfers effectively across text-to-image generation, image editing, and visual question answering."
+    ]
+   },
+   "p_submit": 0.08,
+   "question": "Where does the target paper's primary technical contribution lie within this single-Transformer, single-VQ/FSQ unified discrete diffusion framework?",
+   "options": [
+    {
+     "text": "Adapting a pretrained masked discrete diffusion LLM (e.g., LLaDA) into an omni-modal discrete diffusion model (e.g., Lumina-DiMOO) with multi-task/editing training and KV/feature caching for fast sampling",
+     "p": 0.2208
+    },
+    {
+     "text": "Post-training / alignment and reasoning for unified discrete diffusion (e.g., unified policy-gradient RL like UniGRPO, step-wise rewards, or multimodal chain-of-thought)",
+     "p": 0.1472
+    },
+    {
+     "text": "Replacing absorbing-mask corruption with general discrete flow matching / continuous-time Markov chains (e.g., metric-aware or embedding-similarity transition paths over codebook tokens)",
+     "p": 0.12880000000000003
+    },
+    {
+     "text": "Converting or bridging an autoregressive multimodal/language model into a discrete diffusion model (or hybridizing AR and masked diffusion modes via training/schedule adaptation)",
+     "p": 0.12880000000000003
+    },
+    {
+     "text": "Modifying the discrete diffusion noise/masking schedule, token-unmasking sampler/critic, or classifier-free guidance specifically to resolve text-vs-vision modality imbalance or sampling errors",
+     "p": 0.12880000000000003
+    },
+    {
+     "text": "Scaling or extending the unified discrete diffusion framework to additional modalities (e.g., video/audio/3D) or introducing a custom multi-scale / semantic-rich discrete visual tokenizer",
+     "p": 0.09200000000000001
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0736
+    }
+   ],
+   "gen_analysis": "Confirmed: unified multimodal understanding and generation in a single Transformer where BOTH text and visual tokens use discrete diffusion / masked token prediction, and BOTH understanding and generation share a single discrete visual tokenizer (VQ/FSQ) with no separate continuous vision encoder (like Lumina-DiMOO, MMaDA, FUDOKI, etc.). Since Q5 returned 'None of the above', I should partition the remaining space cleanly by the exact mathematical formulation and core contribution locus (e.g., initialization/adaptation from a masked diffusion LLM like LLaDA + caching/editing, metric-induced discrete flow matching, RL/CoT post-training, architectural/attention/schedule innovation, or video/any-to-any modality expansion).",
+   "previews": [],
+   "guide_reason": "The paper's central contribution to unified discrete diffusion is replacing pixel-reconstructive VQ tokens with fully semantic discrete visual tokens from a SigLIP2-based VQ tokenizer paired with a diffusion decoder, which matches option 6.",
+   "choice": 6,
+   "answer": "Scaling or extending the unified discrete diffusion framework to additional modalities (e.g., video/audio/3D) or introducing a custom multi-scale / semantic-rich discrete visual tokenizer",
+   "cost": 3.442222328605074,
+   "K": 14.808638946658366
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "A unified multimodal discrete diffusion model in which a single Transformer performs masked discrete diffusion over discrete tokens for text, images, and additional modalities or via a specialized semantic/multi-scale discrete visual tokenizer (VQ/FSQ) shared across understanding and generation without a separate continuous vision encoder.",
+    "findings": [
+     "Unified discrete diffusion over shared discrete tokens achieves strong performance across both multimodal understanding and visual generation within a single non-autoregressive Transformer.",
+     "Parallel masked token decoding significantly accelerates inference steps compared to autoregressive unified multimodal models.",
+     "Extending unified discrete diffusion across multiple modalities or improved discrete tokenization bridges the semantic-reconstruction gap between understanding and generation."
+    ]
+   },
+   "p_submit": 0.04,
+   "question": "Which part of the confirmed scope describes the target paper's main contribution?",
+   "options": [
+    {
+     "text": "Extending unified discrete diffusion beyond text and images to include audio/speech (with or without video) in an omni-modal discrete diffusion framework",
+     "p": 0.2304
+    },
+    {
+     "text": "Extending unified discrete diffusion beyond text and images to video (and/or interleaved spatio-temporal sequences), without audio or 3D modalities",
+     "p": 0.2304
+    },
+    {
+     "text": "Extending unified discrete diffusion beyond text and images to 3D, depth/geometry, or embodied/robotic action modalities",
+     "p": 0.0768
+    },
+    {
+     "text": "Staying in text-and-image (or vision-language) while introducing a custom semantic-enriched / representation-aligned discrete visual tokenizer (e.g., distilling VLM/CLIP/DINO features into VQ/FSQ)",
+     "p": 0.192
+    },
+    {
+     "text": "Staying in text-and-image (or vision-language) while introducing a custom multi-scale, hierarchical, 1D-query, or variable-rate discrete visual tokenizer",
+     "p": 0.13440000000000002
+    },
+    {
+     "text": "Both extending to extra modalities (video/audio/3D) AND introducing a new custom multi-scale or semantic-enriched discrete visual tokenizer in the same paper",
+     "p": 0.0576
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0384
+    }
+   ],
+   "gen_analysis": "Q4+Q6 confirm a single-Transformer unified discrete diffusion model (both text and vision via discrete diffusion/masked prediction, single VQ/FSQ visual tokenizer, no separate continuous vision encoder) whose primary contribution is EITHER extending to additional modalities (video/audio/3D) OR a custom multi-scale / semantic-rich discrete visual tokenizer (note Lumina-DiMOO in Paper A's baselines, or Muddit/MMaDA/etc. follow-ups). Let's cleanly separate modality extension (omni with audio, video-only, 3D/action) from custom discrete visual tokenizer design.",
+   "previews": [],
+   "guide_reason": "LLaDA2.0-Uni focuses on vision-language (text and image understanding, generation, editing, and interleaved sequences) and replaces pixel-reconstructive VQ tokens with semantic discrete visual tokens from a SigLIP2-g VQ tokenizer aligned to an LLM.",
+   "choice": 4,
+   "answer": "Staying in text-and-image (or vision-language) while introducing a custom semantic-enriched / representation-aligned discrete visual tokenizer (e.g., distilling VLM/CLIP/DINO features into VQ/FSQ)",
+   "cost": 2.380821783940931,
+   "K": 17.189460730599297
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "A unified multimodal understanding and image generation model built on a single discrete diffusion (masked token prediction) Transformer over both text and discrete visual tokens, powered by a unified semantic-enriched discrete visual tokenizer that aligns quantized visual tokens with pretrained semantic vision representations so a single discrete token space supports both VLM understanding and high-fidelity image generation/editing without a separate continuous vision encoder.",
+    "findings": [
+     "Enriching a discrete visual tokenizer with semantic representation alignment resolves the semantic-vs-reconstruction bottleneck in unified discrete diffusion models, enabling competitive multimodal understanding alongside strong image generation with one shared tokenizer.",
+     "Unified masked discrete diffusion over text and semantic-aligned visual tokens supports bidirectional multimodal tasks including visual understanding, text-to-image generation, and image editing within a single Transformer.",
+     "Parallel discrete diffusion decoding achieves faster sampling with fewer function evaluations than autoregressive unified token models while maintaining generation and understanding quality."
+    ]
+   },
+   "p_submit": 0.12,
+   "question": "How is the custom semantic-enriched discrete visual tokenizer structured to capture both high-level semantics and pixel reconstruction?",
+   "options": [
+    {
+     "text": "Dual-codebook / factorized / decoupled quantization (e.g., separate semantic and pixel/detail codebooks or residual branches fused or predicted together)",
+     "p": 0.2288
+    },
+    {
+     "text": "Single codebook (VQ / FSQ / LFQ / BSQ) trained jointly with pixel reconstruction loss AND feature distillation / alignment loss from a pretrained vision encoder (e.g., SigLIP, CLIP, DINOv2) or VLM",
+     "p": 0.2816
+    },
+    {
+     "text": "Quantizing directly on top of a pretrained semantic vision encoder (e.g., SigLIP / CLIP / DINOv2 / ViT) paired with a pixel or diffusion decoder to reconstruct images from those quantized semantic tokens",
+     "p": 0.1936
+    },
+    {
+     "text": "Multi-scale / hierarchical / coarse-to-fine discrete tokenization (e.g., VAR-style residual scales or adaptive 1D/2D token compression) with semantic alignment",
+     "p": 0.1056
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0704
+    }
+   ],
+   "gen_analysis": "Confirmed so far: (1) Vision-language (text + image) unified understanding and generation architecture; (2) Single Transformer using discrete diffusion / masked token prediction for BOTH text and visual tokens; (3) Single custom semantic-enriched / representation-aligned discrete visual tokenizer (VQ/FSQ/etc., no separate continuous vision encoder) shared for both understanding and generation; (4) Earlier Q5 ruled out block-wise AR+diffusion hybrids, stream-wise MoT/MoE, multi-token/speculative decoding, and RL post-training as the primary novelty. Now we should pinpoint the exact design of the custom discrete visual tokenizer and any companion adaptation in the discrete diffusion backbone.",
+   "previews": [],
+   "guide_reason": "The target model quantizes directly on top of a SigLIP2-g ViT semantic vision encoder (producing purely semantic discrete tokens without pixel-reconstruction loss) and pairs this with a separate diffusion decoder to render high-fidelity images from those quantized semantic tokens, which matches Option 3.",
+   "choice": 3,
+   "answer": "Quantizing directly on top of a pretrained semantic vision encoder (e.g., SigLIP / CLIP / DINOv2 / ViT) paired with a pixel or diffusion decoder to reconstruct images from those quantized semantic tokens",
+   "cost": 2.368849142274855,
+   "K": 19.55830987287415
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "A unified multimodal understanding and image generation architecture built on a single Transformer trained with discrete diffusion (masked token prediction) over both text and discrete visual tokens. To resolve the tension between semantic understanding and visual generation in a single discrete token space without a separate continuous vision encoder, the model introduces a semantic-enriched discrete visual tokenizer that directly quantizes features from a pretrained semantic vision encoder (such as SigLIP or CLIP) and pairs the quantized semantic tokens with a decoder (pixel/VAE or diffusion decoder) to reconstruct high-fidelity images.",
+    "findings": [
+     "Directly quantizing features from a pretrained semantic vision encoder and pairing them with a generative/pixel decoder preserves strong high-level visual semantics for multimodal understanding while supporting high-quality image synthesis.",
+     "Training a single unified discrete diffusion Transformer jointly on text and semantic discrete visual tokens achieves competitive multimodal understanding and text-to-image generation/editing within one non-autoregressive paradigm.",
+     "Iterative parallel masked token decoding enables flexible bidirectional conditioning across text and vision tasks with fewer sampling steps than autoregressive visual token generation."
+    ]
+   },
+   "p_submit": 0.12,
+   "question": "How does the custom discrete visual tokenizer quantize the semantic encoder features and decode them back into images?",
+   "options": [
+    {
+     "text": "Vector quantization (VQ / residual VQ / SimVQ) on the semantic encoder, decoded via a latent diffusion / flow-matching decoder (or pretrained SD/FLUX DiT/UNet conditioned on the quantized tokens)",
+     "p": 0.2992
+    },
+    {
+     "text": "Lookup-free / Finite Scalar / Binary Spherical Quantization (LFQ / FSQ / BSQ) on the semantic encoder, decoded via a diffusion / flow-matching decoder",
+     "p": 0.1936
+    },
+    {
+     "text": "Vector quantization (VQ / RVQ / SimVQ) on the semantic encoder, decoded directly to pixels or VAE latents via a deterministic ViT/CNN/GAN feed-forward decoder (no diffusion decoder)",
+     "p": 0.1936
+    },
+    {
+     "text": "Lookup-free / Finite Scalar / Binary Spherical Quantization (LFQ / FSQ / BSQ) on the semantic encoder, decoded directly via a deterministic ViT/CNN/GAN feed-forward decoder (no diffusion decoder)",
+     "p": 0.12320000000000002
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0704
+    }
+   ],
+   "gen_analysis": "Confirmed so far: 2026 text-and-image unified multimodal model using a single Transformer trained with discrete diffusion / masked token prediction for both text and vision tokens, unified via a single semantic-enriched discrete visual tokenizer. The tokenizer quantizes directly on top of a pretrained semantic vision encoder (e.g., SigLIP/CLIP/DINOv2) paired with a pixel or diffusion decoder for image reconstruction. Next, let's pinpoint the exact quantization mechanism and decoder type of this semantic tokenizer, as well as how the unified discrete diffusion backbone is initialized (from a discrete diffusion LLM like LLaDA/Dream vs autoregressive LLM).",
+   "previews": [],
+   "guide_reason": "LLaDA2.0-Uni uses a SigLIP-VQ tokenizer (vector quantization on a SigLIP2-g semantic encoder) paired with a separate flow-matching diffusion decoder conditioned on the semantic visual tokens, whereas the current candidate still hedges on the decoder type and misses block-wise diffusion.",
+   "choice": 1,
+   "answer": "Vector quantization (VQ / residual VQ / SimVQ) on the semantic encoder, decoded via a latent diffusion / flow-matching decoder (or pretrained SD/FLUX DiT/UNet conditioned on the quantized tokens)",
+   "cost": 1.7408179196618125,
+   "K": 21.299127792535963
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "A unified multimodal discrete diffusion (masked token prediction) model for vision-language understanding and image generation/editing that operates over both text and discrete visual tokens in a single bidirectional Transformer, enabled by a unified semantic discrete visual tokenizer. Instead of splitting understanding and generation across continuous ViT features and pixel-oriented VQ/VAE codes, the tokenizer vector-quantizes features directly from a pretrained semantic vision encoder (preserving high-level semantics for understanding and discrete token predictability) and pairs them with a conditional latent diffusion / flow-matching decoder to reconstruct high-fidelity images.",
+    "findings": [
+     "Quantizing a pretrained semantic vision encoder and decoding via a latent diffusion/flow-matching decoder resolves the trade-off between VLM understanding accuracy and visual generation fidelity using a single discrete token interface.",
+     "Unified masked discrete diffusion over text and semantic visual tokens in a single Transformer matches or surpasses autoregressive and hybrid unified models on both multimodal understanding and text-to-image / image-editing benchmarks.",
+     "Parallel iterative unmasking enables substantially faster visual generation (fewer function evaluations) and flexible bidirectional multimodal conditioning compared to autoregressive token-by-token generation.",
+     "Joint discrete diffusion training over semantic visual tokens and text yields strong cross-modal alignment and editing consistency without modality-specific architectural branches."
+    ]
+   },
+   "p_submit": 0.25,
+   "question": "How is the unified discrete diffusion Transformer initialized/trained, or what specific design characterizes the semantic VQ tokenizer?",
+   "options": [
+    {
+     "text": "Initialized from a pretrained masked discrete diffusion LLM (e.g., LLaDA / Dream) with standard single-scale VQ/SimVQ on a semantic encoder (e.g., SigLIP/CLIP) and a DiT/UNet diffusion decoder",
+     "p": 0.26249999999999996
+    },
+    {
+     "text": "Initialized from a pretrained autoregressive LLM/VLM (or trained from scratch) adapted to masked/discrete diffusion, with single-scale VQ/SimVQ on a semantic encoder",
+     "p": 0.165
+    },
+    {
+     "text": "Uses multi-scale / residual / 1D compressed query VQ tokens on the semantic encoder (e.g., TiTok/Q-Former style compression or multi-scale RVQ) so visual token count is compact or coarse-to-fine",
+     "p": 0.135
+    },
+    {
+     "text": "Fuses or aligns two encoders (e.g., semantic CLIP/SigLIP + self-supervised DINOv2 or VAE) prior to vector quantization and latent diffusion decoding",
+     "p": 0.0975
+    },
+    {
+     "text": "None of the above",
+     "p": 0.09
+    }
+   ],
+   "gen_analysis": "We have tightly pinned down the architecture: a unified text-and-image discrete diffusion (masked token prediction) Transformer for both multimodal understanding and visual generation, built around a single semantic discrete visual tokenizer that applies vector quantization (VQ/RVQ/SimVQ) directly on top of a pretrained semantic vision encoder and decodes tokens back to images via a conditional latent diffusion / flow-matching decoder. Let's set p_submit=0.25 as this already captures much of the core idea, and ask how the unified discrete diffusion backbone is initialized/formulated and whether there is a distinctive mechanism in the semantic VQ tokenizer.",
+   "previews": [],
+   "guide_reason": "The model is initialized from a pretrained discrete diffusion LLM (LLaDA-2.0-mini), uses single-scale vector quantization on a SigLIP2 vision encoder, and renders images via a separate diffusion decoder.",
+   "choice": 1,
+   "answer": "Initialized from a pretrained masked discrete diffusion LLM (e.g., LLaDA / Dream) with standard single-scale VQ/SimVQ on a semantic encoder (e.g., SigLIP/CLIP) and a DiT/UNet diffusion decoder",
+   "cost": 1.9296106721086024,
+   "K": 23.228738464644564
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "A unified multimodal understanding and visual generation model built on a single masked discrete diffusion Transformer initialized from a pretrained discrete diffusion language model. Both text and image tokens are modeled in one unified sequence via bidirectional masked discrete token prediction, using a single semantic-enriched discrete visual tokenizer for both understanding and generation (without a separate continuous vision encoder). The visual tokenizer applies single-scale vector quantization (VQ/SimVQ) directly to features from a pretrained semantic vision encoder (such as SigLIP or CLIP) to retain high-level visual semantics, and reconstructs high-fidelity images from the quantized discrete tokens using a conditioned latent diffusion / flow-matching decoder (DiT or UNet).",
+    "findings": [
+     "Quantizing a pretrained semantic vision encoder into discrete tokens and decoding via a latent diffusion decoder resolves the trade-off between semantic understanding and visual generation quality within a single discrete token space.",
+     "Initializing a unified multimodal masked discrete diffusion Transformer from a pretrained discrete diffusion LLM enables competitive multimodal understanding, text-to-image generation, and image editing within one unified architecture.",
+     "Parallel masked discrete diffusion decoding enables substantially fewer sampling steps and flexible bidirectional conditioning (such as editing and inpainting) compared to autoregressive unified multimodal models."
+    ]
+   },
+   "p_submit": 0.45,
+   "question": "Which specific mechanism is also a central, defining part of the target paper's architecture or tokenizer training?",
+   "options": [
+    {
+     "text": "Freezing the pretrained semantic encoder (or using a semantic distillation/cosine-alignment loss) during VQ training so quantized tokens strictly preserve the original semantic feature space before training the diffusion decoder",
+     "p": 0.17600000000000002
+    },
+    {
+     "text": "Modality-decoupled parameters (Mixture-of-Transformers / modality-specific FFN or LoRA experts) inside the discrete diffusion LLM backbone to mitigate conflict between text/understanding and visual generation",
+     "p": 0.12100000000000001
+    },
+    {
+     "text": "Combining quantized semantic tokens with auxiliary continuous/clean image conditioning in the diffusion decoder (or in the discrete Transformer) specifically to support high-fidelity image editing and subject preservation",
+     "p": 0.099
+    },
+    {
+     "text": "2D / spatial-aware rotary position embeddings (2D/3D RoPE) and/or resolution-adaptive token packing/masking schedules tailored for variable-resolution discrete visual diffusion",
+     "p": 0.07700000000000001
+    },
+    {
+     "text": "None of the above",
+     "p": 0.07700000000000001
+    }
+   ],
+   "gen_analysis": "Q10 confirmed the core architecture: a unified multimodal understanding and image generation Transformer initialized from a pretrained masked discrete diffusion LLM (e.g., LLaDA/Dream), modeling both text and image tokens via masked discrete diffusion, paired with a single semantic discrete visual tokenizer that applies single-scale VQ/SimVQ on a pretrained semantic vision encoder (e.g., SigLIP/CLIP) and decodes quantized tokens into images via a latent diffusion/flow-matching decoder (DiT/UNet). This already captures the essence strongly (p_submit=0.45). Next, let's check if there is a crucial mechanism in how the semantic VQ tokenizer or the discrete diffusion backbone is designed/trained (e.g., semantic preservation loss, editing/inpainting conditioning, or modality-specific routing).",
+   "previews": [
+    {
+     "guide_reason": "The generator's candidate accurately captures the core defining mechanism: unifying multimodal understanding, generation, and editing in a discrete diffusion LLM operating on shared semantic VQ tokens (SigLIP-VQ) paired with a flow-matching diffusion decoder.",
+     "recovered": true,
+     "judge_reason": "The candidate recovers the core architectural essence of the gold paper\u2014unifying multimodal understanding and generation in a pretrained discrete diffusion LLM over shared semantic discrete visual tokens quantized from a semantic encoder like SigLIP and rendered back into high-fidelity images via a separate diffusion decoder\u2014while only coarsening block-wise masked diffusion to generic bidirectional masked diffusion and omitting secondary specifics such as the 16B MoE configuration and SPRINT inference acceleration."
+    }
+   ],
+   "choice": "SUBMIT",
+   "cost": 1.15200309344505,
+   "K": 24.380741558089614
+  }
+ ],
+ "stats": {
+  "calls": 23,
+  "in_tok": 74303,
+  "out_tok": 8571,
+  "latency_s": 729.1108374595642
+ },
+ "K_partial": 23.228738464644564,
+ "final": {
+  "setting_and_object": "A unified multimodal understanding and visual generation model built on a single masked discrete diffusion Transformer initialized from a pretrained discrete diffusion language model. Both text and image tokens are modeled in one unified sequence via bidirectional masked discrete token prediction, using a single semantic-enriched discrete visual tokenizer for both understanding and generation (without a separate continuous vision encoder). The visual tokenizer applies single-scale vector quantization (VQ/SimVQ) directly to features from a pretrained semantic vision encoder (such as SigLIP or CLIP) to retain high-level visual semantics, and reconstructs high-fidelity images from the quantized discrete tokens using a conditioned latent diffusion / flow-matching decoder (DiT or UNet).",
+  "findings": [
+   "Quantizing a pretrained semantic vision encoder into discrete tokens and decoding via a latent diffusion decoder resolves the trade-off between semantic understanding and visual generation quality within a single discrete token space.",
+   "Initializing a unified multimodal masked discrete diffusion Transformer from a pretrained discrete diffusion LLM enables competitive multimodal understanding, text-to-image generation, and image editing within one unified architecture.",
+   "Parallel masked discrete diffusion decoding enables substantially fewer sampling steps and flexible bidirectional conditioning (such as editing and inpainting) compared to autoregressive unified multimodal models."
+  ]
+ },
+ "finished": 1795849593.9580789
+}

@@ -1,0 +1,733 @@
+{
+ "target": "2607.05394",
+ "context": "2608.31046",
+ "seed": 1,
+ "max_turns": 40,
+ "started": 1795843494.0557883,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "status": "passed",
+ "K": 41.8962998102183,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Diagnostic analysis of on-policy distillation (OPD) for LLM reasoning showing teacher token-level advantages on student rollouts are noisy and gains actually stem from penalizing low-log-probability student tokens, motivating On-Policy Self-Adaptation (OPSA): a supervision-free, label-free, teacher-free on-policy RL method that applies purely negative advantages to the lowest-log-probability sampled tokens (e.g., bottom 20%) with magnitude scaled positively by within-rollout relative token entropy.",
+    "findings": [
+     "OPD teacher supervision on student trajectories disagrees frequently with verifiable rewards (increasingly so with larger teachers), yet student reasoning gains are largely insensitive to this noise.",
+     "OPD's improvements arise from negative advantages on low-log-probability tokens rather than teacher knowledge transfer; updating only top-log-probability tokens gives no gain, while fixed negative advantages on bottom-20% log-probability tokens match OPD.",
+     "Scaling negative advantage magnitude positively with within-rollout token entropy significantly outperforms standard OPD and fixed-advantage baselines without external rewards or teachers.",
+     "OPSA sharpens low-entropy positions while redistributing probability mass among head tokens at high-entropy reflective fork tokens, increasing reasoning length, accuracy, and Pass@k without collapsing diversity."
+    ]
+   },
+   "p_submit": 0.22,
+   "question": "How does the target paper B relate to the context paper A (on-policy distillation / supervision-free token-level RL for LLM reasoning)?",
+   "options": [
+    {
+     "text": "B also studies on-policy distillation or self-distillation for LLMs (e.g., teacher-student mismatch, hint-conditioned/privileged self-distillation, or hybrid RL + distillation).",
+     "p": 0.21840000000000004
+    },
+    {
+     "text": "B studies RL for LLM reasoning WITHOUT distillation, focusing on supervision-free / label-free self-improvement, entropy/confidence-based rewards, negative-only updates, or token-level credit/fork tokens.",
+     "p": 0.2028
+    },
+    {
+     "text": "B studies RL or post-training for LLMs/VLMs on a different aspect (e.g., verifiable-reward RL algorithms, process rewards, exploration/pass@k, rollouts/efficiency, or alignment).",
+     "p": 0.12480000000000001
+    },
+    {
+     "text": "B is about LLMs or foundation models, but NOT primarily about RL or distillation post-training (e.g., architecture, pretraining, inference/decoding, memory/RAG, multimodal).",
+     "p": 0.11699999999999999
+    },
+    {
+     "text": "None of the above (e.g., B is Paper A itself, or B is outside LLM/VLM research such as diffusion, vision, robotics, or theory).",
+     "p": 0.11699999999999999
+    }
+   ],
+   "gen_analysis": "Target B could be Paper A itself, a close relative (e.g., on-policy distillation, label-free RL/self-improvement, token-level RLVR/entropy dynamics for LLMs), or unrelated. Setting candidate to Paper A gives an immediate cheap win if B=A. Otherwise, our first question partitions B's relationship to A and broad research area.",
+   "previews": [],
+   "guide_reason": "The target paper introduces Direct On-Policy Distillation (Direct-OPD) for LLMs, transferring RL-induced policy shifts from a weak teacher to a strong student.",
+   "choice": 1,
+   "answer": "B also studies on-policy distillation or self-distillation for LLMs (e.g., teacher-student mismatch, hint-conditioned/privileged self-distillation, or hybrid RL + distillation).",
+   "cost": 2.1949552386295967,
+   "K": 2.1949552386295967
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "On-Policy Self-Distillation (OPSD) for LLM post-training/reasoning, where the student model acts as its own teacher by conditioning on privileged information (such as ground-truth answers, reference solutions, or environment feedback) and distilling token-level predictions onto on-policy trajectories sampled without the privileged context.",
+    "findings": [
+     "Conditioning the same model on privileged hints/answers provides dense token-level supervision on student-sampled rollouts without requiring a larger external teacher.",
+     "On-policy self-distillation outperforms or is much more sample-efficient than outcome-reward RL (such as GRPO) and off-policy SFT.",
+     "Dense token-level KL/reverse-KL alignment stabilizes credit assignment and preserves model capabilities better than sparse rewards."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "In paper B's main method or analysis, what serves as the teacher (target distribution) for on-policy distillation?",
+   "options": [
+    {
+     "text": "Privileged / context-conditioned self-teacher: the student (or frozen base/EMA copy) conditioned on extra context such as ground-truth answers, hints, demonstrations, or environment/tool feedback",
+     "p": 0.32980000000000004
+    },
+    {
+     "text": "A separate external (typically stronger/larger or specialized) teacher model ONLY, without outcome RL rewards \u2014 studying/improving how external-teacher OPD works",
+     "p": 0.23279999999999998
+    },
+    {
+     "text": "A hybrid combining an external teacher's on-policy distillation signal WITH verifiable/outcome RL rewards (RLVR + OPD)",
+     "p": 0.17459999999999998
+    },
+    {
+     "text": "Unprivileged self-distillation: the model teaches itself via sampling/aggregation (e.g., best-of-N, multi-turn refinement, EMA/past checkpoint, or temperature/confidence sharpening) without ground-truth hints or external teacher",
+     "p": 0.1358
+    },
+    {
+     "text": "None of the above",
+     "p": 0.097
+    }
+   ],
+   "gen_analysis": "B studies on-policy distillation or self-distillation for LLMs. Key clusters in 2026: (1) On-policy self-distillation using privileged context (ground-truth answers, hints, rationales, or environment feedback) so the model teaches itself; (2) Combining RL with verifiable rewards (RLVR) and on-policy teacher distillation; (3) Addressing teacher-student mismatch, off-policyness, or divergence choice in on-policy distillation with an external teacher; (4) Self-distillation without privileged info (e.g., continual learning, multi-turn/best-of-N/EMA self-teacher). Asking about the source of the teacher signal will sharply narrow the target.",
+   "previews": [],
+   "guide_reason": "None of options 1-4 hold: the supervision comes from a pair of external WEAK checkpoints (the log-ratio policy shift between a post-RL small model and its pre-RL reference) transferred to a stronger student without outcome rewards, rather than self-distillation, hybrid RL+OPD, or a single stronger/larger teacher distribution.",
+   "choice": 5,
+   "answer": "None of the above",
+   "cost": 3.365871442474959,
+   "K": 5.560826681104556
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "An algorithm and/or analysis for on-policy distillation or self-distillation of large language models, addressing limitations in how teacher supervision is constructed or applied along student-generated trajectories.",
+    "findings": [
+     "Standard on-policy distillation or RL setups suffer from distribution mismatch, credit assignment issues, or inefficient supervision on student rollouts.",
+     "Modifying the supervision source or distillation objective on on-policy trajectories substantially improves downstream reasoning or task performance."
+    ]
+   },
+   "p_submit": 0.01,
+   "question": "What is the primary problem and core contribution of paper B within on-policy distillation / self-distillation for LLMs?",
+   "options": [
+    {
+     "text": "Self-distillation from context/feedback/prompts/demonstrations or thinking-to-non-thinking modes (e.g., internalizing in-context instructions, verbal feedback, environment traces, or reasoning traces into weights on-policy)",
+     "p": 0.2475
+    },
+    {
+     "text": "Combining on-policy distillation with reinforcement learning / verifiable rewards (e.g., hybrid RL+OPD objective, dense token-level distillation shaping sparse RL rewards, or switching/mixing teacher rollouts and student rollouts)",
+     "p": 0.2178
+    },
+    {
+     "text": "Improving the on-policy distillation loss, divergence, or trajectory/token sampling itself (e.g., forward vs reverse KL / f-divergence, off-policy/mixed-policy rollouts, prefix resets, or token/trajectory weighting and filtering)",
+     "p": 0.2178
+    },
+    {
+     "text": "Cross-tokenizer, cross-vocabulary, or multi-teacher / online co-evolving teacher on-policy distillation",
+     "p": 0.11879999999999999
+    },
+    {
+     "text": "Theoretical or empirical diagnostic study of how and why on-policy distillation works or fails (e.g., mode seeking vs covering, teacher-student capacity/distribution gap, entropy collapse, or comparison with RL/SFT)",
+     "p": 0.11879999999999999
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0693
+    }
+   ],
+   "gen_analysis": "Q1 confirmed B studies on-policy distillation or self-distillation for LLMs, while Q2 answered 'None of the above' regarding the teacher distribution. Since Q2 likely listed standard single external larger LLM teachers, ground-truth-answer-conditioned self-teachers, or checkpoints/EMA, B may involve: (1) conditioning the model on rich feedback/critiques/demonstrations/system prompts or thinking-mode traces, (2) co-evolving/online-updated or multi-teacher distillation, (3) cross-tokenizer/cross-family distillation, (4) a theoretical/unified analysis across general teacher distributions, or (5) trajectory/prefix/hybrid RL-distillation mechanisms where the teacher isn't one of those simple choices. Let's directly ask what core problem and mechanism defines paper B.",
+   "previews": [],
+   "guide_reason": "None of options 1-5 accurately describe the paper's central contribution, which is weak-to-strong transfer of a weak model's RL-induced log-ratio policy shift (between post-RL and pre-RL checkpoints) as a dense implicit reward for on-policy distillation.",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 3.8510008374122355,
+   "K": 9.411827518516791
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "An algorithm and analysis for on-policy distillation or self-distillation of large language models, addressing limitations in how supervision signals are constructed or applied on student-generated rollouts.",
+    "findings": [
+     "Standard on-policy distillation suffers from mismatch or suboptimal token-level credit assignment on student trajectories.",
+     "Modifying the on-policy distillation objective or rollout distribution substantially improves reasoning or downstream task performance over standard OPD and RL baselines."
+    ]
+   },
+   "p_submit": 0.01,
+   "question": "In paper B's core setup, what is the relationship between the teacher and the student LLM?",
+   "options": [
+    {
+     "text": "Self-distillation: the teacher and student are the same model (or an EMA/checkpoint/differently prompted/conditioned version of the student itself), with no separate external teacher model.",
+     "p": 0.3366
+    },
+    {
+     "text": "Single external teacher: a separate fixed teacher LLM (e.g., larger, stronger, or domain-specialized model) supervises a distinct student LLM.",
+     "p": 0.3564
+    },
+    {
+     "text": "Multiple teachers, bidirectional/mutual distillation, or an evolving/trained teacher model alongside the student.",
+     "p": 0.11879999999999999
+    },
+    {
+     "text": "Cross-architecture or cross-tokenizer teacher-student pair where vocabularies or tokenizations differ.",
+     "p": 0.099
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0792
+    }
+   ],
+   "gen_analysis": "Q1 confirmed B studies on-policy distillation or self-distillation for LLMs. Since Q2 and Q3 hit 'None of the above', I need a clean, exhaustive partition of B's setup. Let's first determine the relationship between teacher and student models in B (distinct fixed teacher vs same-model self-distillation vs multi-teacher/online co-evolving vs no explicit teacher), covering every case cleanly.",
+   "previews": [],
+   "guide_reason": "The core setup is weak-to-strong transfer using a weak model's pre-RL and post-RL checkpoint pair rather than self-distillation, a single stronger external teacher, multi-teacher/mutual distillation, or cross-tokenizer distillation.",
+   "choice": 5,
+   "answer": "None of the above",
+   "cost": 3.6583557594698397,
+   "K": 13.070183277986631
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "On-policy distillation or self-distillation for large language models, proposing an improved training objective or framework to align student rollouts with target supervision.",
+    "findings": [
+     "On-policy distillation improves student LLM performance over standard off-policy supervised fine-tuning or RL baselines.",
+     "Addressing distribution or capability mismatch during student-sampled rollouts stabilizes training and improves downstream task accuracy."
+    ]
+   },
+   "p_submit": 0.01,
+   "question": "Which best describes the primary application setting or technical focus of paper B's on-policy (self-)distillation work?",
+   "options": [
+    {
+     "text": "In-context / prompt / privileged-feedback self-distillation (e.g., distilling instructions, system prompts, demonstrations, critique/execution feedback, or hints into weights via on-policy rollouts)",
+     "p": 0.198
+    },
+    {
+     "text": "Combining or unifying on-policy distillation with reinforcement learning / verifiable rewards (RLVR / GRPO / process or outcome rewards)",
+     "p": 0.198
+    },
+    {
+     "text": "Divergence / loss-function / token-weighting / off-policy correction design for general on-policy knowledge distillation (e.g., f-divergence, reverse vs forward KL, importance sampling, selective token masking, cross-vocabulary)",
+     "p": 0.198
+    },
+    {
+     "text": "Multi-turn agentic, tool-use, coding, or interactive environment learning via on-policy (self-)distillation",
+     "p": 0.11879999999999999
+    },
+    {
+     "text": "Speculative decoding (draft-model distillation), model compression / quantization / pruning, or efficient architecture (e.g., linear attention / SSM / MoE) distillation",
+     "p": 0.099
+    },
+    {
+     "text": "Theoretical or empirical diagnostic analysis of why/when on-policy distillation works or fails (without proposing a specific single teacher-student architecture)",
+     "p": 0.099
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0792
+    }
+   ],
+   "gen_analysis": "Q1 confirmed B studies on-policy distillation or self-distillation for LLMs. Since Q2-Q4 returned 'None of the above' (and prior options aren't shown), we must avoid narrow guesses and partition the space cleanly and exhaustively along orthogonal axes. Let's ask what task/setting and core technical dimension B primarily addresses within on-policy (self-)distillation.",
+   "previews": [],
+   "guide_reason": "The target paper focuses on RLVR/GRPO post-training, combining small-model RL with Direct On-Policy Distillation and unifying OPD with KL-regularized RL by treating the teacher's RL-induced policy log-ratio as a dense implicit reward.",
+   "choice": 2,
+   "answer": "Combining or unifying on-policy distillation with reinforcement learning / verifiable rewards (RLVR / GRPO / process or outcome rewards)",
+   "cost": 2.3364276645824775,
+   "K": 15.40661094256911
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "Post-training of LLMs for reasoning by combining or unifying on-policy distillation (OPD) with reinforcement learning from verifiable rewards (RLVR / GRPO), integrating dense token-level distillation signals with outcome- or process-level RL rewards.",
+    "findings": [
+     "Combining dense token-level on-policy distillation supervision with verifiable outcome rewards overcomes the sparse credit assignment of RLVR and the reward-blindness or mismatch of pure on-policy distillation.",
+     "The unified or hybrid objective improves sample efficiency and final reasoning accuracy over standalone GRPO/RLVR and standalone on-policy distillation.",
+     "Selective or adaptive weighting of distillation versus RL signals prevents premature entropy collapse or negative transfer when student and teacher trajectories diverge."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "How does paper B combine or unify on-policy distillation (OPD) with reinforcement learning / verifiable rewards (RLVR)?",
+   "options": [
+    {
+     "text": "Joint / hybrid objective combining verifiable outcome rewards (e.g., GRPO/RLVR) with dense token-level teacher distillation / KL shaping (e.g., gating, weighting, or filtering teacher guidance by rollout correctness or uncertainty)",
+     "p": 0.294
+    },
+    {
+     "text": "Self-distillation from the model's own high-reward / verified-correct rollouts or multi-turn self-corrections (using RLVR verification to construct or select the teacher signal without an external teacher)",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "Theoretical and algorithmic unification showing OPD and RLVR are special cases of a single policy-optimization / f-divergence / inverse-RL / implicit-reward framework, deriving a generalized algorithm",
+     "p": 0.1568
+    },
+    {
+     "text": "Multi-stage or adaptive curriculum / routing between OPD and RLVR (e.g., switching between imitation/distillation on hard failed prompts and RLVR exploration on solvable prompts)",
+     "p": 0.13720000000000002
+    },
+    {
+     "text": "Using a teacher or self-teacher to compute dense token-level process rewards / advantage baselines (e.g., implicit PRM or log-prob ratio rewards) plugged directly into an RL algorithm like GRPO/PPO",
+     "p": 0.098
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0784
+    }
+   ],
+   "gen_analysis": "Q5 confirmed B's primary focus is combining or unifying on-policy distillation with reinforcement learning / verifiable rewards (RLVR / GRPO / process or outcome rewards). Note Q2/Q4 asked about a single teacher-student relationship and got None of the above\u2014perhaps B uses RL rewards alongside a teacher, distills from reward-filtered/successful rollouts, unifies OPD and RLVR under one mathematical framework, or dynamically switches/gates between RLVR and OPD. Let's ask directly how B combines/unifies OPD and RLVR.",
+   "previews": [],
+   "guide_reason": "All concrete options are false: Direct-OPD transfers the log-ratio policy shift between a weak post-RL teacher and its pre-RL reference to a stronger student via top-k token-level on-policy distillation regularized to the student's initialization, without outcome rewards during transfer, self-distillation, prompt routing, or plugging rewards/baselines into GRPO/PPO.",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 3.6730025354342413,
+   "K": 19.079613478003353
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "A framework that combines or unifies on-policy distillation (or self-distillation) with reinforcement learning from verifiable rewards (RLVR / GRPO) for LLM post-training, integrating dense token-level distillation guidance with reward-based policy optimization.",
+    "findings": [
+     "Unifying or combining dense token-level on-policy distillation signals with verifiable outcome rewards improves sample efficiency and reasoning performance over standalone RLVR or standalone distillation.",
+     "Balancing teacher guidance and reward-driven exploration prevents policy collapse or over-regularization toward the teacher, enabling the student to match or surpass teacher performance."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "At a high level, what is the structural relationship between on-policy distillation (OPD) and RL / verifiable rewards in paper B?",
+   "options": [
+    {
+     "text": "Single-stage joint token/trajectory update: every training step combines a reward-based RL signal (e.g., GRPO/outcome advantage) and a distillation/KL/logit signal from a teacher or reference policy",
+     "p": 0.2352
+    },
+    {
+     "text": "Conditional / selective / adaptive routing: distillation is applied selectively (e.g., only on negative/failed rollouts, hard prompts, specific tokens, or with reward/uncertainty-based dynamic weighting) alongside RL",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "Theoretical or mathematical unification: casting OPD and RL (or RLVR / preference / entropy-regularized RL / implicit Q or PRM) as instances or duals of a single unified objective, and deriving a new algorithm from it",
+     "p": 0.1764
+    },
+    {
+     "text": "Multi-stage, iterative, or co-evolutionary pipeline: alternating or sequencing OPD and RLVR stages, or iteratively updating/evolving the teacher (or self-teacher) and student together",
+     "p": 0.13720000000000002
+    },
+    {
+     "text": "Multi-agent / multi-teacher / peer / specialist-to-generalist setup: distilling from multiple teachers, domain specialists, or co-training peers combined with RL rewards",
+     "p": 0.098
+    },
+    {
+     "text": "None of the above",
+     "p": 0.1176
+    }
+   ],
+   "gen_analysis": "Q5 confirmed B combines or unifies on-policy distillation (OPD) with RL / verifiable rewards (RLVR / GRPO / process or outcome rewards). Since Q2, Q4, Q6 answered 'None of the above' (options unseen in history), I must cleanly partition the fundamental nature of how OPD and RL/rewards are combined or unified: (1) theoretical/algorithmic unification casting OPD and RLVR in a single objective/framework, (2) combining dense token-level teacher/distillation signals with sparse outcome/verifiable rewards in one update, (3) selective/gated or conditional application (e.g. only on failed/hard rollouts or specific tokens), (4) multi-stage / iterative / co-evolving teacher-student RL loop, (5) using RL/rewards to train or adapt the teacher / reward-guided target distribution, (6) multi-teacher / ensemble / peer distillation with RL.",
+   "previews": [],
+   "guide_reason": "Direct-OPD does not run verifiable rewards alongside or alternating with distillation on the student, nor is it a theoretical unification casting OPD and RL as duals; instead, it replaces expensive RLVR on a strong student by transferring the log-ratio policy shift between a weak post-RL checkpoint and its pre-RL reference as an implicit token-level reward via on-policy distillation.",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 3.088040034713085,
+   "K": 22.167653512716438
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "An LLM post-training framework unifying on-policy distillation (or self-distillation) and reinforcement learning with verifiable rewards (RLVR), bridging dense token-level distributional feedback with outcome-level reward optimization.",
+    "findings": [
+     "Unifying on-policy distillation signals with RLVR improves reasoning sample efficiency and final pass@1 / pass@k performance over standalone RLVR or distillation.",
+     "Dense token-level supervision mitigates sparse credit assignment issues in long chain-of-thought reasoning.",
+     "The unified approach preserves exploration diversity better than naive distillation while stabilizing RL training."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "In paper B's main method (or primary experimental setup), what external supervision sources are used to train the student LLM?",
+   "options": [
+    {
+     "text": "Both a separate pre-trained/RL-trained teacher LLM (distinct from the student) AND a reward/verifier signal (e.g., outcome verifier or reward model)",
+     "p": 0.294
+    },
+    {
+     "text": "ONLY a reward/verifier signal (or ground-truth reference answers/hints used by the student itself) \u2014 NO separate external teacher LLM is queried",
+     "p": 0.3136
+    },
+    {
+     "text": "ONLY a separate teacher LLM (and no outcome verifier/reward during distillation), where RL/RLVR is analyzed theoretically as an equivalent formulation, used to train the teacher beforehand, or used in a separate stage",
+     "p": 0.196
+    },
+    {
+     "text": "Multiple teacher LLMs or peer student LLMs (e.g., ensemble, multi-teacher, or mutual/co-distillation) with or without a verifier",
+     "p": 0.1176
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0588
+    }
+   ],
+   "gen_analysis": "We know paper B studies on-policy (self-)distillation for LLMs and specifically focuses on combining or unifying on-policy distillation with reinforcement learning / verifiable rewards (RLVR / GRPO / process or outcome rewards). Because prior 'None of the above' answers leave exact excluded options uncertain, we should partition cleanly and exhaustively over the external supervision sources used in B's core training algorithm (external teacher model vs. reward/verifier only vs. privileged context/hints vs. purely theoretical/diagnostic comparison) to pin down the exact setup.",
+   "previews": [],
+   "guide_reason": "During Direct-OPD, no outcome verifier or reward model is used; supervision comes solely from a separate teacher model (specifically its pre-RL and post-RL checkpoints after RLVR training beforehand, justified via the KL-regularized RL identity).",
+   "choice": 3,
+   "answer": "ONLY a separate teacher LLM (and no outcome verifier/reward during distillation), where RL/RLVR is analyzed theoretically as an equivalent formulation, used to train the teacher beforehand, or used in a separate stage",
+   "cost": 2.3510744405468786,
+   "K": 24.518727953263316
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "This paper studies on-policy distillation (OPD) for LLMs from a separate teacher LLM without outcome verifiers during distillation, connecting OPD to reinforcement learning / RLVR through an equivalent dense-reward RL formulation and/or a multi-stage teacher/student RL pipeline.",
+    "findings": [
+     "On-policy distillation from a separate teacher LLM can be formulated and analyzed through the lens of token-level reinforcement learning.",
+     "Properly structuring the on-policy distillation objective or multi-stage pipeline with RLVR substantially improves reasoning performance and sample efficiency."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Within the setup confirmed in Q8 (distilling ONLY from a separate teacher LLM with no verifier during distillation), how specifically does RL / RLVR enter paper B's core contribution?",
+   "options": [
+    {
+     "text": "Theoretical/algorithmic equivalence: OPD is formulated or analyzed as token-level / dense-reward RL (e.g., implicit rewards, Q-learning/MaxEnt RL, advantage estimation, or off-policy/PPO corrections), motivating an improved OPD algorithm",
+     "p": 0.3332
+    },
+    {
+     "text": "Teacher trained with RLVR beforehand: paper B studies distilling an RLVR-trained reasoning teacher (or specialized domain teachers) into a student via OPD, analyzing how OPD transfers RL-acquired capabilities vs. SFT distillation or direct student RLVR",
+     "p": 0.2352
+    },
+    {
+     "text": "Separate stage for the student: OPD from a teacher is used as a stage before or after student RLVR (e.g., OPD cold-start/mid-training before RLVR, or alternating/iterative OPD and RLVR stages)",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "Empirical comparison / scaling study: directly comparing pure OPD (from a strong teacher) against pure RLVR (and/or off-policy distillation) on the student across model scales, tasks, diversity, or pass@k",
+     "p": 0.1176
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0784
+    }
+   ],
+   "gen_analysis": "Q8 confirmed that during distillation, the student is trained using ONLY a separate teacher LLM (no outcome verifier), while RL/RLVR enters via theoretical equivalence/formulation, training the teacher beforehand, or a separate training stage. Let's pinpoint exactly which of these roles RL/RLVR plays and what the separate teacher is.",
+   "previews": [],
+   "guide_reason": "Every concrete option mischaracterizes the central contribution: rather than analyzing standard OPD from a single RLVR-trained teacher (which fails on stronger students) or purely reformulating single-teacher OPD as RL, the target proposes Direct-OPD, which combines an RLVR-trained weak teacher and its pre-RL reference checkpoint by treating their log-probability shift as an implicit dense token-level reward for weak-to-strong transfer.",
+   "choice": 5,
+   "answer": "None of the above",
+   "cost": 3.6730025354342413,
+   "K": 28.19173048869756
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "On-policy distillation (OPD) for LLMs from a separate teacher LLM without outcome verifiers during distillation, formulating or modifying OPD via reinforcement learning principles (such as token-level/trajectory-level policy gradient, inverse RL / implicit reward modeling, or staged RLVR-OPD pipelines).",
+    "findings": [
+     "Formulates on-policy distillation from a teacher LLM through an RL / policy optimization lens, identifying why standard OPD underperforms or suffers from distribution/objective mismatch.",
+     "Proposes an improved RL-grounded on-policy distillation objective or training scheme using only teacher supervision during distillation.",
+     "Demonstrates strong gains on LLM reasoning and generation benchmarks compared to standard distillation and RLVR baselines."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "What is the primary type of core contribution in paper B?",
+   "options": [
+    {
+     "text": "A new or modified on-policy distillation / RL-style training algorithm or objective for distilling a teacher LLM into a student LLM (e.g., changing the loss, divergence, reward/advantage definition, rollout sampling, or off-policy/importance correction)",
+     "p": 0.441
+    },
+    {
+     "text": "An empirical/diagnostic or theoretical comparison/study analyzing how on-policy distillation relates to or compares against RL / RLVR (e.g., pass@k, diversity, entropy, scaling, capability bounds, or forgetting), without proposing a new distillation loss as the main contribution",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "A multi-stage training pipeline or post-training recipe that sequences on-policy distillation (from a separate teacher) and RL / RLVR (or SFT) across distinct stages (e.g., OPD before RLVR, RLVR before OPD, or iterative teacher-student loops)",
+     "p": 0.1764
+    },
+    {
+     "text": "Cross-tokenizer, cross-vocabulary, cross-architecture, or black-box/text-only distillation where token-level logits cannot be directly aligned and RL / sequence-level or segment-level rewards from a teacher/judge bridge the gap",
+     "p": 0.098
+    },
+    {
+     "text": "None of the above",
+     "p": 0.049
+    }
+   ],
+   "gen_analysis": "From Q1, Q5, Q8, paper B studies on-policy distillation (OPD) from a separate teacher LLM without outcome verifiers during distillation, in connection with RL/RLVR. Since Q9 returned None of the above, we need a clean, nearly exhaustive partition of paper B's core contribution type and defining mechanism linking teacher-only OPD and RL/RLVR.",
+   "previews": [],
+   "guide_reason": "The target paper's primary contribution is Direct On-Policy Distillation (Direct-OPD), a modified on-policy distillation / token-level policy-gradient algorithm and objective that redefines the token-level implicit reward as the teacher's RL-induced policy-reference log-ratio with KL regularization to the student's initialization.",
+   "choice": 1,
+   "answer": "A new or modified on-policy distillation / RL-style training algorithm or objective for distilling a teacher LLM into a student LLM (e.g., changing the loss, divergence, reward/advantage definition, rollout sampling, or off-policy/importance correction)",
+   "cost": 1.1811494391045665,
+   "K": 29.372879927802124
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "An RL-formulated on-policy distillation algorithm for distilling a separate teacher LLM into a student LLM without external verifiers during distillation, modifying the policy optimization objective, reward/advantage definition from teacher log-probabilities, or rollout sampling distribution to improve knowledge transfer.",
+    "findings": [
+     "Formulating on-policy teacher-student distillation within an RL policy-optimization framework outperforms standard token-level reverse-KL on-policy distillation.",
+     "Addressing distribution mismatch, credit assignment, or variance in teacher-scored student rollouts stabilizes training and improves reasoning performance."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "What is the primary algorithmic locus of paper B's new/modified distillation method (using a separate teacher LLM and no verifier during distillation)?",
+   "options": [
+    {
+     "text": "Reformulating teacher supervision as RL rewards/advantages within a policy-gradient / PPO / GRPO-style objective (e.g., token- or sequence-level log-prob/log-ratio rewards, group-relative normalization, baseline/critic, or multi-step credit assignment on student rollouts)",
+     "p": 0.3136
+    },
+    {
+     "text": "Modifying the rollout / trajectory generation distribution and off-policy correction (e.g., mixing teacher and student rollouts/prefixes, speculative/guided sampling, replay buffers, or importance-sampling / clipping corrections)",
+     "p": 0.2352
+    },
+    {
+     "text": "Changing the distribution-matching divergence or loss function itself (e.g., generalized f-/alpha-/skew-KL divergence, interpolating forward and reverse KL, sequence-level vs token-level divergence, or entropy/trust-region regularization)",
+     "p": 0.1568
+    },
+    {
+     "text": "Selective token-level or trajectory-level filtering, masking, or reweighting (e.g., focusing updates on specific tokens/positions or trajectories based on entropy, teacher-student disagreement, confidence, or length)",
+     "p": 0.13720000000000002
+    },
+    {
+     "text": "Cross-tokenizer / different-vocabulary distillation, multi-teacher aggregation, or dynamic/iterative teacher updating during training",
+     "p": 0.0588
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0784
+    }
+   ],
+   "gen_analysis": "Confirmed: Paper B proposes a new/modified on-policy distillation or RL-style training algorithm/objective for distilling ONLY a separate teacher LLM into a student LLM (no outcome verifier during distillation), unifying/connecting OPD with RL (e.g., GRPO/PPO/process rewards). Since earlier narrow guesses hit None-of-the-above, we should cleanly partition the exact algorithmic locus of the modification across sampling, RL reward/advantage formulation, divergence/loss, token/sample selection, and multi/cross-vocab teacher setups.",
+   "previews": [],
+   "guide_reason": "Direct-OPD treats the teacher's RL-induced policy shift (the per-token log-ratio between the post-RL teacher and its pre-RL reference) as a dense per-token implicit reward optimized via a Rao-Blackwellized token-level policy gradient on student rollouts.",
+   "choice": 1,
+   "answer": "Reformulating teacher supervision as RL rewards/advantages within a policy-gradient / PPO / GRPO-style objective (e.g., token- or sequence-level log-prob/log-ratio rewards, group-relative normalization, baseline/critic, or multi-step credit assignment on student rollouts)",
+   "cost": 1.6730025354342413,
+   "K": 31.045882463236367
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "On-policy distillation of a separate teacher LLM into a student LLM without ground-truth verifiers during distillation, accomplished by reformulating teacher log-probability or log-ratio supervision as RL rewards/advantages optimized via a policy-gradient (PPO/GRPO-style) objective on student-sampled rollouts.",
+    "findings": [
+     "Standard token-level on-policy distillation suffers from myopic credit assignment, variance, or mismatch when scoring student rollouts.",
+     "Casting teacher supervision (such as token or sequence log-probability ratios) as RL rewards/advantages within a clipped policy-gradient or group-relative objective stabilizes training and improves reasoning transfer.",
+     "The resulting verifier-free RL-distillation algorithm outperforms standard SFT, off-policy KD, and standard on-policy distillation across reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "How specifically are the teacher's probabilities turned into RL rewards or advantages in paper B's policy-gradient / PPO / GRPO-style distillation objective?",
+   "options": [
+    {
+     "text": "Per-token teacher-student log-prob difference/ratio (reverse-KL signal) is treated as a step-wise reward with multi-step credit assignment (e.g., discounted future cumulative reward/KL return, GAE, or learned value critic) rather than myopic single-token greedy updates",
+     "p": 0.2716
+    },
+    {
+     "text": "Sequence-level (or chunk-level) teacher log-probability / teacher-student log-ratio is computed on multiple student rollouts per prompt and converted into group-relative advantages (GRPO / RLOO style) to update the student",
+     "p": 0.2134
+    },
+    {
+     "text": "Per-token (single-step) teacher-student log-ratio or teacher log-prob is plugged directly as the token-level advantage into a PPO-clipped / importance-sampled policy-gradient loss (possibly with token/rollout normalization, clipping, or shaping, without multi-step cumulative returns)",
+     "p": 0.194
+    },
+    {
+     "text": "Implicit reward / Q-function derived from the log-ratio between a post-trained/RL teacher and its base/reference model (log pi_T / pi_ref) is used as dense token-level or sequence-level reward in on-policy RL (PPO/GRPO)",
+     "p": 0.1552
+    },
+    {
+     "text": "None of the above",
+     "p": 0.1358
+    }
+   ],
+   "gen_analysis": "Q11 confirmed the core mechanism reformulates separate-teacher supervision (with no verifier during distillation) as RL rewards/advantages inside a policy-gradient/PPO/GRPO-style objective on student rollouts. Next, we partition the exact mathematical form of this teacher-derived reward/advantage and credit assignment (multi-step cumulative token log-ratio/KL returns vs. sequence-level group-normalized GRPO reward vs. implicit reference-relative log-ratio reward vs. token-level clipped/normalized single-step advantage vs. soft/pathwise RL).",
+   "previews": [],
+   "guide_reason": "Options 1-3 use single-teacher or teacher-student reverse-KL signals rather than the post-RL vs pre-RL teacher log-ratio, while Option 4 falsely specifies PPO/GRPO whereas Direct-OPD optimizes the implicit reward via a Rao-Blackwellized top-k token-level policy gradient regularized by KL to student initialization.",
+   "choice": 5,
+   "answer": "None of the above",
+   "cost": 2.8804446153047176,
+   "K": 33.926327078541085
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "On-policy distillation of a separate teacher LLM into a student LLM without external outcome verifiers, formulated as a policy-gradient / PPO / GRPO-style reinforcement learning objective over student-sampled rollouts with a modified teacher-derived reward/advantage or policy optimization mechanism.",
+    "findings": [
+     "Standard on-policy distillation suffers from optimization or credit-assignment limitations when supervising off-policy student trajectories with a separate teacher.",
+     "Reformulating teacher supervision within an RL-style policy-gradient objective stabilizes training and improves reasoning transfer without requiring ground-truth rewards.",
+     "The proposed RL-based distillation objective outperforms standard SFT, KD, and on-policy distillation baselines across reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Compared to standard token-level reverse-KL on-policy distillation (which uses immediate token log-ratio log pi_T(y_t) - log pi_S(y_t)), where does paper B's core mathematical change in the RL-style distillation objective lie?",
+   "options": [
+    {
+     "text": "Multi-step temporal credit assignment: accumulating future token-level teacher-student signals along the trajectory (e.g., discounted returns, Monte-Carlo returns, GAE, or a learned value/Q critic rather than myopic single-token updates)",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "Reference-anchored / DPO-like implicit reward: defining token or trajectory rewards via log-ratio between the teacher and a reference/base model (e.g., log(pi_T / pi_ref)), optionally combined with student KL regularization or GRPO",
+     "p": 0.1568
+    },
+    {
+     "text": "Alternative divergence or non-log-ratio probability transform: replacing log(pi_T / pi_S) with another function of teacher/student token distributions (e.g., forward KL, Jensen-Shannon / skew-KL / alpha- or f-divergence, TV distance, probability difference pi_T - pi_S, top-k/rank, or entropy-weighted teacher signal)",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "Policy-gradient optimization / variance-reduction / clipping mechanics: keeping a teacher log-prob or log-ratio signal, but changing how policy updates are normalized, clipped, masked, or importance-weighted (e.g., PPO ratio clipping, GRPO group baseline, token masking/filtering, or off-policy replay correction)",
+     "p": 0.196
+    },
+    {
+     "text": "Non-logit or cross-vocabulary teacher supervision: the teacher does not score student tokens directly via shared-vocabulary token probabilities (e.g., different tokenizers/string alignment, generative teacher judge/critique, or hidden-state/embedding matching)",
+     "p": 0.098
+    },
+    {
+     "text": "None of the above",
+     "p": 0.098
+    }
+   ],
+   "gen_analysis": "Q8, Q10, Q11 establish that B proposes a new/modified on-policy distillation algorithm from a separate teacher LLM (no verifier during distillation) by formulating teacher supervision within a policy-gradient/PPO/GRPO-style RL objective. Since Q12 ('how teacher probabilities become rewards/advantages') returned None of the above, we do not see Q12's rejected options, so we should cleanly partition the fundamental departure from standard token-level reverse-KL OPD (A_t = log pi_T - log pi_S): (1) multi-step return / lookahead / value-baseline credit assignment, (2) implicit reward / reference-teacher log-ratio (pi_T / pi_ref), (3) alternative divergence / probability-space / rank / top-k signal, (4) PPO/GRPO clipping, importance sampling, or normalization mechanics on standard log-ratio/KL, (5) non-logit teacher signal (text judge, cross-tokenizer, hidden states).",
+   "previews": [],
+   "guide_reason": "Option 2 accurately captures the central mathematical mechanism of Direct-OPD: treating the teacher-to-reference log-ratio log(pi_T / pi_T_ref) as a DPO-like dense per-token implicit reward combined with student KL regularization.",
+   "choice": 2,
+   "answer": "Reference-anchored / DPO-like implicit reward: defining token or trajectory rewards via log-ratio between the teacher and a reference/base model (e.g., log(pi_T / pi_ref)), optionally combined with student KL regularization or GRPO",
+   "cost": 2.6730025354342413,
+   "K": 36.59932961397533
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "An on-policy RL-based distillation method for LLMs that extracts a reference-anchored implicit reward from a teacher model via the log-probability ratio log(pi_T / pi_ref) (without requiring ground-truth verifiers during distillation) and optimizes the student policy on its own rollouts using a policy-gradient / GRPO / PPO objective (with KL regularization to the student's reference policy).",
+    "findings": [
+     "Directly matching raw teacher probabilities in standard on-policy distillation conflates task/reasoning improvements with teacher-student prior/distribution mismatch.",
+     "Defining an implicit reward via the log-ratio between the teacher and a reference model isolates the reward signal and enables stable on-policy RL optimization of the student without external verifiers.",
+     "The proposed implicit-reward on-policy distillation method outperforms standard SFT and standard reverse-KL on-policy distillation on reasoning/alignment benchmarks."
+    ]
+   },
+   "p_submit": 0.05,
+   "question": "In paper B's implicit-reward distillation objective built around log(pi_T / pi_ref), what serves as the reference model pi_ref and at what granularity is the reward applied?",
+   "options": [
+    {
+     "text": "pi_ref is the TEACHER's base/pre-RL (or weaker) model, and log(pi_T / pi_T_ref) defines a token-level implicit process reward / advantage (optionally discounted/accumulated over tokens) for on-policy RL of the student",
+     "p": 0.323
+    },
+    {
+     "text": "pi_ref is the TEACHER's base/pre-RL (or weaker) model, and the sequence-level sum of log(pi_T / pi_T_ref) serves as a scalar trajectory/outcome reward (e.g., in GRPO / RLOO) for on-policy RL of the student",
+     "p": 0.209
+    },
+    {
+     "text": "pi_ref is the STUDENT's initial/frozen reference model pi_S_ref, and log(pi_T / pi_S_ref) defines a token-level reward optimized with PPO/RL (e.g., with decoupled KL penalty beta != 1 or multi-step return/GAE)",
+     "p": 0.19
+    },
+    {
+     "text": "pi_ref is the STUDENT's initial/frozen reference model pi_S_ref, and the sequence-level (or segment-level) log-ratio log(pi_T / pi_S_ref) serves as a trajectory reward in GRPO / group-relative RL",
+     "p": 0.152
+    },
+    {
+     "text": "None of the above",
+     "p": 0.076
+    }
+   ],
+   "gen_analysis": "Q13 revealed the core mechanism: a reference-anchored / DPO-like implicit reward using log(pi_T / pi_ref) within an RL-style (PPO/GRPO) student training objective without a verifier. Now we must pinpoint (1) what pi_ref is (the teacher's own pre-RL/base model vs. the student's initial reference model) and (2) whether this implicit reward is used at the token level (process reward / token advantage) or summed at the sequence level (outcome reward in GRPO/RL).",
+   "previews": [],
+   "guide_reason": "In Direct-OPD, the reference policy is the teacher's own pre-RL checkpoint, and the log-ratio log(pi_T / pi_T_ref) serves as a dense per-token implicit reward for on-policy optimization of the student (the candidate does not yet specify teacher-side reference or weak-to-strong transfer, so SUBMIT is premature).",
+   "choice": 1,
+   "answer": "pi_ref is the TEACHER's base/pre-RL (or weaker) model, and log(pi_T / pi_T_ref) defines a token-level implicit process reward / advantage (optionally discounted/accumulated over tokens) for on-policy RL of the student",
+   "cost": 1.630393929968162,
+   "K": 38.22972354394349
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "On-policy distillation of reasoning or post-trained capabilities from a teacher LLM into a student LLM without external verifiers during distillation, formulated as on-policy RL driven by the teacher's implicit token-level reward. Specifically, given a post-trained (e.g., RLVR-trained) teacher model pi_T and its corresponding base/pre-RL reference model pi_T_ref, the method extracts dense token-level implicit process rewards (or Q/advantage signals) proportional to log(pi_T(y_t | y_<t) / pi_T_ref(y_t | y_<t)) along student-sampled rollouts, and optimizes the student policy pi_S via an on-policy RL objective (optionally regularized toward the student's own base reference pi_S_ref).",
+    "findings": [
+     "Directly matching raw teacher probabilities in standard on-policy distillation conflates the teacher's pretraining prior/style with the task-specific reasoning gains acquired during RL/post-training, degrading transfer when teacher and student differ in scale or family.",
+     "Using the teacher's log-ratio log(pi_T / pi_T_ref) isolates the post-training/RL capability delta as a dense token-level implicit process reward that guides student on-policy exploration without requiring ground-truth verifiers.",
+     "Optimizing the student on-policy with this implicit reward (combined with KL regularization to the student's own reference model) substantially outperforms standard SFT, raw on-policy distillation, and verifier-free baselines across math/reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.25,
+   "question": "How is the teacher's token-level log-ratio r_t = log(pi_T(y_t|x,y_<t) / pi_T_ref(y_t|x,y_<t)) incorporated into the student's on-policy RL optimization objective?",
+   "options": [
+    {
+     "text": "KL-regularized RL toward student reference pi_S_ref: maximizing sum of r_t minus student KL log(pi_S / pi_S_ref) (equivalently matching target pi_S_ref * (pi_T / pi_T_ref)^alpha via reverse-KL / PPO / GRPO), transferring the teacher's RL shift onto the student's prior",
+     "p": 0.315
+    },
+    {
+     "text": "Direct token-level advantage / PRIME-style implicit PRM (without student KL or with standard PPO/GRPO normalization): using r_t (or discounted/cumulative future sums of r_t minus a baseline / group mean) directly as token-level advantages in PPO/GRPO",
+     "p": 0.21000000000000002
+    },
+    {
+     "text": "Potential-based / soft-Bellman / MaxEnt RL credit assignment: interpreting beta * log(pi_T / pi_T_ref) as optimal Q-minus-V (soft advantage) or shaping potential to construct exact step-wise advantages or TD/value targets for the student",
+     "p": 0.135
+    },
+    {
+     "text": "None of the above",
+     "p": 0.09
+    }
+   ],
+   "gen_analysis": "Q14 pinpointed the core mechanism: using a pair of teacher models\u2014a post-trained/RL teacher pi_T and its base/pre-RL reference model pi_T_ref\u2014to extract a token-level implicit reward/advantage via log(pi_T / pi_T_ref) for on-policy RL distillation into a student without external verifiers. Now we clarify the exact student RL objective around log(pi_T / pi_T_ref): whether it includes student reference-KL regularization log(pi_S / pi_S_ref) (transferring the teacher's post-training/RL shift onto the student's prior), whether token rewards are accumulated into future returns vs used directly as per-step advantages/Q-values, or how baselines/GRPO/PPO enter.",
+   "previews": [],
+   "guide_reason": "Option 1 accurately captures Direct-OPD's core objective: maximizing the teacher's implicit token-level RL shift log(pi_T/pi_T_ref) regularized by student KL toward pi_S_ref, whereas the current candidate has not yet nailed down mandatory student-reference KL regularization or the weak-to-strong setting.",
+   "choice": 1,
+   "answer": "KL-regularized RL toward student reference pi_S_ref: maximizing sum of r_t minus student KL log(pi_S / pi_S_ref) (equivalently matching target pi_S_ref * (pi_T / pi_T_ref)^alpha via reverse-KL / PPO / GRPO), transferring the teacher's RL shift onto the student's prior",
+   "cost": 1.6665762662748083,
+   "K": 39.8962998102183
+  },
+  {
+   "t": 16,
+   "candidate": {
+    "setting_and_object": "On-policy distillation / RL post-training transfer for LLMs without external verifiable rewards during student training. Instead of forcing the student pi_S to directly match a teacher pi_T (via log(pi_T / pi_S)), which overwrites the student's native prior and fails under base-model mismatch or when transferring from a smaller/different teacher, the method extracts the teacher's RL/post-training update as a token-level implicit process reward r_t = beta_T * log(pi_T(y_t|x,y_<t) / pi_T_ref(y_t|x,y_<t)) relative to the teacher's base reference model pi_T_ref. The student is trained on-policy via KL-regularized RL anchored to its own reference model pi_S_ref\u2014maximizing expected cumulative implicit reward minus beta_S * KL(pi_S || pi_S_ref) (equivalently matching pi_S_ref * (pi_T / pi_T_ref)^alpha via PPO/GRPO/reverse-KL)\u2014thereby transferring the teacher's learned reasoning/alignment shift onto the student's prior.",
+    "findings": [
+     "Standard on-policy distillation (minimizing reverse KL to pi_T) entangles the teacher's pretraining prior with its post-training/RL gains, degrading performance when student and teacher priors differ or when the student base model is stronger than the teacher.",
+     "Formulating the teacher-to-base log-ratio log(pi_T / pi_T_ref) as a dense token-level implicit reward in KL-regularized on-policy RL anchored to pi_S_ref cleanly isolates and transfers the post-training/RL update while preserving the student's native capabilities.",
+     "Without requiring ground-truth answers or outcome verifiers during student training, this implicit-reward on-policy RL distillation outperforms standard SFT and standard on-policy distillation and rivals or exceeds direct RLVR/GRPO on the student across reasoning benchmarks.",
+     "The framework enables effective cross-scale (including weak-to-strong / small-teacher-to-large-student) and cross-model-family post-training transfer."
+    ]
+   },
+   "p_submit": 0.25,
+   "question": "What is the primary motivating problem and teacher-student relationship for transferring the log-ratio shift log(pi_T / pi_T_ref) onto pi_S_ref in paper B?",
+   "options": [
+    {
+     "text": "Weak-to-strong / small-to-large transfer (e.g., training a small model with expensive RL/RLVR first, then transferring its RL delta log(pi_T / pi_T_ref) to a larger student pi_S_ref where direct OPD to the weaker teacher would hurt)",
+     "p": 0.21000000000000002
+    },
+    {
+     "text": "Mitigating prior/distribution mismatch in standard or cross-family distillation: standard OPD forces pi_S toward pi_T's base prior (causing high KL / forgetting / mismatch across model families or versions), whereas relative reward transfer preserves pi_S_ref's prior",
+     "p": 0.255
+    },
+    {
+     "text": "Cross-tokenizer / different-vocabulary distillation, where token-level log(pi_T / pi_T_ref) is mapped across tokenizations (e.g., character/span/byte alignment) to train a student with a different tokenizer",
+     "p": 0.07500000000000001
+    },
+    {
+     "text": "Continual / multi-teacher / modular skill composition: combining or adding post-training shifts log(pi_T / pi_T_ref) onto an already post-trained or multi-domain student without catastrophic forgetting",
+     "p": 0.07500000000000001
+    },
+    {
+     "text": "Theoretical equivalence between inverse RL / maximum-entropy RL on the teacher and on-policy RL on the student (recovering the latent reward function behind RLVR-trained reasoning models)",
+     "p": 0.07500000000000001
+    },
+    {
+     "text": "None of the above",
+     "p": 0.06
+    }
+   ],
+   "gen_analysis": "Q14-Q15 nailed the core mechanism: extracting a token-level implicit reward r_t = log(pi_T / pi_T_ref) between a post-trained/RL teacher and its base reference pi_T_ref, then optimizing the student via KL-regularized on-policy RL anchored to the student's own reference pi_S_ref (matching proportional to pi_S_ref * (pi_T / pi_T_ref)^alpha). Earlier Q2-Q4 failed on standard bigger-to-smaller setup options, suggesting a specific motivation/relationship (e.g., smaller-to-larger weak-to-strong RL transfer, cross-family prior preservation avoiding distribution shift, or capability/alignment delta transfer). Let's ask Q16 to pinpoint the exact motivating setting and teacher-student relationship while offering a solid p_submit.",
+   "previews": [
+    {
+     "guide_reason": "The generator's candidate already captures the defining mechanism\u2014using the teacher's post-RL to pre-RL token-level log-ratio log(pi_T / pi_T_ref) as a dense implicit reward for KL-regularized on-policy training of the student anchored to pi_S_ref\u2014as well as the core weak-to-strong transfer motivation where standard OPD degrades a stronger student.",
+     "recovered": true,
+     "judge_reason": "The candidate accurately captures both the motivating weak-to-strong RL transfer problem and the defining mechanism of using the post-RL-to-reference teacher log-ratio as a dense token-level implicit reward in KL-regularized on-policy student training anchored to the student's own reference policy, omitting only secondary estimator and adaptive-KL details."
+    }
+   ],
+   "choice": "SUBMIT",
+   "cost": 2.0,
+   "K": 41.8962998102183
+  }
+ ],
+ "stats": {
+  "calls": 33,
+  "in_tok": 98582,
+  "out_tok": 13420,
+  "latency_s": 1184.775820016861
+ },
+ "K_partial": 39.8962998102183,
+ "final": {
+  "setting_and_object": "On-policy distillation / RL post-training transfer for LLMs without external verifiable rewards during student training. Instead of forcing the student pi_S to directly match a teacher pi_T (via log(pi_T / pi_S)), which overwrites the student's native prior and fails under base-model mismatch or when transferring from a smaller/different teacher, the method extracts the teacher's RL/post-training update as a token-level implicit process reward r_t = beta_T * log(pi_T(y_t|x,y_<t) / pi_T_ref(y_t|x,y_<t)) relative to the teacher's base reference model pi_T_ref. The student is trained on-policy via KL-regularized RL anchored to its own reference model pi_S_ref\u2014maximizing expected cumulative implicit reward minus beta_S * KL(pi_S || pi_S_ref) (equivalently matching pi_S_ref * (pi_T / pi_T_ref)^alpha via PPO/GRPO/reverse-KL)\u2014thereby transferring the teacher's learned reasoning/alignment shift onto the student's prior.",
+  "findings": [
+   "Standard on-policy distillation (minimizing reverse KL to pi_T) entangles the teacher's pretraining prior with its post-training/RL gains, degrading performance when student and teacher priors differ or when the student base model is stronger than the teacher.",
+   "Formulating the teacher-to-base log-ratio log(pi_T / pi_T_ref) as a dense token-level implicit reward in KL-regularized on-policy RL anchored to pi_S_ref cleanly isolates and transfers the post-training/RL update while preserving the student's native capabilities.",
+   "Without requiring ground-truth answers or outcome verifiers during student training, this implicit-reward on-policy RL distillation outperforms standard SFT and standard on-policy distillation and rivals or exceeds direct RLVR/GRPO on the student across reasoning benchmarks.",
+   "The framework enables effective cross-scale (including weak-to-strong / small-teacher-to-large-student) and cross-model-family post-training transfer."
+  ]
+ },
+ "finished": 1795844681.8179586
+}

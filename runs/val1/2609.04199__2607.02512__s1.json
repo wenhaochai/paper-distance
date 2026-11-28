@@ -1,0 +1,450 @@
+{
+ "target": "2609.04199",
+ "context": "2607.02512",
+ "seed": 1,
+ "max_turns": 40,
+ "started": 1795843494.0526006,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "status": "passed",
+ "K": 26.051924757970227,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Program-as-Weights (PAW): a compiler-interpreter paradigm for executing everyday natural-language 'fuzzy' functions locally without remote LLM APIs. A trained hypernetwork-style compiler maps a natural-language function specification in one forward pass into a hybrid program consisting of a discrete rewritten pseudo-program (paraphrase + I/O examples) and continuous LoRA weights (mixed over shared learnable bases), which are executed per input by a tiny frozen interpreter LM trained end-to-end via target-output likelihood.",
+    "findings": [
+     "A tiny (~0.6B) frozen interpreter executing compiled PAW programs outperforms direct prompting of a much larger (~32B) LLM on unseen fuzzy-function specifications at ~50x lower memory.",
+     "Gains come specifically from per-specification compiler-generated LoRA adapters rather than adapter capacity or full fine-tuning of the same interpreter on the same data.",
+     "The discrete pseudo-program acts as a specification denoiser that preserves accuracy under heavy typos and prompt noise, while LoRA generally beats prefix-tuning except when pseudo-program examples crowd context on long-output tasks.",
+     "Swapping only the compiler to a vision-language model extends PAW to image-conditioned tasks while keeping the tiny text interpreter unchanged, and quantized compiled programs run efficiently on edge devices."
+    ]
+   },
+   "p_submit": 0.25,
+   "question": "How does the target paper B relate to Paper A (Program-as-Weights) and what is its primary topic?",
+   "options": [
+    {
+     "text": "Paper B is Paper A itself (Program-as-Weights: compiling fuzzy-function specs into hybrid pseudo-program + LoRA weights for a frozen interpreter).",
+     "p": 0.0225
+    },
+    {
+     "text": "Close relative of A via weight/adapter generation: hypernetworks, text-to-LoRA, context-to-weights, or amortizing prompts/tasks/documents into continuous model parameters or KV/prefix states.",
+     "p": 0.21000000000000002
+    },
+    {
+     "text": "Close relative of A via task compilation/distillation (without generating weights via a hypernetwork): compiling NL specs or LLM pipelines into symbolic code, neuro-symbolic programs, or task-specific small models.",
+     "p": 0.09
+    },
+    {
+     "text": "Unrelated to A, focused primarily on LLM post-training, reinforcement learning, reasoning, test-time compute, or LLM agents/tool-use.",
+     "p": 0.12
+    },
+    {
+     "text": "Unrelated to A, focused primarily on vision, multimodal/VLM, video, audio, 3D, or diffusion/flow generative modeling.",
+     "p": 0.12
+    },
+    {
+     "text": "Unrelated to A, focused primarily on base model architecture, pretraining, quantization/systems efficiency, or theoretical deep learning.",
+     "p": 0.11249999999999999
+    },
+    {
+     "text": "None of the above.",
+     "p": 0.07500000000000001
+    }
+   ],
+   "gen_analysis": "On Turn 1, B could be Paper A itself, a close relative (hypernetwork text-to-LoRA/adapter generation or fuzzy-function distillation), or unrelated. Setting the candidate to Paper A's exact core idea with p_submit=0.25 lets the guide immediately accept for 2 bits if B=A. Otherwise, our question cleanly partitions close relatives of A versus major unrelated DL domains.",
+   "previews": [],
+   "guide_reason": "The target paper directly extends Program-as-Weights by amortizing natural-language task specifications into local LoRA adapter weights (plus a prompt scaffold) on a shared frozen interpreter, warm-started from PAW's hypernetwork and refined via gradient training on teacher-synthesized examples. Option 2 accurately captures this relationship while Option 3's exclusion of hypernetwork weight generation conflicts with the PAW hypernetwork initialization.",
+   "choice": 2,
+   "answer": "Close relative of A via weight/adapter generation: hypernetworks, text-to-LoRA, context-to-weights, or amortizing prompts/tasks/documents into continuous model parameters or KV/prefix states.",
+   "cost": 2.251538766995964,
+   "K": 2.251538766995964
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "A hypernetwork / context-to-weights method that amortizes natural-language inputs (such as task instructions, prompts, or long context documents) in a single forward pass into compact continuous parameter updates (such as LoRA adapters) for a frozen language model, enabling inference without keeping the full prompt or document in context.",
+    "findings": [
+     "Generating LoRA adapters directly from text via a trained hypernetwork approaches or matches per-input fine-tuning and long-context prompting at a small fraction of test-time compute and memory.",
+     "Amortized weight generation generalizes zero-shot to unseen instructions or documents.",
+     "End-to-end training through the frozen base LLM substantially outperforms naive adapter retrieval or compression baselines."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "What is the primary input and goal of the target paper's parameter/state generation mechanism?",
+   "options": [
+    {
+     "text": "Context / document internalization into weights (e.g., Doc-to-LoRA): converting long documents, factual contexts, or multi-turn histories into LoRA/parameter updates so a frozen LLM can answer queries without the context in the prompt.",
+     "p": 0.291
+    },
+    {
+     "text": "Task / instruction / prompt-to-LoRA (e.g., Text-to-LoRA): generating task- or system-prompt-specific LoRA adapters from natural-language task descriptions or few-shot examples to specialize a frozen LLM.",
+     "p": 0.2425
+    },
+    {
+     "text": "KV-cache / prefix / soft-prompt compression or generation: amortizing prompts, documents, or multi-task instructions into compact KV states, prefix activations, or gist/latent tokens rather than weight deltas.",
+     "p": 0.1455
+    },
+    {
+     "text": "Online / test-time / RL self-adaptation of weights: a model or policy dynamically generating or updating its own LoRA/fast weights during inference, reasoning, or continual learning.",
+     "p": 0.11639999999999999
+    },
+    {
+     "text": "Generative modeling over neural weights (e.g., weight-space diffusion, flow matching, or autoregressive generation of LoRA/checkpoint parameters) or merging/routing across an adapter library.",
+     "p": 0.0776
+    },
+    {
+     "text": "User personalization, safety/steering, or multimodal conditioning: generating per-user, per-persona, or image/audio-conditioned LoRA/steering parameters.",
+     "p": 0.0485
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0485
+    }
+   ],
+   "gen_analysis": "B is a close relative of A focused on weight/adapter/state generation (hypernetworks, text-to-LoRA, context-to-weights, or amortizing prompts/tasks/documents into parameters or KV/prefix states). The highest-information split now is what kind of input is being compiled/amortized and for what purpose (e.g., knowledge/document internalization vs. task/instruction adaptation vs. user personalization vs. test-time/online weight updates vs. KV/prefix compression).",
+   "previews": [],
+   "guide_reason": "The target paper compiles natural-language task specifications into task-specific LoRA adapters (plus a prompt scaffold) that specialize a shared frozen small LLM, matching option 2.",
+   "choice": 2,
+   "answer": "Task / instruction / prompt-to-LoRA (e.g., Text-to-LoRA): generating task- or system-prompt-specific LoRA adapters from natural-language task descriptions or few-shot examples to specialize a frozen LLM.",
+   "cost": 2.043943347587597,
+   "K": 4.295482114583561
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "A hypernetwork-based Text-to-LoRA framework that adapts a frozen base LLM on the fly by mapping natural-language task descriptions (or few-shot prompts) directly to task-specific LoRA adapter weights in a single forward pass. Conditioned on a text embedding of the task description along with layer and module embeddings, the hypernetwork predicts low-rank adapter matrices, trained either by reconstructing a library of pre-trained task LoRAs or end-to-end via supervised multi-task next-token prediction through the frozen LLM.",
+    "findings": [
+     "Generating task-specific LoRA adapters from text descriptions matches or outperforms task-specific fine-tuned LoRAs and multi-task adapters while avoiding per-task gradient optimization at test time.",
+     "End-to-end supervised training on diverse tasks generalizes better to unseen zero-shot tasks than pure weight-space reconstruction of existing LoRA checkpoints.",
+     "Compressing task instructions or system prompts into LoRA weights eliminates repeated prompt token overhead during inference while preserving or improving downstream accuracy.",
+     "Smaller LoRA ranks and shared hypernetwork conditioning over module/layer indices yield compact, fast-to-generate adapters across diverse benchmarks."
+    ]
+   },
+   "p_submit": 0.08,
+   "question": "How is the LoRA generator trained in the target paper?",
+   "options": [
+    {
+     "text": "Both weight-space reconstruction of existing task LoRAs AND end-to-end SFT loss through the frozen LLM are studied/compared as training modes (Text-to-LoRA style).",
+     "p": 0.23
+    },
+    {
+     "text": "Purely end-to-end task SFT or context-distillation loss (matching a prompted teacher or ground-truth outputs) through the frozen LLM, WITHOUT reconstructing pre-trained LoRAs.",
+     "p": 0.276
+    },
+    {
+     "text": "Weight-space learning on a zoo of pre-trained LoRA checkpoints (e.g., direct regression, contrastive alignment, flow matching, or diffusion in weight space) without backpropagating through the base LLM.",
+     "p": 0.18400000000000002
+    },
+    {
+     "text": "Reinforcement learning (e.g., GRPO / PPO / policy gradient or reward-guided optimization) to train the hypernetwork / LoRA generator.",
+     "p": 0.11960000000000001
+    },
+    {
+     "text": "Iterative / multi-step refinement or test-time adaptation coupled with the hypernetwork initialization.",
+     "p": 0.046000000000000006
+    },
+    {
+     "text": "None of the above",
+     "p": 0.06440000000000001
+    }
+   ],
+   "gen_analysis": "Confirmed: Paper B generates task- or system-prompt-specific LoRA adapters from natural-language task descriptions or few-shot examples to specialize a frozen LLM. Key differentiators among recent papers in this exact family (e.g., Text-to-LoRA, Drag-and-Drop LLMs, system-prompt distillation/internalization hypernetworks, RL-trained adapter generators, diffusion-based weight generators) are: (1) how the generator is trained (reconstructing pre-trained task LoRAs in weight space, end-to-end supervised task loss / context distillation through the frozen LLM, or RL), and (2) the generator architecture (MLP/hypernetwork from text embeddings + layer/module embeddings, generative/diffusion model over weights, or LLM hidden states).",
+   "previews": [],
+   "guide_reason": "The target paper does not train a hypernetwork/LoRA generator at all; instead, it compiles each natural-language specification by synthesizing a task-specific dataset from teacher LLMs and directly gradient-training a per-spec LoRA adapter (warm-started from PAW). Thus all concrete options about how a LoRA generator is trained (or test-time adaptation) are false or wrong-type, making None of the above strictly truthful and cheaper.",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 3.956795501434832,
+   "K": 8.252277616018393
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A method that converts natural-language task instructions, system prompts, or few-shot examples into task-specific LoRA adapters for a frozen LLM via prompt/context distillation\u2014training or constructing a parameter generator so the unprompted LoRA-adapted LLM matches the behavior (logits or internal representations) of the LLM conditioned on the full prompt.",
+    "findings": [
+     "Generated LoRA adapters internalize long system prompts or few-shot instructions into weights, eliminating repeated prompt token overhead at inference.",
+     "Amortized prompt-to-LoRA generation generalizes zero-shot to unseen prompts/tasks without per-task gradient optimization at test time.",
+     "The generated adapters match or approach full-prompt performance while substantially reducing inference latency and KV-cache memory."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "What is the core mechanism or objective used to obtain the task/prompt-specific LoRA weights?",
+   "options": [
+    {
+     "text": "Prompt / context distillation: training a hypernetwork/generator so the unprompted LoRA-adapted model matches the prompted model's output logits, attention, or hidden states (e.g., KL divergence / activation matching).",
+     "p": 0.32980000000000004
+    },
+    {
+     "text": "Training-free / closed-form / analytical construction: deriving LoRA matrices directly from the prompt's KV cache, attention patterns, or hidden activations (e.g., via SVD, linear algebra, or exact/approximate equivalence) without training a hypernetwork.",
+     "p": 0.23279999999999998
+    },
+    {
+     "text": "Conditional generative modeling in weight space: using diffusion, flow matching, or autoregressive token generation to sample LoRA parameters conditioned on the task/prompt embedding.",
+     "p": 0.1552
+    },
+    {
+     "text": "Contrastive, retrieval-augmented, or mixture-of-experts routing/interpolation over a bank/library of existing LoRA adapters (combining pre-trained LoRAs rather than training a generator from scratch).",
+     "p": 0.11639999999999999
+    },
+    {
+     "text": "None of the above",
+     "p": 0.1358
+    }
+   ],
+   "gen_analysis": "Q1 and Q2 confirm the target generates task-, instruction-, or system-prompt-specific LoRA adapters from natural-language descriptions or few-shot examples for a frozen LLM. Q3 ('How is the LoRA generator trained?') returned 'None of the above', ruling out standard end-to-end target-token NLL, supervised weight-MSE against pre-trained LoRAs, and RL (assuming typical Q3 options). Remaining major paradigms for prompt/task-to-LoRA are: (1) distillation from the prompted base/teacher LLM (context/prompt distillation matching logits, hidden states, or attention), (2) training-free / closed-form / analytical conversion of prompt activations/KV states into LoRA weights, (3) generative weight modeling (diffusion/flow/autoregressive), or (4) iterative/gradient-based meta-learning or test-time optimization.",
+   "previews": [],
+   "guide_reason": "None of the options describe the target's core mechanism, which obtains task-specific LoRA weights via per-specification gradient training on teacher-synthesized input-output examples (warm-started from an amortized PAW predictor), rather than hypernetwork distillation, closed-form construction, weight-space diffusion, or adapter bank routing.",
+   "choice": 5,
+   "answer": "None of the above",
+   "cost": 2.8804446153047176,
+   "K": 11.132722231323111
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "A method for converting natural-language task descriptions, system prompts, or few-shot examples into task-specific LoRA adapters for a frozen LLM via an analytical/training-free transformation of prompt hidden states/attention activations into low-rank weight updates, removing prompt overhead at inference.",
+    "findings": [
+     "Prompt or few-shot context representations in transformer blocks induce implicit low-rank weight updates on MLPs or attention projections that can be materialized directly as LoRA adapters.",
+     "Converting prompts or task instructions into LoRA weights matches or approaches in-context prompting performance while eliminating repeated prompt token compute at inference.",
+     "The generated task-specific LoRA adapters specialize frozen LLMs effectively across diverse downstream tasks."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "Which broad paradigm describes how the task- or prompt-specific LoRA adapter is produced?",
+   "options": [
+    {
+     "text": "Training-free / closed-form / analytical derivation: prompt/example forward-pass activations, KV states, or gradients are algebraically mapped into LoRA weights without training a separate generator network",
+     "p": 0.291
+    },
+    {
+     "text": "Reinforcement learning (e.g., GRPO, PPO, policy gradient, verifiable rewards) trains a hypernetwork / LoRA generator or directly optimizes the adapter policy",
+     "p": 0.2134
+    },
+    {
+     "text": "Selection, routing, merging, or linear combination of a library/bank of pre-existing LoRA adapters (e.g., LoraHub / Arrow / text-guided adapter composition) without a weight-generating hypernetwork",
+     "p": 0.1552
+    },
+    {
+     "text": "Per-task / test-time gradient optimization of a compact LoRA or synthetic cache using LLM-generated synthetic inputs/outputs or self-distillation (e.g., prompt baking / context distillation per prompt)",
+     "p": 0.1358
+    },
+    {
+     "text": "A neural hypernetwork / encoder IS trained with supervised gradient descent (next-token CE, KL distillation, or weight-space matching), via a specific architecture/objective missed earlier",
+     "p": 0.11639999999999999
+    },
+    {
+     "text": "None of the above",
+     "p": 0.058199999999999995
+    }
+   ],
+   "gen_analysis": "Q1 and Q2 established that the paper generates task- or system-prompt-specific LoRA adapters from natural-language task descriptions, system prompts, or few-shot examples to specialize a frozen LLM. Q3 and Q4 ('How is the LoRA generator trained' and 'core mechanism/objective') both answered 'None of the above', suggesting the method may be training-free/closed-form (e.g., analytically converting prompt activations/KV-states into rank-k weight updates), RL-trained (e.g., GRPO/policy gradient), retrieval/routing over an adapter bank without a generator, or iterative test-time optimization. Let's cleanly partition the space along training-free vs. trained vs. iterative optimization.",
+   "previews": [],
+   "guide_reason": "The target paper's 'compile by training' paradigm produces each task-specific LoRA adapter via per-task gradient optimization on teacher-LLM-synthesized input-output examples from the natural-language specification.",
+   "choice": 4,
+   "answer": "Per-task / test-time gradient optimization of a compact LoRA or synthetic cache using LLM-generated synthetic inputs/outputs or self-distillation (e.g., prompt baking / context distillation per prompt)",
+   "cost": 2.8804446153047176,
+   "K": 14.01316684662783
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "Prompt-to-LoRA / Prompt Baking via Per-Prompt Self-Distillation: a method for internalizing natural-language system prompts, task instructions, or few-shot demonstrations into compact task-specific LoRA weights of a frozen LLM via per-prompt gradient optimization. Given a prompt or task specification, an LLM generates synthetic queries/continuations conditioned on the prompt, and a lightweight LoRA adapter on the unprompted model is optimized to match the prompt-conditioned model's output distribution (or target outputs), eliminating prompt token overhead at inference while preserving or improving task performance.",
+    "findings": [
+     "Internalizing prompts or instructions into per-task LoRA adapters removes prompt inference overhead while matching or exceeding direct prompting performance.",
+     "Distilling over model-generated synthetic rollouts/queries enables effective specialization from a natural-language prompt alone without requiring external labeled task datasets.",
+     "Compact low-rank adapters suffice to capture complex instructions and few-shot behaviors, enabling modular composition or iterative refinement."
+    ]
+   },
+   "p_submit": 0.08,
+   "question": "What is the specific teacher-student setup and optimization objective used to train the per-task/per-prompt LoRA adapter?",
+   "options": [
+    {
+     "text": "Same-model prompt self-distillation (Prompt Baking): the same frozen LLM conditioned on the prompt acts as teacher, and a LoRA on the unprompted LLM is trained via KL/logit distillation on model-sampled synthetic inputs/rollouts",
+     "p": 0.322
+    },
+    {
+     "text": "Large-to-small LLM distillation per task: a strong teacher LLM generates a synthetic dataset (inputs and outputs) from the task description, and a LoRA (or small student LLM) is supervised fine-tuned on those synthetic pairs",
+     "p": 0.23
+    },
+    {
+     "text": "Direct optimization on the prompt/context text itself (e.g., next-token prediction or reconstruction on prompt/paraphrases without generating downstream task queries)",
+     "p": 0.1104
+    },
+    {
+     "text": "Test-time RL / self-improvement: the LLM generates candidate solutions and rewards/verifies them (or uses self-consistency) to update a task-specific LoRA via policy gradient or preference optimization",
+     "p": 0.11960000000000001
+    },
+    {
+     "text": "None of the above",
+     "p": 0.138
+    }
+   ],
+   "gen_analysis": "Q5 revealed there is NO hypernetwork! Instead, the task/prompt-specific LoRA adapter is produced via per-task / test-time gradient optimization using LLM-generated synthetic inputs/outputs or self-distillation (such as prompt baking or per-prompt distillation). Now we must pinpoint the exact training setup: is it self-distillation on the SAME LLM (prompt-conditioned teacher vs unprompted LoRA student via KL divergence / next-token loss), cross-model distillation from a larger teacher LLM into a smaller student LoRA, RL/verifier-guided test-time LoRA optimization, or optimizing directly on the prompt tokens themselves without synthetic queries?",
+   "previews": [],
+   "guide_reason": "The target paper uses large teacher LLMs to synthesize a task-specific input-output dataset from the natural-language specification and then supervised gradient-trains a LoRA adapter on a small frozen local student LLM, which precisely matches Option 2.",
+   "choice": 2,
+   "answer": "Large-to-small LLM distillation per task: a strong teacher LLM generates a synthetic dataset (inputs and outputs) from the task description, and a LoRA (or small student LLM) is supervised fine-tuned on those synthetic pairs",
+   "cost": 2.1202942337177118,
+   "K": 16.13346108034554
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "A task-to-LoRA compilation / distillation framework where, given a natural-language task description or system prompt, a strong teacher LLM generates a task-specific synthetic dataset of input-output examples, and a compact LoRA adapter is trained via supervised gradient optimization on a small frozen student LLM to internalize the task/prompt for fast, cheap, local execution.",
+    "findings": [
+     "Per-task LoRA adapters distilled on teacher-generated synthetic examples enable small frozen student LLMs to match or outperform much larger prompted LLMs at a fraction of inference cost and latency.",
+     "Internalizing task instructions into LoRA weights allows shorter or omitted system prompts at inference time while improving task specialization and robustness.",
+     "Quality and diversity of teacher-synthesized input-output pairs and targeted LoRA optimization choices critically govern downstream generalization."
+    ]
+   },
+   "p_submit": 0.08,
+   "question": "Beyond generating synthetic (input, output) pairs with a teacher LLM and fine-tuning a student LoRA, what is the paper's defining mechanism or central innovation?",
+   "options": [
+    {
+     "text": "Closed-loop / iterative data-and-adapter refinement: evaluating the current student LoRA (or teacher-student disagreement / failure modes / verifier feedback) to iteratively generate targeted synthetic examples and update the adapter",
+     "p": 0.2208
+    },
+    {
+     "text": "Prompt / context removal ('prompt baking' / zero-prompt compilation): training the student LoRA to reproduce the teacher's full-system-prompt behavior when the student is given ONLY the bare user input (eliminating prompt tokens at inference)",
+     "p": 0.2024
+    },
+    {
+     "text": "Multi-step / agentic / program decomposition: decomposing a complex prompt, agent, or compound system into multiple modular sub-tasks and compiling/distilling separate specialized small-LM LoRA modules (or code + LoRA hybrids)",
+     "p": 0.1656
+    },
+    {
+     "text": "Fast / ultra-compact adapter specialization: a specific parameterization, initialization, warm-start/meta-learned prior, or ultra-low-rank/subspace design that makes per-task LoRA fitting fast, tiny, or sample-efficient",
+     "p": 0.1472
+    },
+    {
+     "text": "Empirical benchmark / systems / paradigm study comparing per-task synthetic-data LoRA compilation against prompting, hypernetworks, or code synthesis (e.g., automated LLM-to-SLM compiler pipeline focus)",
+     "p": 0.09200000000000001
+    },
+    {
+     "text": "None of the above",
+     "p": 0.09200000000000001
+    }
+   ],
+   "gen_analysis": "Confirmed so far: given a natural-language task/system-prompt specification (and possibly few-shot examples), a strong teacher LLM synthesizes task-specific (input, output) data and a LoRA adapter on a smaller frozen student LLM is trained via supervised fine-tuning per task. Simply synthesizing data + SFT is already classic (e.g., Prompt2Model), so a 2026 paper must have a distinctive defining mechanism or framing. Next question isolates what makes this specific framework novel.",
+   "previews": [],
+   "guide_reason": "The paper's central contribution beyond teacher-synthesized data and LoRA training is the 'compile by training' systems and paradigm pipeline\u2014an interactive streaming LLM-to-SLM compiler producing local neural functions\u2014evaluated on FuzzyBench-Hard directly against Program-as-Weights' one-pass hypernetwork compiler.",
+   "choice": 5,
+   "answer": "Empirical benchmark / systems / paradigm study comparing per-task synthetic-data LoRA compilation against prompting, hypernetworks, or code synthesis (e.g., automated LLM-to-SLM compiler pipeline focus)",
+   "cost": 3.442222328605074,
+   "K": 19.575683408950614
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "An automated task/prompt-to-LoRA compilation paradigm (LLM-to-SLM compiler pipeline) that turns a natural-language task specification or system prompt (with optional few-shot examples) into a compact task-specific LoRA adapter for a small frozen student LM. Given a task description, a strong teacher LLM automatically synthesizes a dataset of (input, output) pairs, and a per-task LoRA adapter is trained via supervised fine-tuning to distill the teacher's task behavior into weights for fast, cheap local inference, benchmarked systematically against direct prompting, amortized hypernetworks, or symbolic code synthesis.",
+    "findings": [
+     "Compiling task specifications into per-task LoRA adapters on small student LMs via teacher-generated synthetic I/O data matches or approaches strong teacher LLM prompting while substantially reducing inference cost, latency, and memory.",
+     "Per-task synthetic-data LoRA fine-tuning outperforms zero-shot/few-shot prompting of the small student model and outperforms single-pass hypernetwork LoRA generators or purely symbolic LLM-to-code distillation on fuzzy natural-language tasks.",
+     "Data diversity, quality filtering, or structured multi-stage synthesis of teacher-generated inputs and outputs significantly improves downstream accuracy of the compiled LoRA adapter.",
+     "Using a shared frozen base SLM with lightweight per-task LoRA adapters enables practical multi-task or local deployment across many compiled functions with minimal storage overhead."
+    ]
+   },
+   "p_submit": 0.22,
+   "question": "What is the primary framing and key pipeline mechanism of this per-task synthetic-data LoRA compilation work?",
+   "options": [
+    {
+     "text": "End-to-end automated prompt/task-to-LoRA compiler pipeline with multi-stage synthetic data generation, diversity/quality filtering, or iterative refinement/verification from a zero-shot task prompt",
+     "p": 0.26520000000000005
+    },
+    {
+     "text": "Compiling compound LLM workflows, agents, or multi-step programs by decomposing or replacing individual prompt modules/calls with specialized teacher-distilled LoRA adapters on a shared small LM",
+     "p": 0.1716
+    },
+    {
+     "text": "Hybrid neuro-symbolic compilation combining LLM-synthesized symbolic code (for deterministic logic) with teacher-distilled LoRA adapters (for fuzzy/semantic subtasks)",
+     "p": 0.12480000000000001
+    },
+    {
+     "text": "Systematic paradigm comparison / benchmark evaluating compilation targets for task specifications\u2014comparing symbolic code synthesis, hypernetwork text-to-LoRA, and per-task synthetic-data LoRA distillation",
+     "p": 0.12480000000000001
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0936
+    }
+   ],
+   "gen_analysis": "We confirmed the target is an automated LLM-to-SLM compilation paradigm/pipeline/study where a natural-language task description (and optional examples) is compiled into a task-specific LoRA adapter on a small frozen student LM by having a strong teacher LLM synthesize (input, output) pairs and running supervised fine-tuning per task, studied/compared against prompting, hypernetworks, or code synthesis. Next, let's pinpoint the specific framing, pipeline stages, or application setting (e.g., multi-step/agentic programs, hybrid symbolic-neural compilation, synthetic data curation/verification loop, or prompt/system-prompt compilation).",
+   "previews": [],
+   "guide_reason": "All four concrete options mischaracterize the central contribution\u2014the compiler does not rely on multi-stage data filtering/iterative refinement, compound workflow decomposition, LLM-synthesized symbolic code, or a code-synthesis benchmark comparison\u2014and the current candidate still misses the PAW hypernetwork warm-start, streaming build service, and composable local neural function artifact.",
+   "choice": 5,
+   "answer": "None of the above",
+   "cost": 3.417347659966045,
+   "K": 22.993031068916657
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "An automated task-to-LoRA compilation paradigm and empirical/systems study for replacing large remote LLM prompts with compact, locally executable LoRA adapters on a small frozen student language model. Given only a natural-language task specification or system prompt (and optional few-shot examples), a strong teacher LLM automatically synthesizes task-specific input-output training pairs (and evaluation data), on which a lightweight per-task LoRA adapter is trained via supervised fine-tuning to specialize the small base model.",
+    "findings": [
+     "Per-task LoRA adapters trained via supervised fine-tuning on teacher-synthesized input-output data enable a small frozen student LLM to match or approach large teacher LLM prompting accuracy at orders-of-magnitude lower inference cost and latency.",
+     "Automated synthetic data generation diversity and quality control are critical for reliable zero-shot task compilation from natural-language specifications alone.",
+     "Sharing a single small frozen base LLM across many compiled task-specific LoRA adapters provides a practical, reproducible, and memory-efficient alternative to cloud LLM APIs, direct small-model prompting, and amortized hypernetwork/code distillation baselines."
+    ]
+   },
+   "p_submit": 0.12,
+   "question": "Which best characterizes the paper's specific framing, target setting, or key pipeline component beyond basic teacher synthetic I/O generation + student LoRA SFT?",
+   "options": [
+    {
+     "text": "Closed-loop / iterative compilation with automated evaluation: the teacher also synthesizes unit tests/verifiers or evaluates student errors to iteratively generate targeted synthetic data and refine the LoRA until quality thresholds are met",
+     "p": 0.2112
+    },
+    {
+     "text": "Compound AI / multi-step workflow or agent compilation: decomposing or compiling multi-prompt LLM pipelines/agents so each step/skill becomes a dedicated synthetic-data-distilled LoRA on a shared small base model",
+     "p": 0.17600000000000002
+    },
+    {
+     "text": "Head-to-head paradigm study comparing per-task synthetic-data LoRA SFT against hypernetwork text-to-LoRA, prompt compression/caching, or LLM-to-code synthesis across task complexity, latency, and compile-vs-inference cost trade-offs",
+     "p": 0.1936
+    },
+    {
+     "text": "Online / shadow / production traffic transition or hybrid routing: starting with a teacher LLM (or synthetic bootstrap) and progressively compiling/routing recurring tasks to specialized small LoRAs for cost-efficient serving",
+     "p": 0.12320000000000002
+    },
+    {
+     "text": "Prompt / persona / long system-instruction internalization ('prompt baking' / zero-overhead inference): removing the system prompt at inference time so the small LoRA executes directly on raw user inputs with zero prompt-token overhead",
+     "p": 0.08800000000000001
+    },
+    {
+     "text": "None of the above",
+     "p": 0.08800000000000001
+    }
+   ],
+   "gen_analysis": "Confirmed: Close relative of PAW; takes a natural-language task description/prompt (or few-shot examples), uses a strong teacher LLM to synthesize (input, output) pairs per task, and supervised fine-tunes a task-specific LoRA on a frozen small student LLM; contribution is a paradigm/systems/empirical study of this automated LLM-to-SLM LoRA compilation pipeline. Q8 ruled out previous framing guesses. Next, partition the exact setting and defining pipeline design: compound/agentic multi-module compilation, closed-loop iterative failure-driven synthesis/verification, direct empirical comparison against hypernetwork text-to-LoRA/code distillation, multi-LoRA local/serving systems, or automated test+train rubric/benchmark generation.",
+   "previews": [
+    {
+     "guide_reason": "The generator's candidate already captures the defining compile-by-training mechanism: compiling natural-language specifications into compact, locally executable LoRA adapters on a shared frozen small LLM via teacher-synthesized input-output datasets and per-task gradient fine-tuning, improving over remote LLM calls and amortized hypernetwork baselines.",
+     "recovered": true,
+     "judge_reason": "The candidate recovers the essential 'compile by training' paradigm and pipeline\u2014turning a natural-language task specification into a locally executable per-task LoRA adapter on a shared small frozen LLM by having a teacher LLM synthesize task-specific input-output pairs and gradient-training the adapter to avoid remote LLM cost/latency and outperform amortized hypernetwork compilers\u2014while omitting only secondary system and initialization specifics like warm-starting from an amortized weight predictor, prompt scaffolding, and streaming background-job compilation."
+    }
+   ],
+   "choice": "SUBMIT",
+   "cost": 3.0588936890535687,
+   "K": 26.051924757970227
+  }
+ ],
+ "stats": {
+  "calls": 19,
+  "in_tok": 52326,
+  "out_tok": 7910,
+  "latency_s": 784.9512434005737,
+  "errors": 1
+ },
+ "K_partial": 22.993031068916657,
+ "final": {
+  "setting_and_object": "An automated task-to-LoRA compilation paradigm and empirical/systems study for replacing large remote LLM prompts with compact, locally executable LoRA adapters on a small frozen student language model. Given only a natural-language task specification or system prompt (and optional few-shot examples), a strong teacher LLM automatically synthesizes task-specific input-output training pairs (and evaluation data), on which a lightweight per-task LoRA adapter is trained via supervised fine-tuning to specialize the small base model.",
+  "findings": [
+   "Per-task LoRA adapters trained via supervised fine-tuning on teacher-synthesized input-output data enable a small frozen student LLM to match or approach large teacher LLM prompting accuracy at orders-of-magnitude lower inference cost and latency.",
+   "Automated synthetic data generation diversity and quality control are critical for reliable zero-shot task compilation from natural-language specifications alone.",
+   "Sharing a single small frozen base LLM across many compiled task-specific LoRA adapters provides a practical, reproducible, and memory-efficient alternative to cloud LLM APIs, direct small-model prompting, and amortized hypernetwork/code distillation baselines."
+  ]
+ },
+ "finished": 1795844282.723165
+}

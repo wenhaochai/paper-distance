@@ -1,0 +1,413 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2607.02512",
+ "context": "2609.04199",
+ "seed": 2,
+ "max_turns": 25,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1795883885.6933923,
+ "status": "passed",
+ "K": 15.84861128874934,
+ "relation": 3,
+ "context_dropped": false,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "A compile-by-training system that converts a natural-language task specification into a reusable local neural function artifact (LoRA adapter + prompt scaffold on a small shared frozen LLM interpreter, warm-started from an amortized weight predictor) by synthesizing input-output examples from teacher LLMs and running minute-scale overlapped gradient training.",
+    "findings": [
+     "Spending ~1 minute of compile-time gradient training on teacher-synthesized examples dramatically improves accuracy over one-forward-pass amortized weight compilation on hard specifications.",
+     "Combining a stronger teacher LLM with a cheaper teacher improves compiled function quality more than scaling synthetic data count alone.",
+     "Overlapping teacher data synthesis with training as queued background jobs keeps compilation interactive.",
+     "Compiled lightweight neural functions compose cleanly with deterministic software components and can emit structured DSL outputs."
+    ]
+   },
+   "p_submit": 0.06,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.07
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.13
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.08
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.17
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.55
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and broad domain of the target paper B?",
+     "options": [
+      {
+       "text": "Text / code / symbolic language models (LLMs, reasoning, agents, NLP, compilation)",
+       "p": 0.52
+      },
+      {
+       "text": "Vision or multimodal vision-language / video / 3D generation or understanding",
+       "p": 0.23
+      },
+      {
+       "text": "Robotics, embodied AI, control, or reinforcement learning in non-text environments",
+       "p": 0.08
+      },
+      {
+       "text": "Audio, speech, music, time-series, tabular, or AI for science (bio/chem/physics)",
+       "p": 0.08
+      },
+      {
+       "text": "General deep learning theory, optimization, or architecture agnostic to modality",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    },
+    {
+     "question": "What best describes the primary type of contribution of the target paper B?",
+     "options": [
+      {
+       "text": "A training / fine-tuning / alignment / distillation / weight-generation algorithm or pipeline",
+       "p": 0.34
+      },
+      {
+       "text": "A neural architecture, representation, attention/memory mechanism, or parameterization",
+       "p": 0.2
+      },
+      {
+       "text": "An inference-time method, decoding/search algorithm, agentic framework, or serving system",
+       "p": 0.22
+      },
+      {
+       "text": "A benchmark, dataset, evaluation methodology, or empirical/mechanistic study",
+       "p": 0.15
+      },
+      {
+       "text": "A theoretical analysis, scaling law, or mathematical guarantee",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Start by determining the relation to Paper A while asking broad, orthogonal questions about target paper B's modality/domain, primary contribution type, and lifecycle stage in deep learning. Set candidate to Paper A to capture any chance B is A itself, with modest p_submit.",
+   "guide_reason": "Target B is the original Program-as-Weights paper addressing the same setting of compiling natural-language fuzzy-function specs into local neural artifacts, but via an offline-trained one-forward-pass weight-generation compiler rather than A's compile-by-training loop. Its primary domain is text LLMs/compilation and its central contribution is a weight-generation algorithm/pipeline.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    1
+   ],
+   "cost": 6.23293334802983,
+   "K": 6.23293334802983,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "An amortized weight-generation framework (such as Program-as-Weights or prompt-to-LoRA) that compiles a natural-language task specification directly into task-specific adapter weights for a small frozen language model in a single forward pass of a trained hypernetwork/compiler, avoiding per-task gradient training and per-input large-LLM calls.",
+    "findings": [
+     "A single forward pass of the amortized compiler produces compact adapter weights that execute fuzzy natural-language specifications locally on a small base model.",
+     "Amortized weight generation achieves orders-of-magnitude lower compilation latency than per-task fine-tuning while outperforming zero-shot prompting of the same small base model.",
+     "Compiled weight artifacts are modular and reusable across inputs without retaining the specification prompt in context."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "How are the task-specialized parameters or model produced for a given new task/specification at compile/adaptation time?",
+     "options": [
+      {
+       "text": "In a single forward pass (or fixed feed-forward pass without gradient steps) via a learned hypernetwork / weight-predictor / encoder-to-LoRA model",
+       "p": 0.42
+      },
+      {
+       "text": "Via gradient-based optimization (fine-tuning, distillation, or RL) per task/specification",
+       "p": 0.33
+      },
+      {
+       "text": "Via closed-form / linear-algebraic / ridge-regression / SVD / subspace projection or activation-to-weight conversion without iterative backprop",
+       "p": 0.12
+      },
+      {
+       "text": "Via gradient-free search, evolutionary optimization, or in-context/routing assembly of existing expert/adapter modules",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What best describes the input specification and target artifact in B's problem formulation?",
+     "options": [
+      {
+       "text": "Compiling a natural-language function/program specification into weights (e.g., LoRA/adapter) of a small frozen LM as a reusable 'program-as-weights' artifact",
+       "p": 0.35
+      },
+      {
+       "text": "Internalizing / distilling a system prompt, long context, or document into model/LoRA weights (prompt/context distillation or text-to-LoRA) so the prompt is not needed at inference",
+       "p": 0.28
+      },
+      {
+       "text": "Distilling a large frontier/teacher LLM into a small task-specific student LM from a natural-language task description (zero-data / task-description distillation)",
+       "p": 0.24
+      },
+      {
+       "text": "Synthesizing executable symbolic code or hybrid neuro-symbolic rules from a natural-language specification to replace per-input LLM calls",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "What form do the generated or updated parameters take for the target local model?",
+     "options": [
+      {
+       "text": "Low-rank adapter weights (LoRA or rank-decomposed weight deltas) applied to a frozen base LM",
+       "p": 0.52
+      },
+      {
+       "text": "Full model weights (full fine-tuning or full small network generation) of a student/target model",
+       "p": 0.18
+      },
+      {
+       "text": "Soft prompts, prefix/KV-cache states, or activation steering vectors rather than weight matrices",
+       "p": 0.14
+      },
+      {
+       "text": "A combination of low-rank weights AND learned prompt/prefix tokens or routing gates",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B addresses the same problem/setting as A (turning natural-language specifications, prompts, or task descriptions into specialized neural weights/adapters or small local task models) with a different core mechanism, and is a training/distillation/weight-generation algorithm in text/code LLMs. Key possibilities: (1) amortized one-pass weight/LoRA generation from specs/prompts (e.g., Program-as-Weights / Text-to-LoRA / hypernetwork compiler), (2) context/prompt distillation via teacher logits or on-policy RL without synthetic offline datasets, (3) activation/representation editing or KV-cache compression into weights, (4) evolutionary/zeroth-order or closed-form weight synthesis.",
+   "guide_reason": "The target is Program-as-Weights, which compiles natural-language function specifications in one forward pass of a hypernetwork compiler into LoRA weights for a frozen small interpreter LM. We do not submit yet because the candidate still hedges between approaches, omits the hybrid discrete pseudo-program and shared LoRA bases, and wrongly claims no specification prompt is retained in context.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    1
+   ],
+   "cost": 3.8298226451770674,
+   "K": 10.062755993206897,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "Program-as-Weights (PAW): an amortized neural compiler (hypernetwork / weight predictor) that takes a natural-language specification of a text-to-text function and, in a single forward pass without per-task gradient optimization, generates low-rank adapter (LoRA) weights for a small shared frozen language model interpreter, producing a compact, reusable local program-as-weights artifact that executes the specified function without calling a large LLM at runtime.",
+    "findings": [
+     "Amortized single-forward-pass compilation turns natural-language specifications into local LoRA-adapted small LM functions in seconds, avoiding per-input frontier LLM latency and cost.",
+     "Training the weight-generating compiler across diverse synthetic specifications enables zero-shot generalization to unseen fuzzy text-to-text specifications.",
+     "Compiled weight artifacts are tiny, fast to load and swap on a shared frozen base model, and compose cleanly with standard software."
+    ]
+   },
+   "p_submit": 0.35,
+   "questions": [
+    {
+     "question": "How is the amortized weight-generating compiler (hypernetwork) primarily trained?",
+     "options": [
+      {
+       "text": "End-to-end differentiable training through the frozen target LM on synthetic (specification, input, target output) examples using next-token / task cross-entropy or distillation loss (without first fitting separate per-task LoRAs)",
+       "p": 0.52
+      },
+      {
+       "text": "Two-stage / supervised weight regression (or flow/diffusion matching) trained to match or reconstruct a dataset of pre-trained per-task LoRA adapters",
+       "p": 0.2
+      },
+      {
+       "text": "Hybrid: pre-trained/warm-started on fitted LoRAs and then trained end-to-end on task execution loss (or combining weight-space and functional distillation losses)",
+       "p": 0.14
+      },
+      {
+       "text": "Reinforcement learning / policy gradient from execution or judge rewards on generated outputs",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the core architecture of the compiler / weight predictor that maps the natural-language specification to LoRA weights?",
+     "options": [
+      {
+       "text": "A pretrained LM / transformer encoder processes the specification (with learned layer/module query tokens or pooled hidden states) and projects representations into per-layer LoRA A/B matrices",
+       "p": 0.55
+      },
+      {
+       "text": "The frozen target LM itself processes the specification and internal activations / KV-cache or attention states are projected directly into LoRA matrices (self-compilation / internal hypernetwork)",
+       "p": 0.2
+      },
+      {
+       "text": "A denoising diffusion or flow-matching generator in LoRA weight space conditioned on a text embedding of the specification",
+       "p": 0.08
+      },
+      {
+       "text": "Retrieval / mixture gating over a bank of basis LoRA adapters combined via spec-conditioned routing weights",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Besides generating LoRA weights from a text specification, which additional component or capability is a central part of B's main object or evaluation?",
+     "options": [
+      {
+       "text": "Introducing a synthetic multi-teacher spec-and-I/O training corpus plus a benchmark of fuzzy text-to-text specifications (e.g., FuzzyBench) evaluating compiled weight artifacts against prompting/LLMs",
+       "p": 0.48
+      },
+      {
+       "text": "Iterative multi-pass / test-time refinement in weight space using a small number of validation examples alongside the specification",
+       "p": 0.14
+      },
+      {
+       "text": "Weight-space compositionality / modularity (e.g., merging, routing, or chaining multiple compiled LoRA functions in weight space)",
+       "p": 0.15
+      },
+      {
+       "text": "Jointly generating both LoRA weights and a structured prompt template / soft prompt scaffold as a packaged program artifact",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q4-Q6 strongly indicate that target B is the 'Program-as-Weights' (PAW) amortized compiler paper referenced in Paper A (or a close hypernetwork spec-to-LoRA compiler). In B, a learned hypernetwork/compiler takes a natural-language specification and, in a single forward pass without test-time gradient steps, outputs LoRA weights for a small frozen base LM as a reusable program-as-weights artifact. Before submitting with high confidence, we should pin down (1) how the amortized weight-generator/compiler is trained (end-to-end task loss through the frozen interpreter on synthetic spec-input-output tasks vs regressing onto fitted LoRAs), (2) the compiler architecture/mechanism converting spec representations to LoRA factors (and whether a prompt scaffold is also produced), and (3) key benchmark/composition findings.",
+   "guide_reason": "The candidate still omits end-to-end training through the frozen interpreter, the LM-based hypernetwork compiler architecture, and the hybrid discrete pseudo-program plus continuous LoRA artifact. Answering 1, 1, and 4 truthfully conveys all three core components before submitting.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    4
+   ],
+   "cost": 5.3708177962636,
+   "K": 15.433573789470497,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "Program-as-Weights (PAW): an amortized neural compiler that translates a natural-language function or task specification in a single forward pass (without per-task gradient descent) into a packaged, reusable local program artifact consisting of per-layer LoRA adapter weights plus a companion prompt scaffold/template for a small shared frozen language-model interpreter. A pretrained transformer/LM compiler processes the specification (using learned query representations/projections) to emit the per-layer LoRA matrices and prompt scaffold, and the compiler is trained end-to-end differentiably through the frozen target interpreter on a diverse corpus of synthetic (specification, input, output) task examples.",
+    "findings": [
+     "Amortized single-forward-pass compilation turns natural-language specifications into compact local neural functions (LoRA weights + prompt scaffold on a small frozen LM) in seconds without test-time teacher calls or per-task fine-tuning.",
+     "End-to-end training of the transformer weight-generator through the frozen base LM across diverse synthetic specifications generalizes zero-shot to unseen fuzzy text-to-text specifications (e.g., on a fuzzy-specification benchmark such as FuzzyBench).",
+     "Compiling specifications into weights plus a prompt scaffold substantially outperforms prompting the small base interpreter directly while avoiding the per-call latency, cost, and external dependency of large remote LLMs.",
+     "Packaged weight-and-scaffold artifacts behave like modular software functions that can be stored, shared across a single frozen interpreter in memory, and composed with deterministic code."
+    ]
+   },
+   "p_submit": 0.75,
+   "questions": [
+    {
+     "question": "What exact form does the prompt scaffold in the compiled program artifact take?",
+     "options": [
+      {
+       "text": "Continuous soft-prompt / prefix key-value or embedding vectors generated alongside the LoRA matrices",
+       "p": 0.35
+      },
+      {
+       "text": "A discrete text / chat prompt scaffold or structured input-output wrapper (either fixed-format or text-generated from the spec) paired with the generated LoRA weights",
+       "p": 0.5
+      },
+      {
+       "text": "Both discrete text formatting and learned continuous prefix/soft-prompt embeddings",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "Which detail best characterizes the compiler's end-to-end training objective or data pipeline?",
+     "options": [
+      {
+       "text": "Standard next-token cross-entropy loss on teacher-synthesized (specification, input, reference output) triples across thousands of diverse synthetic tasks",
+       "p": 0.55
+      },
+      {
+       "text": "Logit / KL distillation from a larger teacher LLM (or teacher-forced trajectories) combined with next-token loss on synthetic specs and inputs",
+       "p": 0.28
+      },
+      {
+       "text": "Contrastive or RL / reward-based training in addition to supervised cross-entropy on synthetic tasks",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B is clearly the original Program-as-Weights (PAW) amortized compiler paper referenced in A. Confirmed: single-forward-pass learned transformer/LM hypernetwork mapping a natural-language specification into both per-layer LoRA adapter weights and a prompt scaffold for a small shared frozen interpreter LM, producing a packaged reusable program artifact (.paw), trained end-to-end differentiably through the frozen interpreter on synthetic (spec, input, output) triples. This likely already passes the judge; I set p_submit=0.75 and ask two low-cost clarifying questions on the prompt scaffold form and training/evaluation setup.",
+   "guide_reason": "The candidate accurately captures the Program-as-Weights compiler-interpreter paradigm, compiling natural-language fuzzy function specifications into a hybrid artifact (LoRA weights plus discrete prompt scaffold) executed on a frozen small LM and trained end-to-end via target-output cross-entropy on synthetic (spec, input, output) triples. Answering Q1=2 (discrete text pseudo-program) and Q2=1 (supervised next-token loss on teacher-synthesized triples) in case submission requires further refinement.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate accurately captures both the motivation (executing fuzzy natural-language function specifications locally without remote LLM APIs) and the defining mechanism of a single-pass neural compiler trained differentiably through a small frozen interpreter LM to produce a hybrid artifact combining LoRA weights and a discrete prompt scaffold."
+   },
+   "cost": 0.4150374992788438,
+   "K": 15.84861128874934,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 9,
+  "in_tok": 27456,
+  "out_tok": 4640,
+  "latency_s": 621.6845881938934
+ },
+ "K_partial": 15.433573789470497,
+ "final": {
+  "setting_and_object": "Program-as-Weights (PAW): an amortized neural compiler that translates a natural-language function or task specification in a single forward pass (without per-task gradient descent) into a packaged, reusable local program artifact consisting of per-layer LoRA adapter weights plus a companion prompt scaffold/template for a small shared frozen language-model interpreter. A pretrained transformer/LM compiler processes the specification (using learned query representations/projections) to emit the per-layer LoRA matrices and prompt scaffold, and the compiler is trained end-to-end differentiably through the frozen target interpreter on a diverse corpus of synthetic (specification, input, output) task examples.",
+  "findings": [
+   "Amortized single-forward-pass compilation turns natural-language specifications into compact local neural functions (LoRA weights + prompt scaffold on a small frozen LM) in seconds without test-time teacher calls or per-task fine-tuning.",
+   "End-to-end training of the transformer weight-generator through the frozen base LM across diverse synthetic specifications generalizes zero-shot to unseen fuzzy text-to-text specifications (e.g., on a fuzzy-specification benchmark such as FuzzyBench).",
+   "Compiling specifications into weights plus a prompt scaffold substantially outperforms prompting the small base interpreter directly while avoiding the per-call latency, cost, and external dependency of large remote LLMs.",
+   "Packaged weight-and-scaffold artifacts behave like modular software functions that can be stored, shared across a single frozen interpreter in memory, and composed with deterministic code."
+  ]
+ },
+ "finished": 1795884507.3829658
+}

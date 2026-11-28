@@ -1,0 +1,1006 @@
+{
+ "target": "2608.31046",
+ "context": "2607.02512",
+ "seed": 2,
+ "max_turns": 40,
+ "started": 1795850209.9087603,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "status": "passed",
+ "K": 56.46099685033477,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Program-as-Weights (PAW), a compiler-interpreter paradigm for executing everyday natural-language-specified 'fuzzy' functions locally without remote LLM APIs: a compiler converts a natural-language function specification once into a hybrid program consisting of a discrete natural-language pseudo-program (rewritten spec plus I/O examples) and a continuous LoRA adapter generated in a single forward pass by a hypernetwork-style LM compiler mixing shared learnable LoRA bases, which a tiny frozen interpreter LM then executes per input; trained end-to-end by supervised target likelihood through the frozen interpreter.",
+    "findings": [
+     "A tiny frozen 0.6B interpreter running compiled PAW programs outperforms direct prompting of a 32B LM on unseen fuzzy-function specifications at ~50x lower memory.",
+     "Compiler-generated per-specification LoRA adapters substantially outperform full fine-tuning and fixed LoRAs trained on the exact same base model and data.",
+     "The discrete pseudo-program acts as a specification denoiser, preserving accuracy under heavy typos and phrasing noise.",
+     "LoRA generally beats prefix-tuning at matched size for text tasks, and swapping only the compiler to a VLM extends PAW to image-conditioned tasks while quantizing cleanly for on-device execution."
+    ]
+   },
+   "p_submit": 0.22,
+   "question": "How does the target paper B relate to Paper A (Program-as-Weights), and if unrelated, what is its primary area?",
+   "options": [
+    {
+     "text": "Close relative of A focused on generating weights/adapters/KV-prefixes on the fly (e.g., hypernetworks, text-to-LoRA, context/task-to-weights, or amortizing prompts into parameters).",
+     "p": 0.2028
+    },
+    {
+     "text": "Close relative of A focused on compiling/distilling natural-language specs, prompts, or fuzzy functions into executable code, symbolic programs, or specialized small local LMs without hypernetwork weight generation.",
+     "p": 0.0936
+    },
+    {
+     "text": "Unrelated to A: primarily about LLM post-training/RL, reasoning, test-time compute, or LLM agents/tool use.",
+     "p": 0.12480000000000001
+    },
+    {
+     "text": "Unrelated to A: primarily about computer vision, multimodal/VLM, video, 3D, or diffusion/flow generative modeling.",
+     "p": 0.10920000000000002
+    },
+    {
+     "text": "Unrelated to A: primarily about sequence/Transformer architectures, pretraining dynamics, or general inference efficiency/quantization/pruning.",
+     "p": 0.12480000000000001
+    },
+    {
+     "text": "None of the above (including if B is Paper A itself or falls in another subfield like interpretability, safety, theory, audio, or AI4Science).",
+     "p": 0.12480000000000001
+    }
+   ],
+   "gen_analysis": "Set the initial candidate to Paper A's full core idea so that if Target B is Paper A itself, the guide can immediately SUBMIT cheaply. Use Turn 1's question to split the remaining probability mass between close relatives of Paper A (weight/adapter generation vs. fuzzy-function/program distillation) and major deep-learning areas if B is unrelated.",
+   "previews": [],
+   "guide_reason": "The target paper is unrelated to Program-as-Weights and focuses on LLM post-training via on-policy distillation analysis and a supervision-free token-level on-policy RL method for reasoning.",
+   "choice": 3,
+   "answer": "Unrelated to A: primarily about LLM post-training/RL, reasoning, test-time compute, or LLM agents/tool use.",
+   "cost": 3.002310160687201,
+   "K": 3.002310160687201
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "A reinforcement learning post-training method for LLM reasoning (RLVR) that improves exploration and credit assignment over verifiable reasoning tasks.",
+    "findings": [
+     "Improves reasoning accuracy on math and logic benchmarks over standard GRPO/PPO baselines.",
+     "Prevents entropy collapse or length bloat during RL training."
+    ]
+   },
+   "p_submit": 0.005,
+   "question": "Which primary sub-topic best describes the target paper's main contribution?",
+   "options": [
+    {
+     "text": "Reinforcement learning for single-turn LLM reasoning / verifiable rewards (RLVR), e.g., policy optimization, credit assignment, reward design, or exploration",
+     "p": 0.2985
+    },
+    {
+     "text": "LLM agents, tool use, coding/SWE, or interactive multi-turn environments (including RL, memory, planning, or data synthesis specifically for agents)",
+     "p": 0.24875
+    },
+    {
+     "text": "Test-time compute, inference-time scaling/search, CoT token efficiency/budget control, or latent/continuous reasoning",
+     "p": 0.17909999999999998
+    },
+    {
+     "text": "Post-training via SFT, distillation, synthetic reasoning data, preference alignment (RLHF/DPO), or safety/hallucination alignment",
+     "p": 0.11939999999999999
+    },
+    {
+     "text": "Primarily a benchmark, evaluation framework, or empirical/theoretical analysis of LLM reasoning, RL, or agents (not proposing a new training or inference method)",
+     "p": 0.0995
+    },
+    {
+     "text": "None of the above",
+     "p": 0.04975
+    }
+   ],
+   "gen_analysis": "Target B is unrelated to Paper A and lies in LLM post-training/RL, reasoning, test-time compute, or LLM agents/tool use. I should partition this domain cleanly without overlap (e.g., distinguishing single-turn RLVR/reasoning RL from multi-turn agents/tool-use, inference-time compute/latent reasoning, SFT/alignment/distillation, and pure evaluation/empirical studies).",
+   "previews": [],
+   "guide_reason": "The target paper's core algorithmic contribution (OPSA) is a token-level on-policy reinforcement learning objective for single-turn LLM reasoning (policy optimization / advantage design), rather than multi-turn agents, inference-time search, SFT/distillation/DPO, or pure analysis without a new method.",
+   "choice": 1,
+   "answer": "Reinforcement learning for single-turn LLM reasoning / verifiable rewards (RLVR), e.g., policy optimization, credit assignment, reward design, or exploration",
+   "cost": 1.7441971633972821,
+   "K": 4.746507324084483
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "Reinforcement learning with verifiable rewards (RLVR) for single-turn LLM reasoning (such as math and code), proposing an improved training algorithm or objective over standard group-relative policy optimization (GRPO).",
+    "findings": [
+     "Improves reasoning accuracy and training stability on math and coding benchmarks compared to standard GRPO/PPO baselines.",
+     "Mitigates key failure modes of standard outcome-reward RL such as entropy collapse, length bias, or poor sample efficiency."
+    ]
+   },
+   "p_submit": 0.005,
+   "question": "What is the primary focus or core mechanism of the target RLVR paper?",
+   "options": [
+    {
+     "text": "Exploration, diversity, entropy control, or optimizing pass@k / sharpening vs. expanding reasoning capability beyond the base model",
+     "p": 0.20895
+    },
+    {
+     "text": "Policy gradient / advantage / clipping / importance-sampling formulation (e.g., fixing GRPO normalization, off-policy ratio clipping, or variance reduction using only outcome rewards)",
+     "p": 0.18905
+    },
+    {
+     "text": "Fine-grained (token-, step-, or segment-level) credit assignment or implicit/self-supervised process rewards within single-turn reasoning traces",
+     "p": 0.1592
+    },
+    {
+     "text": "Integrating off-policy guidance, SFT, hints, critiques, or partial prefixes/solutions into RLVR (e.g., solving zero-reward hard problems via hints or prefix-RL)",
+     "p": 0.14925
+    },
+    {
+     "text": "Rollout generation efficiency, prompt curriculum / filtering, dynamic rollout allocation, or tree/branching rollout structures during RL",
+     "p": 0.11939999999999999
+    },
+    {
+     "text": "Reward shaping / extending RLVR objective: e.g., reasoning length/token-budget control, confidence/calibration/abstention, or extending verifiable rewards to broader/rubric tasks",
+     "p": 0.11939999999999999
+    },
+    {
+     "text": "None of the above",
+     "p": 0.04975
+    }
+   ],
+   "gen_analysis": "The target paper is in RL for single-turn LLM reasoning with verifiable rewards (RLVR). Next, I should partition the space of RLVR papers by the core problem/mechanism addressed: policy optimization/advantage formulation, fine-grained credit assignment, exploration/diversity/pass@k, rollout/curriculum/sampling efficiency, reward shaping (length/calibration/non-verifiable), or off-policy/hint/SFT integration.",
+   "previews": [],
+   "guide_reason": "The target paper diagnoses on-policy distillation and proposes a supervision-free (label-free, teacher-free, reward-free) token-level on-policy self-adaptation objective, so none of options 1-6 accurately describes its primary focus or core mechanism.",
+   "choice": 7,
+   "answer": "None of the above",
+   "cost": 4.329159664118438,
+   "K": 9.075666988202922
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "Reinforcement learning with verifiable rewards (RLVR) for single-turn LLM reasoning, investigating the learning dynamics, reward formulation, or interaction between supervised data and on-policy RL.",
+    "findings": [
+     "Standard on-policy RLVR exhibits fundamental limitations in expanding reasoning capabilities or utilizing training signals.",
+     "Modifying how reference solutions, reward signals, or off-policy trajectories are incorporated substantially improves reasoning performance and sample efficiency."
+    ]
+   },
+   "p_submit": 0.01,
+   "question": "Which category best captures the primary nature and mechanism of the target RLVR contribution?",
+   "options": [
+    {
+     "text": "Empirical, diagnostic, or theoretical analysis of RLVR behavior/limits (e.g., pass@k vs pass@1, capability boundaries, forgetting, scaling, or representation/training dynamics) without proposing a new RL algorithm as the sole focus",
+     "p": 0.2178
+    },
+    {
+     "text": "Integrating off-policy data, ground-truth/reference solutions, SFT, hints/prefixes, or self-generated reflections/corrections into RLVR training",
+     "p": 0.2178
+    },
+    {
+     "text": "Reward design, verification, or extending RLVR beyond exact-match verifiers (e.g., generative verifiers, rubrics, reference-based soft rewards, self-rewarding, or noisy/imperfect verifiers)",
+     "p": 0.1782
+    },
+    {
+     "text": "Structured rollout generation or advantage estimation (e.g., tree/branching rollouts, shared prefixes, Monte Carlo / VinePPO-style value/advantage estimation, or group composition)",
+     "p": 0.1386
+    },
+    {
+     "text": "Optimizer, parameter-space, or training-system aspects of RLVR (e.g., LoRA/PEFT, weight merging/resetting, precision/quantization, rollout-training mismatch, asynchronous/distributed RL)",
+     "p": 0.11879999999999999
+    },
+    {
+     "text": "None of the above",
+     "p": 0.11879999999999999
+    }
+   ],
+   "gen_analysis": "We know the paper is unrelated to Paper A and focuses on reinforcement learning for single-turn LLM reasoning / verifiable rewards (RLVR). Q3 returned None of the above, likely ruling out standard categories (e.g. policy-gradient loss tweaks, dense credit assignment, entropy exploration, curriculum, length penalties). Let's partition the remaining RLVR landscape cleanly: (1) empirical/theoretical study of what RLVR actually learns (e.g. pass@k vs pass@1, base model capability limits, dynamics), (2) verifier-free / rubric / reference-based / LLM-as-verifier reward signals, (3) mixing off-policy / SFT / hints / expert demonstrations with RLVR, (4) rollout/sampling/tree/branching structure, (5) model parameters/LoRA/merging/precision/systems in RLVR, (6) benchmarks/datasets/contaminated evaluation.",
+   "previews": [],
+   "guide_reason": "None of options 1-5 accurately describe the paper's central contribution, which diagnoses on-policy distillation (showing teacher supervision is noisy and unnecessary) and introduces OPSA, a completely supervision-free and reward-free token-level on-policy RL method that applies entropy-scaled negative advantages to low-log-probability tokens.",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 3.0733932587486836,
+   "K": 12.149060246951606
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "Reinforcement learning with verifiable rewards (RLVR) for single-turn LLM reasoning, introducing a mechanism or analysis that improves reasoning post-training beyond standard group-relative policy optimization.",
+    "findings": [
+     "The proposed RLVR method or analysis reveals key factors governing reasoning performance, sample efficiency, or generalization across math and reasoning benchmarks.",
+     "Modifying how training signals, rollouts, or model updates are structured yields consistent gains over standard GRPO/PPO baselines."
+    ]
+   },
+   "p_submit": 0.01,
+   "question": "Which broad locus best captures the target RLVR paper's main contribution?",
+   "options": [
+    {
+     "text": "Empirical, theoretical, or mechanistic study/analysis of RLVR (e.g., pass@k vs pass@1, sharpening vs new skills, forgetting, scaling, or failure modes) without proposing a new training algorithm as the primary object",
+     "p": 0.1782
+    },
+    {
+     "text": "eliminating or bootstrapping verifiers / reward signals (e.g., self-rewarding, internal confidence/entropy/perplexity rewards, test-time RL, majority-vote, generative verifiers, or rubric rewards)",
+     "p": 0.1782
+    },
+    {
+     "text": "Rollout augmentation, hints, critiques, or structured search during RL (e.g., injecting partial solutions/hints/ground-truth on hard prompts, self-correction/refinement, tree/branching rollouts, or replay buffers)",
+     "p": 0.1782
+    },
+    {
+     "text": "RL loss, policy gradient, advantage, or optimization formulation (e.g., off-policy/importance sampling, negative- vs positive-sample updates, token/step credit assignment, KL/entropy control, or value/critic modeling)",
+     "p": 0.1584
+    },
+    {
+     "text": "Parameter/weight space, architecture, or systems efficiency in RLVR (e.g., LoRA/subspace RL, model merging, latent/compressed CoT, quantization, or async/distributed RL systems)",
+     "p": 0.1287
+    },
+    {
+     "text": "Training data, prompt/problem synthesis, difficulty curriculum, or SFT-to-RL staging/interplay",
+     "p": 0.0891
+    },
+    {
+     "text": "Multimodal (VLM) reasoning or transferring RLVR beyond math/code to general/open-ended domains",
+     "p": 0.0495
+    },
+    {
+     "text": "None of the above",
+     "p": 0.029699999999999997
+    }
+   ],
+   "gen_analysis": "Q1-Q2 confirmed single-turn LLM reasoning with RLVR, while Q3-Q4 hit None of the above, suggesting the paper may sit outside standard GRPO clipping/advantage tweaks. We partition the full space of RLVR research into seven mutually exclusive high-level loci of contribution (objective/gradient, reward/verifiers/self-reward, rollout/hint/search exploration, data/curriculum/SFT interplay, empirical/theoretical analysis, PEFT/architecture/latent/systems, and domain/multimodal extension) plus None of the above to guarantee pinpointing the right subfield.",
+   "previews": [],
+   "guide_reason": "Option 2 is completely true and higher probability: OPSA is a supervision-free on-policy RL method that eliminates external verifiers, teachers, and reward signals, relying solely on internal token log-probability and entropy.",
+   "choice": 2,
+   "answer": "eliminating or bootstrapping verifiers / reward signals (e.g., self-rewarding, internal confidence/entropy/perplexity rewards, test-time RL, majority-vote, generative verifiers, or rubric rewards)",
+   "cost": 2.4884307580275276,
+   "K": 14.637491004979134
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "Reinforcement learning for single-turn LLM reasoning without relying on standard rule-based outcome verifiers, instead bootstrapping or replacing external verifiers using intrinsic model signals (such as self-certainty, entropy, consensus, or reference-answer likelihood) or learned generative/rubric verifiers to enable scalable RL post-training.",
+    "findings": [
+     "Replacing or bootstrapping external verifiers enables effective RL reasoning gains comparable to or approaching ground-truth rule-based RLVR.",
+     "The proposed reward formulation mitigates reward hacking or collapse while generalizing beyond strict rule-verifiable math/code formats.",
+     "Performance scales consistently across multiple reasoning benchmarks and base LLM families."
+    ]
+   },
+   "p_submit": 0.01,
+   "question": "How does the target paper obtain or construct the reward / verification signal for RL?",
+   "options": [
+    {
+     "text": "Label-free intrinsic model uncertainty/confidence signals (e.g., token/trajectory entropy minimization, self-certainty, KL/logit confidence, or internal representations) with NO ground-truth answers or consensus labels",
+     "p": 0.23759999999999998
+    },
+    {
+     "text": "Label-free consensus / pseudo-labeling across sampled rollouts (e.g., majority voting, semantic clustering, self-consistency, or test-time RL on unlabeled prompts)",
+     "p": 0.198
+    },
+    {
+     "text": "Verifier-free likelihood/perplexity of a provided ground-truth reference answer or text conditioned on the model's reasoning trace (bypassing rule-based parsers and external LLM judges)",
+     "p": 0.198
+    },
+    {
+     "text": "Generative verifiers, LLM-as-a-judge, or rubric/checklist-based rewards (static or RL-trained) to extend RLVR beyond math/code or improve verification accuracy",
+     "p": 0.1782
+    },
+    {
+     "text": "Co-evolving / self-play / adversarial or cooperative RL where the model (or paired models) jointly learns to generate/verify solutions or propose tasks and rewards",
+     "p": 0.11879999999999999
+    },
+    {
+     "text": "None of the above",
+     "p": 0.059399999999999994
+    }
+   ],
+   "gen_analysis": "Q5 confirmed the contribution is about eliminating or bootstrapping verifiers or reward signals for RL for LLM reasoning. I should partition the exact source of the replacement/bootstrapped reward signal: (1) label-free consensus/majority-vote/test-time RL, (2) label-free intrinsic confidence/entropy/self-certainty rewards, (3) verifier-free RL using reference-answer likelihood/perplexity given the reasoning trace (requiring reference answers/text but no rule/LLM verifier), (4) generative/rubric-based LLM verifiers for general/open-ended reasoning, (5) co-evolving or RL-trained verifier/reward models alongside the policy.",
+   "previews": [],
+   "guide_reason": "OPSA constructs its supervision-free token-level RL signal purely from the model's own intrinsic token log-probabilities and within-rollout relative entropies, using no ground-truth answers, teachers, or consensus labels.",
+   "choice": 1,
+   "answer": "Label-free intrinsic model uncertainty/confidence signals (e.g., token/trajectory entropy minimization, self-certainty, KL/logit confidence, or internal representations) with NO ground-truth answers or consensus labels",
+   "cost": 2.0733932587486836,
+   "K": 16.710884263727817
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for LLM reasoning without external verifiers, ground-truth answers, or majority-vote consensus labels, where policy optimization (such as GRPO) is driven purely by an intrinsic model confidence or uncertainty reward computed from the model's own token probabilities or internal representations.",
+    "findings": [
+     "Optimizing an intrinsic confidence or certainty signal during RL on unlabeled prompts substantially improves math and reasoning accuracy, rivaling supervised RL with ground-truth verifiable rewards.",
+     "Naive confidence/entropy optimization is prone to degenerate collapse or reward hacking without appropriate structural or statistical regularization.",
+     "Improvements generalize across reasoning benchmarks without requiring any external reward model or labeled answers."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "What specific intrinsic signal or formulation defines the paper's core reward/objective?",
+   "options": [
+    {
+     "text": "Token- or sequence-level predictive entropy minimization over generated reasoning trajectories or final answer tokens (including stabilized/clipped/selective entropy RL)",
+     "p": 0.2716
+    },
+    {
+     "text": "Self-certainty / divergence from a uniform token distribution (e.g., KL(Uniform || p_theta) or peakedness distinct from standard Shannon entropy) as the RL reward",
+     "p": 0.1552
+    },
+    {
+     "text": "Cross- likelihood / mutual-information / reconstruction signals (e.g., log-probability of a reference/prior, P(prompt | reasoning), answer log-prob under perturbed/masked CoTs, or forward-backward consistency)",
+     "p": 0.1552
+    },
+    {
+     "text": "Internal hidden-state / representation-space signals (e.g., activation trajectories, latent geometry/rank/entropy, linear probes, or attention patterns rather than output token logits)",
+     "p": 0.1552
+    },
+    {
+     "text": "Theoretical/empirical diagnosis of why label-free confidence/entropy RL works or fails (e.g., mode collapse, spurious length/format bias, prior sharpening) paired with a corrective mechanism",
+     "p": 0.1455
+    },
+    {
+     "text": "None of the above",
+     "p": 0.08729999999999999
+    }
+   ],
+   "gen_analysis": "Q6 confirmed label-free RL for single-turn LLM reasoning using intrinsic model uncertainty/confidence signals without ground-truth answers or consensus/majority-vote labels. Next, we must pinpoint the exact intrinsic signal and formulation (output entropy minimization, self-certainty/KL-from-uniform, conditional likelihood/mutual information like P(question|CoT) or P(answer|CoT), internal hidden-state/probe signals, or diagnosing/preventing collapse in confidence/entropy RL).",
+   "previews": [],
+   "guide_reason": "None of options 1-5 accurately describe the paper's core mechanism, which diagnoses On-Policy Distillation and proposes a token-level RL objective assigning entropy-scaled negative advantages strictly to the lowest-log-probability sampled tokens rather than minimizing predictive entropy or diagnosing label-free entropy RL.",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 3.5178745359200096,
+   "K": 20.228758799647828
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for LLM reasoning (RLVR without ground-truth answers or majority-vote consensus) driven by an intrinsic model uncertainty/confidence reward signal, addressing how internal model signals can guide or fail to guide reasoning policy optimization.",
+    "findings": [
+     "Optimizing an intrinsic label-free uncertainty/confidence signal improves benchmark reasoning performance without external verifiers or reference answers.",
+     "Naive intrinsic confidence/entropy rewards suffer from length/format hacking or mode collapse unless properly constrained or formulated.",
+     "The gains depend strongly on pretrained base model priors and targeted credit assignment rather than learning genuinely new knowledge."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Since Q7's intrinsic signal options were rejected, which angle best describes the target paper's core contribution within label-free intrinsic-signal RL?",
+   "options": [
+    {
+     "text": "Diagnosing failure modes / spurious gains / reward hacking / mode collapse of intrinsic confidence or entropy RL, and/or proposing regularization/constraints to prevent collapse",
+     "p": 0.27440000000000003
+    },
+    {
+     "text": "Internal representation, hidden-state, activation, attention, or gradient-based reward/confidence signals (rather than output token logits/probabilities alone)",
+     "p": 0.1764
+    },
+    {
+     "text": "Information-theoretic or comparative probability signals (e.g., mutual information / PMI, forward-backward or inverse likelihood, base-vs-policy log-ratio, or prompt-perturbation invariance)",
+     "p": 0.196
+    },
+    {
+     "text": "Selective / localized token-level or step-level intrinsic signals (e.g., targeting only high-entropy/forking/pivotal tokens, reasoning steps, or dynamic entropy schedules rather than uniform trajectory/answer confidence)",
+     "p": 0.1568
+    },
+    {
+     "text": "Distribution-level or group-level diversity/entropy/semantic-clustering signals across sampled rollouts without majority-vote pseudo-labels",
+     "p": 0.0784
+    },
+    {
+     "text": "None of the above",
+     "p": 0.098
+    }
+   ],
+   "gen_analysis": "Q6 confirmed label-free intrinsic model uncertainty/confidence signals with NO ground-truth answers or consensus labels, while Q7 ('specific intrinsic signal or formulation') returned None of the above, likely ruling out standard token entropy minimization, KL-from-uniform self-certainty, log-likelihood/perplexity, and answer-span confidence. Remaining possibilities include: (1) stabilizing/preventing reward hacking or collapse in intrinsic-reward RL, (2) empirical/theoretical critique showing spurious gains or failure modes of label-free intrinsic RL, (3) hidden-state / attention / activation geometry signals, (4) cross-prompt/paraphrase/backward-pass/perturbation consistency or mutual information, or (5) subset/forking/critical-token selective confidence.",
+   "previews": [],
+   "guide_reason": "OPSA's core mechanism is a selective token-level intrinsic RL objective that restricts updates to the lowest-log-probability sampled tokens and assigns entropy-modulated negative advantages, rather than using uniform trajectory or answer-level confidence.",
+   "choice": 4,
+   "answer": "Selective / localized token-level or step-level intrinsic signals (e.g., targeting only high-entropy/forking/pivotal tokens, reasoning steps, or dynamic entropy schedules rather than uniform trajectory/answer confidence)",
+   "cost": 2.6730025354342413,
+   "K": 22.90176133508207
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for LLM reasoning without external verifiers, ground-truth answers, or majority-vote consensus, using selective, localized token-level or step-level intrinsic uncertainty/confidence signals (such as targeting pivotal/high-entropy tokens or reasoning steps rather than uniform trajectory entropy minimization) to drive policy optimization without mode collapse.",
+    "findings": [
+     "Uniform trajectory-level entropy minimization or confidence maximization causes reward hacking, premature collapse, or degraded reasoning diversity because different tokens/steps play distinct roles in reasoning.",
+     "Selectively applying intrinsic uncertainty/confidence signals to localized pivotal tokens or reasoning steps yields stable label-free RL training and substantial gains on math and reasoning benchmarks.",
+     "The selective intrinsic RL approach matches or approaches supervised RLVR performance while avoiding mode collapse and preserving exploration."
+    ]
+   },
+   "p_submit": 0.08,
+   "question": "How does the method localize or selectively apply the intrinsic signal across tokens or steps?",
+   "options": [
+    {
+     "text": "Selects a subset of tokens by their entropy/uncertainty rank or threshold (e.g., top-k% high-entropy / 'forking' / pivotal tokens, or filtering out low-entropy deterministic tokens) to compute or apply the intrinsic reward/gradient",
+     "p": 0.25760000000000005
+    },
+    {
+     "text": "Treats high-entropy and low-entropy tokens/regions asymmetrically with opposing or distinct objectives (e.g., encouraging exploration / preserving entropy on branching/CoT tokens while sharpening / minimizing entropy on confident or final-answer tokens)",
+     "p": 0.2024
+    },
+    {
+     "text": "Operates at the reasoning-step / chunk / sentence level (e.g., measuring step-wise entropy reduction, information gain, mutual information between steps, or step-level self-certainty/confidence)",
+     "p": 0.1656
+    },
+    {
+     "text": "Localizes the intrinsic confidence/entropy reward specifically to the extracted final-answer tokens/span (or answer-conditioning tokens) rather than the intermediate chain-of-thought tokens",
+     "p": 0.1104
+    },
+    {
+     "text": "Uses temporal / positional schedules or dynamics across training steps or sequence positions (e.g., curriculum/annealing of entropy reward, advantage clipping/shaping by token entropy, or stopping before collapse)",
+     "p": 0.0736
+    },
+    {
+     "text": "None of the above",
+     "p": 0.1104
+    }
+   ],
+   "gen_analysis": "Q8 confirmed selective/localized token-level or step-level intrinsic signals (without ground-truth labels or consensus). Now we must pinpoint WHICH localized tokens/steps are selected and WHAT intrinsic signal/objective is applied (e.g., minimizing entropy only on high-entropy/forking tokens vs low-entropy tokens, separating reasoning CoT tokens from answer tokens, step-level confidence/entropy transitions, or token-level advantage/credit assignment from intrinsic signals).",
+   "previews": [],
+   "guide_reason": "OPSA selects the bottom-20% lowest-log-probability sampled tokens (not entropy-ranked tokens) and assigns purely negative advantages modulated by within-rollout relative entropy, without temporal/positional schedules, step-level aggregation, answer-span localization, or opposing objectives.",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 3.1791879227712805,
+   "K": 26.08094925785335
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for LLM reasoning without ground-truth answers, external verifiers, or majority-vote consensus, driven by a selective/localized token-level or step-level intrinsic confidence/uncertainty signal rather than uniform trajectory-level entropy or confidence minimization.",
+    "findings": [
+     "Uniform trajectory-level entropy or confidence optimization causes degenerate collapse (such as premature overconfidence, length collapse, or suppressing necessary exploration), whereas localizing the intrinsic signal preserves reasoning diversity and improves accuracy.",
+     "Applying the localized intrinsic reward within standard group-based RL matches or approaches supervised RLVR performance on math and reasoning benchmarks without using any ground-truth labels.",
+     "Fine-grained credit assignment or selective targeting at the token or step level stabilizes label-free RL training across multiple model families and scales."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "What is the core mechanism or criterion used to localize, weight, or structure the token-level or step-level intrinsic signal?",
+   "options": [
+    {
+     "text": "Step-wise uncertainty reduction / information gain / progress (e.g., measuring how a reasoning step changes confidence, entropy, or answer distribution relative to prior/subsequent context)",
+     "p": 0.2134
+    },
+    {
+     "text": "Opposing / asymmetric objectives across different tokens or phases (e.g., encouraging higher entropy/exploration on certain tokens/steps while encouraging lower entropy/confidence on others)",
+     "p": 0.194
+    },
+    {
+     "text": "Cross-rollout / group-relative comparison at token, prefix, or step granularity (e.g., branching points across sampled trajectories, shared prefixes, or variance/agreement of token states across rollouts)",
+     "p": 0.17459999999999998
+    },
+    {
+     "text": "Attention, gradient, hidden-state, or probing signals used to identify salient/critical tokens or steps or compute the localized intrinsic reward",
+     "p": 0.1261
+    },
+    {
+     "text": "Lexical, syntactic, or functional token/span types (e.g., discourse/reflection markers, mathematical/logical operators vs. boilerplate text, or structural formatting spans)",
+     "p": 0.097
+    },
+    {
+     "text": "Filtering, clipping, or gating tokens/trajectories by confidence/entropy bounds to prevent collapse (e.g., masking already-confident or overly uncertain tokens rather than selecting pivotal ones)",
+     "p": 0.08729999999999999
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0776
+    }
+   ],
+   "gen_analysis": "We know the target is label-free RL for single-turn LLM reasoning using intrinsic uncertainty/confidence signals with no ground-truth or consensus labels, specifically via selective/localized token-level or step-level intrinsic signals (Q8). Since Q9's specific localization choices got 'None of the above' (which likely covered simple top-k high-entropy/forking tokens, final-answer-only tokens, or simple time schedules), we should partition the remaining mechanisms for localizing or structuring token/step-level intrinsic signals: e.g., dual-direction objectives (explore vs. exploit across different tokens/steps), information gain / mutual information / step-wise progress (reduction in uncertainty across steps), attention/gradient/representation saliency, lexical/semantic token categories, or group-relative/baseline comparisons at token/step granularity.",
+   "previews": [],
+   "guide_reason": "Options 1-5 are false, and option 6 falsely frames the mechanism as gating an intrinsic reward by confidence/entropy bounds to prevent collapse, whereas OPSA comes from diagnosing on-policy distillation and directly assigns entropy-scaled negative advantages to the bottom-20% log-probability sampled tokens.",
+   "choice": 7,
+   "answer": "None of the above",
+   "cost": 3.687799537362322,
+   "K": 29.76874879521567
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for LLM reasoning without ground-truth answers, external verifiers, or majority-vote consensus, using a localized token-level or step-level intrinsic model confidence/uncertainty signal rather than uniform trajectory-level entropy or confidence optimization.",
+    "findings": [
+     "Uniform trajectory-level intrinsic confidence or entropy minimization suffers from reward hacking, mode collapse, or noisy credit assignment on non-critical tokens.",
+     "Localizing or selectively applying the intrinsic reward/advantage at specific tokens or reasoning steps stabilizes label-free RL training and improves reasoning accuracy.",
+     "The label-free localized intrinsic RL method achieves competitive gains on mathematical and general reasoning benchmarks compared to supervised or consensus-based RL baselines."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "Which fundamental mechanism class defines how the intrinsic signal is computed and localized at the token or step level?",
+   "options": [
+    {
+     "text": "Single-pass token-distribution statistics & filtering/weighting (using only each token's own logits/probabilities/entropy/self-certainty, via thresholds, quantiles, clipping, schedules, or functional reweighting)",
+     "p": 0.2134
+    },
+    {
+     "text": "Cross-step temporal / information-theoretic dynamics (measuring step-to-step change, progress, mutual information, or conditional probability/entropy reduction of later steps or final answers given earlier steps)",
+     "p": 0.2231
+    },
+    {
+     "text": "Cross-rollout, branching, or reference-comparison localization (comparing multiple sampled trajectories, shared prefixes/forks, perturbations, or policy-vs-reference/EMA model divergences at token/step level)",
+     "p": 0.2134
+    },
+    {
+     "text": "Semantic, structural, or syntactic role localization (distinguishing answer spans vs. reasoning chains, reflection/transition/discourse tokens, punctuation/delimiters, or tool/math/logic tokens)",
+     "p": 0.1261
+    },
+    {
+     "text": "Internal representation, attention, or gradient signals (using hidden states, attention maps, layer-wise/logit-lens projections, or parameter/activation gradients to score or select tokens/steps)",
+     "p": 0.097
+    },
+    {
+     "text": "None of the above",
+     "p": 0.097
+    }
+   ],
+   "gen_analysis": "Prior turns confirmed: label-free RL for single-turn LLM reasoning using intrinsic uncertainty/confidence signals (no ground-truth or consensus labels), specifically via selective/localized token-level or step-level intrinsic signals. Because specific guesses in Q9-Q10 hit None of the above, I will cleanly partition the full mechanism space of how the intrinsic signal is localized/constructed across tokens or steps into broad, mutually exclusive categories.",
+   "previews": [],
+   "guide_reason": "OPSA selects the bottom-20% quantile of sampled tokens by token log-probability and weights their negative advantage by within-rollout normalized token entropy, which relies purely on single-pass token predictive distribution statistics via quantile filtering and functional reweighting.",
+   "choice": 1,
+   "answer": "Single-pass token-distribution statistics & filtering/weighting (using only each token's own logits/probabilities/entropy/self-certainty, via thresholds, quantiles, clipping, schedules, or functional reweighting)",
+   "cost": 2.2283679187250245,
+   "K": 31.997116713940695
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for LLM reasoning without ground-truth answers or majority-vote consensus, using a localized, selective intrinsic uncertainty/confidence signal computed in a single forward pass from token-level output distributions (e.g., token entropy or self-certainty filtered by quantiles/thresholds or functionally reweighted across tokens/steps) to drive RL policy optimization without mode collapse.",
+    "findings": [
+     "Uniform trajectory-level entropy minimization or confidence maximization suffers from premature entropy collapse and rewards trivial/superficial tokens rather than critical reasoning steps.",
+     "Selectively filtering or weighting single-pass token-distribution uncertainty/confidence statistics concentrates the label-free RL signal on informative tokens/steps while preserving exploration.",
+     "The resulting label-free RL method matches or approaches supervised verifiable-reward RL across mathematical and general reasoning benchmarks without using ground-truth labels."
+    ]
+   },
+   "p_submit": 0.05,
+   "question": "Within single-pass token-distribution filtering/weighting for label-free RL, what is the core principle governing WHICH tokens/steps contribute and HOW their statistic is shaped?",
+   "options": [
+    {
+     "text": "High-uncertainty / high-entropy token selection (e.g., computing the intrinsic reward or gradient ONLY on top-quantile or above-threshold high-entropy / 'forking' tokens, masking out confident low-entropy tokens)",
+     "p": 0.22799999999999998
+    },
+    {
+     "text": "Low- or bounded-uncertainty selection / clipping to prevent collapse (e.g., masking out or clipping overly confident/low-entropy tokens, targeting a middle uncertainty band, or clamping entropy/confidence at a floor/target)",
+     "p": 0.209
+    },
+    {
+     "text": "Sequential / temporal change in token or step uncertainty (e.g., rewarding entropy reduction / information gain across consecutive tokens or steps, H_{t-1} - H_t, or detecting spikes/drops along the trajectory)",
+     "p": 0.152
+    },
+    {
+     "text": "Smooth functional / non-monotonic reweighting of each token's distribution statistic (e.g., bell-shaped, variance/gradient-norm, focal, or temperature-scaled continuous weights without hard quantile/threshold masks)",
+     "p": 0.133
+    },
+    {
+     "text": "Positional or training-time scheduling of token uncertainty/confidence (e.g., weighting tokens by sequence position such as late/answer-region vs early reasoning, or annealing entropy minimization vs exploration over steps/epochs)",
+     "p": 0.11399999999999999
+    },
+    {
+     "text": "Sign-flipped / dual-direction objective across token subsets (e.g., simultaneously encouraging higher entropy/exploration on some tokens while encouraging lower entropy/certainty on others)",
+     "p": 0.0665
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0475
+    }
+   ],
+   "gen_analysis": "Confirmed: label-free RL for single-turn LLM reasoning using intrinsic confidence/uncertainty signals (no ground-truth or consensus labels), specifically selective/localized at the token or step level via single-pass token-distribution statistics (logits/probs/entropy/self-certainty) with thresholds, quantiles, clipping, schedules, or functional reweighting. Let's partition how the single-pass token statistic is localized/filtered and converted into the RL objective (e.g., high-entropy vs low-entropy/middle-band selection, continuous non-linear/bell-shaped weighting, temporal entropy change/drop across tokens or steps, clipping/clamping to prevent collapse, or positional/time-decayed scheduling).",
+   "previews": [],
+   "guide_reason": "OPSA selects the bottom-20% lowest-log-probability sampled tokens (rather than high-entropy positions) and assigns them purely negative token-level advantages scaled by within-rollout relative entropy, motivated by diagnosing on-policy distillation. None of options 1\u20136 accurately describe this mechanism.",
+   "choice": 7,
+   "answer": "None of the above",
+   "cost": 4.395928676331139,
+   "K": 36.39304539027184
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for single-turn LLM reasoning without ground-truth answers, external verifiers, or majority-vote consensus. The core mechanism computes single-pass token-distribution statistics (such as token entropy, self-certainty, or logit margins) and applies selective filtering, clipping, or functional weighting across tokens/steps to form a localized intrinsic learning signal that prevents entropy collapse while improving reasoning.",
+    "findings": [
+     "Selective/localized single-pass token-distribution signals prevent the mode collapse or degenerate brevity caused by uniform trajectory-wide entropy/confidence optimization.",
+     "Label-free RL with localized intrinsic token statistics substantially improves math and general reasoning benchmarks over the base model without any ground-truth rewards or consensus voting.",
+     "Targeting or shaping specific token regimes via distribution-based filtering/weighting outperforms uniform self-certainty and naive entropy minimization baselines."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "How does the filtered or weighted single-pass token-distribution statistic enter the training objective?",
+   "options": [
+    {
+     "text": "Aggregated over selected/weighted tokens into a scalar trajectory-level intrinsic reward, which is then normalized across rollouts (e.g., GRPO/RLOO/REINFORCE advantage)",
+     "p": 0.291
+    },
+    {
+     "text": "Assigned directly at the token level as a per-token intrinsic reward, per-token advantage, or per-token policy-gradient multiplier during RL updates",
+     "p": 0.2716
+    },
+    {
+     "text": "Optimized directly as a selective token-level loss (e.g., selective/clipped/scheduled token entropy or confidence optimization on single or sampled rollouts, without group-relative scalar reward advantages)",
+     "p": 0.194
+    },
+    {
+     "text": "Aggregated within contiguous reasoning steps, chunks, or sliding windows to provide step-level / segment-level intrinsic rewards or advantages",
+     "p": 0.097
+    },
+    {
+     "text": "Used to filter rollouts, weight trajectories, or construct preference/contrastive pairs among sampled responses (e.g., DPO or filtered SFT/RL)",
+     "p": 0.0679
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0485
+    }
+   ],
+   "gen_analysis": "Confirmed: label-free RL for single-turn LLM reasoning with no ground-truth or consensus labels, using single-pass per-token output-distribution statistics (logits/probs/entropy/self-certainty) selectively filtered or weighted at the token or step level. Since previous specific guesses hit 'None of the above', we should cleanly partition the exact structural role of this single-pass token statistic in the training objective: scalar trajectory reward aggregation, step/segment-level credit assignment, direct per-token advantage/policy-gradient weighting, pure token-level entropy/confidence loss without rollout-group rewards, or rollout/preference filtering.",
+   "previews": [],
+   "guide_reason": "In OPSA, the within-rollout normalized token entropy statistic defines a purely negative dynamic per-token advantage assigned directly to the selected bottom-20% log-probability sampled tokens during token-level on-policy RL updates.",
+   "choice": 2,
+   "answer": "Assigned directly at the token level as a per-token intrinsic reward, per-token advantage, or per-token policy-gradient multiplier during RL updates",
+   "cost": 1.8804446153047176,
+   "K": 38.273490005576555
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for LLM reasoning without ground-truth answers, external verifiers, or majority-vote consensus. During rollouts, the method computes single-pass next-token distribution statistics (such as token entropy, probability/surprisal, or self-certainty), selectively filters or reweights tokens so only informative tokens receive directional pressure, and assigns the shaped statistic directly at the token level as a per-token intrinsic reward, advantage, or policy-gradient multiplier.",
+    "findings": [
+     "Applying selective token-level intrinsic rewards or advantages outperforms uniform trajectory-level entropy minimization or confidence maximization and prevents collapse on uninformative tokens.",
+     "Without any ground-truth labels or external verifiers, the token-level intrinsic RL method significantly improves math and reasoning benchmark accuracy over the base LLM.",
+     "Fine-grained token-level credit assignment from single-pass distribution statistics stabilizes training length and entropy compared to sequence-level unsupervised RL."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Which primary single-pass token-distribution quantity is used to construct the token-level signal (or token filter + signal)?",
+   "options": [
+    {
+     "text": "Token predictive entropy H(p_t) (Shannon, normalized, or generalized/Renyi/Tsallis entropy of the full next-token distribution) ONLY",
+     "p": 0.294
+    },
+    {
+     "text": "Sampled-token probability p_t(y_t) / log-probability log p_t(y_t) (surprisal), max probability max_v p_t(v), or top-k / logit-margin confidence ONLY",
+     "p": 0.2352
+    },
+    {
+     "text": "A combination of TWO distinct single-pass quantities (e.g., filtering/gating by token entropy H(p_t) while rewarding/weighting by token probability, self-certainty, or vice versa)",
+     "p": 0.196
+    },
+    {
+     "text": "Self-certainty (KL divergence between the uniform distribution and p_t, or average log-logit / cross-entropy against uniform) ONLY",
+     "p": 0.098
+    },
+    {
+     "text": "Token-to-token differences or dynamics of distribution statistics across positions (e.g., entropy change H_t - H_{t-1}, information gain, or curvature along the sequence)",
+     "p": 0.0784
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0784
+    }
+   ],
+   "gen_analysis": "We know the method performs label-free RL for LLM reasoning with no ground-truth answers or consensus labels, computing a single-pass token-distribution statistic, selectively filtering or weighting tokens, and applying the result directly at the token level as a per-token intrinsic reward, advantage, or policy-gradient multiplier. Because we do not know which exact token-distribution statistic is used or how token selection/shaping works, we first pin down the exact base token-level statistic in a clean partition before determining the filtering/shaping rule.",
+   "previews": [],
+   "guide_reason": "OPSA combines two distinct single-pass quantities: it filters tokens to the lowest 20% by sampled-token log-probability and modulates their negative advantage magnitude using within-rollout normalized token entropy.",
+   "choice": 3,
+   "answer": "A combination of TWO distinct single-pass quantities (e.g., filtering/gating by token entropy H(p_t) while rewarding/weighting by token probability, self-certainty, or vice versa)",
+   "cost": 2.3510744405468786,
+   "K": 40.624564446123436
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "A label-free reinforcement learning method for single-turn LLM reasoning that requires no ground-truth answers, external verifiers, or multi-sample consensus labels. Instead, during RL rollouts, it computes a localized per-token intrinsic reward, advantage, or policy-gradient weight directly from a combination of two single-pass token-distribution statistics (such as gating or weighting by token Shannon entropy while deriving the token-level learning signal from sampled-token probability, self-certainty, varentropy, or top-token margin).",
+    "findings": [
+     "Combining two complementary single-pass token-level uncertainty/confidence statistics prevents mode collapse and reward hacking that arise in uniform trajectory-level entropy minimization or self-certainty maximization.",
+     "Assigning the selective intrinsic signal directly at the token level improves credit assignment on pivotal reasoning tokens compared to uniform sequence-level intrinsic rewards.",
+     "Without using any ground-truth labels or external verifiers, the method substantially improves math and general reasoning accuracy over the base model and prior label-free RL baselines."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Which pair of single-pass token-distribution quantities is combined to form the token-level signal/filter?",
+   "options": [
+    {
+     "text": "Token Shannon entropy H(p_t) paired with the sampled token's probability or log-probability/surprisal (p_t(y_t) or log p_t(y_t))",
+     "p": 0.294
+    },
+    {
+     "text": "Token Shannon entropy H(p_t) paired with token self-certainty (KL divergence between uniform distribution and p_t, or mean log-prob across vocabulary)",
+     "p": 0.1568
+    },
+    {
+     "text": "Token Shannon entropy H(p_t) paired with varentropy (variance of log-probabilities under p_t) or higher-order distributional moments",
+     "p": 0.1568
+    },
+    {
+     "text": "Token Shannon entropy H(p_t) paired with top-token concentration or rank statistics (e.g., max_v p_t(v), top-1 vs. top-2 margin, top-k mass, or rank/greedy-match of y_t)",
+     "p": 0.1568
+    },
+    {
+     "text": "Two non-Shannon-entropy statistics of p_t (e.g., sampled probability p_t(y_t) paired with max_v p_t(v), margin, rank, or self-certainty, without H(p_t))",
+     "p": 0.1176
+    },
+    {
+     "text": "None of the above",
+     "p": 0.098
+    }
+   ],
+   "gen_analysis": "Q13 and Q14 reveal a crucial structural detail: the label-free RL method assigns a per-token intrinsic reward, advantage, or policy-gradient multiplier directly at the token level, constructed by combining TWO distinct single-pass token-distribution quantities. Identifying the exact pair of token-level quantities (e.g., entropy + sampled token prob/surprisal, entropy + self-certainty, entropy + varentropy, entropy + max-prob/margin/rank, or non-entropy pairs) will pinpoint the core equation.",
+   "previews": [],
+   "guide_reason": "OPSA combines the sampled token's log-probability (to filter to the bottom-20% lowest-log-probability tokens) with token Shannon entropy (to modulate the magnitude of their negative advantages within each rollout). Option 1 accurately states this exact pair of quantities.",
+   "choice": 1,
+   "answer": "Token Shannon entropy H(p_t) paired with the sampled token's probability or log-probability/surprisal (p_t(y_t) or log p_t(y_t))",
+   "cost": 1.7661119398257228,
+   "K": 42.390676385949156
+  },
+  {
+   "t": 16,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for LLM reasoning without external verifiers or ground-truth answers, where each token receives a localized per-token intrinsic reward, advantage, or policy-gradient weight computed from a single forward pass by combining the token distribution's Shannon entropy H(p_t) with the sampled token's probability p_t(y_t) or surprisal -log p_t(y_t).",
+    "findings": [
+     "Combining token-level entropy H(p_t) with the sampled token's probability/log-probability provides an effective localized intrinsic training signal that substantially improves reasoning performance without ground-truth labels or verifiers.",
+     "Selective token-level weighting/shaping using both distributional uncertainty H(p_t) and sampled-token likelihood outperforms uniform trajectory-level entropy minimization and naive confidence maximization by avoiding degenerate collapse.",
+     "Distinguishing how confident the distribution is (entropy) from how likely the actually sampled token was (probability/surprisal) stabilizes label-free RL training across math and reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.05,
+   "question": "How are token Shannon entropy H(p_t) and the sampled token's probability p_t(y_t) (or log-probability / surprisal) combined to form the localized token-level RL signal?",
+   "options": [
+    {
+     "text": "Surprisal-vs-entropy deviation / centered log-prob (comparing -log p_t(y_t) to its expectation H(p_t), e.g., log p_t(y_t) + H(p_t), (-log p_t(y_t) - H(p_t)), or gating by its sign/magnitude)",
+     "p": 0.247
+    },
+    {
+     "text": "2D regime / quadrant partitioning or joint thresholding on (H(p_t), p_t(y_t)) (e.g., classifying tokens into high/low entropy x high/low probability regimes and assigning distinct signs, masks, or weights)",
+     "p": 0.247
+    },
+    {
+     "text": "Filtering/gating tokens by one quantity (e.g., high/low p_t(y_t) or H(p_t) threshold/quantile) and using the other quantity as the token-level reward/advantage/weight",
+     "p": 0.19
+    },
+    {
+     "text": "Smooth multiplicative or ratio weighting combining H(p_t) and p_t(y_t) (or functions thereof, e.g., p_t(y_t)^alpha * f(H_t), -p_t(y_t) * H(p_t), or entropy-normalized log-prob)",
+     "p": 0.152
+    },
+    {
+     "text": "Additive / linear combination with distinct roles (e.g., per-token reward = alpha * log p_t(y_t) + beta * H(p_t) or entropy bonus/penalty combined with token confidence)",
+     "p": 0.056999999999999995
+    },
+    {
+     "text": "None of the above",
+     "p": 0.056999999999999995
+    }
+   ],
+   "gen_analysis": "Q15 revealed the exact pair of quantities: token Shannon entropy H(p_t) paired with the sampled token's probability p_t(y_t) or log-probability/surprisal -log p_t(y_t). Note that E[-log p_t(y)] = H(p_t), so comparing -log p_t(y_t) against H(p_t) distinguishes above-average vs below-average probability samples within a token's distribution (and forms the exact score-function gradient of H(p_t)), or tokens can be partitioned into regimes/quadrants by (H_t, p_t(y_t)), or combined multiplicatively/additively. Next question pinpoints the exact mathematical combination and intuition.",
+   "previews": [],
+   "guide_reason": "OPSA gates updates to the bottom-20% quantile of sampled token log-probabilities and sets each selected token's negative advantage as a function of its normalized Shannon entropy.",
+   "choice": 3,
+   "answer": "Filtering/gating tokens by one quantity (e.g., high/low p_t(y_t) or H(p_t) threshold/quantile) and using the other quantity as the token-level reward/advantage/weight",
+   "cost": 2.395928676331139,
+   "K": 44.786605062280294
+  },
+  {
+   "t": 17,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for single-turn LLM reasoning without ground-truth answers or consensus labels, using a localized per-token intrinsic RL signal (token-level reward, advantage, or policy-gradient weight) constructed from single-pass next-token distributions by gating/filtering tokens with one quantity from {token Shannon entropy H(p_t), sampled-token probability p_t(y_t) / log p_t(y_t)} and applying the other quantity as the token-level training signal.",
+    "findings": [
+     "Selective token-level gating decouples token selection from token-level confidence/entropy optimization, preventing degenerate mode collapse that occurs under uniform trajectory-wide entropy or confidence minimization.",
+     "Without external verifiers, ground-truth labels, or majority-vote consensus, this localized single-pass token-level RL objective substantially improves mathematical and general reasoning accuracy.",
+     "Combining token Shannon entropy H(p_t) and sampled-token probability p_t(y_t) (one as filter, the other as per-token signal) outperforms unfiltered entropy minimization and trajectory-level confidence baselines."
+    ]
+   },
+   "p_submit": 0.08,
+   "question": "Which quantity acts as the token-selection gate/filter (and which subset of tokens does it select), and which acts as the per-token reward/advantage/weight?",
+   "options": [
+    {
+     "text": "Gate by HIGH token entropy H(p_t) (selecting uncertain/forking tokens), and use sampled-token probability p_t(y_t) or log p_t(y_t) as the per-token reward/advantage/weight",
+     "p": 0.2208
+    },
+    {
+     "text": "Gate by LOW token entropy H(p_t) (selecting confident/low-entropy tokens), and use sampled-token probability p_t(y_t) or log p_t(y_t) as the per-token reward/advantage/weight",
+     "p": 0.12880000000000003
+    },
+    {
+     "text": "Gate by HIGH sampled-token probability p_t(y_t) (selecting likely/on-track tokens), and use negative token entropy -H(p_t) (or entropy-based confidence/exploratory +H(p_t)) as the per-token reward/advantage/weight",
+     "p": 0.23920000000000002
+    },
+    {
+     "text": "Gate by LOW sampled-token probability p_t(y_t) (selecting unlikely/surprising/rare tokens), and use token entropy H(p_t) (negative -H(p_t) or positive +H(p_t)) as the per-token reward/advantage/weight",
+     "p": 0.2024
+    },
+    {
+     "text": "Gate by a TWO-SIDED / intermediate range (band-pass) of either H(p_t) or p_t(y_t), and use the other quantity as the per-token reward/advantage/weight",
+     "p": 0.0828
+    },
+    {
+     "text": "None of the above",
+     "p": 0.046000000000000006
+    }
+   ],
+   "gen_analysis": "Q15 and Q16 pin down the exact functional structure: label-free RL for single-turn LLM reasoning assigns a per-token reward/advantage/weight by gating/filtering tokens using one of {H(p_t), p_t(y_t) / log p_t(y_t)} and using the other as the token-level signal. Asking which quantity gates (and whether it selects high vs. low values) and which serves as the reward/advantage (and its direction, e.g., minimizing vs. maximizing entropy or probability) directly identifies the core mechanism in one step.",
+   "previews": [],
+   "guide_reason": "OPSA gates updates to the bottom-20% lowest log-probability (lowest sampled probability) tokens and assigns them negative advantages scaled by normalized token entropy.",
+   "choice": 4,
+   "answer": "Gate by LOW sampled-token probability p_t(y_t) (selecting unlikely/surprising/rare tokens), and use token entropy H(p_t) (negative -H(p_t) or positive +H(p_t)) as the per-token reward/advantage/weight",
+   "cost": 2.3047188048551392,
+   "K": 47.091323867135436
+  },
+  {
+   "t": 18,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for LLM reasoning without ground-truth verifiers or consensus answers. Instead of uniform trajectory entropy minimization, the method applies a localized per-token RL objective that gates/selects tokens with low sampled-token probability p_t(y_t) (high-surprisal / unlikely sampled tokens) and assigns a per-token intrinsic reward, advantage, or policy-gradient signal derived from the token's Shannon entropy H(p_t).",
+    "findings": [
+     "Focusing the token-level entropy RL signal specifically on low-probability (surprising) sampled tokens avoids mode/entropy collapse and substantially outperforms uniform token- or trajectory-level entropy minimization.",
+     "Without using any ground-truth labels, external verifiers, or majority-vote pseudo-labels, the localized low-probability-gated entropy RL objective improves reasoning performance across math and reasoning benchmarks.",
+     "Selecting tokens by low sampled probability p_t(y_t) captures genuine exploration or reasoning branch/error points better than gating by entropy alone."
+    ]
+   },
+   "p_submit": 0.08,
+   "question": "On the selected low-probability tokens (low p_t(y_t)), what is the direction and RL formulation of the token entropy H(p_t) signal?",
+   "options": [
+    {
+     "text": "Entropy minimization / negative entropy reward (-H(p_t), or normalized -H(p_t) across tokens/rollouts so lower-entropy tokens get positive advantage and higher-entropy tokens get negative advantage)",
+     "p": 0.41400000000000003
+    },
+    {
+     "text": "Entropy maximization / positive entropy reward or advantage (+H(p_t), or normalized +H(p_t) so higher-entropy low-probability tokens are reinforced to encourage exploration at uncertain branches)",
+     "p": 0.276
+    },
+    {
+     "text": "Unsigned / non-negative H(p_t) multiplier scaling the policy gradient (or PPO/GRPO update) on low-probability tokens without subtracting a baseline (directly amplifying log-prob gradients by H(p_t))",
+     "p": 0.11960000000000001
+    },
+    {
+     "text": "Bidirectional / conditional sign where H(p_t) is minimized on some low-p_t(y_t) tokens and maximized on others (e.g., relative to an entropy target/baseline or schedule)",
+     "p": 0.06440000000000001
+    },
+    {
+     "text": "None of the above",
+     "p": 0.046000000000000006
+    }
+   ],
+   "gen_analysis": "Q17 revealed a crisp mechanism: label-free RL for LLM reasoning gates tokens by LOW sampled-token probability p_t(y_t) (surprising/unlikely sampled tokens) and uses token Shannon entropy H(p_t) as the per-token reward/advantage/weight. Next we must pin down the sign and RL update structure: whether entropy on low-probability tokens is minimized (-H), maximized (+H), normalized across group/sequence to yield signed advantages, or used as an unsigned weight, and how the low-probability gate is defined.",
+   "previews": [],
+   "guide_reason": "The target assigns strictly negative advantages to all selected low-log-probability tokens (with negative magnitude increasing linearly with within-rollout min-max normalized entropy, from -0.5 to -1.0) rather than an entropy-minimization reward or zero-mean normalized advantages with positive signs, making options 1-4 false.",
+   "choice": 5,
+   "answer": "None of the above",
+   "cost": 4.442222328605074,
+   "K": 51.53354619574051
+  },
+  {
+   "t": 19,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for LLM reasoning without ground-truth rewards, verifiers, or majority-vote consensus. The method computes a localized token-level intrinsic RL signal from single-pass token-distribution statistics: it gates/selects tokens with low sampled-token probability p_t(y_t) (surprising/unlikely tokens) and assigns a per-token intrinsic reward, advantage, or policy-gradient weight based on the token's Shannon entropy H(p_t) to guide policy updates.",
+    "findings": [
+     "Gating token-level entropy signals specifically onto low-probability (high-surprisal) sampled tokens prevents degenerate global confidence collapse while improving multi-step reasoning accuracy without external labels or verifiers.",
+     "Combining sampled-token probability p_t(y_t) as a localization filter with token Shannon entropy H(p_t) as the token-level RL signal outperforms uniform trajectory/token entropy minimization, self-certainty, and majority-vote baselines.",
+     "Selective token-level updates preserve generation diversity on confident routine tokens while shaping model uncertainty at critical low-probability reasoning transitions."
+    ]
+   },
+   "p_submit": 0.08,
+   "question": "Ignoring specific RL baselines for a moment, how does the token Shannon entropy H(p_t) on the selected low-probability tokens act in the objective?",
+   "options": [
+    {
+     "text": "It penalizes high entropy / rewards low entropy (e.g., -H(p_t), H_ref - H(p_t), or decreasing H) on those low-p_t tokens so the policy sharpens / becomes more decisive where low-probability tokens occurred",
+     "p": 0.3312
+    },
+    {
+     "text": "It rewards high entropy / encourages exploration (e.g., +H(p_t) or H(p_t) - H_ref) on those low-p_t tokens, or weights the policy gradient by +H(p_t) to amplify/dampen updates proportionally to uncertainty",
+     "p": 0.25760000000000005
+    },
+    {
+     "text": "It drives H(p_t) toward an intermediate target/band or changes sign around a threshold/baseline (neither purely minimizing nor purely maximizing entropy, e.g., -|H(p_t) - tau| or clipped/non-monotonic function of H(p_t))",
+     "p": 0.1472
+    },
+    {
+     "text": "It is accumulated across future tokens (reward-to-go / discounted sum of per-token entropy rewards over the trajectory) rather than used only instantaneously at token t, or paired with non-selected tokens getting a contrasting baseline/zero",
+     "p": 0.1104
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0736
+    }
+   ],
+   "gen_analysis": "Q17 confirmed gating by LOW sampled-token probability p_t(y_t) (unlikely/surprising tokens) and using token Shannon entropy H(p_t) as the per-token reward/advantage/weight. Q18 ('direction and RL formulation') returned None of the above, likely because Q18 coupled sign with overly specific RL mechanics or missed bidirectional/baseline-centered/target-entropy or return-to-go credit assignment. Let's isolate the exact functional role and sign of H(p_t) on the gated low-probability tokens cleanly.",
+   "previews": [],
+   "guide_reason": "On the selected bottom-log-probability tokens, OPSA assigns an advantage A_i^dyn = -1/2 - (H_i - H_min)/(2(H_max - H_min)), which decreases monotonically with token entropy (penalizing higher entropy more strongly) and suppresses low-probability tail tokens to sharpen distributions away from unlikely continuations.",
+   "choice": 1,
+   "answer": "It penalizes high entropy / rewards low entropy (e.g., -H(p_t), H_ref - H(p_t), or decreasing H) on those low-p_t tokens so the policy sharpens / becomes more decisive where low-probability tokens occurred",
+   "cost": 1.5942254220501242,
+   "K": 53.127771617790636
+  },
+  {
+   "t": 20,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for LLM reasoning without external verifiers or ground-truth answers, based on a localized token-level intrinsic signal combining two single-pass token-distribution statistics: tokens in sampled rollouts are gated/filtered by low sampled-token probability p_t(y_t) (high surprisal / unlikely sampled tokens), and token Shannon entropy H(p_t) is penalized (rewarding low entropy, e.g., via -H(p_t)) as a per-token intrinsic reward/advantage signal during RL updates so the policy sharpens and becomes more decisive specifically where low-probability tokens occur.",
+    "findings": [
+     "Localizing intrinsic entropy-reduction rewards specifically to low-probability (high-surprisal) sampled tokens significantly outperforms uniform trajectory-level or unfiltered token-level entropy minimization in label-free RL reasoning.",
+     "Gating by low sampled-token probability p_t(y_t) combined with per-token entropy H(p_t) prevents mode/length collapse and spurious overconfidence on already high-probability deterministic tokens.",
+     "Without any ground-truth labels, external verifiers, or majority-vote consensus, the localized token-level RL objective substantially improves mathematical and general reasoning accuracy across LLM backbones."
+    ]
+   },
+   "p_submit": 0.18,
+   "question": "How is the entropy-penalizing signal on the low-probability tokens formulated in the token-level RL / policy-gradient update?",
+   "options": [
+    {
+     "text": "As a per-token intrinsic reward r_t (zero on non-selected tokens, negative/penalizing H(p_t) on low-p_t tokens) aggregated into future returns / advantages (e.g., discounted return-to-go, GAE, or cumulative prefix/suffix credit) in PPO/GRPO/REINFORCE",
+     "p": 0.246
+    },
+    {
+     "text": "As an instantaneous per-token advantage or policy-gradient weight applied strictly at each selected low-p_t token t itself (no cross-token return accumulation), standardized/centered across selected tokens in the batch, rollout, or prompt group",
+     "p": 0.246
+    },
+    {
+     "text": "As an uncentered negative multiplier / penalty directly on log pi_theta(y_t|y_{<t}) (e.g., A_t = -H(p_t) <= 0 on low-p_t tokens, zero elsewhere) that suppresses/pushes down those unlikely sampled tokens proportionally to their predictive entropy",
+     "p": 0.1804
+    },
+    {
+     "text": "As a hybrid or differentiable token-level objective where gradients flow directly through H(p_t(theta)) (or KL/entropy regularization) exclusively on the masked low-p_t tokens alongside/within the RL objective",
+     "p": 0.08200000000000002
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0656
+    }
+   ],
+   "gen_analysis": "We know the target is label-free RL for LLM reasoning using single-pass token statistics: gating/filtering tokens by LOW sampled-token probability p_t(y_t) (high surprisal) and applying a per-token entropy-penalizing signal (e.g., -H(p_t)) at the token level to sharpen the policy where low-probability tokens occurred. Q18 failed, likely due to how the per-token signal enters the RL advantage/gradient update (e.g., cumulative return-to-go vs. instantaneous token advantage vs. baseline normalization, or detached vs. differentiable). Let's pinpoint the exact RL advantage/gradient formulation on those gated low-probability tokens.",
+   "previews": [],
+   "guide_reason": "OPSA applies purely negative, uncentered token-level advantages directly on the bottom-20% log-probability tokens (excluding others), with negative magnitude scaling linearly with normalized token entropy to suppress unlikely tail tokens.",
+   "choice": 3,
+   "answer": "As an uncentered negative multiplier / penalty directly on log pi_theta(y_t|y_{<t}) (e.g., A_t = -H(p_t) <= 0 on low-p_t tokens, zero elsewhere) that suppresses/pushes down those unlikely sampled tokens proportionally to their predictive entropy",
+   "cost": 2.4707287562940685,
+   "K": 55.59850037408471
+  },
+  {
+   "t": 21,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning for LLM reasoning without ground-truth answers, external verifiers, or consensus/majority-vote labels. Instead of uniform trajectory/token entropy minimization (which suffers from mode/length collapse or reinforces confident errors), the method introduces a selective, negative-only token-level policy-gradient update computed from single-pass token-distribution statistics: during on-policy rollouts, it gates tokens by low sampled-token probability p_t(y_t) (selecting unlikely/surprising sampled tokens below a probability threshold or quantile) and assigns an uncentered negative advantage/weight proportional to the predictive token Shannon entropy, A_t = -H(p_t) <= 0, directly on log pi_theta(y_t | y_{<t}) (and zero on all higher-probability tokens). This suppresses unlikely sampled tokens specifically when predictive entropy H(p_t) is high, pruning uncertain/erroneous reasoning branches and sharpening decision points without collapsing diversity on confident tokens.",
+    "findings": [
+     "Suppressing only low-probability sampled tokens weighted by their predictive Shannon entropy (-H(p_t)) substantially improves mathematical and general reasoning accuracy over the base model in a completely label-free setting.",
+     "Selective negative updates on low-probability tokens prevent the premature entropy collapse, degenerate repetition, or spurious confidence reinforcement seen in uniform token/trajectory entropy minimization and self-certainty RL methods.",
+     "Both components of the token-level signal\u2014gating by low sampled probability p_t(y_t) and scaling the negative penalty by predictive entropy H(p_t)\u2014are critical, outperforming unselective penalties, uniform negative reinforcement, or gating by entropy alone.",
+     "The label-free method approaches or matches RL with verifiable rewards (RLVR) or majority-vote test-time RL across reasoning benchmarks while requiring only single-pass token probabilities and entropies."
+    ]
+   },
+   "p_submit": 0.55,
+   "question": "Which additional detail best characterizes the exact objective formulation and conceptual motivation of this low-probability entropy-weighted negative token update?",
+   "options": [
+    {
+     "text": "Fixed probability threshold gate I[p_t(y_t) < tau] with A_t = -H(p_t) in a clipped PPO/GRPO-style policy loss, motivated by suppressing noisy/erroneous tail-sampled tokens at uncertain states while leaving high-probability backbone tokens untouched to avoid entropy collapse",
+     "p": 0.18899999999999997
+    },
+    {
+     "text": "Quantile / bottom-k% sampled-probability gate within each sequence or batch with A_t = -H(p_t), motivated by adaptive pruning of the least likely sampled tokens scaled by predictive uncertainty",
+     "p": 0.09899999999999999
+    },
+    {
+     "text": "Derived mathematically from the gradient of token/sequence entropy minimization (decomposing nabla H into positive and negative parts or analyzing covariance of log p and H) and keeping only the stabilizing negative low-probability term",
+     "p": 0.09
+    },
+    {
+     "text": "Paired with a secondary term (such as KL regularization, length normalization, or test-time adaptation on unlabeled test prompts) that is central to the method's framing",
+     "p": 0.036
+    },
+    {
+     "text": "None of the above",
+     "p": 0.036
+    }
+   ],
+   "gen_analysis": "Q20 nailed the exact core mechanism: in label-free RL for LLM reasoning (without ground-truth answers or majority voting), tokens in sampled rollouts are gated by low sampled-token probability p_t(y_t), and only those low-probability tokens receive an uncentered negative advantage/multiplier proportional to predictive Shannon entropy (e.g., A_t = -H(p_t) <= 0 on low-p_t tokens, 0 elsewhere) multiplying log pi_theta(y_t|y_{<t}), suppressing unlikely tokens at high-uncertainty states. This likely passes the judge already (p_submit=0.55), while one question can clarify the Conceptual Framing / Gate & Objective details (e.g., threshold vs quantile, PPO-clip/REINFORCE, and why naive entropy minimization fails).",
+   "previews": [
+    {
+     "guide_reason": "The generator's candidate already captures the core algorithmic mechanism of OPSA\u2014label-free on-policy token-level RL that restricts updates to low-probability sampled tokens and applies purely negative advantages whose magnitude scales positively with predictive token entropy\u2014making SUBMIT at p=0.550 the best and cheapest choice.",
+     "recovered": true,
+     "judge_reason": "The candidate recovers both the supervision-free on-policy RL setting and OPSA's defining mechanism\u2014restricting policy-gradient updates to low-probability sampled tokens and assigning purely negative advantages scaled by token entropy to suppress tail tokens at high-entropy decision points\u2014while differing only on secondary details like omitting the on-policy distillation diagnostic motivation and within-rollout entropy normalization."
+    }
+   ],
+   "choice": "SUBMIT",
+   "cost": 0.862496476250065,
+   "K": 56.46099685033477
+  }
+ ],
+ "stats": {
+  "calls": 43,
+  "in_tok": 140337,
+  "out_tok": 17778,
+  "latency_s": 2480.7425577640533,
+  "errors": 1
+ },
+ "K_partial": 55.59850037408471,
+ "final": {
+  "setting_and_object": "Label-free reinforcement learning for LLM reasoning without ground-truth answers, external verifiers, or consensus/majority-vote labels. Instead of uniform trajectory/token entropy minimization (which suffers from mode/length collapse or reinforces confident errors), the method introduces a selective, negative-only token-level policy-gradient update computed from single-pass token-distribution statistics: during on-policy rollouts, it gates tokens by low sampled-token probability p_t(y_t) (selecting unlikely/surprising sampled tokens below a probability threshold or quantile) and assigns an uncentered negative advantage/weight proportional to the predictive token Shannon entropy, A_t = -H(p_t) <= 0, directly on log pi_theta(y_t | y_{<t}) (and zero on all higher-probability tokens). This suppresses unlikely sampled tokens specifically when predictive entropy H(p_t) is high, pruning uncertain/erroneous reasoning branches and sharpening decision points without collapsing diversity on confident tokens.",
+  "findings": [
+   "Suppressing only low-probability sampled tokens weighted by their predictive Shannon entropy (-H(p_t)) substantially improves mathematical and general reasoning accuracy over the base model in a completely label-free setting.",
+   "Selective negative updates on low-probability tokens prevent the premature entropy collapse, degenerate repetition, or spurious confidence reinforcement seen in uniform token/trajectory entropy minimization and self-certainty RL methods.",
+   "Both components of the token-level signal\u2014gating by low sampled probability p_t(y_t) and scaling the negative penalty by predictive entropy H(p_t)\u2014are critical, outperforming unselective penalties, uniform negative reinforcement, or gating by entropy alone.",
+   "The label-free method approaches or matches RL with verifiable rewards (RLVR) or majority-vote test-time RL across reasoning benchmarks while requiring only single-pass token probabilities and entropies."
+  ]
+ },
+ "finished": 1795852697.4848416
+}

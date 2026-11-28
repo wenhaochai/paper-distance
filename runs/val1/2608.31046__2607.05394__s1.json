@@ -1,0 +1,1288 @@
+{
+ "target": "2608.31046",
+ "context": "2607.05394",
+ "seed": 1,
+ "max_turns": 40,
+ "started": 1795843494.0535138,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "status": "passed",
+ "K": 82.15358361058806,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "To avoid expensive RLVR rollouts on large target LLMs without suffering capacity-ceiling degradation from distilling a weak teacher's final policy, Direct On-Policy Distillation (Direct-OPD) transfers a weak teacher's RL-induced policy shift\u2014the token-level log-probability ratio log pi_T - log pi_T_ref between its post-RL and pre-RL checkpoints\u2014as a dense implicit reward. Justified by the inverse KL-regularized RL identity, this reward is evaluated on the student's own on-policy rollouts over its top-k token support using a Rao-Blackwellized policy gradient, regularized by KL divergence to the student's own initialization (with fixed or sign-of-reward adaptive KL control).",
+    "findings": [
+     "Transferring a weak teacher's RL-induced policy shift improves stronger student models where standard on-policy distillation toward the post-RL teacher degrades performance.",
+     "Running RL on a small model and transferring its policy shift via Direct-OPD outperforms or matches direct RL on the larger model at matched steps and much lower compute.",
+     "Independently learned policy shifts from different weak teacher pairs can be composed sequentially in a single student to accumulate reasoning gains.",
+     "Gains do not come from imitating the teacher's top tokens: teacher-student top-k overlap remains low and student entropy does not collapse during cross-model transfer."
+    ]
+   },
+   "p_submit": 0.25,
+   "question": "How does the target paper relate to Paper A and what broad area does it address?",
+   "options": [
+    {
+     "text": "Closely related to Paper A: it focuses on LLM RL post-training (e.g., RLVR/DPO/GRPO), knowledge/on-policy distillation, checkpoint/log-ratio reward or policy-shift transfer, or weak-to-strong generalization.",
+     "p": 0.3375
+    },
+    {
+     "text": "About LLMs or multimodal LMs, but NOT focused on RL post-training, distillation, policy-shift transfer, or weak-to-strong generalization (e.g., architecture, KV-cache/efficiency, pretraining, decoding, agents, RAG, or evaluation).",
+     "p": 0.1875
+    },
+    {
+     "text": "Primarily about computer vision, video/image generation (diffusion/flow), 3D, audio, or robotics/embodied control.",
+     "p": 0.1275
+    },
+    {
+     "text": "Primarily about ML theory, optimization algorithms, graph/tabular/time-series learning, or AI for science (biology/chemistry/physics) rather than LM/vision pipelines.",
+     "p": 0.06
+    },
+    {
+     "text": "None of the above.",
+     "p": 0.037500000000000006
+    }
+   ],
+   "gen_analysis": "Set Turn 1 candidate to Paper A's core idea (Direct On-Policy Distillation transferring weak-model RL log-ratio shifts to stronger students on-policy) with p_submit=0.25 so if Target B is Paper A we finish in 2 bits. Otherwise, partition the space by relationship to Paper A (close relative in distillation/RLVR/weak-to-strong vs other LLM topics vs vision/generative/embodied vs theory/scientific/other ML).",
+   "previews": [],
+   "guide_reason": "The target paper directly analyzes on-policy distillation (OPD) for LLMs and proposes an unsupervised token-level on-policy RL post-training method (OPSA), making Option 1 completely true.",
+   "choice": 1,
+   "answer": "Closely related to Paper A: it focuses on LLM RL post-training (e.g., RLVR/DPO/GRPO), knowledge/on-policy distillation, checkpoint/log-ratio reward or policy-shift transfer, or weak-to-strong generalization.",
+   "cost": 1.5670405927238937,
+   "K": 1.5670405927238937
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "An LLM post-training method closely related to on-policy distillation and RLVR, transferring supervision or policy updates (such as dense token-level rewards or teacher signals) on student-generated rollouts to improve reasoning or alignment efficiently.",
+    "findings": [
+     "Training on student on-policy rollouts with dense or structured supervision outperforms standard offline distillation or vanilla RL baselines.",
+     "The approach improves sample or compute efficiency in LLM reasoning post-training."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Which primary problem setting and mechanism best describes the target paper (noting Paper A was NOT selected if listed separately, or clarifying the exact focus)?",
+   "options": [
+    {
+     "text": "The target paper IS Paper A itself (Direct On-Policy Distillation transferring weak-teacher RL log-ratio policy shift to a stronger student).",
+     "p": 0.0294
+    },
+    {
+     "text": "On-policy distillation / teacher-student distillation for LLMs (training a student on its own rollouts using signals from a stronger, peer, or specialized teacher, NOT weak-teacher log-ratio shift).",
+     "p": 0.27440000000000003
+    },
+    {
+     "text": "Weak-to-strong generalization or transferring supervision/rewards/shifts from a weaker model to train or steer a stronger model (distinct from Paper A).",
+     "p": 0.1764
+    },
+    {
+     "text": "RLVR / GRPO / policy-gradient post-training algorithm design (e.g., credit assignment, advantage estimation, exploration, rollout efficiency, or KL/entropy control without a separate teacher model).",
+     "p": 0.2352
+    },
+    {
+     "text": "Log-ratio / implicit-reward / DPO-style training or inference-time logit/policy arithmetic across checkpoints or models (without on-policy RL rollouts for student distillation).",
+     "p": 0.13720000000000002
+    },
+    {
+     "text": "Combining or bridging SFT/off-policy demonstrations with on-policy RL (e.g., mixed off-policy/on-policy RLVR, expert prefix/guidance, or unifying SFT and RL).",
+     "p": 0.0784
+    },
+    {
+     "text": "None of the above",
+     "p": 0.049
+    }
+   ],
+   "gen_analysis": "Q1 confirmed the target is closely related to Paper A (not A itself, assuming Q1 had A as an option, or within the cluster of LLM RL post-training, on-policy distillation, log-ratio/policy-shift transfer, or weak-to-strong generalization). Let's first partition the core problem/setting among: (1) on-policy / knowledge distillation for LLM reasoning or post-training, (2) RLVR / GRPO / policy-gradient algorithm design (without teacher distillation), (3) weak-to-strong generalization / supervision from weaker models, (4) checkpoint / logit / log-ratio arithmetic or inference-time/training-time policy shift transfer, (5) DPO / implicit reward / preference optimization.",
+   "previews": [],
+   "guide_reason": "The target paper's central method (OPSA) is a teacher-free token-level on-policy RL (policy-gradient) post-training algorithm based on entropy-modulated negative advantages, whereas option 2 falsely requires training with teacher signals.",
+   "choice": 4,
+   "answer": "RLVR / GRPO / policy-gradient post-training algorithm design (e.g., credit assignment, advantage estimation, exploration, rollout efficiency, or KL/entropy control without a separate teacher model).",
+   "cost": 2.088040034713085,
+   "K": 3.6550806274369787
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "An RLVR / GRPO post-training algorithm for LLM reasoning that improves policy-gradient optimization without relying on a separate external teacher model, addressing core bottlenecks such as sparse outcome-level credit assignment, exploration/entropy collapse, or rollout efficiency.",
+    "findings": [
+     "The proposed policy-gradient modification outperforms standard GRPO/RLVR baselines on mathematical and reasoning benchmarks.",
+     "It stabilizes training dynamics (such as entropy, KL divergence, or gradient variance) compared to vanilla group-relative policy optimization.",
+     "It achieves stronger sample or compute efficiency during reasoning post-training."
+    ]
+   },
+   "p_submit": 0.01,
+   "question": "Which primary technical aspect of RLVR / GRPO / policy-gradient post-training is the target paper's main contribution?",
+   "options": [
+    {
+     "text": "Credit assignment & advantage/reward shaping: turning sparse sequence-level verifiable rewards into finer-grained (token/step-level) advantages or better group/baseline advantage normalization.",
+     "p": 0.26730000000000004
+    },
+    {
+     "text": "Objective stability, exploration & entropy/clipping: modifying the surrogate loss, clipping/importance ratios, KL/entropy regularization, or directly optimizing pass@k / diversity to prevent collapse.",
+     "p": 0.2772
+    },
+    {
+     "text": "Rollout & compute efficiency: reducing rollout cost via dynamic rollout budgets, prompt/trajectory filtering, speculative/truncated/prefix rollouts, asynchronous/off-policy reuse, or length control.",
+     "p": 0.2178
+    },
+    {
+     "text": "Self-distillation / self-play / reference-policy updates: using the model's own rollouts, privileged/hinted context, or past checkpoints/reference shifts to supervise itself on-policy.",
+     "p": 0.1485
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0792
+    }
+   ],
+   "gen_analysis": "The target paper is in RLVR / GRPO / policy-gradient post-training algorithm design without a separate teacher model. To pinpoint the main object efficiently, I will partition RLVR algorithm contributions into the major mutually exclusive technical thrusts: (1) credit assignment / advantage estimation / dense token rewards, (2) exploration / entropy / clipping / importance-sampling objective modifications, (3) rollout / compute efficiency, dynamic sampling, or length control, (4) self-distillation / reference-policy management / privileged-context conditioning using the model itself, and (5) None of the above.",
+   "previews": [],
+   "guide_reason": "Options 1-3 fail because OPSA uses no verifiable rewards, does not modify clipping/KL/entropy regularization or pass@k losses, and does not target rollout efficiency; Option 4 fails because OPSA is supervision-free token-level self-adaptation rather than self-distillation, self-play, or reference-policy updates.",
+   "choice": 5,
+   "answer": "None of the above",
+   "cost": 3.6583557594698397,
+   "K": 7.313436386906819
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "An RLVR / policy-gradient post-training algorithm for reasoning LLMs that modifies the training objective or update mechanism without relying on a separate external teacher model, such as via self-distillation or off-policy/importance-weighted policy optimization.",
+    "findings": [
+     "Improves reasoning benchmark accuracy (e.g., math/coding RLVR) over standard GRPO post-training.",
+     "Stabilizes optimization dynamics and improves training or sample efficiency during long-CoT RL."
+    ]
+   },
+   "p_submit": 0.01,
+   "question": "Which algorithmic mechanism best characterizes the target paper's main contribution in RLVR / policy-gradient post-training?",
+   "options": [
+    {
+     "text": "Self-distillation / context- or hindsight-conditioned on-policy distillation (e.g., distilling from the model's own privileged/critique/hint-conditioned or EMA/checkpoint policy)",
+     "p": 0.2178
+    },
+    {
+     "text": "Off-policy / importance-sampling / clipping or ratio formulation (e.g., sequence-level vs token-level importance ratios, replay/async stale rollouts, or trust-region redesign)",
+     "p": 0.198
+    },
+    {
+     "text": "Pass@k / multi-sample / set-level objective or diversity-preserving RL optimization (directly optimizing pass@k, Best-of-N, or preventing mode collapse across rollouts)",
+     "p": 0.1485
+    },
+    {
+     "text": "Positive vs. negative rollout treatment / loss reweighting or prompt/sample difficulty weighting (e.g., asymmetric updates on failed vs. successful trajectories, zero-variance prompt handling)",
+     "p": 0.1386
+    },
+    {
+     "text": "Verifier-free / unsupervised / intrinsic-reward RL (e.g., self-certainty, confidence, majority voting, internal log-prob or reference-free reward)",
+     "p": 0.1089
+    },
+    {
+     "text": "Response length / thinking-budget / test-time compute control or early-exit / concise CoT RL",
+     "p": 0.0792
+    },
+    {
+     "text": "None of the above",
+     "p": 0.099
+    }
+   ],
+   "gen_analysis": "Q1/Q2 confirmed LLM RLVR / GRPO / policy-gradient post-training algorithm design (without a separate external teacher model), and Q3 returned 'None of the above' (likely ruling out basic advantage normalization, dense credit assignment, entropy/KL bonuses, or simple rollout filtering). Remaining major RLVR algorithmic mechanisms include: (1) self-distillation / hindsight or context-conditioned policy distillation using the model's own states/contexts, (2) off-policy / importance sampling / clipping / sequence-vs-token policy-gradient formulation, (3) pass@k / set-level / diversity-aware RL objectives, (4) verifier-free / self-consistency / intrinsic confidence RL, (5) positive vs negative sample update asymmetry / loss weighting, or (6) reasoning length / compute budget control.",
+   "previews": [],
+   "guide_reason": "OPSA is a supervision-free (verifier-free / unsupervised) on-policy RL method that assigns token-level advantages solely from internal log-probabilities and relative entropy without any teacher, hint, or verifiable reward.",
+   "choice": 5,
+   "answer": "Verifier-free / unsupervised / intrinsic-reward RL (e.g., self-certainty, confidence, majority voting, internal log-prob or reference-free reward)",
+   "cost": 3.1989241408325424,
+   "K": 10.51236052773936
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "Verifier-free reinforcement learning for LLM reasoning post-training that replaces external rule-based verifiers or reward models with an intrinsic, model-derived reward signal computed directly from the policy's own token distributions or rollout consistency, optimizing the policy via on-policy RL (such as GRPO).",
+    "findings": [
+     "Training LLMs with the intrinsic verifier-free RL reward substantially improves reasoning performance without requiring an external rule-based verifier or separate reward model.",
+     "The approach generalizes effectively across reasoning benchmarks and avoids reward hacking or entropy collapse through proper normalization or regularization.",
+     "It matches or approaches supervised RLVR performance while significantly reducing supervision or engineering overhead."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "What is the source and nature of the verifier-free / intrinsic reward signal in the target paper?",
+   "options": [
+    {
+     "text": "Token-level predictive confidence, self-certainty (e.g., KL from uniform), or entropy minimization of the model's own generated tokens on unlabeled prompts (no ground-truth answers or multi-rollout voting needed for the reward itself)",
+     "p": 0.2352
+    },
+    {
+     "text": "Likelihood / log-probability of generating a provided ground-truth reference answer conditioned on the model's reasoning trace (eliminating external rule/LLM verifiers while still using reference answers)",
+     "p": 0.196
+    },
+    {
+     "text": "Multi-rollout answer consensus, majority voting, or semantic clustering on unlabeled prompts (including test-time RL / unlabeled prompt adaptation)",
+     "p": 0.1764
+    },
+    {
+     "text": "Self-play or dual-role RL where the model itself generates problems/challenges and solves them, or acts as its own natural-language judge/critic/verifier",
+     "p": 0.13720000000000002
+    },
+    {
+     "text": "Self-distillation or log-ratio reward from the same model conditioned on privileged context, hints, few-shot examples, or refined/self-corrected rollouts",
+     "p": 0.1176
+    },
+    {
+     "text": "None of the above",
+     "p": 0.1176
+    }
+   ],
+   "gen_analysis": "Q4 narrowed the target to verifier-free, unsupervised, or intrinsic-reward RL post-training for LLMs without a separate teacher. The main sub-paradigms in recent literature are: (1) verifier-free RL using reference-answer generation probability given CoT (extending RLVR to general domains without rule verifiers), (2) token-level entropy minimization / confidence / self-certainty rewards on unlabeled prompts, (3) rollout consensus / majority voting / test-time RL, (4) self-play / proposer-solver / self-judging RL, (5) privileged-context / in-context self-distillation, and (6) information-theoretic / mutual-information / reconstruction intrinsic rewards.",
+   "previews": [],
+   "guide_reason": "OPSA is a supervision-free token-level objective computed from the model's own sampled token log-probabilities (predictive confidence) and token entropies on unlabeled prompts using a single rollout per prompt, requiring neither ground-truth answers nor multi-rollout voting.",
+   "choice": 1,
+   "answer": "Token-level predictive confidence, self-certainty (e.g., KL from uniform), or entropy minimization of the model's own generated tokens on unlabeled prompts (no ground-truth answers or multi-rollout voting needed for the reward itself)",
+   "cost": 2.088040034713085,
+   "K": 12.600400562452446
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "Verifier-free RL post-training for LLM reasoning on unlabeled prompts using an intrinsic token-level confidence or uncertainty signal\u2014such as self-certainty (KL divergence from the uniform distribution) or negative predictive entropy of the model's own token distributions\u2014as the reward within an on-policy RL / GRPO framework without ground-truth verifiers or multi-rollout voting.",
+    "findings": [
+     "Optimizing intrinsic token-level confidence or self-certainty on unlabeled prompts significantly improves LLM mathematical and general reasoning performance without external rewards or ground-truth answers.",
+     "Using distributional confidence measures (such as KL from uniform or token entropy) stabilizes unsupervised RL post-training and matches or approaches supervised RLVR performance.",
+     "The intrinsic reward elicits structured chain-of-thought reasoning behaviors purely from pre-trained priors via on-policy reinforcement learning."
+    ]
+   },
+   "p_submit": 0.08,
+   "question": "Which specific intrinsic signal and core angle best describes the target paper's main contribution?",
+   "options": [
+    {
+     "text": "Self-certainty (KL divergence between next-token distribution and uniform distribution, e.g., Intuitor-style) directly used as the intrinsic reward in GRPO/RL to elicit reasoning without external rewards",
+     "p": 0.2024
+    },
+    {
+     "text": "Token-level or trajectory-level predictive entropy minimization (negative Shannon entropy as reward or direct policy-gradient entropy minimization) on unlabeled prompts, optionally on selective/forking/critical tokens",
+     "p": 0.2208
+    },
+    {
+     "text": "Diagnosing and fixing collapse / reward hacking / overconfidence pathologies in confidence-based or entropy-minimization RL (e.g., length collapse, repetition, format hacking, or misguided confidence) via regularization, gating, calibration, or reference anchoring",
+     "p": 0.25760000000000005
+    },
+    {
+     "text": "Self-distillation / on-policy distillation using the model's own sharpened, context-conditioned, or confidence-reweighted token distribution as a self-teacher on unlabeled prompts",
+     "p": 0.12880000000000003
+    },
+    {
+     "text": "Theoretical / empirical analysis explaining why and when confidence or entropy minimization improves reasoning (e.g., sharpening existing modes vs learning new skills, pass@1 vs pass@k dynamics)",
+     "p": 0.06440000000000001
+    },
+    {
+     "text": "None of the above",
+     "p": 0.046000000000000006
+    }
+   ],
+   "gen_analysis": "Q5 confirmed token-level predictive confidence, self-certainty (e.g., KL from uniform), or entropy minimization on unlabeled prompts without ground-truth answers or multi-rollout voting. Next, we should pinpoint the exact mathematical form of the signal and the paper's core contribution (e.g., pure self-certainty/KL-from-uniform RL, entropy minimization RL, fixing reward hacking/collapse in intrinsic-reward RL, or test-time/selective token optimization).",
+   "previews": [],
+   "guide_reason": "None of options 1-5 match the target paper, which diagnoses teacher noise in on-policy distillation and proposes OPSA\u2014assigning entropy-scaled negative advantages strictly to the lowest-log-probability sampled tokens without a teacher or entropy/self-certainty reward.",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 4.442222328605074,
+   "K": 17.04262289105752
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "Verifier-free RL post-training for LLM reasoning on unlabeled prompts using an intrinsic token-level predictive confidence / entropy-based signal on the model's own on-policy rollouts, incorporating a mechanism to stabilize optimization and prevent degenerate entropy/mode collapse.",
+    "findings": [
+     "Optimizing the intrinsic token-level confidence/entropy signal on unlabeled prompts significantly improves math and reasoning performance without external verifiers or ground-truth answers.",
+     "Naive maximization of token confidence or entropy minimization suffers from reward hacking or mode/length collapse, which the proposed mechanism resolves.",
+     "The approach matches or approaches supervised RLVR performance while requiring no labeled answers or multi-sample majority voting rewards."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "What is the central mechanism or organizing idea around token-level confidence / entropy / self-certainty in the target paper?",
+   "options": [
+    {
+     "text": "Selective / masked token-level optimization: applying entropy minimization or confidence reward ONLY to specific tokens (e.g., high-entropy / forking / pivotal tokens, or filtering out low-entropy tokens) rather than all tokens",
+     "p": 0.23279999999999998
+    },
+    {
+     "text": "Self-distillation / on-policy distillation from a modified version of the model itself (e.g., EMA teacher, temperature-sharpened distribution, prompt/context-augmented self, or log-ratio against reference/past checkpoint)",
+     "p": 0.2134
+    },
+    {
+     "text": "Preventing collapse in entropy/confidence RL via explicit regularization, clipping, reward shaping, length/diversity constraints, or dynamic sign/schedule switching (e.g., balancing exploration vs exploitation)",
+     "p": 0.194
+    },
+    {
+     "text": "Empirical/theoretical critique or diagnosis of spurious/intrinsic RL rewards (e.g., showing entropy minimization, confidence, or random rewards unlock pre-existing base-model reasoning priors rather than teaching new skills, or analyzing failure modes)",
+     "p": 0.1358
+    },
+    {
+     "text": "Direct token-level entropy minimization (or negative entropy / log-probability reward) optimized via policy gradient / GRPO as a standalone unsupervised RL method (e.g., RENT / EMRL / One-shot entropy minimization)",
+     "p": 0.0776
+    },
+    {
+     "text": "Self-certainty (KL divergence between token predictive distribution and uniform distribution, or reverse-KL / margin / top-k probability concentration) as an intrinsic dense/sequence reward in GRPO",
+     "p": 0.058199999999999995
+    },
+    {
+     "text": "None of the above",
+     "p": 0.058199999999999995
+    }
+   ],
+   "gen_analysis": "Q5 confirmed verifier-free RL on unlabeled prompts using a token-level confidence, self-certainty, or entropy-related intrinsic signal (without ground-truth answers or multi-rollout voting for the reward). Q6 was 'None of the above', likely because standard full-sequence entropy minimization or plain KL-from-uniform was listed without the target's defining mechanism (e.g., collapse prevention, selective tokens, self-distillation/reference comparison, or theoretical analysis of why confidence/entropy works vs fails). Let's partition the space of token-level confidence/entropy/self-certainty RL mechanisms cleanly.",
+   "previews": [],
+   "guide_reason": "Options 1-6 all mischaracterize the core mechanism: the paper diagnoses noisy teacher supervision in on-policy distillation and proposes OPSA, which applies entropy-scaled purely negative token-level advantages exclusively to the lowest-log-probability sampled tokens rather than entropy minimization, confidence rewards, or self-distillation from a modified model.",
+   "choice": 7,
+   "answer": "None of the above",
+   "cost": 4.102837036641166,
+   "K": 21.145459927698685
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "Verifier-free RL post-training of LLMs on unlabeled prompts using an intrinsic reward derived from token-level predictive confidence, self-certainty, or entropy minimization of the model's own generated tokens without ground-truth verifiers, external teachers, or multi-rollout voting.",
+    "findings": [
+     "Optimizing a token-level intrinsic confidence or entropy-based objective on unlabeled reasoning prompts improves reasoning benchmark accuracy without external supervision.",
+     "Controlling collapse and preserving diversity or alignment with pretraining priors is critical when optimizing intrinsic token-level certainty signals.",
+     "Gains transfer across reasoning benchmarks with low post-training overhead compared to full supervised RLVR."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "What is the primary nature and angle of the target paper's contribution regarding token-level confidence / self-certainty / entropy-minimization RL on unlabeled prompts?",
+   "options": [
+    {
+     "text": "Analysis / critique / theoretical & empirical understanding of why and when entropy-minimization / confidence RL works or fails (e.g., latent prior sharpening vs new reasoning, collapse modes, data/model prerequisites, or benchmark/evaluation caveats)",
+     "p": 0.245
+    },
+    {
+     "text": "Preventing reward hacking / entropy or length collapse via a modified objective, baseline/reference anchor, bidirectional/target-entropy control, or trust-region / KL / token-masking stabilizer",
+     "p": 0.245
+    },
+    {
+     "text": "Self-distillation / on-policy distillation formulation (e.g., sharpened/low-temperature, EMA, context-conditioned, or step/turn-refined self-distribution as token-level target or log-ratio reward)",
+     "p": 0.1764
+    },
+    {
+     "text": "Test-time RL / test-time adaptation on unlabeled test inputs (adapting model weights or policies on test prompts via confidence/entropy/self-certainty)",
+     "p": 0.1176
+    },
+    {
+     "text": "Applying or adapting token-level confidence / entropy / self-certainty RL to a non-text-math domain or architecture (e.g., multimodal/VLM, tool-use/agents, code, or diffusion LLMs)",
+     "p": 0.098
+    },
+    {
+     "text": "None of the above",
+     "p": 0.098
+    }
+   ],
+   "gen_analysis": "Confirmed: LLM RL post-training without a separate teacher (Q2), verifier-free/intrinsic-reward RL (Q4), using token-level predictive confidence, self-certainty, or entropy minimization of the model's own generated tokens on unlabeled prompts without ground-truth answers or multi-rollout voting (Q5). Since Q6 and Q7 returned None of the above, we must broadly partition the paper's primary contribution type and angle so we pinpoint which quadrant of this exact topic the target occupies before narrowing again.",
+   "previews": [],
+   "guide_reason": "None of the concrete options accurately describe the paper, which diagnoses on-policy distillation (OPD) as succeeding via negative advantages on low-log-probability tokens despite noisy teachers and derives On-Policy Self-Adaptation (OPSA) by assigning entropy-scaled negative advantages directly to bottom-logp tokens without any teacher or self-distillation target.",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 3.3510744405468786,
+   "K": 24.496534368245563
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "Verifier-free / unsupervised RL post-training for LLMs on unlabeled prompts using an intrinsic token-level predictive confidence, self-certainty, or entropy-minimization signal computed from the model's own generated token distributions without ground-truth verifiers or multi-rollout consensus voting.",
+    "findings": [
+     "Optimizing token-level intrinsic confidence or entropy-based self-supervision on unlabeled prompts improves reasoning performance without external verifiers or separate teacher models.",
+     "Careful control of policy updates or distribution sharpening prevents mode/length collapse during unsupervised RL post-training.",
+     "The intrinsic token-level training signal elicits latent reasoning capabilities already present in the base or reference model."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "Which high-level category best describes the target paper's primary contribution and framing around this token-level confidence / self-certainty / entropy signal?",
+   "options": [
+    {
+     "text": "On-policy self-distillation or checkpoint/reference comparison: framing or implementing unsupervised updates via self-distillation (e.g., sharpened/EMA/context-conditioned self-teacher, or log-ratio against a reference/prior checkpoint)",
+     "p": 0.23279999999999998
+    },
+    {
+     "text": "Stabilizing / regularizing unsupervised confidence or entropy-minimization RL (e.g., preventing entropy/length/mode collapse via token/sample filtering, clipping, advantage shaping, KL/trust-region control, or reward calibration)",
+     "p": 0.23279999999999998
+    },
+    {
+     "text": "Theoretical or diagnostic study: analyzing why/when token-level entropy minimization, confidence, or self-certainty RL works or fails (e.g., sharpening vs new capability, spurious patterns, model-family dependence, or equivalence to other objectives)",
+     "p": 0.194
+    },
+    {
+     "text": "Test-time / inference-time adaptation or single-instance/online RL: adapting the LLM directly on unlabeled test prompts using token-level entropy, confidence, or self-certainty",
+     "p": 0.1358
+    },
+    {
+     "text": "Direct token-level / non-rollout or hybrid RL formulation: either replacing sequence-level RL rollouts/GRPO with a local/token-level gradient objective, or combining intrinsic token confidence with sparse verifiable rewards / SFT",
+     "p": 0.1261
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0485
+    }
+   ],
+   "gen_analysis": "Confirmed: LLM post-training without a separate external teacher; verifier-free/unsupervised RL using token-level predictive confidence, self-certainty, or entropy minimization of the model's own generated tokens on unlabeled prompts (no ground-truth answers or multi-rollout voting needed for the reward). Since Q6-Q8 hit NOTA on specific guesses, I should partition the space cleanly by primary contribution type and mechanism family (self-distillation/reference log-ratio, test-time adaptation, optimization/collapse prevention, theoretical/empirical diagnosis, or hybrid with verifiable rewards) so one bucket must match.",
+   "previews": [],
+   "guide_reason": "None of options 1-5 accurately describes the target paper, which diagnoses teacher-based on-policy distillation and proposes an on-policy rollout RL method (OPSA) that assigns entropy-scaled negative advantages to low-log-probability sampled tokens without self-teachers, test-time adaptation, non-rollout objectives, or stabilizing entropy-minimization RL.",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 4.365871442474959,
+   "K": 28.86240581072052
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "Verifier-free RL post-training for LLMs on unlabeled prompts using a token-level predictive confidence, self-certainty, or entropy-minimization objective over the model's own generated rollouts without ground-truth answers, external verifiers, or multi-rollout voting rewards.",
+    "findings": [
+     "Optimizing token-level predictive confidence or entropy minimization on unlabeled prompts improves LLM reasoning performance without ground-truth supervision.",
+     "Careful stabilization or selective application of the intrinsic token-level objective prevents degenerate length or mode collapse during RL training.",
+     "The unsupervised RL post-training approach generalizes across math and reasoning benchmarks while reducing reliance on labeled verifiers."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Regardless of how it is stabilized or used, what is the primary mathematical form of the token-level intrinsic signal/loss on the model's next-token distribution p(. | x, y_<t)?",
+   "options": [
+    {
+     "text": "Shannon entropy H(p) = -sum_v p(v) log p(v) (or R\u00e9nyi/Tsallis entropy) of the next-token distribution",
+     "p": 0.3136
+    },
+    {
+     "text": "Self-certainty / forward or reverse KL divergence between p and the uniform distribution over the vocabulary (e.g., sum_v (1/|V|) log((1/|V|)/p(v)) or log|V| + (1/|V|) sum_v log p(v))",
+     "p": 0.2352
+    },
+    {
+     "text": "Sampled-token or top-token probability/log-probability or top-k / margin confidence (e.g., log p(y_t), p(y_t), max_v p(v), or top-1 minus top-2 logit/prob)",
+     "p": 0.196
+    },
+    {
+     "text": "Log-probability ratio or divergence between two distributions from the SAME model (e.g., current policy vs reference/EMA checkpoint, conditioned vs unconditioned prompt, or sharpened/temperature-scaled target distribution via on-policy self-distillation)",
+     "p": 0.1568
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0784
+    }
+   ],
+   "gen_analysis": "Q1-Q5 confirmed verifier-free RL post-training for LLMs using a token-level predictive confidence, self-certainty (e.g., KL from uniform), or entropy-minimization signal on the model's own generated tokens on unlabeled prompts without a separate teacher model or ground-truth answers. Because Q6-Q9 hit 'None of the above' (likely due to overly specific compound options), I should ask clean, broad partitioning questions starting with the exact mathematical definition of the token-level signal/objective without bundling extra assumptions.",
+   "previews": [],
+   "guide_reason": "OPSA's core mechanism and token-level loss act on sampled-token log-probability log p(y_t) \u2014 specifically suppressing the bottom-20% lowest-log-probability sampled tokens with negative advantages (with within-rollout relative entropy modulating the penalty magnitude) \u2014 making Option 3 both true and critical to steer the generator toward tail-token suppression.",
+   "choice": 3,
+   "answer": "Sampled-token or top-token probability/log-probability or top-k / margin confidence (e.g., log p(y_t), p(y_t), max_v p(v), or top-1 minus top-2 logit/prob)",
+   "cost": 2.3510744405468786,
+   "K": 31.2134802512674
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "Verifier-free RL post-training of reasoning LLMs on unlabeled prompts without external verifiers, reference/teacher models, or multi-sample voting rewards, driven by an intrinsic token-level confidence signal computed directly from sampled-token, top-token, top-k, or margin probabilities/log-probabilities of the model's next-token distribution.",
+    "findings": [
+     "Optimizing a token-level confidence/margin/probability intrinsic signal via policy-gradient / on-policy post-training on unlabeled prompts substantially improves math and reasoning performance without ground-truth rewards.",
+     "Properly formulating and regularizing/weighting the token-level probability or margin objective prevents length/mode collapse while matching or approaching supervised RLVR gains.",
+     "The intrinsic probability/margin reward outperforms naive entropy minimization or standard baselines across multiple reasoning benchmarks and model scales."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Which specific mathematical form within Q10's category defines the paper's core token-level signal on p(. | x, y_<t)?",
+   "options": [
+    {
+     "text": "Probability or log-probability of the actually sampled token y_t itself (e.g., log p(y_t), p(y_t), or powers/functions of p(y_t) along the trajectory)",
+     "p": 0.3332
+    },
+    {
+     "text": "Maximum (top-1) token probability or log-probability over the vocabulary (e.g., max_v p(v) or log max_v p(v), independent of which token was sampled)",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "Margin / gap / ratio between top-ranked tokens (e.g., p_(1) - p_(2), log p_(1) - log p_(2), or logit margin z_(1) - z_(2))",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "Cumulative probability mass, confidence, or entropy restricted to the top-k tokens (for k > 2, or adaptive nucleus/top-p set)",
+     "p": 0.13720000000000002
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0784
+    }
+   ],
+   "gen_analysis": "Q10 narrowed the token-level intrinsic signal on p(.|x,y_<t) to sampled-token or top-token probability/log-probability, top-k mass, or top-1 vs top-2 margin. Next, isolate the exact mathematical quantity among those sub-cases cleanly with mutually exclusive options so we know the precise formula before asking how the training algorithm/objective uses and stabilizes it.",
+   "previews": [],
+   "guide_reason": "Within Q10's category, OPSA relies on the log-probability of the actually sampled token y_t along the rollout (selecting the bottom-20% lowest-log-probability sampled tokens to receive negative advantages, modulated by within-rollout entropy), rather than top-1 probability, margins, or top-k mass.",
+   "choice": 1,
+   "answer": "Probability or log-probability of the actually sampled token y_t itself (e.g., log p(y_t), p(y_t), or powers/functions of p(y_t) along the trajectory)",
+   "cost": 1.5855396941839017,
+   "K": 32.7990199454513
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "Verifier-free RL post-training for LLM reasoning on unlabeled prompts using a reward or policy-gradient objective constructed directly from the model's own sampled-token probabilities p(y_t | x, y_<t) (such as log p(y_t) or powers/functions of p(y_t)) along on-policy rollouts, without external verifiers or majority voting.",
+    "findings": [
+     "Optimizing an intrinsic reward based on sampled-token probabilities p(y_t | x, y_<t) on unlabeled prompts substantially improves math and reasoning accuracy comparable to verifier-based RLVR.",
+     "Proper aggregation, normalization, or regularization of the sampled-token probability signal prevents trivial length or entropy collapse during on-policy training.",
+     "The approach scales across multiple base LLM families and sizes without requiring ground-truth answers or multi-sample answer consensus."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "How is the sampled-token probability p(y_t | x, y_<t) (or log p(y_t)) formulated into the RL reward or training objective?",
+   "options": [
+    {
+     "text": "Sequence-level trajectory reward in GRPO / policy gradient: aggregating log p(y_t) or p(y_t) across the whole response (e.g., length-normalized / average log-prob, negative perplexity, or geometric/arithmetic mean of token probabilities) to score and compare multiple rollouts per prompt",
+     "p": 0.294
+    },
+    {
+     "text": "Dense token-level reward / advantage in policy gradient: each token y_t receives a local reward or weight based on log p(y_t) or p(y_t) (e.g., clipped/thresholded log p(y_t), stop-gradient p(y_t)^alpha * log p(y_t), or token-wise baseline subtraction)",
+     "p": 0.27440000000000003
+    },
+    {
+     "text": "Generalized / power / Tsallis / Renyi entropy or risk-seeking objective: optimizing E[p(y)^alpha] or sum p(y_t)^alpha (nonlinear power/concave/convex function of p(y_t) distinct from standard Shannon log p(y_t))",
+     "p": 0.1568
+    },
+    {
+     "text": "Selective / signed self-training or rejection sampling on rollouts: using p(y_t) or sequence log-prob to filter, reweight, or assign positive vs. negative signs to sampled tokens/trajectories for SFT or DPO/RL updates",
+     "p": 0.13720000000000002
+    },
+    {
+     "text": "None of the above",
+     "p": 0.1176
+    }
+   ],
+   "gen_analysis": "Q11 narrowed the core token-level signal to a function of the actually sampled token's probability p(y_t | x, y_<t) (e.g., log p(y_t), p(y_t), or powers/functions of p(y_t)). Next, we must determine the exact mathematical reward/objective form and how it avoids trivial collapse (e.g., sequence/length-normalized log-likelihood as sequence reward in GRPO, dense token reward, Tsallis/power/f-divergence/risk-seeking p(y_t)^q, clipping/filtering/baseline/KL control, or self-SFT on rollouts).",
+   "previews": [],
+   "guide_reason": "OPSA is a selective on-policy self-training RL method on rollouts that uses sampled-token log-probability (monotonic in p(y_t)) to filter sampled tokens\u2014specifically restricting RL updates to the bottom-20% lowest-probability tokens and assigning them negative advantages.",
+   "choice": 4,
+   "answer": "Selective / signed self-training or rejection sampling on rollouts: using p(y_t) or sequence log-prob to filter, reweight, or assign positive vs. negative signs to sampled tokens/trajectories for SFT or DPO/RL updates",
+   "cost": 2.865647613376637,
+   "K": 35.66466755882794
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "Verifier-free LLM post-training for reasoning on unlabeled prompts using the model's own sampled-token probability p(y_t | x, y_<t) (or log-probability) on on-policy rollouts to selectively filter, reweight, or assign positive versus negative signs to sampled tokens or trajectories for self-training / RL updates without external verifiers or majority voting.",
+    "findings": [
+     "Selective or signed self-training using sampled-token probabilities p(y_t) or sequence log-probabilities improves reasoning performance on math and reasoning benchmarks without ground-truth rewards or external verifiers.",
+     "Filtering, reweighting, or signing updates based on token or sequence probability prevents naive self-reinforcement collapse and stabilizes unlabeled on-policy post-training.",
+     "The approach achieves competitive or superior reasoning gains compared to unsupervised entropy-minimization or verifier-free RL baselines with high training efficiency."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "At what granularity and with what update rule does the method use p(y_t) or log p(y_t) to filter, reweight, or assign signs?",
+   "options": [
+    {
+     "text": "Token-level signing, filtering, or reweighting: each sampled token's gradient (e.g., nabla log pi(y_t)) is individually weighted, masked/filtered, or given a +/- sign purely from that token's own p(y_t) or log p(y_t) (e.g., p(y_t) - threshold, power weighting p(y_t)^alpha, or keeping only tokens in a probability band)",
+     "p": 0.34919999999999995
+    },
+    {
+     "text": "Trajectory/sequence-level selection, ranking, or signing: token log-probs are aggregated over a rollout (e.g., mean/sum/min log p(y_t)) to filter top rollouts for SFT/rejection sampling, pair high- vs. low-confidence rollouts for DPO/preference optimization, or assign trajectory-level +/- rewards/weights",
+     "p": 0.3104
+    },
+    {
+     "text": "Joint trajectory-and-token scheme: combining trajectory-level rollout selection/signing (via sequence log-prob/confidence) with token-level probability filtering, masking, or reweighting",
+     "p": 0.1358
+    },
+    {
+     "text": "Comparison against a reference, prior checkpoint, or rollout-group baseline at the token or sequence level (e.g., using log pi(y_t) - log pi_ref(y_t) or within-prompt standardized log-prob to set signs, weights, or preferences)",
+     "p": 0.1067
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0679
+    }
+   ],
+   "gen_analysis": "Q12 confirmed selective / signed self-training or rejection sampling on rollouts: using p(y_t) or sequence log-prob to filter, reweight, or assign positive vs. negative signs to sampled tokens/trajectories for SFT, DPO, or RL updates. Next we distinguish whether selection/signing/reweighting operates at the token level (e.g., thresholding or weighting each token's log-prob gradient by p(y_t)) versus trajectory/sequence level (e.g., selecting top-confidence rollouts for RFT/SFT, pairing high vs. low log-prob rollouts for DPO, or assigning +/-1 trajectory rewards by average log-prob).",
+   "previews": [],
+   "guide_reason": "Option 1 is false because OPSA does not weight tokens purely from each token's own p(y_t)/log p(y_t)\u2014it selects the within-rollout bottom-20% log-prob tokens and modulates their purely negative advantages using within-rollout relative token entropy\u2014while Options 2\u20134 are also false.",
+   "choice": 5,
+   "answer": "None of the above",
+   "cost": 3.8804446153047176,
+   "K": 39.545112174132655
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "Verifier-free post-training of LLMs on unlabeled prompts using the model's own sampled-token probabilities p(y_t | x, y_<t) (or log-probabilities) along on-policy rollouts to selectively filter, reweight, or assign positive and negative learning signals without external ground-truth rewards or verifiers.",
+    "findings": [
+     "Unsupervised post-training driven by sampled-token probability weighting or signed selection substantially improves reasoning accuracy on math/reasoning benchmarks without ground-truth answers or external verifiers.",
+     "Selective or signed weighting based on p(y_t) prevents the degenerate length or entropy collapse observed in naive confidence or likelihood maximization.",
+     "The method achieves performance competitive with or approaching verifier-guided RL post-training at low supervision cost."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Ignoring the exact loss function for a moment, at what structural granularity are the weights, signs, or filtering decisions computed from p(y_t) / log p(y_t)?",
+   "options": [
+    {
+     "text": "Purely per-token: each generated token t independently receives its own weight, mask, or sign directly as a function of p(y_t | x, y_<t) (possibly normalized across tokens or batch, with no trajectory-level aggregation)",
+     "p": 0.27440000000000003
+    },
+    {
+     "text": "Purely trajectory / sequence-level: token probabilities p(y_t) or log p(y_t) are aggregated across the full response (e.g., sum, mean, min, product, or quantile) to score, filter, rank, or weight whole trajectories uniformly across all their tokens",
+     "p": 0.27440000000000003
+    },
+    {
+     "text": "Joint / hierarchical (both trajectory-level and token-level): a sequence-level score/sign/selection from p(y_t) is combined with token-level weighting, masking, or credit assignment from p(y_t)",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "Prefix, span, or reasoning-step level: p(y_t) / log p(y_t) is aggregated over contiguous segments, steps, sliding windows, or prefixes (or used for branching/resampling/truncation mid-rollout)",
+     "p": 0.1568
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0588
+    }
+   ],
+   "gen_analysis": "Q12 confirmed selective/signed self-training, reweighting, or rejection sampling using sampled-token probability p(y_t) or log p(y_t). Q13 coupled granularity with update rules and got None of the above. Decoupling the two dimensions will cleanly isolate the mechanism: first determine the exact granularity at which p(y_t) / log p(y_t) determines weights, signs, or selection.",
+   "previews": [],
+   "guide_reason": "OPSA is a purely token-level on-policy RL objective with no trajectory-level scoring: each sampled token receives its binary update mask (and negative sign) based on its log-probability quantile across tokens (bottom 20%).",
+   "choice": 1,
+   "answer": "Purely per-token: each generated token t independently receives its own weight, mask, or sign directly as a function of p(y_t | x, y_<t) (possibly normalized across tokens or batch, with no trajectory-level aggregation)",
+   "cost": 1.8656476133766369,
+   "K": 41.41075978750929
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "Verifier-free / unsupervised RL post-training for LLMs on unlabeled prompts using on-policy rollouts, where each generated token y_t independently receives a per-token weight, mask, or signed advantage directly computed as a function of its own sampled token probability p(y_t | x, y_<t) (or log-probability), without external verifiers, reference models, or trajectory-level reward aggregation.",
+    "findings": [
+     "Training LLMs with a purely per-token self-training / policy-gradient objective gated or weighted by sampled-token probability p(y_t | x, y_<t) substantially improves math and reasoning performance without ground-truth labels or verifiers.",
+     "Selective or signed per-token weighting based on p(y_t) prevents mode/entropy collapse and degeneration that occur with naive confidence maximization or uniform self-training on rollouts.",
+     "Purely local per-token credit assignment without sequence-level reward aggregation matches or outperforms group-based / trajectory-level unsupervised RL baselines at lower compute."
+    ]
+   },
+   "p_submit": 0.05,
+   "question": "How does the per-token function of p_t = p(y_t | x, y_<t) (or log p_t) treat high- vs. low-probability sampled tokens in the training update?",
+   "options": [
+    {
+     "text": "Signed (both positive and negative updates): tokens with p_t above a threshold or mean/baseline receive positive reinforcement, while tokens below receive negative reinforcement (penalized / pushed down)",
+     "p": 0.33249999999999996
+    },
+    {
+     "text": "Hard binary 0/1 token masking/filtering (non-negative updates only): only a subset of tokens (e.g., p_t above a threshold, below a threshold, or within an intermediate confidence band) are kept for reinforcement, with others masked to zero",
+     "p": 0.209
+    },
+    {
+     "text": "Smooth non-negative reweighting (>= 0 everywhere): every sampled token gets a continuous non-negative weight as a function of p_t (e.g., p_t^alpha, (1 - p_t)^gamma, or p_t(1 - p_t) peaking at intermediate p_t)",
+     "p": 0.2375
+    },
+    {
+     "text": "Flipped sign (explore / anti-confidence): low-probability sampled tokens receive positive reinforcement while high-probability tokens receive negative or suppressed updates",
+     "p": 0.076
+    },
+    {
+     "text": "None of the above",
+     "p": 0.095
+    }
+   ],
+   "gen_analysis": "Q11, Q12, and Q14 pin down the core object: unsupervised/verifier-free LLM post-training on on-policy rollouts where each sampled token y_t independently receives a weight, mask, or sign directly as a function of its own sampled probability p_t = p(y_t | x, y_<t) (or log p_t), with no trajectory-level aggregation. To identify the exact defining mechanism without hitting None-of-the-above, we partition the mathematical behavior (sign and continuity) of this per-token function of p_t.",
+   "previews": [],
+   "guide_reason": "OPSA restricts updates to the bottom-20% log-probability tokens and assigns them purely negative advantages (with zero update on higher-probability tokens), so none of options 1-4 (both-signed, non-negative masking, smooth non-negative, or flipped positive on low-p_t) is true.",
+   "choice": 5,
+   "answer": "None of the above",
+   "cost": 3.395928676331139,
+   "K": 44.80668846384043
+  },
+  {
+   "t": 16,
+   "candidate": {
+    "setting_and_object": "Verifier-free LLM post-training on unlabeled prompts using a purely per-token self-training / policy-gradient objective, where each on-policy sampled token y_t independently receives a weight, mask, or sign computed directly from its own token probability p(y_t | x, y_<t) (or log-probability) without trajectory-level reward aggregation or external verifiers.",
+    "findings": [
+     "Purely token-level selective/weighted updates driven by sampled-token probabilities improve reasoning accuracy on benchmarks without ground-truth rewards or multi-rollout majority voting.",
+     "Controlling per-token update signs or weights prevents the entropy collapse and degenerate repetition seen in naive token-confidence or entropy minimization.",
+     "The approach matches or approaches verifier-based RLVR gains at significantly lower compute overhead."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "What determines the sign and magnitude of the per-token weight/update for a sampled token y_t with probability p_t = p(y_t | x, y_<t)?",
+   "options": [
+    {
+     "text": "Comparison against a reference, initial, or older checkpoint's probability p_ref(y_t | x, y_<t) (e.g., log(p_t / p_ref) or sign/threshold on p_t - p_ref)",
+     "p": 0.2352
+    },
+    {
+     "text": "Upweights or positively reinforces LOW-probability sampled tokens and downweights, masks, or penalizes HIGH-probability tokens (e.g., (1 - p_t)^gamma focal weight, -log p_t weight, or suppressing overconfident tokens)",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "Always non-negative weight (only positive updates, no negative signs) that monotonically increases with p_t (e.g., p_t^gamma * log p_t, or hard mask I[p_t >= tau] * log p_t)",
+     "p": 0.1568
+    },
+    {
+     "text": "Signed around a threshold or batch/sequence statistic of p_t (or log p_t): high-p_t tokens get positive updates (+log p_t) and low-p_t tokens get negative updates (-log p_t)",
+     "p": 0.13720000000000002
+    },
+    {
+     "text": "Non-monotonic / mid-probability selection: keeps or positively weights intermediate-p_t tokens (uncertain/forking tokens within [tau_low, tau_high] or p_t(1-p_t)) while masking or downweighting both extremes",
+     "p": 0.1176
+    },
+    {
+     "text": "None of the above",
+     "p": 0.1176
+    }
+   ],
+   "gen_analysis": "Q12 and Q14 establish a verifier-free post-training method on unlabeled prompts where each sampled token y_t independently gets a weight, mask, or sign from p_t = p(y_t | x, y_<t) (or log p_t) with no trajectory-level aggregation. Since Q15 got None of the above on how high vs. low p_t are treated, the rule may involve comparison to a reference/initial policy p_ref(y_t), reinforcing low-probability tokens (entropy/exploration or focal-style (1-p_t)^gamma weighting), non-monotonic/windowed weighting, or stochastic/adaptive sign assignment. Let's cleanly partition the exact mathematical form of the per-token weight/sign w_t.",
+   "previews": [],
+   "guide_reason": "In OPSA, only the lowest-log-probability sampled tokens (bottom 20%) are updated and they receive purely negative advantages whose magnitude scales with within-rollout relative entropy, while higher-probability tokens are masked out rather than positively reinforced; thus options 1-5 are all false.",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 3.088040034713085,
+   "K": 47.89472849855352
+  },
+  {
+   "t": 17,
+   "candidate": {
+    "setting_and_object": "Verifier-free on-policy RL post-training for LLMs on unlabeled prompts using a purely per-token self-training / policy-gradient objective where each sampled token y_t receives its own weight, mask, or signed advantage computed directly as a function of its sampled-token probability p(y_t | x, y_<t) (without ground-truth verifiers, multi-rollout voting, or trajectory-level reward aggregation).",
+    "findings": [
+     "Purely per-token intrinsic supervision based on sampled-token probability p(y_t | x, y_<t) improves LLM mathematical reasoning on unlabeled prompts without external verifiers.",
+     "Selective per-token weighting or signed updates prevent the degenerate collapse seen in naive confidence or entropy minimization.",
+     "The approach matches or approaches verifier-based RLVR / GRPO performance at lower supervision and rollout cost."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Viewed through the effective per-token gradient coefficient c_t multiplying grad_theta log pi_theta(y_t | x, y_<t) (where c_t > 0 increases y_t's probability and c_t < 0 decreases it, whether via stop-gradient weighting or differentiating a per-token loss on pi_theta(y_t)), which mathematical regime holds?",
+   "options": [
+    {
+     "text": "Non-negative (c_t >= 0) and increasing in p_t (high-probability sampled tokens receive larger positive updates or pass a high-p_t mask; no sampled token gets c_t < 0)",
+     "p": 0.1764
+    },
+    {
+     "text": "Non-negative (c_t >= 0) and either decreasing in p_t or non-monotonic / peaked at intermediate p_t (uncertain or mid-confidence sampled tokens get the largest positive updates; no c_t < 0)",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "Signed (both c_t > 0 and c_t < 0 occur) and increasing in p_t: high-p_t tokens get c_t > 0 while low-p_t tokens get c_t < 0 (e.g., via threshold or token/batch mean-centering)",
+     "p": 0.21559999999999999
+    },
+    {
+     "text": "Signed (both c_t > 0 and c_t < 0 occur) and decreasing or non-monotonic in p_t (e.g., low- or mid-p_t tokens get c_t > 0 while very high- or extreme-p_t tokens get c_t < 0)",
+     "p": 0.1568
+    },
+    {
+     "text": "c_t also depends on a second per-token quantity beyond current p_t and batch/sequence statistics of p_t (e.g., reference/initial policy p_ref(y_t), old rollout policy p_old(y_t), full-vocab entropy H_t, or token position t)",
+     "p": 0.1568
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0588
+    }
+   ],
+   "gen_analysis": "Q14 confirmed a purely per-token mechanism where each sampled token t gets a weight/mask/sign from p_t = p(y_t | x, y_<t) (possibly normalized across tokens/batch). Since Q15-Q16 hit None of the above, we use an exhaustive mathematical partition of the effective per-token gradient coefficient c_t on log pi_theta(y_t | x, y_<t) (whether via stop-gradient weighting or differentiating a loss on pi_theta(y_t)): sign regime (all >=0, signed >0 and <0, or all <=0) crossed with monotonicity in p_t, plus dependence on a second per-token quantity.",
+   "previews": [],
+   "guide_reason": "In OPSA, the per-token update coefficient c_t is restricted to the bottom-20% lowest log-probability tokens (c_t <= 0 everywhere, so none of 1-4 hold) and its negative advantage magnitude is modulated by the token's full-vocabulary entropy H_t normalized within the rollout, making Option 5 completely true and highly informative.",
+   "choice": 5,
+   "answer": "c_t also depends on a second per-token quantity beyond current p_t and batch/sequence statistics of p_t (e.g., reference/initial policy p_ref(y_t), old rollout policy p_old(y_t), full-vocab entropy H_t, or token position t)",
+   "cost": 2.6730025354342413,
+   "K": 50.56773103398776
+  },
+  {
+   "t": 18,
+   "candidate": {
+    "setting_and_object": "Verifier-free on-policy RL post-training for LLMs on unlabeled prompts using a purely per-token update over sampled rollouts, where each token's gradient weight or sign combines its sampled probability pi_theta(y_t | x, y_<t) with a second token-level reference quantity (such as an initial/reference policy probability pi_ref(y_t | x, y_<t) forming a self-policy log-ratio shift, or local distribution entropy/margin) to selectively reinforce or suppress tokens without external verifiers or trajectory-level voting.",
+    "findings": [
+     "Per-token verifier-free self-training guided by comparing sampled-token probability against a per-token reference quantity substantially improves mathematical and general reasoning on unlabeled prompts.",
+     "Combining current sampled-token probability with the second per-token signal prevents naive confidence-minimization collapse without requiring ground-truth rewards or external teachers.",
+     "The purely token-level update matches or approaches supervised RLVR performance with high sample and compute efficiency."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "What is the primary second per-token quantity (alongside current pi_theta(y_t | x, y_<t)) that determines the per-token weight, sign, or loss at step t?",
+   "options": [
+    {
+     "text": "Probability of y_t under a frozen initial/reference policy, an earlier checkpoint, or an EMA/lagging copy of the model itself: pi_ref(y_t | x, y_<t) (e.g., via log-ratio log pi_theta(y_t) - log pi_ref(y_t) or ratio pi_theta / pi_ref)",
+     "p": 0.3528
+    },
+    {
+     "text": "A full-vocabulary predictive statistic of the current distribution pi_theta(. | x, y_<t) at step t, such as token entropy H_t, self-certainty, or top-1 probability max_v pi_theta(v | x, y_<t)",
+     "p": 0.2352
+    },
+    {
+     "text": "Probability of y_t under the rollout / behavior policy pi_old(y_t | x, y_<t) from data collection (e.g., off-policy / PPO importance ratio r_t = pi_theta(y_t) / pi_old(y_t) or clipping)",
+     "p": 0.13720000000000002
+    },
+    {
+     "text": "Probability of y_t under the same model with a modified/ablated context or prompt (e.g., unconditional pi(y_t | y_<t), perturbed prompt, or a different system/thinking prompt)",
+     "p": 0.098
+    },
+    {
+     "text": "Token position / step index t (e.g., early vs. late tokens, discount factor, or distance to end) or token lexical identity / type (e.g., reasoning/discourse vs. content tokens)",
+     "p": 0.0784
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0784
+    }
+   ],
+   "gen_analysis": "Q17 revealed a major clue: the per-token gradient coefficient c_t depends on a second per-token quantity beyond current p_t = pi_theta(y_t | x, y_<t) and batch/sequence statistics of p_t. Connecting back to Q1/Q2 (closely related to Paper A's log-ratio / policy-shift view, without a separate external teacher), a prime candidate is comparing pi_theta(y_t) against a reference/initial/earlier self-policy pi_ref(y_t) (e.g., log-ratio log pi_theta(y_t) - log pi_ref(y_t)), or against full-vocab statistics like entropy H_t / max_v pi(v), rollout policy pi_old(y_t), context-perturbed pi(y_t | x'), or position t. Let's pinpoint this second quantity.",
+   "previews": [],
+   "guide_reason": "In OPSA, alongside filtering by sampled token log-probability, the per-token negative advantage magnitude is determined by the token entropy H_t of the current predictive distribution (normalized within the rollout), matching Option 2.",
+   "choice": 2,
+   "answer": "A full-vocabulary predictive statistic of the current distribution pi_theta(. | x, y_<t) at step t, such as token entropy H_t, self-certainty, or top-1 probability max_v pi_theta(v | x, y_<t)",
+   "cost": 2.088040034713085,
+   "K": 52.655771068700844
+  },
+  {
+   "t": 19,
+   "candidate": {
+    "setting_and_object": "Verifier-free on-policy RL post-training for LLMs on unlabeled prompts using a purely per-token update rule where each sampled token y_t receives a signed weight or advantage combining its sampled probability/log-probability pi_theta(y_t | x, y_<t) with a full-vocabulary statistic of the predictive distribution pi_theta(. | x, y_<t) at step t (such as predictive entropy H_t or top-1 probability), reinforcing tokens that are more confident than the local predictive baseline while suppressing less confident ones without requiring ground-truth verifiers or trajectory-level rollouts.",
+    "findings": [
+     "Training LLMs on unlabeled prompts with this per-token intrinsic confidence/entropy-baseline update significantly improves mathematical and reasoning performance without external verifiers or ground-truth labels.",
+     "Comparing or gating each sampled token's log-probability against the step-t predictive distribution statistic (such as H_t) prevents mode collapse and outperforms naive sequence-level or unbaselined token confidence updates.",
+     "Because supervision is computed purely per token on on-policy rollouts without multi-sample group voting, post-training is substantially more sample- and compute-efficient."
+    ]
+   },
+   "p_submit": 0.04,
+   "question": "How does the full-vocabulary predictive statistic at step t combine with the sampled token's pi_theta(y_t | x, y_<t) (or log pi_theta(y_t)) to form the per-token weight, sign, or loss?",
+   "options": [
+    {
+     "text": "Additive baseline / centering against local distribution expectation: e.g., comparing log pi(y_t) to -H_t (giving log pi(y_t) + H_t, the exact baseline/advantage of token entropy) or comparing pi(y_t) to sum_v pi(v)^2",
+     "p": 0.288
+    },
+    {
+     "text": "Entropy-gated / uncertainty-filtered token update: token entropy H_t (or self-certainty) selects, masks, or scales which token positions t are updated (e.g., only high-entropy / forking tokens, or only low-entropy tokens) using a loss/weight on pi(y_t) or log pi(y_t)",
+     "p": 0.26880000000000004
+    },
+    {
+     "text": "Comparison against the greedy / top-1 (or top-k) token at step t: comparing pi(y_t) or log pi(y_t) to max_v pi(v) (e.g., ratio pi(y_t)/max_v pi(v), log-prob gap to argmax, or positive vs. negative sign depending on whether y_t is top-1/top-k)",
+     "p": 0.192
+    },
+    {
+     "text": "Entropy-controlled sign flip or adaptive regularization: H_t compared to a target entropy threshold determines the sign or strength of the update on log pi(y_t) (sharpening when H_t is too high and flattening/penalizing when H_t is too low)",
+     "p": 0.1152
+    },
+    {
+     "text": "None of the above",
+     "p": 0.096
+    }
+   ],
+   "gen_analysis": "Q18 revealed the key mechanism! The per-token coefficient c_t multiplying grad log pi_theta(y_t | x, y_<t) combines the sampled token's probability/log-probability pi_theta(y_t) with a full-vocabulary statistic of pi_theta(. | x, y_<t) at the same step t (e.g., entropy H_t, expected log-prob -H_t, collision probability sum p(v)^2, self-certainty, or top-1 probability max_v p(v)). Notice that log pi(y_t) + H_t is the exact per-token advantage / Monte Carlo gradient of -H_t (comparing sampled surprisal -log pi(y_t) against expected surprisal H_t), while gating/filtering by H_t or comparing pi(y_t) to max_v pi(v) are the other distinct ways to combine them. Let's pinpoint the exact combination.",
+   "previews": [],
+   "guide_reason": "In OPSA, roles are reversed relative to option 2 and all updates are purely negative: sampled token log-probability masks which tokens are updated (the bottom 20% lowest-logp tokens), while within-rollout relative entropy scales the magnitude of their purely negative advantage (without an entropy threshold or sign flip).",
+   "choice": 5,
+   "answer": "None of the above",
+   "cost": 3.380821783940931,
+   "K": 56.036592852641775
+  },
+  {
+   "t": 20,
+   "candidate": {
+    "setting_and_object": "Verifier-free RL post-training for LLMs on unlabeled prompts using a purely per-token self-training / policy-gradient objective, where each sampled token y_t receives a signed weight or loss determined jointly by its own probability pi_theta(y_t | x, y_<t) and a full-vocabulary predictive statistic (such as Shannon entropy H_t, expected probability sum_v pi(v)^2, or top-1/top-k confidence) of the current next-token distribution pi_theta(. | x, y_<t).",
+    "findings": [
+     "Per-token intrinsic updates combining sampled-token probability pi_theta(y_t) with a step-wise distributional statistic of pi_theta(. | x, y_<t) improve reasoning performance without external verifiers or ground-truth labels.",
+     "Using the distributional baseline/statistic at each token step stabilizes unsupervised RL and prevents degenerate entropy collapse compared to naive confidence maximization.",
+     "Purely token-level signed weighting outperforms trajectory-level filtering or sequence-averaged intrinsic rewards across math/reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Which exact full-vocabulary statistic of the current next-token distribution pi_theta(. | x, y_<t) is the primary second quantity used alongside pi_theta(y_t | x, y_<t)?",
+   "options": [
+    {
+     "text": "Shannon entropy H_t = -sum_v pi_theta(v) log pi_theta(v) (equivalently expected log-prob E_{v~pi}[log pi(v)] or log|V| - H_t)",
+     "p": 0.3332
+    },
+    {
+     "text": "Mode, top-k, rank, or nucleus statistic of pi_theta(. | x, y_<t) (e.g., max_v pi_theta(v), top-k/top-p cutoff probability, or vocabulary rank of y_t)",
+     "p": 0.245
+    },
+    {
+     "text": "Power / collision / Tsallis / Renyi probability sum sum_v pi_theta(v)^alpha for alpha != 1 (e.g., expected probability sum_v pi_theta(v)^2)",
+     "p": 0.1568
+    },
+    {
+     "text": "Forward uniform-KL self-certainty or mean log-probability across the vocabulary (-1/|V| sum_v log pi_theta(v))",
+     "p": 0.098
+    },
+    {
+     "text": "Varentropy or dispersion of log-probabilities Var_{v~pi_theta}(log pi_theta(v))",
+     "p": 0.0784
+    },
+    {
+     "text": "None of the above",
+     "p": 0.06860000000000001
+    }
+   ],
+   "gen_analysis": "Q17-Q18 established that each sampled token y_t gets a purely per-token update/weight/sign depending on both pi_theta(y_t | x, y_<t) and a full-vocabulary statistic of the current distribution pi_theta(. | x, y_<t). Q19 rejected the specific combinations offered last turn. Before guessing the exact combination formula again, we cleanly isolate which exact full-vocabulary statistic of pi_theta(. | x, y_<t) is used: Shannon entropy H_t, power/Renyi sum sum_v pi(v)^alpha, mode/rank/top-k/nucleus statistic (max_v pi(v), top-p/top-k), forward uniform-KL self-certainty (-1/|V| sum log pi(v)), or varentropy.",
+   "previews": [],
+   "guide_reason": "OPSA modulates the negative advantage of the lowest-log-probability sampled tokens using min-max normalized token Shannon entropy H_i within the rollout, making Option 1 directly accurate.",
+   "choice": 1,
+   "answer": "Shannon entropy H_t = -sum_v pi_theta(v) log pi_theta(v) (equivalently expected log-prob E_{v~pi}[log pi(v)] or log|V| - H_t)",
+   "cost": 1.5855396941839017,
+   "K": 57.622132546825675
+  },
+  {
+   "t": 21,
+   "candidate": {
+    "setting_and_object": "Verifier-free on-policy RL post-training for LLM reasoning on unlabeled prompts using a purely per-token intrinsic objective that combines each sampled token's probability/log-probability log pi_theta(y_t | x, y_<t) with the current next-token Shannon entropy H_t = -sum_v pi_theta(v | x, y_<t) log pi_theta(v | x, y_<t) to assign per-token signs, masks, or weights for policy updates without external rewards or reference models.",
+    "findings": [
+     "Training with this per-token combination of sampled-token log-probability and token Shannon entropy improves math and reasoning accuracy on unlabeled prompts without ground-truth verifiers.",
+     "Combining H_t with sampled-token probability p_t prevents premature entropy collapse and degenerate mode sharpening that occur under naive token-confidence or unconditional entropy minimization.",
+     "Purely token-level credit assignment outperforms trajectory-level confidence filtering or multi-rollout self-consistency baselines at lower rollout cost."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "In terms of the effective per-token gradient coefficient c_t multiplying grad_theta log pi_theta(y_t | x, y_<t) (whether obtained via a stop-gradient weight or by differentiating a token loss), how do p_t = pi_theta(y_t) and Shannon entropy H_t combine?",
+   "options": [
+    {
+     "text": "Surprisal-vs-entropy centering: c_t is a function of the difference (log p_t + H_t) = log p_t - E_{v~pi}[log pi(v)] (the single-sample score-function gradient of -H_t, possibly scaled by p_t^alpha, clipped, thresholded, or combined with a baseline/sign flip)",
+     "p": 0.2716
+    },
+    {
+     "text": "Entropy-regime gating or sign reversal: H_t is compared against a threshold/quantile (e.g., high-entropy vs. low-entropy tokens) to mask out tokens or flip the sign of the update on log p_t / p_t (e.g., sharpening only high-entropy or only low-entropy tokens, or sharpening one regime while regularizing the other)",
+     "p": 0.2716
+    },
+    {
+     "text": "Smooth multiplicative weighting (without log p_t + H_t centering or H_t thresholding): c_t is a product/ratio of a smooth non-negative weight in H_t (e.g., H_t, exp(-beta H_t), or 1 - H_t/log|V|) and a function of p_t or log p_t",
+     "p": 0.1552
+    },
+    {
+     "text": "Varentropy / surprisal-dispersion control: c_t depends on (log p_t + H_t)^2 or |log p_t + H_t| (measuring per-token varentropy / tail dispersion around H_t)",
+     "p": 0.097
+    },
+    {
+     "text": "Adaptive-temperature / sharpened self-target at y_t: H_t sets a per-token target entropy or temperature tau(H_t) (or normalizer Z_t) defining a target probability q_t(p_t, H_t) that y_t is pushed toward or contrasted against",
+     "p": 0.097
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0776
+    }
+   ],
+   "gen_analysis": "Q20 confirmed the second per-token quantity alongside p_t = pi_theta(y_t | x, y_<t) is exact Shannon entropy H_t = -sum_v pi_theta(v) log pi_theta(v) = -E[log pi_theta(v)]. Since Q19's options are hidden in history and got None of the above, Q21 cleanly partitions all mathematical forms by which p_t (or log p_t) and H_t combine into the effective per-token gradient weight c_t on grad log pi_theta(y_t): (1) centered log-prob (log p_t + H_t) / score-function entropy gradient variants, (2) H_t-thresholded gating or sign-flipping across high- vs low-entropy tokens, (3) smooth multiplicative H_t weighting times a function of p_t, (4) varentropy / squared deviation (log p_t + H_t)^2, or (5) entropy-adaptive temperature / sharpened target self-distillation.",
+   "previews": [],
+   "guide_reason": "OPSA uses hard bottom-20% quantile masking on sampled-token log-probability combined with a purely negative advantage linearly modulated by within-rollout min-max normalized entropy, rather than entropy-threshold gating, surprisal centering, or smooth multiplicative weighting.",
+   "choice": 6,
+   "answer": "None of the above",
+   "cost": 3.687799537362322,
+   "K": 61.309932084188
+  },
+  {
+   "t": 22,
+   "candidate": {
+    "setting_and_object": "Verifier-free / unsupervised RL post-training for LLM reasoning on unlabeled prompts without ground-truth answers, external verifiers, or multi-rollout voting rewards. Each generated token y_t receives a purely per-token update determined jointly by its sampled-token probability p_t = pi_theta(y_t | x, y_<t) and the current next-token distribution's Shannon entropy H_t = -sum_v pi_theta(v | x, y_<t) log pi_theta(v | x, y_<t), selectively weighting or assigning positive vs. negative token updates to improve reasoning while preventing collapse.",
+    "findings": [
+     "Combining per-token sampled probability p_t with full-vocabulary Shannon entropy H_t provides an effective verifier-free post-training signal on unlabeled prompts without requiring outcome rewards or majority voting.",
+     "The entropy-aware per-token update prevents naive confidence/entropy-minimization collapse while preserving useful token-level exploration.",
+     "Unsupervised RL post-training with this per-token (p_t, H_t) objective substantially improves mathematical and general reasoning benchmarks over base models and naive self-certainty or entropy-minimization baselines."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "Which mathematically disjoint regime describes the exact per-token parameter gradient at step t (in terms of p_t = pi_theta(y_t | x, y_<t) and Shannon entropy H_t)?",
+   "options": [
+    {
+     "text": "Update is c_t grad_theta log pi_theta(y_t) where c_t takes both + and - signs, and at every fixed H_t, c_t is monotonically non-decreasing in p_t (higher p_t always yields >= c_t than lower p_t at the same H_t)",
+     "p": 0.2352
+    },
+    {
+     "text": "Update is c_t grad_theta log pi_theta(y_t) where c_t never flips sign across tokens (always c_t >= 0, or always c_t <= 0; e.g., non-negative binary masking/filtering or positive reweighting of -log pi_theta(y_t))",
+     "p": 0.1764
+    },
+    {
+     "text": "Update is c_t grad_theta log pi_theta(y_t) where c_t takes + and - signs, and its p_t-monotonicity reverses across H_t regimes (increasing in p_t for some H_t values and decreasing in p_t for other H_t values, e.g., c_t = s(H_t) * g(p_t) with sign-changing s(H_t))",
+     "p": 0.1764
+    },
+    {
+     "text": "Update is c_t grad_theta log pi_theta(y_t) where c_t takes + and - signs, and at a fixed H_t, c_t is non-monotonic in p_t (goes both up and down as p_t varies in (0,1), e.g., p_t*(log p_t + H_t) or peaking at intermediate p_t)",
+     "p": 0.147
+    },
+    {
+     "text": "The gradient at step t is NOT solely a scalar multiple of grad_theta log pi_theta(y_t) because grad_theta also differentiates directly through the full-vocabulary Shannon entropy H_t (grad_theta H_t is active, modulated by or combined with a p_t term)",
+     "p": 0.1176
+    },
+    {
+     "text": "Update is c_t grad_theta log pi_theta(y_t) where c_t takes + and - signs, and at every fixed H_t, c_t is monotonically non-increasing in p_t (lower p_t / higher surprisal always yields >= c_t than higher p_t at the same H_t)",
+     "p": 0.0784
+    },
+    {
+     "text": "None of the above",
+     "p": 0.049
+    }
+   ],
+   "gen_analysis": "Q20 confirmed the second per-token quantity alongside p_t = pi_theta(y_t | x, y_<t) is the next-token Shannon entropy H_t = -sum_v pi_theta(v) log pi_theta(v). Q21 returned None of the above on specific combinations. To avoid missing the exact formula, we partition the entire space of token updates rigorously and disjointly: either grad_theta also differentiates H_t directly (Option 6), or the update is c_t(p_t, H_t) grad_theta log pi_theta(y_t) which is partitioned by sign and 1D monotonicity of p -> c_t(p, H_t) at fixed H_t: single-sign/non-negative (1), globally non-decreasing (2), globally non-increasing (3), H_t-reversed monotonicity (4), or non-monotonic in p_t at fixed H_t such as p_t(log p_t + H_t) (5).",
+   "previews": [],
+   "guide_reason": "In OPSA, updates are restricted to the bottom-20% log-probability tokens (c_t = 0 elsewhere) and use purely negative advantages A_i^dyn < 0, so the effective per-token policy-gradient coefficient satisfies c_t <= 0 across all tokens and never flips sign.",
+   "choice": 2,
+   "answer": "Update is c_t grad_theta log pi_theta(y_t) where c_t never flips sign across tokens (always c_t >= 0, or always c_t <= 0; e.g., non-negative binary masking/filtering or positive reweighting of -log pi_theta(y_t))",
+   "cost": 2.5030775339919287,
+   "K": 63.813009618179926
+  },
+  {
+   "t": 23,
+   "candidate": {
+    "setting_and_object": "Verifier-free on-policy post-training of LLMs on unlabeled prompts using a purely per-token weighted or masked maximum-likelihood (self-training) update c_t * grad_theta log pi_theta(y_t | x, y_<t) with non-negative per-token weights/masks c_t >= 0 determined jointly by the sampled token's probability p_t = pi_theta(y_t | x, y_<t) and the next-token distribution's Shannon entropy H_t (for instance, selectively reinforcing sampled tokens whose log-probability exceeds expected log-probability -H_t or filtering/reweighting tokens by p_t and H_t).",
+    "findings": [
+     "Selectively reinforcing or reweighting on-policy sampled tokens per token using both token probability p_t and predictive Shannon entropy H_t improves reasoning performance without external verifiers, ground-truth labels, or reference models.",
+     "Combining token-level probability p_t with full-vocabulary entropy H_t prevents the mode collapse or noise amplification seen in naive self-training or unfiltered entropy minimization.",
+     "Purely per-token selective/weighted updates outperform trajectory-level filtering and standard unsupervised RL baselines at low computational overhead."
+    ]
+   },
+   "p_submit": 0.03,
+   "question": "Given that the per-token update is c_t * grad_theta log pi_theta(y_t | x, y_<t) where c_t never flips sign across tokens and depends on both p_t = pi_theta(y_t) and Shannon entropy H_t, which functional structure defines c_t?",
+   "options": [
+    {
+     "text": "Comparing surprisal -log p_t directly against entropy H_t with one-sided truncation or typicality masking/weighting (c_t >= 0; e.g., indicator 1[log p_t >= -H_t], ReLU max(0, log p_t + H_t), or local typicality |-log p_t - H_t| <= eps)",
+     "p": 0.291
+    },
+    {
+     "text": "Binary token masking/filtering (c_t in {0, 1}) using separate conditions/thresholds on p_t (or log p_t) and H_t (e.g., keeping tokens with high H_t and sufficient p_t, or low H_t and high p_t, via fixed or quantile thresholds)",
+     "p": 0.2134
+    },
+    {
+     "text": "Smooth non-negative reweighting (c_t >= 0, rarely/never hard-zero) that prioritizes LOW-entropy / confident distributions H_t combined with a function of p_t (e.g., p_t^alpha * f_decreasing(H_t) or (1 - p_t)^gamma * f_decreasing(H_t))",
+     "p": 0.17459999999999998
+    },
+    {
+     "text": "Smooth non-negative reweighting (c_t >= 0, rarely/never hard-zero) that prioritizes HIGH-entropy / uncertain (forking) states H_t combined with a function of p_t (e.g., p_t^alpha * f_increasing(H_t) or weighting high-H_t steps by p_t)",
+     "p": 0.16490000000000002
+    },
+    {
+     "text": "Non-positive coefficient (c_t <= 0 for all tokens, purely suppressing/unlearning sampled tokens with weights depending on p_t and H_t)",
+     "p": 0.0388
+    },
+    {
+     "text": "None of the above",
+     "p": 0.08729999999999999
+    }
+   ],
+   "gen_analysis": "Q22 revealed a major breakthrough: the update at step t is c_t * grad_theta log pi_theta(y_t | x, y_<t) where c_t NEVER flips sign across tokens (e.g. always c_t >= 0, non-negative masking/filtering or positive reweighting of on-policy SFT loss -log pi_theta(y_t), or always c_t <= 0), and c_t depends on BOTH p_t = pi_theta(y_t) and Shannon entropy H_t. Now we partition the exact functional mechanism by which p_t and H_t form c_t: (1) comparing -log p_t against H_t via clipping/ReLU/indicator (e.g., log p_t + H_t >= 0, or typicality |-log p_t - H_t| <= tau), (2) separate/joint thresholds on p_t and H_t (binary mask), (3) smooth positive weight increasing with confidence/low H_t, (4) smooth positive weight increasing with H_t (forking/uncertain tokens), (5) c_t <= 0.",
+   "previews": [],
+   "guide_reason": "OPSA restricts updates to the bottom-20% lowest-log-probability sampled tokens (zeroing out the rest) and assigns them purely negative, entropy-scaled advantages, meaning the effective gradient coefficient c_t is non-positive for all tokens and purely suppresses sampled tail tokens based on p_t and H_t.",
+   "choice": 5,
+   "answer": "Non-positive coefficient (c_t <= 0 for all tokens, purely suppressing/unlearning sampled tokens with weights depending on p_t and H_t)",
+   "cost": 4.687799537362322,
+   "K": 68.50080915554224
+  },
+  {
+   "t": 24,
+   "candidate": {
+    "setting_and_object": "Verifier-free RL post-training for LLM reasoning on unlabeled prompts via purely negative token-level policy-gradient updates (c_t <= 0 multiplying grad_theta log pi_theta(y_t | x, y_<t)). Instead of positively reinforcing high-confidence tokens\u2014which triggers rapid entropy and mode collapse\u2014the method selectively suppresses/unlearns sampled tokens using per-token weights determined by the sampled token's probability p_t = pi_theta(y_t | x, y_<t) and the current next-token Shannon entropy H_t (for instance, penalizing low-probability tail tokens whose surprisal -log p_t exceeds H_t while leaving confident tokens untouched).",
+    "findings": [
+     "Purely negative token-level self-training/RL on unlabeled prompts improves reasoning accuracy without ground-truth verifiers or multi-rollout majority voting.",
+     "Suppressing low-confidence tokens relative to token entropy H_t sharpens reasoning distributions while preserving diversity and avoiding the mode/entropy collapse caused by positive confidence or entropy-minimization RL.",
+     "Combining per-token sampled probability p_t with full-vocabulary Shannon entropy H_t outperforms sequence-level filtering and standard unsupervised RL baselines."
+    ]
+   },
+   "p_submit": 0.02,
+   "question": "For a fixed active token entropy H_t > 0, how does the suppression magnitude -c_t >= 0 (the non-negative weight multiplying -grad_theta log pi_theta(y_t | x, y_<t)) vary with the sampled token's probability p_t in (0, 1)?",
+   "options": [
+    {
+     "text": "Interior-thresholded low-p_t suppression: c_t = 0 for all p_t >= tau with 0 < tau < 1 (e.g., tau = exp(-H_t) so only tokens with -log p_t > H_t are suppressed, or a probability cutoff), and -c_t is non-increasing in p_t below tau",
+     "p": 0.4704
+    },
+    {
+     "text": "Everywhere-active decreasing suppression: -c_t > 0 across all p_t in (0, 1) (vanishing at most at p_t = 1) and strictly decreases as p_t increases (e.g., (1 - p_t) or -log p_t scaled/gated by a function of H_t)",
+     "p": 0.196
+    },
+    {
+     "text": "High-p_t suppression: -c_t is non-decreasing as p_t increases (higher-probability sampled tokens receive stronger or equal suppression, whether smooth like p_t * f(H_t) or thresholded above p_t > tau)",
+     "p": 0.13720000000000002
+    },
+    {
+     "text": "Non-monotonic in p_t on (0, 1): -c_t either peaks at intermediate p_t (e.g., p_t(1 - p_t) or a band around exp(-H_t)) or is U-shaped (e.g., |-log p_t - H_t|)",
+     "p": 0.098
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0784
+    }
+   ],
+   "gen_analysis": "Q23 revealed a crucial insight: c_t <= 0 for all tokens, meaning the method performs purely negative token-level reinforcement (suppressing/unlearning sampled tokens) on unlabeled rollouts with weights depending on both sampled-token probability p_t and Shannon entropy H_t. Earlier None-of-the-above answers occurred because we assumed positive or sign-flipping updates. Now we partition how the suppression strength -c_t >= 0 varies with p_t for a fixed active H_t: interior-thresholded low-p_t suppression (e.g., -log p_t > H_t), smooth everywhere-decreasing in p_t, non-decreasing in p_t, or non-monotonic in p_t.",
+   "previews": [],
+   "guide_reason": "OPSA restricts updates to the bottom-20% lowest log-probability tokens (setting c_t = 0 above that quantile cutoff tau in (0,1)) and assigns a purely negative advantage below tau whose magnitude depends only on normalized token entropy (hence constant and non-increasing in p_t below tau).",
+   "choice": 1,
+   "answer": "Interior-thresholded low-p_t suppression: c_t = 0 for all p_t >= tau with 0 < tau < 1 (e.g., tau = exp(-H_t) so only tokens with -log p_t > H_t are suppressed, or a probability cutoff), and -c_t is non-increasing in p_t below tau",
+   "cost": 1.088040034713085,
+   "K": 69.58884919025533
+  },
+  {
+   "t": 25,
+   "candidate": {
+    "setting_and_object": "Verifier-free (unsupervised) RL post-training for LLM reasoning on unlabeled prompts via selective token-level negative reinforcement (tail-token suppression). Instead of standard entropy minimization\u2014which reinforces high-probability tokens and causes mode/entropy collapse\u2014the method applies purely non-positive per-token policy-gradient updates c_t * grad_theta log pi_theta(y_t | x, y_<t) (c_t <= 0) exclusively to low-probability sampled tokens below an interior probability threshold tau (such as tau = exp(-H_t), where surprisal -log p_t exceeds Shannon entropy H_t, e.g., c_t = min(0, log p_t + H_t)), leaving higher-probability tokens untouched so probability mass redistributes across plausible modes without collapsing.",
+    "findings": [
+     "Suppressing only low-probability (high-surprisal) sampled tokens on unlabeled prompts improves LLM math/reasoning accuracy without external verifiers or ground-truth rewards.",
+     "Eliminating positive token reinforcement prevents the rapid entropy/mode collapse and length degradation seen in standard unsupervised entropy minimization, preserving exploration and generation diversity.",
+     "Using token-level Shannon entropy H_t alongside sampled token probability p_t provides an adaptive, self-calibrating criterion for identifying noisy tail tokens across varying uncertainty levels."
+    ]
+   },
+   "p_submit": 0.04,
+   "question": "Which exact threshold tau and functional form specify the non-positive per-token coefficient c_t <= 0 (in terms of p_t = pi_theta(y_t | x, y_<t) and Shannon entropy H_t)?",
+   "options": [
+    {
+     "text": "Threshold is tau = exp(-H_t) (i.e., active when -log p_t > H_t, or log p_t + H_t < 0), and c_t is proportional to min(0, log p_t + H_t) (the negative half of the score-function entropy-minimization gradient, possibly scaled by a constant or H_t-factor or PPO ratio)",
+     "p": 0.4224
+    },
+    {
+     "text": "Threshold is tau = exp(-H_t) (or exp(-k * H_t) / log p_t + H_t < -margin), and below the threshold c_t uses a binary/constant negative sign (-1 or -w(H_t)) or power/function of p_t rather than linear (log p_t + H_t)",
+     "p": 0.2112
+    },
+    {
+     "text": "Threshold tau is a constant hyperparameter tau_0 in (0, 1) (independent of H_t, i.e., p_t < tau_0), while H_t enters via an entropy gate/mask (e.g., H_t > tau_H or H_t < tau_H) or continuous weight w(H_t)",
+     "p": 0.192
+    },
+    {
+     "text": "Threshold tau is a function of H_t other than exp(-k * H_t) (e.g., linear/affine in H_t or normalized H_t / log|V|)",
+     "p": 0.0768
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0576
+    }
+   ],
+   "gen_analysis": "Q23-Q24 revealed the core mechanism! Every token receives a non-positive gradient coefficient c_t <= 0 multiplying grad log pi_theta(y_t), with c_t = 0 for p_t >= tau (0 < tau < 1) and -c_t non-increasing in p_t below tau. Notably, the policy gradient of entropy minimization -grad H_t is E[(log p_t + H_t) grad log pi_theta(y_t)]; keeping ONLY its negative part min(0, log p_t + H_t) suppresses low-probability tail tokens (-log p_t > H_t, i.e., p_t < exp(-H_t)) without reinforcing modes (preventing entropy collapse, akin to negative-only RL). Alternatively, tau could be a fixed cutoff paired with an H_t weight/gate. Let's pinpoint the exact threshold tau and formula for c_t.",
+   "previews": [],
+   "guide_reason": "In OPSA, the token selection threshold is a within-rollout quantile (bottom 20% of log-probability tokens) rather than a function of H_t or a constant probability cutoff tau_0, while normalized within-rollout entropy scales the negative advantage magnitude.",
+   "choice": 5,
+   "answer": "None of the above",
+   "cost": 4.1177873781071375,
+   "K": 73.70663656836247
+  },
+  {
+   "t": 26,
+   "candidate": {
+    "setting_and_object": "Verifier-free (unsupervised) RL post-training for LLM reasoning on unlabeled prompts without ground-truth rewards or a separate teacher model. The method applies a purely per-token non-positive policy-gradient update c_t * grad_theta log pi_theta(y_t | x, y_<t) (c_t <= 0) that selectively suppresses low-probability sampled tokens (p_t < tau) using both the sampled token's probability p_t = pi_theta(y_t | x, y_<t) and the step's full-vocabulary Shannon entropy H_t, leaving higher-probability tokens (p_t >= tau) untouched.",
+    "findings": [
+     "Selective per-token negative gradient / tail-token suppression on unlabeled rollouts improves reasoning accuracy without external verifiers or majority-vote rewards.",
+     "Conditioning low-probability token suppression jointly on sampled token probability p_t and predictive Shannon entropy H_t prevents the mode collapse and overconfident degeneration of naive confidence/entropy minimization.",
+     "Purely suppressing noisy low-probability sampled tokens redistributes probability mass cleanly onto plausible reasoning paths while preserving generation diversity."
+    ]
+   },
+   "p_submit": 0.005,
+   "question": "For active token updates (where c_t < 0 iff p_t < tau), how does the probability threshold tau relate to the step's Shannon entropy H_t, and how does H_t enter c_t?",
+   "options": [
+    {
+     "text": "tau is independent of H_t (e.g., a fixed cutoff p_t < tau_p or p_t-quantile), and -c_t is active on or increases with HIGH entropy H_t (e.g., gated to H_t above a threshold/top-k% quantile, or weighted positively by H_t)",
+     "p": 0.24875
+    },
+    {
+     "text": "tau is independent of H_t (e.g., a fixed cutoff p_t < tau_p or p_t-quantile), and -c_t is active on or increases with LOW entropy H_t (e.g., gated to H_t below a threshold/quantile, decreasing in H_t, or restricted to an intermediate H_t band)",
+     "p": 0.2189
+    },
+    {
+     "text": "For active H_t, tau = exp(-H_t) exactly (suppressing tokens with surprisal -log p_t > H_t), combined with an additional H_t gate/quantile or a specific weight factor on (p_t, H_t) not matched in Q25",
+     "p": 0.2189
+    },
+    {
+     "text": "For active H_t, tau = tau(H_t) is a strictly decreasing function of H_t other than exp(-H_t) (e.g., tau = alpha * exp(-H_t), exp(-alpha * H_t - beta), or 1 - H_t / log|V|, possibly with an H_t gate/weight)",
+     "p": 0.16915000000000002
+    },
+    {
+     "text": "For active H_t, tau = tau(H_t) is a strictly increasing (or non-monotone) function of H_t (so higher-entropy steps have a larger probability threshold tau)",
+     "p": 0.0995
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0398
+    }
+   ],
+   "gen_analysis": "Q24 confirmed c_t <= 0 for all tokens, with c_t = 0 for p_t >= tau (0 < tau < 1) and -c_t non-increasing in p_t below tau for active H_t > 0. Q25 rejected the first set of specific formulas. Rather than guessing narrow formulas, we cleanly partition the mathematical relationship between the probability cutoff tau and Shannon entropy H_t: (1) tau independent of H_t with high-H_t gating/weighting, (2) tau independent of H_t with low-H_t (or band) gating/weighting, (3) tau = exp(-H_t) with a different magnitude/gate, (4) tau decreasing in H_t other than exp(-H_t), or (5) tau increasing/non-monotone in H_t.",
+   "previews": [],
+   "guide_reason": "OPSA selects the bottom-20% log-probability tokens (a p_t-quantile threshold independent of H_t) and assigns purely negative advantages whose magnitude increases linearly with within-rollout normalized entropy H_t, making Option 1 completely accurate.",
+   "choice": 1,
+   "answer": "tau is independent of H_t (e.g., a fixed cutoff p_t < tau_p or p_t-quantile), and -c_t is active on or increases with HIGH entropy H_t (e.g., gated to H_t above a threshold/top-k% quantile, or weighted positively by H_t)",
+   "cost": 2.007231569231076,
+   "K": 75.71386813759355
+  },
+  {
+   "t": 27,
+   "candidate": {
+    "setting_and_object": "Verifier-free RL post-training for LLM reasoning on unlabeled prompts via purely negative token-level policy optimization: instead of positively reinforcing confident trajectories or minimizing global entropy, the method selectively suppresses (applies a negative policy-gradient / negative-log-likelihood update c_t < 0 to) sampled low-probability tail tokens (p_t < tau_p) occurring at high-entropy uncertain steps (high Shannon entropy H_t), leaving all other tokens untouched (c_t = 0).",
+    "findings": [
+     "Selectively unlearning low-probability sampled tokens at high-entropy decision steps improves LLM reasoning accuracy without ground-truth verifiers, reward models, or majority voting.",
+     "Unlike global entropy minimization or naive self-certainty maximization, restricting negative updates to high-entropy, low-probability tokens sharpens uncertain reasoning branches while avoiding premature mode collapse.",
+     "Both the high-entropy condition (H_t) and the low sampled-probability threshold (p_t < tau_p) are necessary: removing either degrades stability or reasoning gains."
+    ]
+   },
+   "p_submit": 0.04,
+   "question": "On active tokens (where p_t < tau_p and c_t < 0, evaluated at pi_theta = pi_old if importance sampling is used), how does the suppression magnitude -c_t depend on p_t and Shannon entropy H_t?",
+   "options": [
+    {
+     "text": "Purely binary dual-gate (constant magnitude across active tokens, up to batch/sequence scalar normalization): -c_t > 0 is constant iff BOTH p_t < tau_p (cutoff/quantile) AND H_t > tau_H (high-entropy cutoff/top-quantile), and 0 otherwise",
+     "p": 0.40319999999999995
+    },
+    {
+     "text": "Binary gate in p_t < tau_p with a continuous increasing weight in H_t: -c_t is constant with respect to p_t on (0, tau_p) and increases continuously with H_t (e.g., proportional to H_t or (H_t - tau_H)_+)",
+     "p": 0.2304
+    },
+    {
+     "text": "Strictly decreasing continuous function of p_t on (0, tau_p) (e.g., (tau_p - p_t)_+, (-log p_t - tau)_+, or 1 - p_t) combined with a binary high-entropy gate (H_t > tau_H or top-quantile)",
+     "p": 0.1536
+    },
+    {
+     "text": "Strictly decreasing continuous function of p_t on (0, tau_p) AND continuously increasing function of H_t on active steps",
+     "p": 0.1152
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0576
+    }
+   ],
+   "gen_analysis": "Q23-Q26 reveal a remarkably specific mechanism: verifier-free RL post-training on unlabeled prompts that uses purely non-positive per-token policy-gradient updates (c_t <= 0, suppressing sampled tokens without positive reinforcement). Specifically, updates are zero when p_t >= tau_p (tau_p independent of H_t), non-increasing in p_t below tau_p, and gated on or increasing with high token Shannon entropy H_t. Next, we partition how (p_t, H_t) determine the active suppression magnitude -c_t > 0.",
+   "previews": [],
+   "guide_reason": "OPSA restricts updates via a binary quantile gate on the lowest-log-probability sampled tokens (bottom 20%, i.e., p_t < tau_p) and assigns purely negative advantages A_i^dyn = -1/2 - (H_i - H_min)/(2(H_max - H_min)), whose suppression magnitude has no dependence on p_t within the active set and increases continuously with token entropy H_t. The current candidate inaccurately assumes a binary high-entropy gate and omits continuous entropy scaling as well as the on-policy distillation motivation.",
+   "choice": 2,
+   "answer": "Binary gate in p_t < tau_p with a continuous increasing weight in H_t: -c_t is constant with respect to p_t on (0, tau_p) and increases continuously with H_t (e.g., proportional to H_t or (H_t - tau_H)_+)",
+   "cost": 2.117787378107137,
+   "K": 77.83165551570069
+  },
+  {
+   "t": 28,
+   "candidate": {
+    "setting_and_object": "Verifier-free (unsupervised) reinforcement learning post-training for LLM reasoning on unlabeled prompts without external verifiers, ground-truth rewards, or multi-rollout voting. The core method is a purely token-level negative policy-gradient / tail-suppression update on on-policy rollouts: each sampled token y_t receives a non-positive gradient coefficient c_t = -I[p_t < tau_p] * g(H_t) <= 0 multiplying grad_theta log pi_theta(y_t | x, y_<t), where p_t = pi_theta(y_t | x, y_<t) is the sampled token's probability and g(H_t) increases continuously with the step's full-vocabulary Shannon entropy H_t. High-probability head tokens (p_t >= tau_p) receive zero direct gradient (c_t = 0), so suppressing unlikely tail tokens at uncertain steps redistributes mass across all plausible head tokens rather than collapsing onto a single mode.",
+    "findings": [
+     "Selectively suppressing low-probability sampled tail tokens (p_t < tau_p) weighted by step entropy H_t improves mathematical and general reasoning accuracy over the base model and standard unsupervised RL / entropy-minimization baselines without any external verifier.",
+     "Unlike standard token-level entropy minimization or positive self-certainty reinforcement, leaving head tokens (p_t >= tau_p) unpenalized prevents premature entropy/mode collapse and preserves generation diversity and multi-sample (pass@k) performance.",
+     "Both components\u2014the low-probability gate I[p_t < tau_p] and continuous weighting by Shannon entropy H_t\u2014are critical: unthresholded updates or unweighted suppression perform worse or destabilize training."
+    ]
+   },
+   "p_submit": 0.05,
+   "question": "Evaluated on-policy at pi_theta = pi_old (up to any standard PPO/GRPO ratio/clipping wrapper), which exact functional form specifies the suppression weight -c_t = I[p_t < tau_p] * g(H_t)?",
+   "options": [
+    {
+     "text": "Linear in H_t with a fixed scalar cutoff tau_p: g(H_t) is directly proportional to H_t (up to a constant, 1/log|V|, or batch-mean scale, with no positive entropy floor), and tau_p in (0, 1) is a fixed probability hyperparameter",
+     "p": 0.38
+    },
+    {
+     "text": "Linear in H_t with an adaptive quantile cutoff tau_p: g(H_t) is directly proportional to H_t (with no positive entropy floor), and tau_p is a sequence/group/batch quantile or bottom-k% threshold of sampled probabilities p_t",
+     "p": 0.17099999999999999
+    },
+    {
+     "text": "Shifted or gated above a positive entropy floor tau_H > 0: e.g., g(H_t) is proportional to max(0, H_t - tau_H), min-max scaled (H_t - H_min)/(H_max - H_min), or I[H_t > tau_H] * H_t (for fixed or quantile tau_p, tau_H)",
+     "p": 0.209
+    },
+    {
+     "text": "Nonlinear positive increasing function of H_t without a positive floor: e.g., exponential/perplexity exp(beta * H_t), exp(H_t) - 1, power H_t^gamma (gamma != 1), or bounded sigmoid/tanh of H_t (for fixed or quantile tau_p)",
+     "p": 0.1235
+    },
+    {
+     "text": "None of the above",
+     "p": 0.0665
+    }
+   ],
+   "gen_analysis": "Q27 confirmed that on active tokens (p_t < tau_p), -c_t is constant in p_t (a binary gate I[p_t < tau_p]) and increases continuously with Shannon entropy H_t. That means c_t = -I[p_t < tau_p] * g(H_t). Next, we pinpoint the exact functional form of g(H_t) and tau_p (linear H_t with fixed vs. quantile tau_p, hinge/floor (H_t - tau_H)_+, or nonlinear in H_t), then lock in the paper's framing and findings.",
+   "previews": [
+    {
+     "guide_reason": "The generator's candidate accurately captures the target paper's core supervision-free token-level RL mechanism (OPSA): gating updates to low-probability sampled tail tokens with purely negative advantages whose magnitude increases with step Shannon entropy, leaving head tokens unpenalized to redistribute probability mass at uncertain steps while preserving diversity and pass@k.",
+     "recovered": true,
+     "judge_reason": "The candidate recovers both the supervision-free on-policy RL post-training setting and the defining OPSA mechanism\u2014applying purely negative token-level policy-gradient updates restricted to low-probability sampled tokens and weighted positively by step entropy to redistribute mass across competing head tokens\u2014differing only on secondary details like omitting the on-policy distillation diagnostic motivation and using a probability threshold and general entropy function rather than within-rollout quantiles and relative normalization."
+    }
+   ],
+   "choice": "SUBMIT",
+   "cost": 4.321928094887363,
+   "K": 82.15358361058806
+  }
+ ],
+ "stats": {
+  "calls": 57,
+  "in_tok": 205620,
+  "out_tok": 26636,
+  "latency_s": 2047.671189546585,
+  "errors": 2
+ },
+ "K_partial": 77.83165551570069,
+ "final": {
+  "setting_and_object": "Verifier-free (unsupervised) reinforcement learning post-training for LLM reasoning on unlabeled prompts without external verifiers, ground-truth rewards, or multi-rollout voting. The core method is a purely token-level negative policy-gradient / tail-suppression update on on-policy rollouts: each sampled token y_t receives a non-positive gradient coefficient c_t = -I[p_t < tau_p] * g(H_t) <= 0 multiplying grad_theta log pi_theta(y_t | x, y_<t), where p_t = pi_theta(y_t | x, y_<t) is the sampled token's probability and g(H_t) increases continuously with the step's full-vocabulary Shannon entropy H_t. High-probability head tokens (p_t >= tau_p) receive zero direct gradient (c_t = 0), so suppressing unlikely tail tokens at uncertain steps redistributes mass across all plausible head tokens rather than collapsing onto a single mode.",
+  "findings": [
+   "Selectively suppressing low-probability sampled tail tokens (p_t < tau_p) weighted by step entropy H_t improves mathematical and general reasoning accuracy over the base model and standard unsupervised RL / entropy-minimization baselines without any external verifier.",
+   "Unlike standard token-level entropy minimization or positive self-certainty reinforcement, leaving head tokens (p_t >= tau_p) unpenalized prevents premature entropy/mode collapse and preserves generation diversity and multi-sample (pass@k) performance.",
+   "Both components\u2014the low-probability gate I[p_t < tau_p] and continuous weighting by Shannon entropy H_t\u2014are critical: unthresholded updates or unweighted suppression perform worse or destabilize training."
+  ]
+ },
+ "finished": 1795845552.4274695
+}

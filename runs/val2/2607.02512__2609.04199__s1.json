@@ -1,0 +1,328 @@
+{
+ "protocol": "kpg2-batchq",
+ "target": "2607.02512",
+ "context": "2609.04199",
+ "seed": 1,
+ "max_turns": 25,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1795846631.55408,
+ "status": "passed",
+ "K": 13.143685801807715,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Compile by Training: a compiler and interactive build service that turns a natural-language specification into a reusable local neural function (.paw artifact) by having teacher LLMs synthesize task-specific input-output pairs from the specification and gradient-training a LoRA adapter plus prompt scaffold on a small shared frozen LLM interpreter (warm-started from an amortized PAW weight predictor), overlapping teacher synthesis with training.",
+    "findings": [
+     "Spending roughly a minute of compile-time training per specification substantially improves semantic accuracy over a one-forward-pass amortized weight-prediction compiler on hard fuzzy specifications.",
+     "Mixing a stronger teacher with a cheaper teacher improves compiled function quality more than scaling synthetic training example count alone.",
+     "Overlapping teacher data synthesis with model loading and gradient training makes minute-scale compilation interactive as a queued background service.",
+     "Compiled local neural functions emit both labels/text and structured DSL outputs and compose cleanly with deterministic code in multi-component applications."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to Paper A ('Compile by Training')?",
+     "options": [
+      {
+       "text": "Paper B IS Paper A itself.",
+       "p": 0.22
+      },
+      {
+       "text": "Paper B is the Program-as-Weights (PAW) paper introducing the fast amortized (single forward pass / hypernetwork) compiler that maps natural-language specifications directly into adapter weights and/or FuzzyBench.",
+       "p": 0.28
+      },
+      {
+       "text": "Paper B is a different close relative of Paper A sharing the problem of compiling/converting task descriptions, prompts, or context into model weights/adapters (e.g., hypernetworks, doc-to-LoRA, prompt-to-weights, or per-task distillation).",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above (Paper B is about a substantially different topic).",
+       "p": 0.28
+      }
+     ]
+    },
+    {
+     "question": "What is the primary technical focus of the target paper B?",
+     "options": [
+      {
+       "text": "Generating, predicting, or training task-specific adapter/model weights (such as LoRA parameters) from natural-language specifications, prompts, or documents so a small/local model executes the task.",
+       "p": 0.65
+      },
+      {
+       "text": "LLM reasoning, reinforcement learning, post-training, or test-time compute scaling (without compiling task specs into local adapter weights).",
+       "p": 0.12
+      },
+      {
+       "text": "Multimodal, vision, video, audio, diffusion, or 3D/world modeling.",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above.",
+       "p": 0.13
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Paper B could be Paper A itself, the closely related Program-as-Weights (PAW) amortized one-forward-pass specification-to-weights compiler referenced throughout Paper A, another task-to-weights / hypernetwork / distillation paper, or an unrelated 2026 deep learning paper. Setting the initial candidate to Paper A gives an immediate win if B=A while keeping non-submission overhead low. Asking two orthogonal questions\u2014one on the exact relationship to Paper A and one on broad area/mechanism\u2014maximizes information per bit.",
+   "guide_reason": "The target paper is Program-as-Weights (PAW), which compiles natural-language specifications in a single forward pass into hybrid discrete pseudo-program + LoRA adapter artifacts executed on a small frozen local LM, and introduces FuzzyBench. The current candidate describes 'Compile by Training' rather than PAW itself, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1
+   ],
+   "cost": 2.8164436153758667,
+   "K": 2.8164436153758667,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "Program-as-Weights (PAW): a programming paradigm and fast amortized neural compiler (hypernetwork) that compiles a natural-language task specification in a single forward pass directly into task-specific adapter weights (LoRA parameters, optionally with a prompt scaffold) for a small shared frozen local LLM interpreter, producing a portable, composable '.paw' neural program artifact that executes fuzzy text-to-text functions locally without runtime prompts or large remote LLM calls, evaluated on a benchmark of fuzzy natural-language specifications (FuzzyBench).",
+    "findings": [
+     "A single-forward-pass amortized weight-prediction compiler turns natural-language specifications into compact LoRA adapters for a small frozen interpreter within seconds, eliminating per-input specification prompting and remote LLM calls.",
+     "On FuzzyBench (diverse fuzzy text-to-text specifications), compiled PAW programs run locally on a sub-billion-parameter interpreter with high accuracy and much lower latency/cost than prompting large LLMs or unspecialized small models.",
+     "End-to-end meta-training on synthetic specifications and teacher-generated input-output examples outperforms weight-matching or prompt-only baselines for zero-shot specification compilation.",
+     "Compiled weight artifacts behave as modular software units that share one frozen base model and compose cleanly with conventional deterministic code."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "How is the PAW amortized compiler (hypernetwork / weight predictor) trained?",
+     "options": [
+      {
+       "text": "End-to-end through the frozen interpreter on synthetic natural-language specs and teacher-generated input-output pairs (minimizing task next-token / distillation loss wrt hypernetwork parameters)",
+       "p": 0.55
+      },
+      {
+       "text": "By regressing/matching pre-trained per-task LoRA weights (or combining weight regression with end-to-end task loss) across a library of trained adapters",
+       "p": 0.2
+      },
+      {
+       "text": "In two stages or jointly using synthetic spec-example corpora where an LLM encoder/backbone processes the spec and predicts LoRA matrices via learned projection heads, trained with KL distillation + CE from teacher LLMs",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the architecture of the PAW compiler that converts a natural-language specification into adapter weights?",
+     "options": [
+      {
+       "text": "A pretrained Transformer/LLM encoder (or causal LLM with learned query/layer tokens) reads the specification and maps hidden states via lightweight linear/MLP heads into low-rank LoRA matrices (A, B) for each target layer of the frozen interpreter",
+       "p": 0.62
+      },
+      {
+       "text": "The frozen interpreter itself encodes the specification and self-generates its own LoRA weight deltas (self-compiling / shared backbone hypernetwork)",
+       "p": 0.18
+      },
+      {
+       "text": "A cross-attention or diffusion/flow weight generator conditioned on text embeddings of the specification",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Besides LoRA weights, what else is central to the compiled PAW artifact or compilation pipeline in Paper B?",
+     "options": [
+      {
+       "text": "Only LoRA adapter weights (plus metadata/interface schema) running prompt-free or with a minimal fixed wrapper on the frozen interpreter, alongside introducing FuzzyBench to evaluate fuzzy NL-spec functions",
+       "p": 0.45
+      },
+      {
+       "text": "Both predicted LoRA weights and a synthesized/structured prompt scaffold or soft prompt prefix packaged together into the .paw artifact, evaluated on FuzzyBench",
+       "p": 0.3
+      },
+      {
+       "text": "Algebraic weight composition / routing across multiple compiled PAW modules (e.g., merging or chaining adapters) without introducing FuzzyBench",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Paper B is confirmed to be the Program-as-Weights (PAW) paper introducing the fast amortized single-forward-pass (hypernetwork) compiler that maps natural-language specifications directly into local adapter weights (e.g., LoRA on a shared small frozen LLM interpreter) and likely introduces FuzzyBench and the .paw program abstraction. Before high-confidence submission, I need the exact architecture of the weight predictor/compiler and how it is trained end-to-end.",
+   "guide_reason": "The candidate currently misses that the compiled PAW artifact is a hybrid of a discrete synthesized pseudo-program and LoRA weights mixed over shared learnable bases, and falsely claims prompt-free execution. Q1=1 confirms end-to-end supervised training through the frozen interpreter, Q2=4 rejects direct MLP-to-(A,B) projection since PAW predicts mixing coefficients over shared LoRA bases from prefix-token hidden states, and Q3=2 reveals the hybrid prompt-scaffold plus LoRA design.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    4,
+    2
+   ],
+   "cost": 6.27984413621611,
+   "K": 9.096287751591976,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "Program-as-Weights (PAW) treats natural-language task specifications as source code and compiles each specification in a single amortized pass into a standalone, reusable '.paw' program artifact\u2014comprising predicted LoRA adapter weights and a structured prompt scaffold/prefix\u2014that specializes a small shared frozen language model interpreter (e.g., 0.6B) to execute fuzzy text-to-text functions locally without runtime LLM calls. The amortized PAW compiler (hypernetwork) is meta-trained end-to-end through the frozen interpreter on diverse synthetic specifications and teacher-synthesized input-output pairs by minimizing task next-token/distillation loss, and is evaluated on FuzzyBench.",
+    "findings": [
+     "Amortized compilation maps unseen natural-language specifications to functional local LoRA adapters and prompt scaffolds in seconds (a single compiler pass), substantially outperforming zero-shot/prompted small-model baselines on FuzzyBench while avoiding large-LLM runtime cost and latency.",
+     "Combining predicted LoRA weights with a compiled prompt scaffold/prefix improves accuracy and format adherence over either prompt-only or weight-only specialization of the frozen small interpreter.",
+     "End-to-end meta-training through the frozen interpreter on synthetic task specifications and teacher-generated input-output examples enables generalization to novel fuzzy text-to-text functions.",
+     "Compiled .paw artifacts are compact, modular weight packages that share a single frozen base model and can be stored, routed, and composed with standard software."
+    ]
+   },
+   "p_submit": 0.25,
+   "questions": [
+    {
+     "question": "How does the PAW compiler construct and parameterize the LoRA adapter weights from the specification?",
+     "options": [
+      {
+       "text": "The frozen interpreter itself (or same-architecture encoder) processes the spec, and lightweight per-layer/module projection heads map its layerwise hidden states/KV cache into that layer's LoRA matrices",
+       "p": 0.24
+      },
+      {
+       "text": "A transformer encoder/LLM maps the spec into a task embedding or latent tokens that predict coefficients over a learned shared bank/basis of LoRA matrices (or shared A with predicted B / diagonal scaling)",
+       "p": 0.24
+      },
+      {
+       "text": "A transformer/Perceiver hypernetwork uses learned layer-and-module query tokens cross-attending to the encoded spec token sequence to output low-rank LoRA factors directly",
+       "p": 0.22
+      },
+      {
+       "text": "An LLM/autoregressive or diffusion weight generator sequentially generates tokenized or chunked adapter weights conditioned on the spec",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    },
+    {
+     "question": "What is the 'prompt scaffold / prefix' inside a compiled .paw artifact and how is it produced at compile time?",
+     "options": [
+      {
+       "text": "A discrete structured text template/system prompt (e.g., canonicalized instructions, I/O schema, or few-shot examples) synthesized once at compile time by an LLM/compiler front-end alongside the predicted LoRA weights",
+       "p": 0.42
+      },
+      {
+       "text": "Continuous learned/predicted soft-prompt (prefix or KV-cache) embeddings output by the hypernetwork alongside the LoRA weights",
+       "p": 0.3
+      },
+      {
+       "text": "A deterministic fixed wrapper template around the raw user specification text (no LLM rewrite and no soft embeddings), paired with predicted LoRA weights",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Paper B is Program-as-Weights (PAW): an amortized compiler mapping natural-language specifications into a local .paw artifact containing predicted LoRA weights plus a prompt scaffold/prefix for a small frozen interpreter, trained end-to-end via distillation/next-token loss on synthetic specs and teacher I/O pairs, and evaluated on FuzzyBench. Q4 ('None of the above') indicates the hypernetwork architecture has a specific design we haven't named yet, and Q5 left open whether the scaffold is discrete text (e.g., LLM-rewritten spec/examples) or continuous soft prompt tokens. Two focused questions will clarify both before high-confidence submission.",
+   "guide_reason": "The candidate still hedges on the discrete pseudo-program versus soft prefix and omits mixing over shared learnable LoRA bases; Q1 option 2 and Q2 option 1 directly supply both missing pieces of the defining hybrid mechanism.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1
+   ],
+   "cost": 3.725469955328377,
+   "K": 12.821757706920353,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "Program-as-Weights (PAW): an amortized neural compiler and programming paradigm that compiles a natural-language function specification in seconds into a self-contained, reusable local neural function (.paw artifact) executed on a small shared frozen LLM interpreter, avoiding per-input remote LLM calls and per-task gradient fine-tuning. At compile time, (1) a compiler front-end synthesizes a discrete structured prompt scaffold (canonicalized specification, I/O schema/formatting, or context template), and (2) an amortized transformer/LLM hypernetwork maps the specification in a single forward pass to task-specific LoRA adapter weights by predicting task-specific coefficients or modulations over a learned shared LoRA basis/factorization across interpreter layers. The hypernetwork is trained end-to-end through the frozen interpreter on a large corpus of synthetic natural-language specifications and teacher-generated input-output pairs to minimize task next-token/distillation loss, and is evaluated on FuzzyBench.",
+    "findings": [
+     "Single-pass amortized compilation turns unseen natural-language specifications into local .paw functions in seconds, substantially outperforming zero-shot and few-shot prompting of the same small frozen interpreter on FuzzyBench while eliminating runtime teacher LLM calls.",
+     "Jointly packaging hypernetwork-predicted LoRA weights with a compile-time synthesized prompt scaffold significantly outperforms using either the prompt scaffold alone or predicted weights without structured scaffolding.",
+     "Predicting low-dimensional coefficients/modulations over a learned shared LoRA basis enables compact, stable single-forward-pass weight generation that generalizes across diverse unseen fuzzy specifications.",
+     "Because all compiled .paw artifacts target one shared frozen small interpreter, multiple neural functions can be cached, hot-swapped, versioned, and composed with ordinary deterministic code at negligible per-program memory and latency overhead."
+    ]
+   },
+   "p_submit": 0.8,
+   "questions": [
+    {
+     "question": "Which specific parameterization does the PAW hypernetwork use to produce each layer's LoRA adapter from the task representation?",
+     "options": [
+      {
+       "text": "Linear combination of a learned bank/basis of K LoRA experts/slices per layer using predicted scalar/vector mixture coefficients",
+       "p": 0.42
+      },
+      {
+       "text": "Shared learned low-rank projection matrices (A and B) per module with predicted diagonal scaling vectors or small core matrix E (A * E * B / VeRA- or XS-like)",
+       "p": 0.34
+      },
+      {
+       "text": "Shared learned A matrix (or B) per module while directly predicting the complementary low-rank matrix B (or A) from layer/module-conditioned latent tokens",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What exact compile-time input does the PAW hypernetwork encode to predict the LoRA weights?",
+     "options": [
+      {
+       "text": "The natural-language specification and/or compile-time canonicalized structured spec/scaffold text alone (no input-output pairs required by the hypernetwork)",
+       "p": 0.52
+      },
+      {
+       "text": "Both the canonicalized specification/scaffold and a few compile-time LLM-synthesized demonstration input-output pairs",
+       "p": 0.36
+      },
+      {
+       "text": "Activation/gradient summaries extracted by running the frozen interpreter on the specification/scaffold",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have identified the core paper: Program-as-Weights (PAW), which compiles natural-language specifications into portable .paw artifacts (structured prompt scaffold + hypernetwork-predicted LoRA weights over a shared basis/factorization) for a small frozen LLM interpreter, meta-trained end-to-end on synthetic specs and teacher I/O pairs, and evaluated on FuzzyBench. This likely already captures the full essence for the judge (p_submit=0.80, costing ~0.32 bits if accepted). In case the judge requires sharper precision on the exact LoRA basis factorization or exact hypernetwork input, we ask two low-cost disambiguating questions.",
+   "guide_reason": "The candidate already captures PAW's defining compiler-interpreter mechanism\u2014compiling a natural-language specification into a discrete synthesized prompt scaffold plus single-pass hypernetwork-predicted LoRA weights mixed over shared bases for a small frozen interpreter, trained end-to-end on FuzzyBench\u2014so we set submit=true. For Q1 we select 4 because PAW uses N=64 LoRA bases shared across layers per module type rather than per-layer bases, and for Q2 we select 2 because the pseudo-program encodes both a paraphrased specification and compile-time LLM-synthesized I/O examples.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate accurately recovers both the fuzzy-function compilation setting and the defining hybrid PAW mechanism\u2014compiling a natural-language specification into a discrete prompt scaffold plus LoRA weights predicted in one forward pass via coefficients over shared learnable LoRA bases, trained end-to-end through a small frozen interpreter LM."
+   },
+   "cost": 0.3219280948873623,
+   "K": 13.143685801807715,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 9,
+  "in_tok": 25179,
+  "out_tok": 4615,
+  "latency_s": 423.73118448257446
+ },
+ "K_partial": 12.821757706920353,
+ "final": {
+  "setting_and_object": "Program-as-Weights (PAW): an amortized neural compiler and programming paradigm that compiles a natural-language function specification in seconds into a self-contained, reusable local neural function (.paw artifact) executed on a small shared frozen LLM interpreter, avoiding per-input remote LLM calls and per-task gradient fine-tuning. At compile time, (1) a compiler front-end synthesizes a discrete structured prompt scaffold (canonicalized specification, I/O schema/formatting, or context template), and (2) an amortized transformer/LLM hypernetwork maps the specification in a single forward pass to task-specific LoRA adapter weights by predicting task-specific coefficients or modulations over a learned shared LoRA basis/factorization across interpreter layers. The hypernetwork is trained end-to-end through the frozen interpreter on a large corpus of synthetic natural-language specifications and teacher-generated input-output pairs to minimize task next-token/distillation loss, and is evaluated on FuzzyBench.",
+  "findings": [
+   "Single-pass amortized compilation turns unseen natural-language specifications into local .paw functions in seconds, substantially outperforming zero-shot and few-shot prompting of the same small frozen interpreter on FuzzyBench while eliminating runtime teacher LLM calls.",
+   "Jointly packaging hypernetwork-predicted LoRA weights with a compile-time synthesized prompt scaffold significantly outperforms using either the prompt scaffold alone or predicted weights without structured scaffolding.",
+   "Predicting low-dimensional coefficients/modulations over a learned shared LoRA basis enables compact, stable single-forward-pass weight generation that generalizes across diverse unseen fuzzy specifications.",
+   "Because all compiled .paw artifacts target one shared frozen small interpreter, multiple neural functions can be cached, hot-swapped, versioned, and composed with ordinary deterministic code at negligible per-program memory and latency overhead."
+  ]
+ },
+ "finished": 1795847055.2899919
+}
