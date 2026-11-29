@@ -3,15 +3,15 @@
  "target": "2603.04448",
  "context": "2607.05394",
  "seed": 1,
- "max_turns": 25,
+ "max_turns": 40,
  "efforts": [
   "medium",
   "medium",
   "high"
  ],
  "started": 1795847055.363453,
- "status": "failed",
- "K": Infinity,
+ "status": "passed",
+ "K": 311.8922680992491,
  "turns": [
   {
    "t": 1,
@@ -2861,14 +2861,609 @@
    "cost": 14.007468683683431,
    "K": 273.4334016348187,
    "outcome": "ANSWER"
+  },
+  {
+   "t": 26,
+   "candidate": {
+    "setting_and_object": "For frozen text-only LLM agents in multi-step interactive text environments (such as ALFWorld, ScienceWorld, and related benchmarks), flat memory and skill libraries induced from trajectories become noisy, redundant, and overly trajectory-specific, hindering skill retrieval and composition. The paper proposes a constructive framework that builds, strictly offline prior to test evaluation from pre-collected trajectories and non-rollout specifications/synthesized artifacts (without interactive simulator rollouts), a frozen multi-relational skill knowledge graph paired with dual-level skill representations. Each skill pairs executable programming-language code (modeling control flow and action invocation) with high-level non-code specifications (natural-language guidelines, preconditions/effects, or symbolic schemas), while typed graph edges capture temporal/causal dependencies (prerequisite/enables), compositional/part-of hierarchies, and semantic similarity/alternative skills. A runtime executes induced skill code strictly offline during pre-test library verification and consolidation\u2014never against the live simulator and never at test time. At test time, raw code is omitted from prompts: the frozen multi-relational skill graph is queried once at the start of each episode to assemble structured non-code skill guidance (including dependencies, compositions, and fallback alternatives), after which the frozen LLM directly outputs primitive environment actions.",
+    "findings": [
+     "Offline code-grounded skill induction and verification combined with a multi-relational skill knowledge graph substantially improves frozen LLM task success across multiple interactive text environments (including ALFWorld and ScienceWorld) over flat trajectory memory and unstructured skill-library baselines.",
+     "Representing temporal/causal prerequisite, compositional/part-of, and alternative/substitutable relations in a typed skill knowledge graph reduces redundancy and enables more effective episode-start skill retrieval, composition, and fallback handling than flat similarity lookup.",
+     "Executing induced skill code offline during library construction improves the precision and consistency of abstracted skills while allowing test-time agents to rely purely on clean non-code skill specifications without runtime code execution or extra mid-episode retrieval calls.",
+     "Skills structured in the frozen multi-relational library generalize effectively from offline pre-collected trajectories to unseen test episodes and across frozen LLM backbones without any weight fine-tuning or interactive environment rollouts during library construction."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "Complete 2x2 Boolean partition on the purpose of offline runtime execution of induced skill code during pre-test library construction (Q73, Q81, Q85): let V = offline execution validates, filters, or debugs individual candidate skills (for example, checking syntax/runtime executability or consistency on stored trajectories or offline test cases), and G = offline execution compares or connects skills to consolidate duplicates or infer/verify edges in the multi-relational skill graph:",
+     "options": [
+      {
+       "text": "V and G: Offline code execution is used BOTH to validate/filter/debug individual candidate skills AND to consolidate skills or infer/verify inter-skill relations in the graph",
+       "p": 0.36
+      },
+      {
+       "text": "V and NOT G: Offline code execution validates/filters/debugs individual candidate skills, and is NOT used to consolidate skills or infer/verify inter-skill graph relations",
+       "p": 0.36
+      },
+      {
+       "text": "NOT V and G: Offline code execution is NOT used to validate/filter individual skills, and IS used to consolidate skills or infer/verify inter-skill graph relations",
+       "p": 0.15
+      },
+      {
+       "text": "NOT V and NOT G: Offline code execution is used for neither V nor G (for example, executing parser/analysis scripts over trajectories or generating execution traces for another purpose prior to test time data formatting Technical step )",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    },
+    {
+     "question": "Complete 2x2 Boolean partition on the additional non-rollout inputs combined with pre-collected trajectories during pre-test library construction (Q86, resolving Q90): let D = explicit environment or task specifications/documentation (for example, environment manuals, admissible action templates/APIs, domain rules, or task goal descriptions), and S = LLM-synthesized offline artifacts or prior knowledge (for example, counterfactual/augmented trajectories, mock states/unit tests, simulated transitions, or LLM domain-knowledge rules):",
+     "options": [
+      {
+       "text": "D and S: Pre-collected trajectories are combined with BOTH explicit environment/task specifications AND LLM-synthesized offline artifacts or prior knowledge",
+       "p": 0.38
+      },
+      {
+       "text": "D and NOT S: Pre-collected trajectories are combined with explicit environment/task specifications, WITHOUT LLM-synthesized offline trajectories/mock tests/prior-knowledge artifacts",
+       "p": 0.27
+      },
+      {
+       "text": "NOT D and S: Pre-collected trajectories are combined with LLM-synthesized offline artifacts or prior knowledge, WITHOUT explicit environment/task documentation or action manuals",
+       "p": 0.22
+      },
+      {
+       "text": "NOT D and NOT S: Pre-collected trajectories are combined with another non-rollout input that is neither D nor S (for example, human-authored seed skills, few-shot prompt trajectories, or external code/skill repositories) ",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    },
+    {
+     "question": "Complete 2x2 Boolean partition on how the frozen multi-relational skill graph is used once at the start of a test episode (Q87, Q88, resolving Q92): let T = episode-start retrieval explicitly traverses typed edges of the multi-relational graph (for example, expanding seed matches along prerequisite/causal, compositional/part-of, or alternative links, or extracting a connected subgraph/path), and P = at episode start, retrieved skill/graph information is compiled or synthesized (for example, by an LLM planner/compiler) into a task-specific plan, workflow, or unified guideline before primitive actions begin:",
+     "options": [
+      {
+       "text": "T and P: Episode-start access BOTH traverses typed edges of the multi-relational skill graph AND compiles/synthesizes the result into a task-specific plan, workflow, or unified guideline",
+       "p": 0.4
+      },
+      {
+       "text": "T and NOT P: Episode-start access traverses typed edges of the multi-relational skill graph and provides the retrieved non-code skill specs/relational context directly in the prompt WITHOUT compiling a separate task-specific plan/workflow",
+       "p": 0.34
+      },
+      {
+       "text": "NOT T and P: Episode-start access selects skills without multi-hop edge traversal (for example, similarity/LLM selection) and compiles them using their relational metadata into a task-specific plan/workflow",
+       "p": 0.13
+      },
+      {
+       "text": "NOT T and NOT P: Neither explicit edge traversal nor episode-start plan compilation is performed (for example, the entire compact non-code skill graph/summary or top-k node cards are placed directly into the initial system prompt) ",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    },
+    {
+     "question": "Complete 2x2 Boolean partition on how the code representation of skills connects to the non-code test-time specs and the multi-relational graph (Q50, Q58, Q87, Q91): let A = the non-code skill representations used at test time are derived, distilled, or translated from the induced/verified skill code (rather than generated solely prior to or independently of code), and C = structural properties of the skill code (for example, sub-skill function calls, shared parameters/preconditions/effects, or AST/control-flow structure) are used to induce or ground edges of the multi-relational skill graph:",
+     "options": [
+      {
+       "text": "A and C: Non-code test specs are derived/translated from the skill code, AND code structure/calls/signatures help induce or ground the multi-relational graph edges",
+       "p": 0.38
+      },
+      {
+       "text": "A and NOT C: Non-code test specs are derived/translated from the skill code, while multi-relational graph edges are induced without using code structure/calls/signatures",
+       "p": 0.24
+      },
+      {
+       "text": "NOT A and C: Non-code test specs are NOT derived from the skill code (for example, code is generated from or alongside NL specs), while code structure/calls/signatures DO help induce or ground the multi-relational graph edges",
+       "p": 0.23
+      },
+      {
+       "text": "NOT A and NOT C: Neither A nor C holds (non-code test specs are not derived from skill code, and graph edges are not induced from code structure/calls/signatures) ",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q91 confirmed the multi-relational skill KG encodes temporal/causal dependency, compositional/hierarchical, and semantic similarity/alternative relations. Q89, Q90, and Q92 returned None of the above because single-mechanism buckets missed combined or adjacent mechanisms. We now use four orthogonal, exhaustive 2x2 Boolean partitions (all four truth assignments explicitly listed) grounded strictly in confirmed facts: (1) whether offline code execution validates individual skills vs builds/consolidates inter-skill relations, (2) whether additional non-rollout inputs include environment/task specs vs LLM-synthesized offline artifacts/tests, (3) whether episode-start KG access traverses typed edges vs compiles a task-specific plan, and (4) whether non-code test specs derive from verified code and whether code structure grounds KG edges.",
+   "guide_reason": "The candidate still frames the work as a code-grounded RL trajectory-abstraction method rather than an open full-lifecycle skill infrastructure that creates skills from heterogeneous sources, intrinsically evaluates them across multiple quality dimensions (with sandbox execution for executability), and organizes them into a typed skill relation graph. Answering [2, 4, 4, 4] clarifies that offline execution validates/filters individual candidate skills, external code/skill repositories and human-authored skills are key inputs, and neither episode-start graph traversal/plan compilation nor code-derived specs/edges are used.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    4,
+    4,
+    4
+   ],
+   "cost": 11.361105638298133,
+   "K": 284.79450727311684,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 27,
+   "candidate": {
+    "setting_and_object": "We study frozen text-only LLM agents in long-horizon interactive text environments (including ALFWorld and/or ScienceWorld alongside additional benchmarks), addressing how flat, trajectory-specific skill/memory libraries become noisy, redundant, and poorly organized. We propose an offline skill-library and multi-relational skill knowledge graph framework constructed prior to test evaluation from pre-collected trajectories and auxiliary non-rollout inputs, without interactive simulator rollouts or weight updates. Each candidate skill pairs a high-level non-code specification (natural-language/symbolic preconditions, subgoals, guidelines) with executable Python code that is run strictly offline in a language runtime (never stepping the live simulator) to validate, filter, and debug individual candidate skills. Validated skills are organized as skill nodes in a frozen multi-relational knowledge graph encoding temporal/causal dependencies, compositional/hierarchical relations, and semantic similarity/alternatives. At test time, raw skill code is never executed or prompted; instead, non-code skill guidance from the graph is injected once at episode start while the frozen LLM directly emits all primitive actions.",
+    "findings": [
+     "Constructing a structured multi-relational skill knowledge graph with offline code-validated skills substantially improves task success rates of frozen LLM agents across ALFWorld, ScienceWorld, and additional interactive benchmarks compared to flat memory and unverified skill-library baselines.",
+     "Validating and filtering candidate skills via offline Python execution prior to test-time deployment removes noisy, ungrounded, or inconsistent trajectory-induced abstractions without requiring interactive simulator rollouts.",
+     "Organizing skills with explicit temporal/causal, compositional, and similarity/alternative relations mitigates library redundancy and improves skill selection and composition over unstructured flat retrieval.",
+     "Providing compact non-code skill specifications from the frozen structured library once at episode start enables strong generalization across tasks and/or backbone LLMs while the agent directly selects primitive actions."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "In Q94, what is the additional non-rollout input combined with pre-collected trajectories during pre-test library construction (given it is neither environment/task documentation/APIs/rules nor LLM-synthesized offline artifacts/prior knowledge)?",
+     "options": [
+      {
+       "text": "Human-authored or expert seed skills, skill schemas/templates, human trajectory/subgoal annotations, or standard few-shot prompt exemplars",
+       "p": 0.34
+      },
+      {
+       "text": "External pre-existing skill/tool/code repositories, cross-domain/cross-environment skill banks, or external procedural knowledge corpora",
+       "p": 0.24
+      },
+      {
+       "text": "Underlying environment/simulator source code, formal backend transition code, or internal ground-truth simulator state logs",
+       "p": 0.2
+      },
+      {
+       "text": "Paired negative/failed trajectories, multi-agent/multi-model trajectory pools, or held-out validation trajectories with outcome/reward signals used for offline skill testing",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "How does offline execution of a candidate skill's Python code validate, filter, or debug the skill during pre-test library construction (Q58, Q85, Q93, Q96)?",
+     "options": [
+      {
+       "text": "Trace-replay / action-matching check: the Python code encodes conditional observation/state-to-action logic and is run offline on stored trajectory steps to verify whether its emitted actions/transitions match or reproduce observed trajectory segments",
+       "p": 0.38
+      },
+      {
+       "text": "Precondition/postcondition/invariant check: the Python code encodes executable state/text predicates or transition checkers evaluated offline across stored trajectories to verify empirical consistency and filter ungrounded skills",
+       "p": 0.32
+      },
+      {
+       "text": "Offline sandbox / mock-execution check: the Python code is executed against stubbed/mock action primitives or static-dynamic runtime checks (syntax, argument binding, control-flow dry runs) without trajectory action/predicate matching",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Given that the frozen multi-relational skill graph is accessed once at episode start with neither explicit edge traversal nor plan compilation (Q88, Q95), how is test-time skill information selected and provided to the frozen LLM?",
+     "options": [
+      {
+       "text": "Whole-graph / full-library prompt injection: the entire compact consolidated skill graph (nodes and/or relational structure in non-code text) is placed directly into the initial prompt at episode start",
+       "p": 0.32
+      },
+      {
+       "text": "Graph-structure-free single-step retrieval: top-k skill nodes are retrieved via text/embedding similarity or direct LLM selection against the initial task/observation, injecting their non-code skill cards into the initial prompt",
+       "p": 0.33
+      },
+      {
+       "text": "Graph-informed scoring, embedding, or cluster selection without runtime edge traversal: precomputed graph embeddings, centrality/propagation weights, or pre-partitioned relational skill clusters/modules rank or select non-code skills for the initial prompt",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Complete 2x2 Boolean partition on how the multi-relational edges (temporal/causal, compositional, similarity/alternative; Q91) function: let O = the edges are actively used OFFLINE during library construction/indexing (e.g., to deduplicate/merge/prune skills, abstract composite skills, or compute graph representations/clusters), and I = explicit typed relational links/annotations between skills (e.g., prerequisites, sub-skills, alternatives) are included IN-CONTEXT in the non-code initial prompt shown to the frozen LLM at test time:",
+     "options": [
+      {
+       "text": "O and I: Multi-relational edges are used both offline to consolidate/organize/index the library AND explicitly shown as typed relational annotations in the test-time initial prompt",
+       "p": 0.44
+      },
+      {
+       "text": "O and NOT I: Multi-relational edges are used offline to consolidate/organize/index the skill library, while the test-time prompt shows selected non-code skill specs without explicit inter-skill edge annotations",
+       "p": 0.28
+      },
+      {
+       "text": "NOT O and I: Multi-relational edges are not used for offline consolidation/indexing, and instead serve as explicit typed relational context shown in the test-time initial prompt",
+       "p": 0.22
+      },
+      {
+       "text": "NOT O and NOT I: Neither O nor I holds",
+       "p": 0.04
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q93-Q96 narrowed the architecture sharply: (1) offline Python execution validates/filters/debugs individual candidate skills (V and NOT G), while non-code test specs are not derived from code and graph edges are not induced from code structure (NOT A, NOT C); (2) pre-collected trajectories are paired with a non-rollout input that is neither environment/task docs/APIs nor LLM-synthesized artifacts (NOT D, NOT S); (3) at episode start, the frozen multi-relational skill graph (temporal/causal, compositional, similarity/alternative edges) is used once without edge traversal or plan compilation (NOT T, NOT P). Next four questions pin down the exact auxiliary input, offline code-validation mechanism, episode-start injection/retrieval, and offline vs. prompt role of graph edges.",
+   "guide_reason": "The candidate still frames the work narrowly as a text-game trajectory-skill agent method rather than an open full-lifecycle skill infrastructure/repository that creates skills from heterogeneous sources (trajectories, GitHub repos, documents, prompts), intrinsically evaluates them across five quality dimensions via an LLM-based evaluator plus sandbox execution, and organizes them in a multi-relational ontology. Q1=2 reveals external code/skill repositories and procedural corpora as sources, Q2=4 rejects narrow trajectory/mock-primitive checks in favor of the broader evaluation protocol, and Q3=2, Q4=2 clarify test-time skill card selection and offline library organization.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    4,
+    2,
+    2
+   ],
+   "cost": 9.323137788099112,
+   "K": 294.11764506121597,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 28,
+   "candidate": {
+    "setting_and_object": "For frozen text-only LLM agents in multi-step interactive text environments (such as ALFWorld, ScienceWorld, and related benchmarks), flat experience/skill memories become redundant, noisy, and overly trajectory-specific as experience grows. The paper proposes an offline skill-library construction and consolidation framework that combines pre-collected trajectories with external skill/code/procedural repositories without requiring live simulator rollouts. Each candidate skill has a dual-level representation pairing high-level natural-language/symbolic specifications (e.g., goal, preconditions/effects, guidelines) with executable Python code. During pre-test library construction, an offline Python runtime executes candidate skill code to validate, debug, and filter individual skills for grounded executability. Skills are organized into a multi-relational skill knowledge graph encoding temporal/causal dependency, compositional/hierarchical, and semantic similarity/alternative relations; these typed edges are used offline to deduplicate, consolidate, abstract, and index the skill library. At test time, the library is frozen: once at episode start, graph-structure-free single-step retrieval selects top-k relevant skills and injects only their non-code skill cards into the prompt, guiding the frozen LLM as it directly emits all primitive environment actions.",
+    "findings": [
+     "Consolidating skills offline via a multi-relational skill knowledge graph (capturing causal/prerequisite, compositional, and similarity/alternative relations) outperforms flat trajectory memory and unstructured skill libraries across multiple interactive text environments.",
+     "Offline execution-based verification of candidate skill Python code filters out noisy, ungrounded, or non-executable skill abstractions induced from trajectories and external repositories without requiring live environment rollouts.",
+     "Combining trajectory-induced skills with external skill/procedural repositories and unifying them in a structured library improves generalization and task success across diverse multi-step environments.",
+     "Single-step episode-start retrieval of consolidated non-code skill specifications enables frozen LLMs to execute long-horizon tasks more reliably without adding mid-episode graph-traversal or code-execution overhead."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "Complete 2x2 Boolean partition on how the multi-relational skill graph (temporal/causal, compositional, similarity/alternative edges) is used offline during library construction/indexing (Q100): let M = graph-guided structural consolidation/evolution of the skill nodes themselves (e.g., merging/deduplicating similar skills, pruning redundant/noisy skills, or composing/abstracting linked skills into generalized/higher-level skills), and R = computing graph-enhanced node representations, centrality/importance scores, or cluster indices to improve downstream single-step retrieval:",
+     "options": [
+      {
+       "text": "M and R: Both structural consolidation/abstraction of skill nodes AND graph-based node indexing/scoring/embeddings for retrieval",
+       "p": 0.34
+      },
+      {
+       "text": "M and NOT R: Structural consolidation/deduplication/abstraction of skill nodes only, with standard text/embedding indexing afterward",
+       "p": 0.44
+      },
+      {
+       "text": "NOT M and R: Skill nodes are kept intact while the multi-relational graph computes enriched node embeddings, scores, or indices for retrieval",
+       "p": 0.16
+      },
+      {
+       "text": "NOT M and NOT R: Neither M nor R (edges are used offline in another way during library construction/indexing output preparation)",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.01
+      }
+     ]
+    },
+    {
+     "question": "Complete 2x2 Boolean partition on how offline Python execution validates, filters, or debugs an individual candidate skill during pre-test library construction (Q85, Q93, resolving Q98): let E = the candidate skill's Python code is executed against data extracted from the pre-collected trajectories (e.g., stored state/observation-action sequences or a trajectory-derived replay/stub interface), and D = validation checks semantic/behavioral consistency (e.g., action/output matching, precondition/postcondition assertions, or state-transition invariants) rather than only basic code executability (syntax, imports, type/schema compliance, runtime non-crash on stub/dummy inputs):",
+     "options": [
+      {
+       "text": "E and D: Executed on pre-collected trajectory data to verify semantic/behavioral consistency (e.g., action/effect matching or assertions) alongside executability",
+       "p": 0.35
+      },
+      {
+       "text": "E and NOT D: Executed on trajectory-derived/replay inputs primarily to verify runtime executability / non-crashing trace execution without semantic output matching",
+       "p": 0.16
+      },
+      {
+       "text": "NOT E and D: Executed without pre-collected trajectory data (e.g., symbolic/stubbed inputs or self-contained assertions/checks) to verify semantic/logical properties",
+       "p": 0.22
+      },
+      {
+       "text": "NOT E and NOT D: Executed without trajectory data (e.g., sandbox dry-run with dummy/stub environment interfaces) to verify syntax, imports, schema, and runtime executability",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    },
+    {
+     "question": "Which specific type of external input in Q97 is combined with pre-collected trajectories during offline skill-library construction?",
+     "options": [
+      {
+       "text": "Cross-environment or prior-task agent skill banks / multi-domain trajectory-derived skill libraries (transferring or unifying skills across distinct interactive environments/benchmarks)",
+       "p": 0.33
+      },
+      {
+       "text": "Open-source or community agent-skill / tool / code repositories (e.g., GitHub code/skill repos, standardized SKILL.md / Agent-Skills packages, or tool libraries)",
+       "p": 0.3
+      },
+      {
+       "text": "External procedural / commonsense instructional corpora or knowledge bases (e.g., WikiHow, web tutorials, ConceptNet, or general how-to workflows)",
+       "p": 0.19
+      },
+      {
+       "text": "Curated seed skill/code libraries from existing agent baselines (e.g., starter Python skill sets or human/framework-provided base skills)",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "Complete 2x2 Boolean partition on why skills include executable Python code alongside non-code specs (given raw code is never shown or run at test time, NL specs are not derived from code, and graph edges are not induced from code; Q81, Q87, Q93, Q96): let F = synthesizing and offline-executing Python code acts as a formal grounding / executability filter (or refinement feedback signal) deciding whether a candidate skill enters or updates the library, and U = the dual NL+code schema standardizes/bridges heterogeneous skill sources (e.g., unifying code-based external skills from Q97 with trajectory-induced skills, or keeping a portable reusable skill artifact):",
+     "options": [
+      {
+       "text": "F and U: Both an offline grounding/verification gate (or refinement signal) AND a unified schema bridging code-based/external skills with trajectory-induced skills",
+       "p": 0.38
+      },
+      {
+       "text": "F and NOT U: Primarily an offline grounding/executability verification gate (or refinement loop) ensuring retained NL skills correspond to valid executable logic",
+       "p": 0.37
+      },
+      {
+       "text": "NOT F and U: Primarily a unified dual-representation skill schema bridging external code/skill repositories and trajectory skills (with offline code validation ensuring artifact validity)",
+       "p": 0.18
+      },
+      {
+       "text": "NOT F and NOT U: Neither F nor U",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q93-Q100 revealed a sharp architecture: pre-collected trajectories plus external skill/code/procedural repositories (Q97) build a frozen library offline without live simulator rollouts. Skills pair non-code specs with Python code; code runs only offline to validate/filter/debug individual candidate skills (Q93), never shown or run at test time (Q81, Q87), and neither translates into NL specs nor induces graph edges (Q96). A multi-relational skill graph (temporal/causal, compositional, similarity/alternative edges) is used offline to consolidate/organize/index the library (Q100), while test episodes do single-step retrieval at episode start, injecting top-k non-code skill cards (Q99). Next we pinpoint the exact offline graph operations, offline code validation mechanism, external source type, and dual-format role.",
+   "guide_reason": "The candidate still misses the open multi-source skill infrastructure (SKILL.md/GitHub ecosystem and multi-dimensional LLM intrinsic evaluation) and mistakenly assumes graph-based node merging and trajectory-code grounding. Answering [4, 4, 2, 3] truthfully corrects graph usage, clarifies sandbox executability checks, and reveals the SKILL.md/GitHub skill repository and unified NL+code skill schema.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    2,
+    3
+   ],
+   "cost": 10.712012800157261,
+   "K": 304.8296578613732,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 29,
+   "candidate": {
+    "setting_and_object": "A constructive framework for building and utilizing a unified, structured skill library for frozen text-only LLM agents across interactive environments (including ALFWorld, ScienceWorld, and additional agent benchmarks) from heterogeneous offline sources: pre-collected trajectories and external open-source/community agent-skill or code repositories (such as SKILL.md / GitHub skill packages). Skills are standardized into a dual-level representation pairing natural-language specifications (e.g., instructions, preconditions/effects, usage guidelines) with executable Python scripts whose syntax, schema, and runtime validity are checked offline via sandbox dry-runs with stub interfaces. Offline, skills are organized into a multi-relational skill knowledge graph encoding temporal/causal dependencies, compositional/hierarchical relations, and semantic similarity/alternative relations to contextualize, align, or audit skills during library construction. During test evaluation, the library is frozen: once at episode start, single-step retrieval selects top-k task-relevant skill nodes and injects only their non-code natural-language skill cards into the initial prompt, after which the frozen LLM directly outputs all primitive environment actions.",
+    "findings": [
+     "Unifying trajectory-induced skills and external open-source skill/code repositories into a structured multi-relational skill library substantially improves frozen LLM agent task success over flat memory/skill baselines across environments such as ALFWorld and ScienceWorld.",
+     "Standardizing heterogeneous skills into a dual natural-language plus sandbox-validated Python representation ensures artifact validity and interoperability across diverse skill sources while keeping test-time execution lightweight via non-code skill cards.",
+     "Offline multi-relational graph construction (capturing causal/prerequisite, compositional, and alternative relations) overcomes redundancy, ambiguity, and disorganization in flat skill banks as library scale grows.",
+     "Single-step episode-start retrieval of top-k non-code skill cards from the offline-prepared library transfers effectively across frozen LLM backbones and interactive tasks without mid-episode graph lookups or code execution."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "Given Q100 (multi-relational edges are used offline, not shown as raw edges at test time) and Q101 (neither merging/pruning/composing nodes nor computing graph-enhanced retrieval embeddings/scores), how are the multi-relational edges used offline during library construction/preparation?",
+     "options": [
+      {
+       "text": "Contextualizing/enriching each skill's non-code natural-language card/specification using its graph neighbors (e.g., writing prerequisite/workflow context, sub-skill roles, or boundary distinctions vs. alternative skills directly into the skill's text)",
+       "p": 0.34
+      },
+      {
+       "text": "Cross-source / cross-domain alignment, adaptation, or gap filling (e.g., mapping external open-source skills to target tasks/trajectories via relational links, adapting mismatched skills, or synthesizing missing prerequisite/complementary skills)",
+       "p": 0.25
+      },
+      {
+       "text": "Library-level consistency verification, conflict detection, or quality auditing across related skills (e.g., checking causal precondition/effect compatibility along dependency links or resolving conflicting alternative skills)",
+       "p": 0.21
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "What is the overarching motivation and primary contribution thesis of the paper (explaining why pure cross-task transfer vs. pure within-domain long-horizon planning both failed in Q72)?",
+     "options": [
+      {
+       "text": "Building a unified, interoperable agent-skill compiler/ecosystem that ingests heterogeneous procedural sources (trajectories + open-source skill/code repos) into a verified, structured skill library usable across diverse agent environments",
+       "p": 0.42
+      },
+      {
+       "text": "Automated curation, quality assurance, and organization of large-scale noisy community/trajectory skill banks so frozen LLM agents reliably select and follow skills without skill interference or degradation at scale",
+       "p": 0.26
+      },
+      {
+       "text": "Bridging symbolic/programmatic skill engineering and trajectory-based experience learning by grounding skills in a dual NL + executable code representation organized as a relational knowledge graph",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How does the unified dual-level skill schema concretely package each skill and relate external open-source repositories (Q103) to trajectory-induced skills?",
+     "options": [
+      {
+       "text": "Modular skill package format (such as SKILL.md / Anthropic-style Agent Skills directories or YAML+Markdown cards paired with helper Python scripts), converting both raw trajectories and external repo artifacts into this common package schema",
+       "p": 0.44
+      },
+      {
+       "text": "Object/function-oriented schema (e.g., a structured JSON/YAML metadata spec with preconditions/effects/guidelines paired with a self-contained Python skill function/class), extracted uniformly from trajectories and external code/tool repos",
+       "p": 0.34
+      },
+      {
+       "text": "Asymmetric pipeline where external code/skill repositories supply Python implementations that are paired with natural-language specs refined or grounded via pre-collected trajectories (without inducing standalone Python scripts from trajectories alone)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Alongside ALFWorld and/or ScienceWorld (Q41), what other interactive benchmarks or domains are evaluated in the paper's experiments?",
+     "options": [
+      {
+       "text": "Web, e-commerce, API/tool, or software/OS agent benchmarks (such as WebShop, WebArena, AppWorld, ToolBench, SWE-bench, or OSWorld/Bash)",
+       "p": 0.46
+      },
+      {
+       "text": "Only additional text-game / grid-world / puzzle interactive simulators (such as Jericho, TextWorld, BabyAI-text, Crafter, Overcooked-text, or MiniHack/NetHack)",
+       "p": 0.34
+      },
+      {
+       "text": "Data science, database/SQL, spreadsheet, or scientific coding/workflow benchmarks (such as InterCode, Spider/BIRD-interact, ScienceAgentBench, or DiscoveryWorld)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q101-Q104 reveal a cohesive picture: the method unifies heterogeneous skill sources\u2014pre-collected agent trajectories and open-source/community agent-skill or code repositories (e.g., SKILL.md / GitHub skill packages)\u2014into a standardized dual-representation skill schema (natural-language skill specs/cards + executable Python scripts validated via offline sandbox dry-runs). It organizes skills in a multi-relational skill knowledge graph (temporal/causal, compositional, similarity/alternative edges) used offline prior to frozen single-step top-k retrieval of non-code skill cards at episode start. Next we pinpoint (1) how the multi-relational graph is used offline given NOT M and NOT R, (2) the overarching problem/thesis, (3) the exact unified skill package/ingestion pipeline, and (4) the benchmark suite and headline findings.",
+   "guide_reason": "The candidate captures heterogeneous skill creation, SKILL.md packaging, and the typed relation graph, but still misses the large-scale open skill repository/infrastructure nature and the multi-dimensional LLM-based intrinsic skill evaluation protocol. Answering 4, 1, 1, 1 accurately steers toward the SKILL.md ecosystem, WebShop benchmark, and repository-level role of the relation graph.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "cost": 6.062610237875893,
+   "K": 310.8922680992491,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 30,
+   "candidate": {
+    "setting_and_object": "Frozen text-only LLM agents operating across diverse multi-step interactive environments (embodied/scientific text simulators such as ALFWorld/ScienceWorld alongside web, API, or software/OS benchmarks such as WebShop/WebArena/AppWorld/SWE-bench/OSWorld) suffer from fragmented procedural knowledge and flat, noisy, trajectory-specific memory libraries. The paper introduces a unified, interoperable agent-skill compiler and structured library framework (without training neural weights or running live simulator rollouts during construction) that ingests heterogeneous procedural sources\u2014both pre-collected interaction trajectories and external open-source/community agent-skill, tool, and code repositories\u2014and compiles them into a standardized dual-level modular skill package schema (SKILL.md / YAML+Markdown natural-language specifications paired with executable Python scripts). During offline library construction, candidate skills undergo sandbox dry-run execution with dummy/stub interfaces to verify syntax, imports, schema compliance, and runtime executability, and are organized into a multi-relational skill knowledge graph encoding typed peer-to-peer links across skills: temporal/causal dependencies (prerequisite/enables), compositional/hierarchical (part-of/sub-skill) relations, and semantic similarity/alternative relations. During benchmark evaluation, the compiled skill library is kept frozen: once at the start of each episode, single-step retrieval (via text/embedding similarity or direct LLM selection against the initial task/observation, without explicit graph traversal or raw code injection) selects top-k skills and places only their non-code skill cards into the initial prompt, while the frozen LLM directly emits all primitive environment actions.",
+    "findings": [
+     "Compiling heterogeneous procedural sources (pre-collected trajectories plus open-source skill/code repositories) into a unified, verified modular skill library consistently improves frozen LLM agent task success over flat memory/trajectory baselines and single-source skill libraries across embodied text games and web/tool/software benchmarks.",
+     "Standardizing skills into a dual-level modular package schema paired with offline sandbox dry-run validation ensures artifact validity and interoperability across diverse external repositories and trajectory-induced procedures without requiring live environment rollouts.",
+     "Organizing compiled skills offline with a typed multi-relational skill knowledge graph (capturing prerequisite/causal, compositional, and similarity/alternative structure) overcomes redundancy and disorganization as the skill ecosystem scales.",
+     "Single-step episode-start retrieval of compact non-code skill cards transfers effectively across different frozen LLM backbones and heterogeneous environments where direct test-time code execution is unavailable or unnecessary."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "Complete 2x2 Boolean partition on the exact offline role of the multi-relational skill graph (resolving Q105 given Q100 O and NOT I, and Q101 NOT M and NOT R) \u2014 let C = edges are used offline to generate, enrich, or disambiguate the non-code textual content/metadata of individual skill packages (e.g., descriptions, triggers, preconditions, boundaries vs. alternatives, or workflow text) or to scope domain/task skill pools used for retrieval, and A = edges are used offline for cross-skill dependency/consistency auditing (e.g., cycle/conflict/prerequisite checks), incremental cross-source ingestion/alignment, or building a relational catalog/manifest of the skill ecosystem:",
+     "options": [
+      {
+       "text": "NOT C and A: Used offline for dependency/consistency auditing, cross-source ingestion/alignment, or ecosystem cataloging, without modifying individual test-time card text or retrieval pools",
+       "p": 0.38
+      },
+      {
+       "text": "C and NOT A: Used offline to enrich/disambiguate individual non-code skill card text/metadata or scope domain/task retrieval pools, without separate relational auditing/cataloging",
+       "p": 0.28
+      },
+      {
+       "text": "C and A: Used offline both to enrich/disambiguate skill card text/retrieval pools AND for relational auditing, cross-source alignment, or cataloging",
+       "p": 0.25
+      },
+      {
+       "text": "NOT C and NOT A: Used offline in another way that is neither C nor A",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    },
+    {
+     "question": "Complete 2x2 Boolean partition on how the compiler ingests pre-collected trajectories and open-source repositories into unified modular skill packages \u2014 let I = source-specific frontend parsers/extractors first map raw trajectories and external repo artifacts into an explicit shared canonical Intermediate Representation (IR) / unified schema within a multi-stage compilation pipeline, and X = cross-source conditioning occurs during skill extraction itself (e.g., repo skills guide how trajectories are segmented/abstracted, or trajectories directly specialize imported repo skills during extraction):",
+     "options": [
+      {
+       "text": "I and NOT X: Source-specific frontends compile trajectories and external repos independently into a shared canonical IR before unified verification, packaging, and graph indexing",
+       "p": 0.43
+      },
+      {
+       "text": "I and X: Multi-stage compiler with a shared canonical IR, plus cross-source conditioning between trajectories and external repos during extraction",
+       "p": 0.27
+      },
+      {
+       "text": "NOT I and X: Cross-source conditioning between trajectories and external repos without a separate canonical compiler IR",
+       "p": 0.14
+      },
+      {
+       "text": "NOT I and NOT X: Separate direct LLM/script converters into modular skill packages without an explicit canonical IR or cross-source extraction conditioning",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    },
+    {
+     "question": "Complete 2x2 Boolean partition on offline verification/repair and multi-relational graph construction \u2014 let R = offline verification includes an automated LLM-driven iterative repair/refinement loop on candidate skill packages that fail schema, quality, or sandbox checks (rather than single-pass accept/reject filtering), and S = multi-relational edge construction explicitly uses source-level provenance/structural signals (such as temporal/subtask ordering within trajectories or directory/module structure in external repos) alongside semantic/LLM analysis:",
+     "options": [
+      {
+       "text": "R and S: Iterative offline verification-and-repair loop on candidate packages, AND multi-relational graph construction uses source-level trajectory/repo structural signals",
+       "p": 0.34
+      },
+      {
+       "text": "R and NOT S: Iterative offline verification-and-repair loop, while multi-relational edges are inferred source-agnostically from compiled non-code skill specs",
+       "p": 0.26
+      },
+      {
+       "text": "NOT R and S: Single-pass verification/filtering without iterative repair, while graph construction uses source-level trajectory/repo structural signals",
+       "p": 0.22
+      },
+      {
+       "text": "NOT R and NOT S: Single-pass verification/filtering, and source-agnostic multi-relational edge inference over compiled non-code skill specs",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q106-Q108 resolved the overarching thesis, package format, and benchmark span: a unified agent-skill compiler/ecosystem ingesting pre-collected trajectories and open-source skill/code repositories into standardized modular skill packages (SKILL.md/YAML+Markdown specs plus helper Python scripts), verified via offline sandbox dry-runs with stub interfaces, organized via a frozen multi-relational skill graph (temporal/causal, compositional, similarity/alternative edges), and deployed to frozen LLM agents via episode-start single-step retrieval of non-code skill cards. Only Q105 (exact offline role of the multi-relational edges given NOT M and NOT R) and compiler pipeline mechanics remain open. Three orthogonal 2x2 Boolean questions resolve these cleanly while p_submit=0.50 reflects high current completeness.",
+   "guide_reason": "The candidate already captures the core Create-Validate-Connect skill infrastructure (ingesting trajectories and open-source repos into dual SKILL.md + Python packages, offline validation, typed dependency/composition/similarity skill graph, and episode-start skill retrieval on ALFWorld/ScienceWorld/WebShop), warranting a submit check while steering away from compiler-IR/repair assumptions toward ecosystem cataloging and evaluation-gated filtering.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate recovers the essential setting and three-part core of the gold framework\u2014compiling heterogeneous trajectories and open-source repositories into standardized SKILL.md-plus-Python skill packages, intrinsically validating skill artifacts offline without live rollouts, and connecting them in a typed dependency, composition/hierarchy, and similarity relation graph\u2014while differing only on secondary details like narrowing the five-axis evaluation rubric to schema/executability checks and omitting exact repository scale and website/CLI release specifics."
+   },
+   "cost": 1.0,
+   "K": 311.8922680992491,
+   "outcome": "SUBMIT"
   }
  ],
  "stats": {
-  "calls": 50,
-  "in_tok": 226385,
-  "out_tok": 36888,
-  "latency_s": 4500.733599901199
+  "calls": 61,
+  "in_tok": 316164,
+  "out_tok": 46619,
+  "latency_s": 5546.577450275421
  },
- "K_partial": 273.4334016348187,
- "finished": 1795851556.2113235
+ "K_partial": 310.8922680992491,
+ "finished": 1795898982.2094932,
+ "resumed_from": 25,
+ "resumed_at": 1795897936.3434014,
+ "final": {
+  "setting_and_object": "Frozen text-only LLM agents operating across diverse multi-step interactive environments (embodied/scientific text simulators such as ALFWorld/ScienceWorld alongside web, API, or software/OS benchmarks such as WebShop/WebArena/AppWorld/SWE-bench/OSWorld) suffer from fragmented procedural knowledge and flat, noisy, trajectory-specific memory libraries. The paper introduces a unified, interoperable agent-skill compiler and structured library framework (without training neural weights or running live simulator rollouts during construction) that ingests heterogeneous procedural sources\u2014both pre-collected interaction trajectories and external open-source/community agent-skill, tool, and code repositories\u2014and compiles them into a standardized dual-level modular skill package schema (SKILL.md / YAML+Markdown natural-language specifications paired with executable Python scripts). During offline library construction, candidate skills undergo sandbox dry-run execution with dummy/stub interfaces to verify syntax, imports, schema compliance, and runtime executability, and are organized into a multi-relational skill knowledge graph encoding typed peer-to-peer links across skills: temporal/causal dependencies (prerequisite/enables), compositional/hierarchical (part-of/sub-skill) relations, and semantic similarity/alternative relations. During benchmark evaluation, the compiled skill library is kept frozen: once at the start of each episode, single-step retrieval (via text/embedding similarity or direct LLM selection against the initial task/observation, without explicit graph traversal or raw code injection) selects top-k skills and places only their non-code skill cards into the initial prompt, while the frozen LLM directly emits all primitive environment actions.",
+  "findings": [
+   "Compiling heterogeneous procedural sources (pre-collected trajectories plus open-source skill/code repositories) into a unified, verified modular skill library consistently improves frozen LLM agent task success over flat memory/trajectory baselines and single-source skill libraries across embodied text games and web/tool/software benchmarks.",
+   "Standardizing skills into a dual-level modular package schema paired with offline sandbox dry-run validation ensures artifact validity and interoperability across diverse external repositories and trajectory-induced procedures without requiring live environment rollouts.",
+   "Organizing compiled skills offline with a typed multi-relational skill knowledge graph (capturing prerequisite/causal, compositional, and similarity/alternative structure) overcomes redundancy and disorganization as the skill ecosystem scales.",
+   "Single-step episode-start retrieval of compact non-code skill cards transfers effectively across different frozen LLM backbones and heterogeneous environments where direct test-time code execution is unavailable or unnecessary."
+  ]
+ }
 }

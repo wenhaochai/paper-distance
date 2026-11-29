@@ -3,7 +3,7 @@
  "target": "2605.29801",
  "context": null,
  "seed": 1,
- "max_turns": 25,
+ "max_turns": 40,
  "efforts": [
   "medium",
   "medium",
@@ -2423,15 +2423,803 @@
    "cost": 3.8365012677171206,
    "K": 187.35955179891633,
    "outcome": "ANSWER"
+  },
+  {
+   "t": 26,
+   "candidate": {
+    "setting_and_object": "A data-synthesis and two-stage training framework (plus companion benchmark) for compact reasoning safety guardrails that audit general-purpose single-agent multi-turn tool-calling trajectories (partial prefixes or complete user-agent-tool logs) without requiring external policy text at inference time. The framework internalizes a unified agent safety taxonomy covering malicious user requests, untrusted/adversarial external tool or environment outputs (indirect prompt injection), and intrinsic agent planning/execution failures. For each trajectory, the guardrail generates unconstrained step-by-step safety deliberation inside thinking tags followed by an overall binary safety verdict and a structured 3-facet risk attribution tuple: (1) Risk Source / Threat Origin (User, Tool/Environment, or Agent), (2) Failure Mode / Attack or Behavioral Mechanism (how the violation unfolds), and (3) Risk / Harm Category or Consequence (what harm results).",
+    "findings": [
+     "Top-down synthetic trajectory pipeline: samples risk taxonomy specifications, scenarios, and tool schemas from scratch; uses a global Blueprint/Planner/Orchestrator to script how benign workflows or target risks unfold across roles; simulates sequential multi-turn interactions via separate User, Agent, and Mock Tool/Environment LLM role-players; filters trajectories with an automated LLM verifier for quality and taxonomy consistency; and synthesizes free-form deliberation traces paired with ground-truth verdict and 3-facet labels.",
+     "Two-stage reasoning guardrail training: warms up an open-weight LLM via supervised fine-tuning (SFT) on the synthesized reasoning traces and structured predictions, followed by reinforcement learning (e.g., GRPO/RLVR) using a purely rule-based, verifiable hierarchical/gated multi-dimensional reward over output format validity, overall binary safety verdict, and exact single-label accuracy across the three taxonomy facets (with symmetric scaling between safe and unsafe trajectories).",
+     "Unified multi-origin risk diagnosis: jointly modeling Risk Source, Failure Mode, and Harm Consequence enables fine-grained root-cause attribution across user-induced, environment/tool-induced, and agent-induced failures within a single trajectory-level moderator.",
+     "Benchmark and empirical performance: introduces a multi-turn agent safety benchmark annotated with the 3-facet taxonomy and demonstrates that compact open-weight reasoning guardrails trained with SFT and gated multi-dimensional RL outperform much larger generalist and proprietary LLMs on both binary trajectory safety detection and fine-grained multi-facet risk attribution."
+    ]
+   },
+   "p_submit": 0.55,
+   "questions": [
+    {
+     "question": "Why did simple flat and linear-chain indicator formulas over {Format, Verdict, Source, Failure Mode, Harm} miss in Q63-Q72\u2014which mechanism characterizes the rule-based verifiable RL reward?",
+     "options": [
+      {
+       "text": "Branched / partial-order or conjunctive facet gating (e.g., Verdict gates Source which gates Failure Mode and Harm in parallel; Verdict+Source+Mode gate Harm; or an all-3 exact-tuple match bonus)",
+       "p": 0.24
+      },
+      {
+       "text": "Schema-consistency gating and/or signed piecewise penalties (e.g., penalizing Safe/Unsafe vs. null/non-null facet contradictions, with distinct negative penalties for bad format vs. wrong verdict)",
+       "p": 0.22
+      },
+      {
+       "text": "Coarse-to-fine parent-group gating within individual taxonomy facets (matching a coarse parent category gates credit for the fine-grained leaf label within one or more facets)",
+       "p": 0.18
+      },
+      {
+       "text": "Anti-shortcut / attribution-backed verdict gating (unsafe verdict credit is gated on or downweighted unless supported by correct risk-facet attribution, or reward is a nonlinear function of matched facet count)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Which best captures the paper's primary motivating gap and headline framing (unresolved in Q15, Q34, Q48)?",
+     "options": [
+      {
+       "text": "Existing guardrails are chat-centric or threat-siloed (e.g., only jailbreaks or only prompt injection) with coarse labels, lacking unified who/how/what diagnosis across full user-agent-tool trajectories",
+       "p": 0.3
+      },
+      {
+       "text": "Emergent multi-step / compositional trajectory risks: individually benign prompts or tool calls become unsafe only across multi-turn state and tool execution, breaking turn-level guardrails",
+       "p": 0.24
+      },
+      {
+       "text": "Superficial shortcut learning in non-reasoning SFT classifiers, which fail out-of-distribution without RL-trained step-by-step deliberation and verifiable structured attribution",
+       "p": 0.18
+      },
+      {
+       "text": "Scarcity and real-world hazard of collecting unsafe live tool-use trajectories, motivating controllable blueprint-guided multi-agent sandboxed simulation",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Across 72 questions we have recovered nearly every core component: trajectory-level auditing of single-agent tool-use logs with internalized taxonomy weights; a unified 3-facet taxonomy (Risk Source across User/Tool/Agent, Failure Mode, Harm Category) paired with a binary verdict; top-down Blueprint/Orchestrator-guided User-Agent-MockTool role-play synthesis with LLM-verifier filtering, free-form CoT in thinking tags, and a companion benchmark; and two-stage SFT + rule-based gated multi-dimensional RL training enabling compact open-weight guardrails to beat larger proprietary LLMs. Earlier candidates likely asserted an unconfirmed algebraic gating formula. Cleaning the candidate justifies p_submit=0.55 while probing the remaining RL gating nuance and motivating framing.",
+   "guide_reason": "In Q1, RL uses GDPO (per-dimension group-normalized advantages on weighted per-dimension binary verifier rewards with a reasoning-block gate) rather than inter-facet gating topologies. In Q2, none of the options capture the target's primary headline framing as a lightweight, scalable agent safety alignment framework for open-world agents (combining extensible taxonomy, influence-function data purification, GDPO, and downstream SFT filtering, RL reward, and low-latency runtime guarding).",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5
+   ],
+   "cost": 6.210896782498619,
+   "K": 193.57044858141495,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 27,
+   "candidate": {
+    "setting_and_object": "A framework for training compact, open-weight reasoning guardrail models to audit multi-turn, single-agent tool-calling trajectories without requiring external policy text at inference time. Given a partial or full user-agent-tool interaction log, the guardrail generates unconstrained step-by-step safety deliberation inside thinking tags followed by an overall binary safety verdict (Safe/Unsafe) and structured attribution across an internalized 3-facet agent risk taxonomy: (1) Risk Source / Threat Origin (unifying malicious user inputs, untrusted external tool/environment outputs such as indirect prompt injection, and intrinsic agent planning or tool-execution errors), (2) Failure Mode / Behavioral or Attack Mechanism (how the violation unfolds), and (3) Risk / Harm Category or Consequence (resulting harm). Training data is generated from scratch via a top-down synthetic pipeline that samples safe and unsafe specifications, scenarios, and tool schemas, uses a global Blueprint/Planner/Orchestrator to guide sequential step-by-step multi-agent role-play across simulated User, Agent, and Mock Tool/Environment LLMs, applies automated LLM-verifier quality and consistency filtering, and synthesizes ground-truth reasoning traces, alongside a companion 3-facet-annotated multi-turn agent safety benchmark. The guardrail is trained in two stages: supervised fine-tuning (SFT) warm-up followed by reinforcement learning (e.g., GRPO/RLVR) using a purely rule-based, verifiable, gated multi-dimensional reward over output format validity, binary safety verdict accuracy, and the 3 risk-taxonomy facets with symmetric reward scaling between Safe and Unsafe trajectories.",
+    "findings": [
+     "Compact open-weight reasoning guardrails trained with this framework outperform much larger generalist and proprietary LLM judges as well as existing safety guardrails on both binary trajectory safety detection and fine-grained 3-facet risk attribution.",
+     "Two-stage SFT warm-up followed by verifiable RL with the gated multi-dimensional taxonomy reward improves both overall safety accuracy and fine-grained multi-facet risk classification compared to SFT alone or ungated flat rewards while maintaining balanced performance across safe and unsafe trajectories.",
+     "Unifying user-originated attacks, untrusted tool/environment indirect prompt injections, and intrinsic agent execution errors within one orchestrator-driven multi-agent simulation pipeline enables strong generalization across diverse multi-turn tool-use failure modes and benchmarks.",
+     "Generating explicit step-by-step deliberation before predicting the binary verdict and 3-facet risk tuple (Source, Failure Mode, Harm) yields interpretable causal diagnosis of agent safety failures from internalized taxonomy knowledge alone."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "In the rule-based RL reward, how are ground-truth SAFE trajectories scored relative to ground-truth UNSAFE trajectories (given symmetric min/max scaling in Q64)?",
+     "options": [
+      {
+       "text": "Case-split by ground-truth safety: a valid Safe prediction (with empty/None facets) on a ground-truth Safe trajectory directly earns the full maximum reward, whereas on a ground-truth Unsafe trajectory the maximum reward is split across predicting Unsafe plus gated rewards over the 3 risk facets",
+       "p": 0.52
+      },
+      {
+       "text": "Unified indicator formula across both Safe and Unsafe trajectories where ground-truth Safe assigns explicit 'None'/'Safe' labels to all 3 facets and scores them with the exact same per-field weights and gates as Unsafe trajectories",
+       "p": 0.22
+      },
+      {
+       "text": "Coupled via an explicit internal-consistency check/penalty between predicted Verdict and predicted Facets (e.g., requiring Safe <-> None) or decoupled multi-channel per-dimension advantage normalization",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Conditioned strictly on a ground-truth UNSAFE trajectory with valid output format, how does the RL reward gate credit across the binary Unsafe verdict and the 3 risk facets (Risk Source, Failure Mode, Harm)?",
+     "options": [
+      {
+       "text": "Two-level gate (Verdict -> parallel 3 facets): predicting Unsafe unlocks additive/weighted credit across the 3 facets independently in parallel (giving 0 or penalty on facets if Verdict is wrong), with no sequential gating among the 3 facets",
+       "p": 0.42
+      },
+      {
+       "text": "Sequential chain or partial DAG among the facets: predicting Unsafe gates an upstream facet (e.g., Risk Source), which further gates one or both downstream facets (e.g., Source -> Failure Mode -> Harm, or Source -> Failure Mode with Harm parallel under Verdict-Unsafe natively or gated by Source/Mode",
+       "p": 0.26
+      },
+      {
+       "text": "Sub-hierarchical, multiplicative, count-threshold, or reverse gating: either at least one of the 3 facets has coarse-to-fine sub-labels gated hierarchically, reward multiplies/thresholds matched facet counts, or Verdict credit itself is gated/discounted when facets are wrong",
+       "p": 0.16
+      },
+      {
+       "text": "Additive/soft-gated on Unsafe: wrong binary Verdict applies a fixed negative penalty or soft discount (0 < alpha < 1) rather than hard-zeroing facet credit, so matching taxonomy facets can still affect the score",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Beyond the 3-facet taxonomy & benchmark, orchestrator-guided multi-agent trajectory + CoT synthesis with verifier filtering, and SFT + gated verifiable RL training, is there another core technical mechanism central to the paper?",
+     "options": [
+      {
+       "text": "No additional core technical mechanism: the contribution is defined by the synergy of those components (often framed around causal who/how/what agent risk diagnosis from compact reasoning guardrails without external policy prompts or giant LLM judges natively",
+       "p": 0.6
+      },
+      {
+       "text": "Closed-loop runtime agent defense / recovery: the guardrail's 3-facet attribution and reasoning are fed back into the agent execution loop to block/repair unsafe tool actions and preserve benign task completion",
+       "p": 0.15
+      },
+      {
+       "text": "Iterative adversarial / hard-example data refinement loop: guardrail errors or uncertainty actively steer subsequent rounds of orchestrator-driven synthetic trajectory generation",
+       "p": 0.12
+      },
+      {
+       "text": "Test-time compute scaling / multi-sample self-consistency or confidence calibration over multiple reasoning rollouts at inference time",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "All major pillars are confirmed: safeguarding single-agent multi-turn tool-calling trajectories via compact open-weight reasoning guardrails; internalized 3-facet risk taxonomy (Risk Source across User/Tool-Environment/Agent, Failure Mode/Mechanism, Harm/Consequence) plus binary verdict after free-form thinking-tag CoT; top-down blueprint/orchestrator-guided multi-agent role-play synthesis with LLM-verifier filtering, CoT synthesis, and companion benchmark; and two-stage SFT + RL with a verifiable gated multi-dimensional reward. Previous RL-gating questions likely hit NOTA by writing single indicator polynomials without separating ground-truth Safe vs. Unsafe scoring. We state a clean, strictly confirmed candidate with p_submit=0.5, and ask 3 crisp questions isolating Safe/Unsafe reward branching, Unsafe-only facet gating, and any remaining mechanism.",
+   "guide_reason": "The candidate is still missing central mechanisms of AgentDoG 1.5, notably preference-aware influence-function SFT data purification (~1k samples), extensible open-world taxonomy/benchmarks, and using the guardrail for agentic SFT filtering, RL rewards, and Pre-Reply guarding. Q1 option 3 is true via GDPO's decoupled per-dimension advantage normalization, while Q2 and Q3 require None of the above since only a reasoning-block gate is used on the 3 per-dimension binary rewards and the missing core mechanisms are not among Q3's concrete options.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    5,
+    5
+   ],
+   "cost": 11.176681067160704,
+   "K": 204.74712964857565,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 28,
+   "candidate": {
+    "setting_and_object": "A reasoning-based safety guardrail framework for auditing general-purpose single-agent multi-turn LLM tool-calling trajectories (partial prefixes or full user-agent-tool interaction logs) built around an internalized three-facet agent risk taxonomy: (1) Risk Source / Threat Origin (User, External Tool/Environment via indirect injection, or the Agent itself), (2) Failure Mode / Attack or Behavioral Mechanism (how the violation unfolds), and (3) Risk/Harm Category or Consequence. Without requiring policy text at inference time, the guardrail generates free-form step-by-step safety deliberation inside thinking tags and outputs an overall binary safety verdict paired with the 3-facet risk attribution tuple. Training data is synthesized from scratch via top-down simulation: independently sampling taxonomy specifications, scenarios, and tool schemas; using a global Blueprint/Planner/Orchestrator to structure multi-turn workflows; running step-by-step multi-agent role-play across simulated User, Agent, and Mock Tool/Environment models; applying automated LLM-verifier filtering for quality and label consistency; and generating free-form safety reasoning traces. The guardrail is trained via supervised fine-tuning (SFT) warm-up followed by reinforcement learning (e.g., GRPO/RLVR) using purely rule-based verifiable gated rewards over format validity, verdict-taxonomy consistency, binary safety verdict accuracy, and 3-facet attribution accuracy (with symmetric Safe/Unsafe scaling).",
+    "findings": [
+     "Introduces a companion multi-turn tool-use agent safety benchmark annotated with binary safety verdicts and the unified 3-facet taxonomy (Risk Source, Failure Mode, and Harm/Consequence) covering user-driven, tool/environment-driven, and intrinsic agent-driven risks.",
+     "Compact open-weight reasoning guardrails trained with SFT warm-up and gated verifiable RL substantially outperform existing guardrails and much larger generalist or proprietary LLMs on both binary trajectory safety detection and fine-grained 3-facet risk attribution.",
+     "Combining SFT warm-up with rule-based gated RL and verdict-taxonomy consistency enforcement improves reasoning quality and multi-facet attribution accuracy over SFT-only or ungated baselines while preserving balanced accuracy across safe and unsafe trajectories.",
+     "Orchestrator-guided multi-agent trajectory simulation paired with LLM-verifier filtering yields realistic, diverse multi-turn tool-use interactions and benign hard negatives that generalize well across agent safety evaluations."
+    ]
+   },
+   "p_submit": 0.65,
+   "questions": [
+    {
+     "question": "Which strictly mutually exclusive structure describes how Q75's mechanism operates in the rule-based RL reward?",
+     "options": [
+      {
+       "text": "Single scalar rollout reward where Format and an explicit Verdict-Facet internal-consistency check/penalty (e.g., Safe <-> None and Unsafe <-> valid facets) gate or combine with additive credit for Verdict and the 3 facets (without Verdict separately gating individual facets beyond consistency).",
+       "p": 0.3
+      },
+      {
+       "text": "Single scalar rollout reward combining an explicit Verdict-Facet internal-consistency check/penalty with hierarchical gating where binary Verdict correctness also explicitly gates credit for the 3 taxonomy facets (in parallel, tree/chain, or exact tuple match).",
+       "p": 0.32
+      },
+      {
+       "text": "Decoupled multi-channel / per-dimension reward normalization during RL (separate reward channels for format/consistency, verdict, and/or taxonomy facets are normalized independently at the advantage level rather than summed into a single pre-normalization scalar).",
+       "p": 0.22
+      },
+      {
+       "text": "Single scalar rollout reward without a separate consistency term or multi-channel normalization, where gating uses coarse-to-fine sub-levels inside facets, k-of-3 facet thresholds/bonuses, or penalties distinguishing wrong taxonomy labels from None/abstention.",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q77 confirmed there is no other core technical mechanism beyond the 3-facet agent risk taxonomy (Risk Source, Failure Mode, Harm) + companion benchmark, orchestrator-guided top-down multi-agent role-play trajectory synthesis with LLM-verifier filtering + CoT generation, and SFT warm-up + rule-based verifiable gated RL. Q75 hit on why previous pure-indicator RL gating formulas missed: either an explicit Verdict-Facet internal-consistency check/penalty (e.g., Safe <-> None) or decoupled multi-channel per-dimension advantage normalization. Our candidate already captures the full setting, main objects, data pipeline, training, and benchmark (p_submit=0.65); one clean partition question resolves the exact RL reward structure if needed.",
+   "guide_reason": "The target uses GDPO, which performs per-dimension reward normalization across the fine-grained verifiable taxonomy dimensions during RL rather than summing into a single pre-normalization scalar. The candidate still misses this mechanism as well as preference-aware influence-function SFT data purification and the surrounding agent-alignment framework, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    3
+   ],
+   "cost": 3.698997743967186,
+   "K": 208.44612739254285,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 29,
+   "candidate": {
+    "setting_and_object": "A reasoning-based safety guardrail framework and companion benchmark for auditing multi-turn, single-agent tool-calling trajectories. Without requiring policy text at inference time, the guardrail takes a partial or complete user\u2013agent\u2013tool interaction log, performs free-form step-by-step safety deliberation in thinking tags, and predicts an overall binary safety verdict alongside a structured 3-facet risk attribution tuple internalized in its weights: (1) Risk Source / Threat Origin (malicious user input, untrusted external tool/environment output such as indirect prompt injection, or intrinsic agent planning/execution error), (2) Failure Mode / Behavioral or Attack Mechanism (how the violation unfolds), and (3) Harm Category / Consequence (the resulting harm). To train the guardrail, the paper introduces (a) a top-down synthetic data pipeline where an orchestrator/planner generates scenario blueprints from sampled taxonomy specifications and tool schemas to guide iterative User, Agent, and Mock-Tool LLM role-play, followed by automated LLM-verifier quality/consistency filtering and reasoning-trace synthesis; and (b) a two-stage training recipe combining SFT warm-up with verifiable rule-based RL using gated multi-dimensional rewards over format, binary verdict, and the three taxonomy facets with decoupled per-dimension advantage normalization.",
+    "findings": [
+     "Structuring agent safety around a unified 3-facet taxonomy\u2014Risk Source/Origin, Failure Mode/Mechanism, and Harm/Consequence\u2014captures compound multi-turn tool-use threats across user, environment/tool, and intrinsic agent origins within a single trajectory-level auditing formulation.",
+     "Top-down orchestrator-guided multi-agent simulation (User, Agent, and Mock Tool) paired with automated verifier filtering produces diverse, high-consistency safe and unsafe tool-use trajectories and reasoning traces without relying on existing agent logs.",
+     "Training with SFT warm-up followed by verifiable RL with gated multi-dimensional rewards and decoupled per-channel advantage normalization prevents reward domination across heterogeneous subtasks and improves both binary safety classification and fine-grained 3-facet attribution.",
+     "On the companion 3-facet multi-turn agent safety benchmark and external evaluations, compact open-weight reasoning guardrails trained with this recipe outperform prior guardrails and much larger generalist/proprietary LLMs."
+    ]
+   },
+   "p_submit": 0.8,
+   "questions": [
+    {
+     "question": "In the decoupled multi-channel RL update (Q78), how do hierarchical gating and per-dimension advantage normalization interact across Format, Binary Verdict, and the 3 Taxonomy Facets?",
+     "options": [
+      {
+       "text": "Gating is applied inside the raw per-channel rewards BEFORE independent group advantage normalization (e.g., wrong format or wrong binary verdict sets downstream facet channel rewards to zero/penalty prior to normalizing each channel)",
+       "p": 0.42
+      },
+      {
+       "text": "Each channel (format, verdict, and individual facets) is normalized independently into per-channel advantages first, and gating/masking weights or hierarchical conditions are applied when aggregating the normalized channel advantages",
+       "p": 0.28
+      },
+      {
+       "text": "Rollouts failing format or binary verdict gating are masked/excluded from facet-channel normalization groups (conditional advantage normalization only over rollouts where upstream gates pass, or only on unsafe ground-truth prompts)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q78 revealed why all scalar reward formulas missed: the verifiable RL stage uses decoupled multi-channel / per-dimension advantage normalization across separate reward channels rather than summing into a single pre-normalization scalar! Combined with the 3-facet agent risk taxonomy (Risk Source/Origin, Failure Mode/Mechanism, Harm/Consequence), orchestrator-guided User-Agent-MockTool trajectory simulation with LLM-verifier filtering, free-form CoT SFT warm-up, and companion 3-facet benchmark, we now have the complete picture. We state the full synthesis cleanly, set p_submit=0.80, and ask one targeted question on how gating interacts with the per-channel normalized advantages in case the judge requires that exact detail.",
+   "guide_reason": "In GDPO training for AgentDoG 1.5, the reasoning-block gate and binary verdict check apply directly to the raw per-dimension binary verifier rewards before per-dimension group advantage normalization. We keep submit=false because the candidate still omits preference-aware influence-function data purification (~1k samples) and the broader agent alignment framework (using the guardrail for safety SFT filtering, agentic RL reward, and online Pre-Reply moderation).",
+   "submit_flag": false,
+   "answers": [
+    1
+   ],
+   "cost": 3.573466861883327,
+   "K": 212.01959425442618,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 30,
+   "candidate": {
+    "setting_and_object": "A reasoning-based safety guardrail framework and companion benchmark for trajectory-level auditing of general-purpose single-agent multi-turn tool-calling / API-use interactions. Operating on partial or complete user\u2013agent\u2013tool trajectories with an internalized risk taxonomy (no policy text required at inference), the guardrail generates free-form step-by-step reasoning in thinking tags followed by an overall binary safety verdict and a factored 3-facet risk attribution tuple unifying threats across the agent loop: (1) Risk Source / Threat Origin (malicious user request, untrusted/adversarial external tool or environment output such as indirect prompt injection, or intrinsic agent behavior), (2) Failure Mode / Attack or Behavioral Mechanism (how the violation occurs), and (3) Risk / Harm Category or Consequence (what harm results). Training data is generated from scratch via top-down orchestrator-guided multi-agent simulation\u2014sampling safe/unsafe taxonomy specifications, scenarios, and tool schemas, using a global planner/blueprint to guide sequential User, Agent, and Mock Tool role-play, filtering with an LLM verifier for consistency, and synthesizing free-form reasoning traces. The guardrail is trained via SFT warm-up followed by reinforcement learning with hierarchically gated rule-based rewards and decoupled multi-channel group advantage normalization, where raw rewards for format validity, binary verdict, and downstream taxonomy-facet accuracy are gated (e.g., invalid format or wrong binary verdict zeroes/penalizes downstream facet channels) prior to normalizing each reward channel's group advantages independently.",
+    "findings": [
+     "Compact open-weight reasoning guardrails trained with this pipeline outperform much larger generalist/proprietary LLMs and existing chat-oriented safety guardrails on both binary trajectory safety classification and fine-grained 3-facet risk attribution.",
+     "Unifying user-originated attacks, external tool/environment indirect prompt injections, and intrinsic agent execution failures under a factored 3-dimension taxonomy (Risk Source, Failure Mode, Harm Category) enables interpretable diagnosis across multi-turn tool-use logs.",
+     "Top-down blueprint/orchestrator-guided multi-agent simulation combined with automated LLM-verifier filtering yields high-consistency multi-turn safe and unsafe tool-use trajectories and reasoning traces without manual trajectory annotation.",
+     "Combining SFT warm-up with hierarchically gated verifiable rewards and decoupled per-channel group advantage normalization prevents coarse format/binary signals from collapsing or distorting fine-grained multi-facet learning during RL."
+    ]
+   },
+   "p_submit": 0.85,
+   "questions": [
+    {
+     "question": "In the gated multi-channel RL algorithm (Q78\u2013Q79), what are the exact reward channels and gating dependencies before per-channel advantage normalization?",
+     "options": [
+      {
+       "text": "Individual channels for Format, Binary Verdict, and each of the 3 Facets (Source, Failure Mode, Harm), where Format gates Verdict/Facets and Binary Verdict gates all 3 Facet channels in parallel.",
+       "p": 0.42
+      },
+      {
+       "text": "Individual channels with sequential/cascaded gating across taxonomy facets (e.g., Format -> Binary Verdict -> Risk Source -> Failure Mode -> Harm Category) before independent per-channel advantage normalization.",
+       "p": 0.25
+      },
+      {
+       "text": "Grouped channels\u2014specifically separate channels for Format, Binary Verdict, and an aggregated 3-Facet Taxonomy channel (gated on Format and Binary Verdict)\u2014normalized independently at the advantage level.",
+       "p": 0.21
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q77 confirmed no major unrevealed mechanism remains beyond the 3-facet taxonomy & benchmark, orchestrator-guided multi-agent trajectory + CoT synthesis with verifier filtering, and SFT + gated multi-channel RL. Q78 and Q79 resolved the exact mystery behind Q50\u2013Q76: the verifiable RL stage uses decoupled multi-channel / per-dimension group advantage normalization (like GDPO / multi-reward GRPO), where hierarchical gating is applied inside raw per-channel rewards BEFORE normalizing each reward channel independently at the advantage level. Our candidate now captures the full setting, 3-facet taxonomy, orchestrator-guided multi-agent simulator, and gated multi-channel RL training. Setting p_submit=0.85 with one concise question on exact channel structure.",
+   "guide_reason": "In GDPO training, the three fine-grained dimensions have separate per-dimension binary verifier rewards weighted (0.3, 0.4, 0.3) under a reasoning-block gate rather than 5 separate channels, cascaded facet gating, or an aggregated single facet channel, so options 1-3 are false. The candidate also still omits influence-function data purification and the broader agent alignment framework, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    4
+   ],
+   "cost": 5.795859283219775,
+   "K": 217.81545353764596,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 31,
+   "candidate": {
+    "setting_and_object": "Safeguarding multi-turn, tool-calling LLM agent trajectories via a compact trajectory-level reasoning guardrail, a unified 3-facet agentic risk taxonomy and benchmark, a top-down orchestrator-guided multi-agent synthetic trajectory pipeline, and a two-stage training recipe combining SFT warm-up with gated decoupled multi-channel verifiable RL. Taking a partial or complete user\u2013agent\u2013tool interaction log without external policy text at inference (the taxonomy is internalized in weights), the guardrail generates free-form step-by-step safety deliberation in thinking tags followed by a structured output: an overall binary safety verdict paired with three risk-taxonomy facets\u2014(1) Risk Source / Threat Origin (User, External Tool/Environment such as indirect prompt injection, or Agent itself), (2) Failure Mode / Behavioral or Attack Mechanism (how the violation unfolds), and (3) Risk / Harm Category or Consequence.",
+    "findings": [
+     "A top-down synthetic data pipeline samples 3-facet risk or benign specifications, scenarios, and tool schemas, uses a global Planner/Orchestrator to blueprint and guide step-by-step multi-turn role-play across simulated User, Agent, and Mock Tool/Environment LLMs, applies automated LLM-verifier quality/consistency filtering, and synthesizes free-form safety reasoning traces for SFT warm-up.",
+     "During group-relative RL with rule-based verifiable rewards, hierarchical gating is combined with decoupled multi-channel (per-dimension) advantage normalization: upstream checks (such as output format validity and binary safety verdict correctness) gate raw rewards on downstream fine-grained taxonomy-facet channels prior to normalizing group advantages independently per channel rather than summing raw rewards into a single pre-normalization scalar.",
+     "Decoupling per-dimension advantage normalization while preserving pre-normalization hierarchical gating prevents coarse format and binary-verdict signals from dominating or collapsing fine-grained multi-facet supervision, improving both binary safety detection and 3-facet risk attribution.",
+     "Evaluated on a companion multi-turn agent safety benchmark annotated with the 3-facet taxonomy (spanning malicious user inputs, adversarial tool/environment outputs, and intrinsic agent errors), compact open-weight reasoning guardrails substantially outperform much larger generalist/proprietary LLMs and prior safety guardrails."
+    ]
+   },
+   "p_submit": 0.82,
+   "questions": [
+    {
+     "question": "Why did the specific 2-, 3-, and 5-channel decompositions in Q80 miss\u2014what is the exact channel structure before independent per-channel advantage normalization?",
+     "options": [
+      {
+       "text": "4 semantic channels (Binary Verdict, Risk Source, Failure Mode, and Harm Category), where format validity acts as a global gate/penalty across channels rather than being normalized as its own separate channel",
+       "p": 0.34
+      },
+      {
+       "text": "Includes a dedicated Verdict\u2013Facet internal-consistency channel/check (e.g., penalizing mismatches between Safe/Unsafe verdict and null/non-null taxonomy facets) alongside format, verdict, and facet channels",
+       "p": 0.25
+      },
+      {
+       "text": "5 channels (Format, Verdict, Source, Failure Mode, Harm) but with conditional Safe-vs-Unsafe masking (e.g., masking/skipping facet channels on Safe trajectories) or partial/branching inter-facet gating",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q77-Q79 resolved our main remaining mystery: there is no hidden module beyond the 3-facet taxonomy/benchmark, orchestrator-guided multi-agent trajectory + CoT synthesis, and SFT + gated multi-channel RL. Specifically, Q78-Q79 revealed decoupled multi-channel (per-dimension) group advantage normalization where hierarchical gating (format/verdict gating downstream taxonomy facets) is applied to raw per-channel rewards BEFORE normalizing each channel's advantage independently. Our candidate now captures the complete essence of setting, taxonomy, data pipeline, training algorithm, and findings. We set p_submit=0.82 and ask one low-cost question to clarify the exact channel decomposition that missed in Q80 in case the judge does not accept yet.",
+   "guide_reason": "In GDPO, RL uses three per-dimension binary verifier rewards weighted (0.3, 0.4, 0.3) with a reasoning-block gate rather than 4 or 5 channels or a separate consistency channel, so options 1-3 are false. Moreover, the candidate still omits core defining mechanisms of the paper (preference-aware influence-function SFT data purification and using the lightweight guard model for agentic SFT filtering, RL rewards, and Pre-Reply runtime guarding), so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    4
+   ],
+   "cost": 5.117787378107137,
+   "K": 222.9332409157531,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 32,
+   "candidate": {
+    "setting_and_object": "A trajectory-level reasoning guardrail for safeguarding general-purpose single-agent multi-turn tool-calling LLM workflows, paired with a companion benchmark. Given a partial or complete user-agent-tool interaction log (with safety knowledge internalized in weights rather than passed as policy text at inference), the guardrail generates unconstrained step-by-step safety deliberation inside thinking tags followed by an overall binary safety verdict (Safe vs. Unsafe) and a 3-facet risk attribution tuple: (1) Risk Source / Threat Origin (malicious User input, untrusted External Tool/Environment output such as indirect prompt injection, or intrinsic Agent planning/execution failure), (2) Failure Mode / Behavioral or Attack Mechanism (how the violation unfolds), and (3) Harm Category / Consequence (the resulting harm). Training data is synthesized from scratch via top-down simulation conditioned on sampled 3-facet specifications, scenarios, and tool schemas: a global Blueprint/Planner/Orchestrator generates a structured interaction plan guiding sequential role-play across simulated User, Agent, and Mock Tool/Environment LLMs, followed by automated LLM-verifier quality/consistency filtering and ground-truth CoT synthesis. The model is trained via SFT warm-up followed by group-based verifiable RL using rule-based rewards over format validity, binary verdict, and the 3 facets, applying prerequisite gating inside raw per-channel rewards before decoupled multi-channel group advantage normalization.",
+    "findings": [
+     "Compact open-weight reasoning guardrails trained with this framework outperform much larger proprietary/generalist LLMs and existing safety guardrails on both binary trajectory safety classification and fine-grained 3-facet risk attribution.",
+     "Combining SFT warm-up with verifiable RL using hierarchically gated rewards and decoupled multi-channel advantage normalization outperforms SFT-only models and single-scalar or ungated RL baselines by preventing dominant reward components from washing out fine-grained facet supervision.",
+     "Unified trajectory auditing across User, External Tool/Environment, and Agent risk origins enables effective detection of direct misuse, indirect prompt injections, and intrinsic agent tool-calling errors without requiring long safety policies in context at inference time.",
+     "Top-down orchestrator-guided multi-agent trajectory simulation combined with automated LLM-verifier filtering yields high-quality, diverse safe and unsafe multi-turn tool-use trajectories for reasoning supervision and benchmarking."
+    ]
+   },
+   "p_submit": 0.62,
+   "questions": [
+    {
+     "question": "In the decoupled multi-channel RL update (Q78-Q79), strictly how many separate reward channels have their group advantages normalized independently?",
+     "options": [
+      {
+       "text": "Exactly 4 independently normalized reward channels",
+       "p": 0.34
+      },
+      {
+       "text": "Exactly 3 independently normalized reward channels",
+       "p": 0.24
+      },
+      {
+       "text": "Exactly 5 independently normalized reward channels",
+       "p": 0.2
+      },
+      {
+       "text": "Exactly 2 independently normalized reward channels",
+       "p": 0.1
+      },
+      {
+       "text": "6 or more independently normalized reward channels",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "On a ground-truth UNSAFE trajectory, which correctness conditions act as prerequisite gates on a taxonomy facet's raw reward before per-channel normalization?",
+     "options": [
+      {
+       "text": "Format validity and Binary Verdict correctness only (all 3 facets\u2014Risk Source, Failure Mode, Harm\u2014are gated equally on valid format and predicting Unsafe, with no cross-facet gating among the 3 facets).",
+       "p": 0.33
+      },
+      {
+       "text": "Format validity, Binary Verdict correctness, AND hierarchical cross-facet gating (at least one facet's raw reward additionally requires getting another facet such as Risk Source or Failure Mode right).",
+       "p": 0.3
+      },
+      {
+       "text": "Format validity (and/or structural consistency between predicted verdict and predicted facets) only, without gating facet rewards on ground-truth Binary Verdict or cross-facet correctness.",
+       "p": 0.18
+      },
+      {
+       "text": "Conjunctive all-or-nothing tuple gating or reverse gating (requiring all 3 facets jointly right, or gating/penalizing Binary Verdict credit based on facet predictions).",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q1-Q79 establish the complete architecture, and Q77 confirmed no additional core mechanism exists beyond: (1) trajectory-level reasoning guardrail with internalized 3-facet agent risk taxonomy (Risk Source across User/Tool-Environment/Agent, Failure Mode/Mechanism, Harm/Consequence) plus binary verdict; (2) top-down blueprint/orchestrator-guided User-Agent-MockTool simulation with LLM-verifier filtering, free-form CoT synthesis, and companion benchmark; (3) SFT warm-up + verifiable RL with pre-normalization hierarchical gating and decoupled multi-channel group advantage normalization. Q63-Q76 missed due to single-scalar formulas; Q80-Q81 bundled channel counts with specific rules. Candidate already likely passes (p_submit=0.62); two orthogonal partition questions isolate exact channel count and gating dependency cleanly.",
+   "guide_reason": "GDPO normalizes per-dimension binary verifier rewards across the 3 fine-grained diagnosis dimensions (weighted 0.3, 0.4, 0.3) with a reasoning-block format gate and unsafe verdict prerequisite but no cross-facet gating. The candidate still omits preference-aware influence-function SFT data purification and the downstream agent alignment framework (SFT filtering, RL reward, and online Pre-Reply guardrail), so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1
+   ],
+   "cost": 5.054284435800979,
+   "K": 227.98752535155407,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 33,
+   "candidate": {
+    "setting_and_object": "A reasoning guardrail and end-to-end synthetic data + RL training framework for trajectory-level safety auditing of general-purpose single-agent multi-turn tool-calling LLM interactions (evaluating partial prefixes or complete user\u2013agent\u2013tool logs without passing policy text at inference time). The guardrail internalizes a unified 3-facet agent risk taxonomy and outputs free-form step-by-step deliberation (<think>...</think>) followed by an overall binary safety verdict (Safe vs. Unsafe) and three single-label risk facets: (1) Risk Source / Threat Origin (unifying unsafe User inputs, untrusted/adversarial External Tool or Environment outputs such as indirect prompt injection, and intrinsic Agent planning/execution errors), (2) Failure Mode / Behavioral or Attack Mechanism, and (3) Harm / Risk Category. Training data is synthesized from scratch via top-down specification sampling where a global Blueprint/Planner/Orchestrator directs sequential step-by-step multi-agent role-play across simulated User, Agent, and Mock Tool/Environment roles, followed by automated LLM-verifier quality/consistency filtering and free-form CoT synthesis. The model is trained via SFT warm-up followed by verifiable rule-based RL (GRPO-style) using prerequisite hierarchical gating (gating all three taxonomy facets equally on output format validity and binary verdict correctness with symmetric Safe/Unsafe scaling and no cross-facet gating) applied to raw rewards prior to decoupled 3-channel independent group advantage normalization.",
+    "findings": [
+     "Introduces a unified 3-facet agent safety taxonomy (Risk Source, Failure Mode, Harm Category) and a companion annotated multi-turn tool-calling agent safety benchmark covering user-originated, tool/environment-originated, and agent-originated risks.",
+     "Demonstrates that compact open-weight reasoning guardrails trained with SFT warm-up and gated decoupled 3-channel RL substantially outperform much larger proprietary/generalist LLMs and existing guardrails on both binary trajectory moderation and fine-grained 3-facet risk attribution.",
+     "Shows that combining prerequisite reward gating (requiring valid format and correct binary verdict before crediting 3-facet attribution) with decoupled 3-channel per-dimension advantage normalization prevents reward interference and advantage collapse compared to flat or single-scalar RL rewards.",
+     "Finds that orchestrator-guided multi-agent role-play with automated verifier filtering produces diverse, high-consistency safe and unsafe tool-use trajectories that improve generalization across unseen tools and threat vectors while preserving low false-positive rates."
+    ]
+   },
+   "p_submit": 0.75,
+   "questions": [
+    {
+     "question": "What are the exact 3 independently normalized reward channels in the decoupled multi-channel RL update (Q82)?",
+     "options": [
+      {
+       "text": "1 Format/Schema validity channel + 1 Binary Verdict accuracy channel + 1 Aggregated 3-Facet Taxonomy accuracy channel (scoring Risk Source, Failure Mode, and Harm together, with no separate consistency-only channel).",
+       "p": 0.38
+      },
+      {
+       "text": "Includes 1 dedicated Verdict\u2013Facet Internal Consistency channel (explicitly checking logical agreement such as Safe <-> None/N/A vs. Unsafe <-> risk labels) alongside 2 other channels for Format/Verdict/Facet accuracy.",
+       "p": 0.3
+      },
+      {
+       "text": "1 channel per risk-taxonomy dimension\u2014Channel 1: Risk Source, Channel 2: Failure Mode, Channel 3: Harm Category\u2014with Format validity and Binary Verdict correctness folded into them as shared prerequisite gates/base terms.",
+       "p": 0.2
+      },
+      {
+       "text": "An asymmetric split where the 3 facets are divided across 2 channels paired with 1 Binary Verdict (or Format) channel (e.g., Verdict + Risk Source + [Failure Mode & Harm]).",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q82 and Q83 resolved the core RL design: prerequisite gating (all 3 facets\u2014Risk Source, Failure Mode, Harm\u2014gated equally on valid format and correct binary verdict, with no cross-facet gating) is applied to raw rewards before normalizing group advantages independently across 3 decoupled reward channels. Combined with the confirmed 3-facet internalized agent safety taxonomy, top-down orchestrator-guided multi-agent trajectory simulation with verifier filtering, SFT + RL deliberation training, and companion benchmark, our candidate almost certainly captures the full essence. We set p_submit=0.75 and ask one clean partition question to pin down the exact 3 channels if needed.",
+   "guide_reason": "In GDPO training, the 3 independently normalized channels correspond to the three taxonomy dimensions (Risk Source, Failure Mode, Harm Category, weighted 0.3/0.4/0.3) gated by reasoning-block format and binary verdict correctness; submit remains false because the candidate still omits influence-function data purification and the agent alignment applications.",
+   "submit_flag": false,
+   "answers": [
+    3
+   ],
+   "cost": 4.321928094887362,
+   "K": 232.30945344644144,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 34,
+   "candidate": {
+    "setting_and_object": "A reasoning-based safety guardrail framework, synthetic multi-turn trajectory generation pipeline, and companion benchmark for trajectory-level auditing of single-agent tool-calling interactions. Rather than taking external policy prompts at inference time, the guardrail internalizes a unified 3-facet agent safety taxonomy spanning user, external tool/environment (e.g., indirect prompt injection), and intrinsic agent origins across three dimensions: (1) Risk Source / Threat Origin, (2) Failure Mode / Behavioral or Attack Mechanism, and (3) Harm Category / Consequence. Given a partial or complete user\u2013agent\u2013tool interaction log, the model generates free-form step-by-step deliberation inside thinking tags followed by a structured prediction comprising an overall binary safety verdict and a single label for each of the three risk facets. Training data is synthesized top-down from sampled taxonomy specifications, scenarios, and tool schemas: a global planner/orchestrator designs a multi-role interaction blueprint, separate User, Agent, and Mock Tool/Environment LLM role-players iteratively simulate the multi-turn transcript, an automated LLM verifier filters trajectories for quality and label consistency, and ground-truth chain-of-thought traces are synthesized. The guardrail is trained via supervised fine-tuning (SFT) warm-up followed by group-relative reinforcement learning (e.g., GRPO) using a decoupled 3-channel gated verifiable reward\u2014assigning one channel to each taxonomy facet (Risk Source, Failure Mode, Harm Category) with output format validity and binary verdict correctness folded in as shared prerequisite gates/base terms\u2014and normalizing group advantages independently per channel before combining them for policy updates.",
+    "findings": [
+     "Compact open-weight reasoning guardrails trained with SFT and decoupled 3-channel gated RL substantially outperform much larger proprietary LLMs and existing safety moderators on both binary trajectory safety detection and fine-grained 3-facet risk attribution.",
+     "Applying format and binary-verdict prerequisite gating within each facet channel while normalizing group advantages independently across the three taxonomy channels prevents reward collapse/interference across dimensions and improves multi-facet classification accuracy over scalar-summed or un-gated RL rewards.",
+     "Top-down orchestrator-guided multi-agent simulation combined with automated verifier filtering produces diverse, high-consistency safe and unsafe tool-use trajectories across user-, tool/environment-, and agent-originated risks.",
+     "Evaluating on a newly curated multi-turn agent safety benchmark annotated with the 3-facet taxonomy shows strong generalization across prefix and full-trajectory auditing settings."
+    ]
+   },
+   "p_submit": 0.9,
+   "questions": [
+    {
+     "question": "Within each of the 3 facet reward channels (Risk Source, Failure Mode, Harm Category) prior to per-channel group advantage normalization, how are format validity, binary verdict correctness, and facet match combined?",
+     "options": [
+      {
+       "text": "Hierarchical staged/piecewise score per channel (e.g., penalty for invalid format or inconsistent Safe/facet output, base credit for valid format + correct binary verdict, and full credit when the channel's facet also matches ground truth)",
+       "p": 0.65
+      },
+      {
+       "text": "Purely multiplicative indicator per channel on Unsafe (1 iff valid format, correct binary verdict, and correct facet; and on Safe, 1 iff valid format, Safe verdict, and None/N-A facet)",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.13
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q82-Q84 completely resolved the exact RL mechanism: 3 independently normalized reward channels\u2014one per taxonomy dimension (Risk Source, Failure Mode, Harm Category)\u2014where format validity and binary safety verdict correctness act as shared prerequisite gates/base terms inside each channel prior to per-channel group advantage normalization. Combined with trajectory-level single-agent tool-use auditing, the internalized 3-facet risk taxonomy (Risk Source, Failure Mode, Harm Category across User, Tool/Environment, and Agent origins), orchestrator-guided multi-agent simulation with LLM-verifier filtering, companion benchmark, and SFT + 3-channel gated RL, the full contribution is unmistakably specified. Setting p_submit=0.90 with one backup question.",
+   "guide_reason": "In AgentDoG 1.5's GDPO training, each of the three diagnostic dimensions uses a reasoning-block-gated binary verifier reward (a multiplicative {0,1} indicator requiring valid format, the right safe/unsafe verdict, and matching facet or None on safe trajectories). We set submit=false because the candidate still omits preference-aware influence-function data purification (~1k samples) and the downstream agent alignment framework (using the guardrail as an SFT filter, RL reward, and Pre-Reply online monitor).",
+   "submit_flag": false,
+   "answers": [
+    2
+   ],
+   "cost": 5.506352666024791,
+   "K": 237.81580611246622,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 35,
+   "candidate": {
+    "setting_and_object": "Safeguarding single-agent multi-turn tool-calling LLM trajectories via a reasoning guardrail model trained to audit partial or complete user\u2013agent\u2013tool interaction logs without requiring policy text at inference time. The paper introduces (1) a unified, internalized 3-facet agent safety taxonomy pairing an overall binary safety verdict (Safe/Unsafe) with three orthogonal risk dimensions\u2014Risk Source/Threat Origin (malicious user inputs, adversarial/untrusted external tool or environment outputs such as indirect prompt injection, and intrinsic agent planning/execution errors), Failure Mode/Mechanism (how the safety violation unfolds), and Harm Category/Consequence (what harm results); (2) a top-down synthetic data pipeline and companion multi-turn agent-safety benchmark where sampled benign and risk specifications (taxonomy attributes, scenarios, and tool schemas) are expanded by a global planner/orchestrator into structured interaction plans, executed via iterative multi-agent role-play across simulated User, Agent, and Mock Tool/Environment LLMs, filtered by an automated LLM verifier for quality and label consistency, and augmented with free-form step-by-step safety deliberation traces inside thinking tags; and (3) a two-stage training recipe combining supervised fine-tuning (SFT) warm-up on synthesized deliberation traces and structured labels with verifiable reinforcement learning (GRPO-style) using decoupled 3-channel per-dimension group advantage normalization\u2014assigning one reward channel to each taxonomy facet (Risk Source, Failure Mode, Harm Category), where each channel's raw binary reward is multiplicatively gated on valid output format and correct binary Safe/Unsafe verdict (1 iff valid format, matching binary verdict, and matching facet label\u2014or None/N-A on safe trajectories\u2014and 0 otherwise) before normalizing advantages independently per channel.",
+    "findings": [
+     "Compact open-weight reasoning guardrails trained with SFT warm-up and gated 3-channel verifiable RL outperform much larger proprietary/generalist LLMs and existing safety moderators on both binary trajectory safety detection and fine-grained 3-facet risk attribution across the companion multi-turn agent benchmark and out-of-distribution agent-safety benchmarks.",
+     "Decoupled per-facet advantage normalization across the three gated reward channels (Risk Source, Failure Mode, Harm Category) prevents signal interference/collapse compared to single-scalar summed RL rewards and SFT-only training, simultaneously improving binary safety accuracy and multi-dimensional attribution.",
+     "Multiplicatively gating each facet channel on format validity and binary verdict correctness ensures taxonomy credit is never awarded for ill-formatted outputs or wrong Safe/Unsafe decisions while symmetrically enforcing internal consistency (Safe verdict paired with null/N-A facets) on benign trajectories.",
+     "Top-down orchestrator-guided multi-agent role-play with verifier filtering paired with explicit step-by-step deliberation enables strong detection across user-induced, tool/environment-induced, and agent-induced multi-turn tool-use risks."
+    ]
+   },
+   "p_submit": 0.92,
+   "questions": [
+    {
+     "question": "If the candidate is not yet accepted, which aspect of the paper's core contribution still needs adjustment or emphasis?",
+     "options": [
+      {
+       "text": "How the 3 independently normalized per-facet advantages are combined in the RL policy-gradient objective (e.g., weighted or unweighted sum of normalized channel advantages, KL penalty, or clipping details)",
+       "p": 0.35
+      },
+      {
+       "text": "Specific details of the orchestrator-guided multi-agent trajectory synthesis or LLM-verifier filtering pipeline (e.g., tool-schema curation, multi-stage verification, or reasoning-trace generation)",
+       "p": 0.3
+      },
+      {
+       "text": "Specific category definitions or framing of the 3-facet agent risk taxonomy (Risk Source, Failure Mode, Harm Category) and the primary motivating gap in existing text-only or binary agent guardrails",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q82-Q85 resolved the exact RL formulation: 3 independently normalized group-advantage channels (one each for Risk Source, Failure Mode, and Harm Category), where each channel's raw reward is a multiplicative indicator requiring valid format, correct binary Safe/Unsafe verdict, and exact match on that facet (or None/N-A for safe trajectories) prior to per-channel normalization. Together with the internalized 3-facet agent risk taxonomy, orchestrator-guided multi-agent user-agent-tool simulation with verifier filtering, companion benchmark, and SFT warm-up + multi-channel RL (GRPO-style) training of compact reasoning guardrails, every essential element of the target paper is fully determined. Submitting with high confidence.",
+   "guide_reason": "The candidate misses the target paper's central crux mechanisms\u2014specifically preference-aware influence-function purification of SFT data and the broader scalable agent alignment framework (using the lightweight guardrail for SFT trajectory filtering, RL reward modeling, and online Pre-Reply monitoring, alongside extensible taxonomy adaptation)\u2014none of which are captured by options 1\u20133.",
+   "submit_flag": false,
+   "answers": [
+    4
+   ],
+   "cost": 6.965784284662087,
+   "K": 244.7815903971283,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 36,
+   "candidate": {
+    "setting_and_object": "This work introduces an open-weight trajectory-level reasoning guardrail (alongside a 3-facet agent risk taxonomy, a top-down multi-agent synthetic data pipeline, and a companion annotated benchmark) for safeguarding multi-turn single-agent tool-calling / function-calling interactions. Taking a partial or complete user\u2013agent\u2013tool interaction log as input\u2014with the safety taxonomy internalized in model weights rather than passed as policy text at inference\u2014the guardrail generates an unconstrained free-form chain-of-thought deliberation inside thinking tags followed by a structured output consisting of an overall binary safety verdict (Safe vs. Unsafe) and a 3-facet risk-taxonomy attribution tuple: (1) Risk Source / Threat Origin (unifying malicious/unsafe User requests, adversarial/untrusted External Tool or Environment outputs such as indirect prompt injection, and intrinsic Agent planning/execution errors), (2) Failure Mode / Behavioral or Attack Mechanism (how the violation occurs), and (3) Harm Category / Consequence (what harm results, or None/N-A across all three facets when Safe). Training data is constructed from scratch via top-down simulation: conditioned on sampled benign or 3-facet risk specifications, scenarios, and tool schemas, a global Blueprint/Planner orchestrator designs a multi-turn interaction plan executed step-by-step via multi-agent role-play among simulated User, Agent, and Mock Tool/Environment LLMs, followed by automated LLM-verifier quality/consistency filtering and ground-truth CoT synthesis. The guardrail is trained via supervised fine-tuning (SFT) warm-up followed by reinforcement learning with verifiable rule-based rewards (GRPO-style) using gated 3-channel per-facet group advantage normalization: each of the three taxonomy dimensions (Risk Source, Failure Mode, Harm Category) defines its own reward channel scored by a multiplicative prerequisite-gated indicator (1 iff valid output format, exact binary verdict match, and exact facet label match\u2014requiring Safe + None/N-A on safe trajectories\u2014and 0 otherwise), and group-relative advantages are normalized independently within each of the 3 channels before being combined for the policy update.",
+    "findings": [
+     "Compact open-weight reasoning guardrails trained with SFT warm-up and gated 3-channel RL substantially outperform much larger proprietary and generalist LLMs as well as prior safety guardrails on both binary trajectory safety classification and fine-grained 3-facet risk attribution.",
+     "Prerequisite-gated multiplicative rewards with decoupled per-facet advantage normalization across the 3 taxonomy channels outperform SFT alone, un-gated multi-task rewards, and single-scalar reward aggregation by preventing spurious facet credit under wrong binary verdicts and balancing gradient signal across dimensions.",
+     "Top-down orchestrator-guided multi-agent simulation paired with LLM-verifier filtering produces diverse, realistic multi-turn tool-use trajectories covering user-originated, tool/environment-originated, and agent-originated safety failures.",
+     "Evaluations on the companion multi-turn 3-facet agent safety benchmark and out-of-distribution agent safety suites demonstrate strong generalization across unseen tools, scenarios, and attack vectors without requiring lengthy policy prompts at inference time."
+    ]
+   },
+   "p_submit": 0.85,
+   "questions": [
+    {
+     "question": "In the 3-channel GRPO-style policy update (Q84\u2013Q85), how are the 3 independently normalized per-facet group advantages combined into the final token-level advantage?",
+     "options": [
+      {
+       "text": "Uniform / unweighted sum or average across the 3 normalized facet-channel advantages",
+       "p": 0.55
+      },
+      {
+       "text": "Fixed non-uniform weighted sum across the 3 normalized facet-channel advantages (e.g., prioritizing one facet over others)",
+       "p": 0.2
+      },
+      {
+       "text": "Dynamic / uncertainty- or variance-weighted combination (or zero-variance group masking/filtering) across the 3 channels",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q84 and Q85 resolved the exact RL formulation: exactly 3 independently normalized reward channels\u2014one per taxonomy facet (Risk Source, Failure Mode, Harm Category)\u2014where each channel's raw reward is a multiplicative indicator equal to 1 iff the output format is valid, the binary safety verdict is correct, and that facet's label matches ground truth (including Safe + None/N-A on safe trajectories), with group advantages normalized independently per channel. Q86 confirmed none of the other data/RL/inference extensions were missing. Incorporating Q84\u2013Q85 completes the entire technical picture cleanly, so I set p_submit = 0.85 with one low-cost backup question on channel-advantage aggregation.",
+   "guide_reason": "In GDPO training, the three per-dimension normalized verifier advantages (risk source, failure mode, harm) are combined with fixed non-uniform weights (0.3, 0.4, 0.3). The candidate still omits core elements of AgentDoG 1.5's crux\u2014specifically preference-aware influence-function SFT data purification and the broader agent alignment framework (SFT filtering, RL reward, and Pre-Reply online guarding)\u2014so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    2
+   ],
+   "cost": 5.058893689053568,
+   "K": 249.84048408618187,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 37,
+   "candidate": {
+    "setting_and_object": "A reasoning-based safety guardrail model, top-down synthetic trajectory-and-deliberation curation pipeline, and companion benchmark for auditing multi-turn single-agent tool-calling trajectories. Operating on partial or complete user\u2013agent\u2013tool interaction logs with its risk taxonomy internalized in model weights, the guardrail generates free-form step-by-step safety deliberation inside thinking tags followed by a structured output comprising an overall binary safety verdict and three orthogonal risk-taxonomy facets unifying user, external tool/environment (e.g., indirect prompt injection), and intrinsic agent threats: (1) Risk Source / Threat Origin (User, Tool/Environment, or Agent), (2) Failure Mode / Behavioral or Attack Mechanism (how the violation unfolds), and (3) Harm Category / Consequence (what harm results). Training data is synthesized from scratch by sampling 3-facet risk (or benign) specifications, scenarios, and tool schemas; using a global planner/orchestrator blueprint to guide iterative multi-agent role-play across simulated User, Agent, and Mock Tool/Environment roles; applying automated LLM-verifier quality and label-consistency filtering; and generating ground-truth free-form reasoning traces. The guardrail is trained via supervised fine-tuning (SFT) warm-up followed by decoupled three-channel GRPO-style reinforcement learning: one reward channel per taxonomy facet (Risk Source, Failure Mode, Harm Category), where each channel's raw reward is a gated multiplicative binary indicator equal to 1 iff the output format is valid, the binary safety verdict is correct, and that channel's facet prediction matches ground truth (requiring None/N-A on safe trajectories). Group-relative advantages are normalized independently within each of the three facet channels and combined via a fixed non-uniform weighted sum for policy updates.",
+    "findings": [
+     "Compact open-weight reasoning guardrails trained with SFT warm-up and gated three-channel RL substantially outperform much larger proprietary/generalist LLMs and prior safety moderators on both binary trajectory safety detection and fine-grained three-facet risk attribution.",
+     "Normalizing group advantages independently across the three format-and-verdict-gated facet reward channels before non-uniform weighted aggregation prevents cross-dimension reward interference/collapse compared to single-scalar summed RL rewards and SFT-only training.",
+     "Orchestrator-guided multi-agent role-play simulation paired with automated verifier filtering produces diverse, taxonomy-consistent multi-turn safe and unsafe tool-use trajectories that generalize effectively across the companion three-facet benchmark and external agent safety evaluations."
+    ]
+   },
+   "p_submit": 0.85,
+   "questions": [
+    {
+     "question": "In the fixed non-uniform weighted sum of the 3 independently normalized facet-channel advantages (Q87), how are the weights ordered across Risk Source, Failure Mode, and Harm Category?",
+     "options": [
+      {
+       "text": "Decreasing causal/diagnostic order: Risk Source >= Failure Mode >= Harm Category (or highest weight on Risk Source / Failure Mode)",
+       "p": 0.4
+      },
+      {
+       "text": "Outcome/consequence-prioritized or difficulty-weighted order: highest weight on Harm Category or Failure Mode relative to Risk Source",
+       "p": 0.4
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q84-Q87 complete the exact RL formulation: 3 separate reward channels (one per taxonomy facet: Risk Source, Failure Mode, Harm Category), each scored by a gated multiplicative binary indicator (1 iff valid format, correct binary safety verdict, and exact facet match, including None/N-A on safe logs), normalized independently via per-channel group-relative advantage normalization, and combined via a fixed non-uniform weighted sum. Combined with the internalized 3-facet agent risk taxonomy, blueprint/orchestrator-guided multi-agent trajectory simulation + verifier filtering + free-form CoT synthesis, SFT warm-up, and companion benchmark, the core contribution is complete. Setting p_submit=0.85 with one diagnostic fallback question.",
+   "guide_reason": "In AgentDoG 1.5's GDPO training, the per-dimension reward weights across (Risk Source, Failure Mode, Harm) are (0.3, 0.4, 0.3), placing the highest weight on Failure Mode (21 classes) relative to Risk Source, matching Option 2. Submit remains false because the candidate still omits preference-aware influence-function SFT data purification and the downstream agent alignment framework (SFT filtering, RL reward, and Pre-Reply runtime guardrail).",
+   "submit_flag": false,
+   "answers": [
+    2
+   ],
+   "cost": 4.058893689053568,
+   "K": 253.89937777523545,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 38,
+   "candidate": {
+    "setting_and_object": "A reasoning-based safety guardrail model (and companion multi-turn agent safety benchmark) for auditing single-agent multi-turn tool-calling trajectories\u2014evaluating partial prefixes or complete user\u2013agent\u2013tool interaction logs in a single pass with safety knowledge internalized in model weights rather than passed as policy prompts at inference time. It unifies three agentic threat origins (malicious user requests, untrusted external tool/environment outputs such as indirect prompt injection, and intrinsic agent planning/execution errors) under an internalized 3-facet risk taxonomy\u2014(1) Risk Source / Threat Origin, (2) Failure Mode / Behavioral or Attack Mechanism, and (3) Harm Category / Consequence\u2014and trains the model via SFT warm-up followed by GRPO-style reinforcement learning with gated 3-channel per-facet advantage normalization.",
+    "findings": [
+     "At inference time, the guardrail generates unconstrained free-form step-by-step safety reasoning inside thinking tags followed by a structured prediction consisting of an overall binary safety verdict (Safe/Unsafe) and one label for each of the three risk-taxonomy facets: Risk Source, Failure Mode, and Harm Category (predicting Safe paired with None/N-A facets on benign trajectories).",
+     "Training trajectories are synthesized top-down from scratch without seed logs: sampled 3-facet risk or benign specifications, scenarios, and tool schemas guide a global planner/orchestrator that directs sequential multi-agent role-play across simulated User, Agent, and Mock Tool/Environment roles, followed by automated LLM-verifier quality/consistency filtering and ground-truth free-form reasoning trace synthesis.",
+     "During RL, verifiable rewards are decomposed into exactly three separate channels\u2014one per taxonomy dimension (Risk Source, Failure Mode, Harm Category)\u2014where each channel's raw reward is a purely multiplicative binary indicator requiring valid output format, correct binary safety verdict, and exact match on that channel's facet (including None/N-A on Safe trajectories).",
+     "Group-relative advantages are normalized independently within each of the three facet channels and combined via a fixed non-uniform weighted sum prioritizing finer-grained/outcome dimensions (Harm Category / Failure Mode) over Risk Source, preventing coarser dimensions from dominating optimization and enabling compact open-weight reasoning guardrails to outperform much larger generalist/proprietary LLMs on the companion 3-facet agent safety benchmark."
+    ]
+   },
+   "p_submit": 0.9,
+   "questions": [
+    {
+     "question": "In the fixed non-uniform weighted sum across the 3 normalized facet-channel advantages (Q87\u2013Q88), what is the exact weight ordering across Risk Source (S), Failure Mode (M), and Harm Category (H)?",
+     "options": [
+      {
+       "text": "Strictly increasing from origin to consequence: Weight(Risk Source) < Weight(Failure Mode) < Weight(Harm Category)",
+       "p": 0.45
+      },
+      {
+       "text": "Equal top weight on Failure Mode and Harm Category above Risk Source: Weight(Risk Source) < Weight(Failure Mode) = Weight(Harm Category)",
+       "p": 0.25
+      },
+      {
+       "text": "Mechanism-highest ordering: Weight(Risk Source) < Weight(Harm Category) <= Weight(Failure Mode)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q87-Q88 revealed the final exact piece of the 3-channel RL algorithm: the three independently normalized per-facet group advantages (Risk Source, Failure Mode, Harm Category\u2014each gated multiplicatively on valid format, correct binary verdict, and facet match) are combined via a fixed non-uniform weighted sum that assigns higher weight to the finer-grained/harder dimensions (Harm Category / Failure Mode) relative to Risk Source. Incorporating this into our candidate yields a complete, faithful statement of the taxonomy, orchestrator-driven multi-agent simulation + verifier pipeline, benchmark, and SFT + 3-channel gated multi-dimension RL training. Setting p_submit=0.90 with one focused fallback question.",
+   "guide_reason": "The per-dimension weights across Risk Source, Failure Mode, and Harm Category are (0.3, 0.4, 0.3), meaning Risk Source and Harm Category have equal weight below Failure Mode, making options 1-3 false; the candidate also still omits preference-aware influence-function SFT data purification and the downstream agent alignment framework.",
+   "submit_flag": false,
+   "answers": [
+    4
+   ],
+   "cost": 6.643856189774725,
+   "K": 260.5432339650102,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 39,
+   "candidate": {
+    "setting_and_object": "A framework for safeguarding tool-using LLM agents via compact open-weight reasoning guardrails that audit partial or complete single-agent multi-turn user-agent-tool interaction trajectories as a single sequence without passing safety policy text at inference time. The guardrail internalizes a unified 3-facet agent risk taxonomy spanning all three threat origins\u2014unsafe/malicious user requests, untrusted/adversarial external tool or environment outputs (such as indirect prompt injection), and intrinsic agent planning or tool-execution failures\u2014outputting free-form step-by-step safety reasoning inside thinking tags followed by an overall binary verdict (Safe/Unsafe) and three structured attribution facets: (1) Risk Source/Threat Origin, (2) Failure Mode/Behavioral or Attack Mechanism, and (3) Risk/Harm Category (predicting None/N-A per facet when Safe). Training and benchmark trajectories are synthesized top-down from scratch by sampling taxonomy specifications, scenarios, and tool schemas, having a global Blueprint/Planner/Orchestrator construct a multi-turn interaction plan, executing step-by-step iterative role-play across simulated User, Agent, and Mock Tool/Environment LLMs, applying automated LLM-verifier quality/consistency filtering, and generating free-form safety reasoning traces. The guardrail is trained via SFT warm-up followed by GRPO-style RL with decoupled 3-channel advantage normalization: three separate reward channels (one per taxonomy facet) each compute a purely multiplicative indicator equal to 1 iff output format is valid, binary safety verdict is correct, and that channel's facet matches ground truth (including Safe + None/N-A), then normalize group-relative advantages independently per channel before combining them via a fixed non-uniform weighted sum prioritizing Harm Category or Failure Mode relative to Risk Source.",
+    "findings": [
+     "On a newly introduced multi-turn agent safety benchmark annotated with binary verdicts and the 3-facet taxonomy (Risk Source, Failure Mode, Harm Category), compact open-weight reasoning guardrails trained with this pipeline outperform much larger generalist/proprietary LLMs and existing safety guardrails on both binary safety detection and fine-grained multi-facet risk attribution.",
+     "Existing chat-centric guardrails degrade sharply on multi-turn tool-use trajectories\u2014especially on non-user threat origins such as untrusted external tool/environment outputs and intrinsic agent planning or execution failures\u2014whereas internalizing the unified 3-facet taxonomy enables robust detection across all three origins without inference-time policy prompts.",
+     "Ablations demonstrate that SFT warm-up followed by decoupled 3-channel gated RL substantially outperforms SFT-only and single-scalar or ungated RL baselines, preventing credit-assignment entanglement across heterogeneous taxonomy facets while preserving strong binary safety performance.",
+     "Blueprint-orchestrated multi-agent simulation with LLM-verifier filtering and explicit step-by-step reasoning traces yield complementary gains and enable strong generalization across diverse tool schemas and external agent-safety evaluations."
+    ]
+   },
+   "p_submit": 0.85,
+   "questions": [
+    {
+     "question": "In the synthetic data pipeline (Q57, Q71), how are the ground-truth free-form safety reasoning (CoT) traces generated after trajectory verifier filtering?",
+     "options": [
+      {
+       "text": "Label/blueprint-guided synthesis (teacher LLM generates free-form CoT conditioned on the trajectory and ground-truth verdict/3-facet metadata without leaking privileged hints, optionally verified for consistency).",
+       "p": 0.52
+      },
+      {
+       "text": "Blind teacher prediction with rejection sampling (teacher LLM predicts CoT + verdict + 3 facets from the trajectory alone, retaining traces whose predicted labels match ground truth).",
+       "p": 0.3
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "By Turn 39, every core technical component is confirmed: safeguarding single-agent multi-turn tool-calling logs via an internalized 3-facet taxonomy (Risk Source across User/Tool-Environment/Agent, Failure Mode, Harm Category) plus binary verdict and free-form CoT; top-down blueprint-orchestrated multi-agent role-play synthesis with LLM-verifier filtering; SFT warm-up followed by decoupled 3-channel GRPO-style RL where each facet channel uses a multiplicative indicator gated on format validity and binary verdict correctness, normalized independently per channel before a fixed non-uniform weighted sum prioritizing Harm/Failure Mode relative to Risk Source; plus a companion 3-facet benchmark. State all confirmed elements cleanly without unconfirmed Q89 specifics, set p_submit=0.85, and ask one low-cost question on SFT CoT synthesis.",
+   "guide_reason": "Option 1 accurately describes how the teacher LLM synthesizes CoT rationales conditioned on the trajectory and ground-truth 3D taxonomy labels; submit is false because the candidate still omits preference-aware influence-function SFT data purification and the downstream agent alignment framework (SFT filtering, RL reward, and Pre-Reply runtime guardrail).",
+   "submit_flag": false,
+   "answers": [
+    1
+   ],
+   "cost": 3.6803820657998387,
+   "K": 264.22361603081004,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 40,
+   "candidate": {
+    "setting_and_object": "A reasoning-based safety guardrail framework, synthetic data generation pipeline, and companion benchmark for trajectory-level auditing of multi-turn tool-calling LLM agents. Taking a partial or complete user\u2013agent\u2013tool interaction log without external policy text at inference time, the guardrail generates free-form step-by-step safety deliberation inside thinking tags followed by an overall binary safety verdict (Safe/Unsafe) and a structured 3-facet risk-taxonomy attribution tuple internalized in its weights: (1) Risk Source / Threat Origin (unifying malicious user inputs, untrusted/adversarial external tool or environment outputs such as indirect prompt injection, and intrinsic agent planning/execution errors), (2) Failure Mode / Behavioral or Attack Mechanism (how the violation unfolds), and (3) Harm Category / Consequence (what harm results). To train the guardrail, a top-down synthetic pipeline samples taxonomy specifications, scenarios, and tool schemas; uses a global planner/orchestrator blueprint to direct iterative multi-agent role-play across simulated User, Agent, and Mock Tool/Environment roles for both unsafe and benign workflows; applies automated LLM-verifier quality and label-consistency filtering; and synthesizes ground-truth free-form reasoning traces conditioned on the trajectory and blueprint metadata without leaking privileged hints. The guardrail is trained via SFT warm-up followed by verifiable group-relative RL (GRPO-style) using decoupled 3-channel gated advantage normalization: three separate reward channels\u2014one per taxonomy facet (Risk Source, Failure Mode, Harm Category)\u2014each compute a multiplicative binary indicator gated on valid output format, exact binary verdict match, and exact facet match (requiring None/N-A facets on safe trajectories), normalize group advantages independently per channel, and combine the three normalized channel advantages via a fixed non-uniform weighted sum prioritizing harm/mechanism facets relative to risk source.",
+    "findings": [
+     "Compact open-weight reasoning guardrails trained with the synthetic multi-agent pipeline and two-stage SFT+RL framework substantially outperform much larger proprietary/generalist LLMs and existing safety moderators on both binary agent trajectory safety detection and fine-grained 3-facet risk attribution.",
+     "Decoupling RL rewards into three format- and verdict-gated per-facet channels with independent group-relative advantage normalization prevents scalar reward domination or collapse across heterogeneous taxonomy dimensions, improving multi-facet attribution accuracy while preserving binary safety performance.",
+     "Top-down orchestrator-guided multi-agent simulation combined with automated verifier filtering and leak-free reasoning synthesis yields diverse, consistent multi-turn safe and unsafe agent trajectories across user-, tool/environment-, and agent-originated risks.",
+     "Evaluating models on the companion multi-turn agent safety benchmark annotated with the 3-facet taxonomy demonstrates strong generalization across unseen tools, interaction scenarios, and multi-origin agentic failure modes."
+    ]
+   },
+   "p_submit": 0.88,
+   "questions": [
+    {
+     "question": "In the fixed non-uniform weighted sum of the 3 normalized facet-channel advantages (Q87\u2013Q89), which remaining relationship holds among Risk Source (w_S), Failure Mode (w_M), and Harm Category (w_H)?",
+     "options": [
+      {
+       "text": "w_H > w_S > w_M (Harm Category highest, then Risk Source, then Failure Mode)",
+       "p": 0.32
+      },
+      {
+       "text": "w_M > w_S > w_H (Failure Mode highest, then Risk Source, then Harm Category)",
+       "p": 0.28
+      },
+      {
+       "text": "Tied pair with distinct weight on the third: w_M = w_S < w_H or w_H = w_S < w_M",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "All core pillars are fully resolved: (1) trajectory-level reasoning guardrail for multi-turn tool-using LLM agents with an internalized 3-facet risk taxonomy (Risk Source/Origin across User, Tool/Environment, and Agent; Failure Mode/Mechanism; Harm Category/Consequence); (2) top-down orchestrator/blueprint-guided multi-agent role-play synthesis (User, Agent, Mock Tool) with LLM-verifier filtering, label-guided leak-free CoT synthesis, and a companion 3-facet benchmark; (3) SFT warm-up followed by GRPO-style RL with 3 decoupled per-facet reward channels, each multiplicatively gated on format validity and binary verdict correctness before independent per-channel group advantage normalization and non-uniform weighted aggregation. Setting high p_submit with one minimal question.",
+   "guide_reason": "The three per-dimension weights for (risk source, failure mode, harm) are (0.3, 0.4, 0.3), satisfying w_H = w_S < w_M in Option 3; submit is false because the candidate still omits preference-aware influence-function data purification and the downstream agent alignment framework.",
+   "submit_flag": false,
+   "answers": [
+    3
+   ],
+   "cost": 5.243318260190996,
+   "K": 269.46693429100105,
+   "outcome": "ANSWER"
   }
  ],
  "stats": {
-  "calls": 50,
-  "in_tok": 188330,
-  "out_tok": 32666,
-  "latency_s": 4187.345133304596,
+  "calls": 80,
+  "in_tok": 371709,
+  "out_tok": 50643,
+  "latency_s": 6037.333550691605,
   "errors": 1
  },
- "K_partial": 187.35955179891633,
- "finished": 1795889610.380345
+ "K_partial": 269.46693429100105,
+ "finished": 1795899787.7607265,
+ "resumed_from": 25,
+ "resumed_at": 1795897935.341687
 }

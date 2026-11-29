@@ -3,15 +3,15 @@
  "target": "2603.04448",
  "context": null,
  "seed": 1,
- "max_turns": 25,
+ "max_turns": 40,
  "efforts": [
   "medium",
   "medium",
   "high"
  ],
  "started": 1795849424.9224563,
- "status": "failed",
- "K": Infinity,
+ "status": "passed",
+ "K": 369.0981578588228,
  "turns": [
   {
    "t": 1,
@@ -2865,15 +2865,1067 @@
    "cost": 14.659545380263125,
    "K": 278.92535320918796,
    "outcome": "ANSWER"
+  },
+  {
+   "t": 26,
+   "candidate": {
+    "setting_and_object": "A training-free, two-phase (offline-to-online) framework for LLM agents in interactive text and embodied environments (such as ALFWorld, ScienceWorld, and WebShop) centered on an external, purely non-numerical multi-relational skill graph. In a non-interactive offline phase, candidate skill nodes\u2014each storing self-contained programming-language code or structured pseudocode functions paired with descriptions\u2014are extracted from both static domain specifications (manuals, schemas, or seed skills) and interaction trajectories, merged and deduplicated, and connected via LLM-based pairwise/cluster relational classification into three functional edge types: hierarchical composition (subskill/part-of), sequential order (prerequisite/precedes), and substitutability (alternative/fallback). At test time, the skill graph remains static and read-only: relevant skill nodes and multi-relational subgraphs are selected and injected into the LLM prompt as structured guidance while the agent decides primitive actions in the environment.",
+    "findings": [
+     "Combining static domain specifications with offline interaction trajectories produces higher-coverage, less redundant skill nodes than abstracting skills from trajectories or manuals alone.",
+     "Explicitly modeling composition, sequential prerequisite, and alternative/fallback relations via LLM relational classification enables structured planning and recovery compared to flat skill libraries.",
+     "Injecting structured pseudocode/code skills and their relational context into a frozen LLM agent loop substantially improves task success and generalization on interactive benchmarks without parameter updates."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "During a single test-time evaluation episode, does the graph-derived skill guidance in the prompt remain fixed across all steps or change dynamically mid-episode?",
+     "options": [
+      {
+       "text": "Fixed across the entire episode: skill guidance from the static graph is assembled before the episode's first environment action (either once per domain or once at episode start) and remains unchanged across steps",
+       "p": 0.38
+      },
+      {
+       "text": "Updated dynamically during the episode: the graph-derived skill guidance injected into the prompt changes across steps within the episode (whether every step or selectively at transitions, failures, or agent triggers)",
+       "p": 0.58
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "When locating relevant skill nodes in the static graph for test-time guidance, what matching modality is used?",
+     "options": [
+      {
+       "text": "Dense embedding similarity and/or lexical matching (e.g., cosine similarity or keyword/BM25 search, alone or combined with graph expansion or LLM reranking)",
+       "p": 0.55
+      },
+      {
+       "text": "Purely LLM-driven selection or navigation without embedding or lexical similarity scoring (an LLM inspects node summaries/catalogs or generates traversal choices directly)",
+       "p": 0.27
+      },
+      {
+       "text": "Neither similarity search nor LLM search (e.g., the entire consolidated graph/summary is placed in context, or nodes are matched via exact symbolic/task-category keys)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "Which LLM call architecture is used at test time when operating with the static skill graph?",
+     "options": [
+      {
+       "text": "Single Actor LLM loop only: all graph retrieval, traversal, and prompt assembly are non-LLM operations, and only the environment-acting LLM loop makes LLM calls",
+       "p": 0.36
+      },
+      {
+       "text": "Separate test-time LLM calls for graph retrieval, reranking, or high-level planning alongside the Actor LLM, without a dedicated runtime monitoring/verification/reflection LLM role",
+       "p": 0.34
+      },
+      {
+       "text": "Multi-role test-time LLM pipeline that includes runtime monitoring, verification, reflection, or failure diagnosis alongside planning and/or acting",
+       "p": 0.26
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "How are the three edge families (composition, sequential, alternative/fallback) algorithmically used at test time?",
+     "options": [
+      {
+       "text": "Uniform subgraph/neighbor expansion: edges are traversed without relation-specific control rules to gather connected skills and edge labels as relational prompt context",
+       "p": 0.3
+      },
+      {
+       "text": "Outcome-independent structured plan/guide compilation: composition/sequential edges organize hierarchical step order and alternative edges attach pre-computed fallback options into the prompt independent of runtime failures",
+       "p": 0.3
+      },
+      {
+       "text": "State- or outcome-conditioned edge routing: composition/sequential edges guide normal progression while alternative/fallback edges are specifically traversed or activated upon runtime failure, stall, or inapplicability",
+       "p": 0.3
+      },
+      {
+       "text": "Offline-only edge usage: edges are used during offline graph consolidation, abstraction, or ranking and are not traversed at test time",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Sixteen consecutive test-time questions returned 'None of the above' because each bundled multiple untested clauses into compound options. We already know the offline mechanism cleanly: non-interactive construction merging static domain specifications/seed skills and interaction trajectories into standalone pseudocode/code skill nodes linked via LLM-classified composition, sequential, and alternative/fallback edges without scalar weights. To pinpoint the test-time mechanism without hitting 'None of the above', I ask four strictly orthogonal, logically exhaustive decision-tree partitions covering: (1) episode-static vs. mid-episode dynamic prompt updates, (2) embedding/lexical vs. LLM-only vs. non-search node matching, (3) single-actor vs. multi-call test-time LLM architecture, and (4) uniform vs. compile-time vs. outcome-conditioned edge traversal.",
+   "guide_reason": "The target's central contribution is an open full-lifecycle skill infrastructure (automated skill creation from heterogeneous sources, multi-dimensional intrinsic evaluation, and typed skill-relation graph construction in a large curated repository), not a test-time static-graph prompt-routing algorithm, and none of the concrete options in Q1-Q4 accurately describe its central mechanism.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    4,
+    4,
+    5
+   ],
+   "cost": 18.649425340542674,
+   "K": 297.57477854973064,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 27,
+   "candidate": {
+    "setting_and_object": "A training-free framework for LLM agents in interactive text and embodied environments (such as ALFWorld, ScienceWorld, and WebShop) centered on an offline-constructed, static, non-numerical multi-relational skill graph. In a non-interactive offline phase (without live environment execution), candidate skills are extracted from both static domain specifications (e.g., manuals, action schemas, instructions, or seed skills) and offline interaction trajectories, merged and deduplicated into homogeneous skill nodes containing standalone code, DSL scripts, or structured pseudocode functions, and linked via LLM-based relational classification into three functional edge families: hierarchical composition (subskill/part-of), sequential dependency (prerequisite/precedes), and substitutability (alternative/fallback). At test time, the read-only skill graph provides retrieved skill nodes/subgraphs as structured prompt guidance for an LLM agent deciding primitive actions.",
+    "findings": [
+     "Combining candidate skills from static domain specifications and offline interaction trajectories yields more complete skill coverage than relying on either source alone without requiring live environment rollouts during graph construction.",
+     "Organizing standalone pseudocode/code skills with explicit composition, sequential, and alternative/fallback edges constructed via LLM relational analysis outperforms flat memory retrieval and tree-only skill hierarchies.",
+     "Prompting the test-time LLM agent with structured multi-relational skill guidance improves task success rates and adaptability across interactive embodied/text benchmarks in a purely training-free manner."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "During a test-time evaluation episode, on what temporal schedule is the static skill graph accessed or queried?",
+     "options": [
+      {
+       "text": "Once per episode (before or at step 0) to prepare task-level skill guidance for the episode",
+       "p": 0.25
+      },
+      {
+       "text": "At every environment step or every agent reasoning turn throughout the episode",
+       "p": 0.22
+      },
+      {
+       "text": "Selectively / conditionally mid-episode (either purely on-demand or in addition to an initial query), such as via agent tool calls, subgoal/skill transitions, or failure/stuck triggers",
+       "p": 0.33
+      },
+      {
+       "text": "Zero per-episode queries: the graph is compiled offline before evaluation into a static prompt/manual artifact, or accessed only between multi-trial episode retries",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What primary computational paradigm locates or selects relevant nodes and subgraphs from the static skill graph for test-time guidance?",
+     "options": [
+      {
+       "text": "Purely LLM-driven selection or navigation (no vector embeddings or numerical graph algorithms): an LLM or agent tool inspects node names/summaries/neighbors to choose or traverse skills",
+       "p": 0.27
+      },
+      {
+       "text": "Embedding and/or lexical (BM25/keyword) anchor retrieval followed by rule-based or LLM-filtered neighborhood/edge expansion",
+       "p": 0.28
+      },
+      {
+       "text": "Formal graph scoring, propagation, or search algorithm over the graph topology (e.g., Personalized PageRank, spreading activation, path/DAG planning, Steiner/subgraph optimization, community structure, or tree search), possibly seeded by embeddings or an LLM",
+       "p": 0.25
+      },
+      {
+       "text": "Symbolic, entity/state-indexed, or code-based matching (e.g., indexing skills by environment object/action types, state predicates, or executing applicability checks)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "At test time, how are the three edge families (composition, sequential, alternative/fallback) primarily operationalized to guide the LLM agent?",
+     "options": [
+      {
+       "text": "Relational subgraph serialization: retrieved skill nodes and their explicit typed edges/neighbors are formatted together into the prompt so the LLM reasons over the relational structure directly",
+       "p": 0.28
+      },
+      {
+       "text": "Plan or program synthesis: the relational edges are used to linearize, compose, or assemble multiple skills into a unified multi-step plan, workflow, or composed pseudocode given to the actor LLM",
+       "p": 0.25
+      },
+      {
+       "text": "Stateful / reactive edge-specific execution routing: the system tracks execution progress or failures and follows different edge types according to distinct rules (e.g., decomposing via subskills, advancing along sequential edges, switching to alternative/fallback edges on failure)",
+       "p": 0.27
+      },
+      {
+       "text": "Retrieval expansion/filtering only: edges are used solely to gather, score, or deduplicate a set of relevant skill nodes, which are then presented in the prompt as flat standalone skills without explicit edge structure or edge-specific routing",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "In the non-interactive offline phase, what best characterizes the interaction trajectories/logs used alongside static domain specifications?",
+     "options": [
+      {
+       "text": "Benchmark-provided clean successful demonstrations (either an offline expert/oracle demonstration set or the standard few-shot in-context demonstration examples)",
+       "p": 0.28
+      },
+      {
+       "text": "Pre-collected offline agent rollout logs containing mixed outcomes (e.g., both successful and failed trajectories, or suboptimal/multi-model agent traces)",
+       "p": 0.28
+      },
+      {
+       "text": "LLM-synthesized / imagined interaction trajectories generated offline from the domain specifications without executing the actual environment",
+       "p": 0.22
+      },
+      {
+       "text": "Cross-task, cross-environment, or external heterogeneous trajectories/tutorials paired with the target domain's static specifications",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Previous test-time and offline-trajectory questions failed likely due to overly specific conjunctive options. We already know: training-free framework on embodied/text benchmarks (ALFWorld/ScienceWorld/WebShop); non-interactive offline construction combining candidate skills from both interaction trajectories and static domain specs into a static, non-numerical multi-relational skill graph; nodes hold standalone code/pseudocode; LLM relational classification induces composition, sequential, and alternative/fallback edges; test-time injects retrieved graph guidance into the agent prompt. I now ask four broad, single-axis partitions covering: (1) test-time access schedule, (2) node/subgraph selection mechanism, (3) how the three edge types operate at test time, and (4) the exact nature of the offline trajectories.",
+   "guide_reason": "The target paper's central contribution is an open full-lifecycle skill infrastructure, repository, multi-dimensional intrinsic evaluation protocol, and typed skill ontology/graph rather than a test-time graph-traversal episode controller, so the specific test-time graph querying, subgraph retrieval, edge-routing, and domain-paired trajectory assumptions in Q1-Q4 are all false.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "cost": 13.331655727137045,
+   "K": 310.9064342768677,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 28,
+   "candidate": {
+    "setting_and_object": "A training-free, two-phase (offline-to-online) framework for LLM agents in interactive text/embodied environments (such as ALFWorld, ScienceWorld, or WebShop) centered on a static, non-numerical, multi-relational skill graph. In a non-interactive offline phase without live environment execution, candidate skill nodes\u2014each storing standalone structured code or pseudocode functions (paired with descriptions) without scalar weights\u2014are extracted from both interaction trajectories/logs and static domain specifications (manuals, schemas, or seed skills), merged and deduplicated, and linked via LLM relational classification into three functional edge families: composition/subskill, sequential/prerequisite, and alternative/fallback relations. At test time, the read-only skill graph provides structured context/prompt augmentation for the LLM agent's reasoning loop as it selects primitive environment actions.",
+    "findings": [
+     "Combining candidate skills extracted from both offline interaction trajectories and static domain specifications into a unified, deduplicated skill graph yields stronger coverage and task performance than relying on either source alone.",
+     "Explicitly modeling multi-relational edges\u2014capturing composition, sequential order, and substitutable/fallback alternatives via LLM relational inference\u2014improves agent planning and recovery compared to flat skill libraries or single-relation hierarchies.",
+     "Providing structured pseudocode/code skill representations and relational graph context as read-only prompt augmentation substantially boosts success rates and generalization on interactive agent benchmarks without updating model weights."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "At test time, is a subset of the static skill graph selected dynamically depending on the test task/state, or is the exact same graph representation/compiled prompt used across tasks without task-specific subset selection?",
+     "options": [
+      {
+       "text": "Task- or state-dependent selection: different subsets, paths, or subgraphs of the static skill graph are selected/retrieved depending on the specific test task, observation, or trial",
+       "p": 0.65
+      },
+      {
+       "text": "Task-independent / whole-graph prompt: the entire static skill graph (or a single offline-compiled prompt/manual derived from the whole graph) is provided without task-specific subgraph retrieval",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the origin of the interaction trajectories/logs used in the non-interactive offline graph-construction phase?",
+     "options": [
+      {
+       "text": "Trajectories recorded from actual executions in an environment (by LLM agents, heuristic/oracle policies, or humans, from the same or related environments/tasks)",
+       "p": 0.6
+      },
+      {
+       "text": "Purely LLM-synthesized / imagined trajectories generated without any prior environment execution logs",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "During test-time evaluation on a single benchmark task, is the agent evaluated in a single rollout/episode per task, or across multiple sequential trials/episodes on the same task (e.g., Reflexion-style retries)?",
+     "options": [
+      {
+       "text": "Single-episode / single-rollout evaluation per test task (no cross-episode retries on the same test task instance)",
+       "p": 0.68
+      },
+      {
+       "text": "Multi-trial / cross-episode evaluation per test task (the agent gets multiple sequential attempts/episodes on the same task instance, adapting its prompt/plan across trials)",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Where does the main technical emphasis and novelty of the paper primarily lie?",
+     "options": [
+      {
+       "text": "Primarily in how the multi-relational skill graph is offline-constructed, consolidated, or verified from heterogeneous sources",
+       "p": 0.3
+      },
+      {
+       "text": "Primarily in how the multi-relational skill graph is navigated, retrieved from, or utilized at test time to guide the agent",
+       "p": 0.25
+      },
+      {
+       "text": "Equally in an end-to-end two-stage framework coupling offline multi-relational skill-graph construction with graph-guided test-time agent execution",
+       "p": 0.35
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Many recent questions returned None of the above likely because options bundled extra assumptions or missed a structural distinction (e.g., cross-trial retries, offline prompt compilation, or agent-invoked graph tools, or mixed/synthetic trajectories). Let's ask clean, minimal, unbundled binary/ternary logical partitions on: (1) whether graph selection happens offline vs per-episode vs multi-trial, (2) whether selection is performed by external code vs by the LLM itself, (3) how offline trajectories are generated (real environment vs LLM-simulated vs human/other), and (4) what the primary contribution/novelty of the paper emphasizes.",
+   "guide_reason": "The candidate still frames the paper as a test-time agent planning method and omits intrinsic multi-dimensional skill evaluation and open-repository curation. Answering Q4 with option 1 truthfully redirects the generator away from test-time traversal toward offline creation, consolidation, and verification of skills from heterogeneous sources.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "cost": 3.8362374847404954,
+   "K": 314.74267176160816,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 29,
+   "candidate": {
+    "setting_and_object": "A training-free framework for LLM agents in interactive text/embodied environments (e.g., ALFWorld, ScienceWorld, WebShop) that offline-constructs, consolidates, and verifies a static, non-numerical multi-relational skill graph from heterogeneous offline sources\u2014combining recorded environment execution trajectories and static domain specifications/seed skills. Each homogeneous node stores standalone structured code/pseudocode skills (with descriptions), and LLM-based relational classification induces composition/subskill, sequential/prerequisite, and alternative/fallback edges. At test time, task- or state-dependent skill subgraphs are retrieved to augment the LLM agent's prompt during single-episode execution.",
+    "findings": [
+     "Offline multi-source extraction and consolidation merges candidate skills from both recorded execution trajectories and static domain specifications/seed libraries into a unified, deduplicated skill collection.",
+     "LLM-driven relational analysis connects standalone code/pseudocode skill nodes via multi-relational edges capturing hierarchical composition, sequential prerequisites, and substitutable/fallback alternatives without maintaining scalar weights.",
+     "Offline non-interactive validation and structural consolidation ensure graph consistency and skill quality without requiring live environment rollouts during graph construction.",
+     "Conditioning the LLM agent's prompt on task- and state-relevant subgraphs from the static multi-relational skill graph improves single-episode task completion across interactive agent benchmarks."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "In the offline construction phase (Q85, Q103, Q105), what specifically constitutes the 'static domain specifications' combined with recorded execution trajectories?",
+     "options": [
+      {
+       "text": "Environment documentation, task manuals, action/API schemas, or environment source code/rules",
+       "p": 0.42
+      },
+      {
+       "text": "Pre-existing skill libraries, human-written code/pseudocode templates, seed skills, or external workflow/code repositories",
+       "p": 0.35
+      },
+      {
+       "text": "Both environment documentation/schemas AND pre-existing seed skills/code templates alongside trajectories",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Does the offline phase construct one skill graph per target environment, or consolidate skills across multiple distinct environments/benchmarks or multiple distinct agent/model sources?",
+     "options": [
+      {
+       "text": "Per-environment graph constructed from heterogeneous sources within that same environment (e.g., trajectories from one or more agents/policies plus domain specs)",
+       "p": 0.45
+      },
+      {
+       "text": "Cross-environment / multi-domain graph consolidating skills across multiple distinct environments, tasks, or domains for transfer/generalization",
+       "p": 0.28
+      },
+      {
+       "text": "Multi-agent / multi-model consolidation specifically merging trajectories or skill sets generated by multiple distinct LLMs, policies, or prior agent frameworks on the benchmark",
+       "p": 0.19
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Does the non-interactive offline graph-construction pipeline include an explicit verification, consistency-checking, or pruning step on extracted nodes and/or edges?",
+     "options": [
+      {
+       "text": "Yes: extracted skill nodes and/or relational edges undergo explicit offline verification, static/syntactic analysis, counterfactual/trajectory consistency checking, or structural cycle/conflict resolution",
+       "p": 0.58
+      },
+      {
+       "text": "No separate verification step beyond LLM extraction, semantic clustering/deduplication (merging redundant skills), and LLM pairwise/cluster edge classification",
+       "p": 0.34
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the main organizing innovation in how candidate skills from heterogeneous sources are unified into the multi-relational graph?",
+     "options": [
+      {
+       "text": "Canonicalization / schema alignment: heterogeneous inputs (trajectories, docs, or skills) are first normalized into a unified canonical skill schema (e.g., signature, preconditions/postconditions, pseudocode body) before deduplication and relational linking",
+       "p": 0.42
+      },
+      {
+       "text": "Iterative graph refinement / ontology evolution: an initial seed graph from static specs/skills is progressively expanded, split/merged, and re-linked as offline trajectories are processed",
+       "p": 0.32
+      },
+      {
+       "text": "Graph-theoretic clustering / community or motif mining: an initial fine-grained graph of action/skill fragments is coarsened or abstracted into higher-level composite skills and relational edges",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q105 reveals the core novelty lies in offline construction, consolidation, or verification of the multi-relational skill graph from heterogeneous sources, evaluated in single-episode rollouts (Q104) with task/state-dependent subgraph selection (Q102) using recorded environment trajectories plus static domain sources (Q85, Q103). Previous multi-way questions failed due to over-specific compound options. I will ask clean, broad partitions to pinpoint: (1) what constitutes the heterogeneous offline sources, (2) the core consolidation/deduplication mechanism, (3) whether non-interactive verification/filtering is central, and (4) whether the framework targets cross-domain/cross-environment transfer or single-environment consolidation.",
+   "guide_reason": "The candidate still frames the work as a single-environment agent algorithm rather than a multi-domain full-lifecycle skill infrastructure/repository (Create from trajectories/repos/docs/prompts, Evaluate intrinsically across five quality dimensions, and Connect via a three-layer ontology and typed relation graph). Answering 2, 2, 1, 4 truthfully reveals external skill libraries/code repositories, multi-domain consolidation, explicit skill verification/filtering, and steers away from false schema-alignment or graph-coarsening hypotheses.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2,
+    1,
+    4
+   ],
+   "cost": 7.965230396106184,
+   "K": 322.70790215771433,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 30,
+   "candidate": {
+    "setting_and_object": "A training-free framework for LLM agents in interactive environments (such as ALFWorld, ScienceWorld, or WebShop) centered on offline construction, verification, and consolidation of a unified cross-environment, multi-relational skill graph from heterogeneous sources\u2014combining recorded execution trajectories with pre-existing skill libraries, templates, or external code/workflow repositories. Each node stores a reusable skill represented as standalone structured code or pseudocode (paired with descriptions, without scalar statistics), while LLM-based relational classification links nodes via functional composition/subskill, sequential/prerequisite, and alternative/equivalent edges, followed by explicit offline verification and consistency resolution. At test time, the static graph is queried in a task- or state-dependent manner during a single episode to augment the agent's prompt for cross-domain transfer.",
+    "findings": [
+     "Unifying trajectory-induced skills and external/pre-existing skill libraries into a single cross-environment multi-relational skill graph enables zero-shot or training-free skill transfer across distinct interactive benchmarks.",
+     "Explicitly modeling composition, sequential prerequisite, and alternative/equivalent edges allows the agent to leverage complementary, ordered, and substitutable skills across domains.",
+     "Offline non-interactive verification and structural consistency checking of extracted skill nodes and relational edges improves graph quality and downstream agent success rates over flat or unverified memory/skill stores."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "How does the offline pipeline handle differences in action spaces, APIs, or schemas when consolidating skills from multiple environments and external skill libraries into one graph?",
+     "options": [
+      {
+       "text": "Canonicalization into a unified schema/DSL or standardized pseudocode interface: heterogeneous trajectories and external skills are translated into a common structured representation before relational linking",
+       "p": 0.42
+      },
+      {
+       "text": "Preserving environment/source-specific code inside nodes while bridging across environments/sources primarily through relational edges (e.g., alternative/equivalent/analogous skill edges or shared high-level skills)",
+       "p": 0.28
+      },
+      {
+       "text": "Dual-layer representation inside each skill node: pairing an environment-agnostic abstract logic/pseudocode template with environment-specific groundings or code implementations",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What does the explicit offline verification, consistency-checking, or pruning step (Q108) primarily validate without live environment execution?",
+     "options": [
+      {
+       "text": "Graph-level structural and relational consistency: resolving edge conflicts, removing cycles in hierarchical/prerequisite relations, enforcing transitivity, or pruning redundant/isolated nodes and edges",
+       "p": 0.36
+      },
+      {
+       "text": "Node-level code/schema validity and replay consistency: static syntax/type/schema checking of skill code/pseudocode and/or verifying that extracted skills align with offline trajectories or LLM-simulated traces",
+       "p": 0.26
+      },
+      {
+       "text": "Both node-level validation (static/schema/LLM critique of skill code/descriptions) AND graph-level structural consistency checking (edge conflict/cycle/redundancy resolution)",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "During offline consolidation of candidate skills from trajectories and external libraries, how does the system decide whether two similar skills are merged into a single node vs. kept separate with an alternative/equivalence edge?",
+     "options": [
+      {
+       "text": "Exact or near-identical functional duplicates are deduplicated/merged into one canonical skill node, while distinct ways of achieving the same or analogous goal (or cross-domain/fallback variants) are linked by alternative/equivalent edges",
+       "p": 0.52
+      },
+      {
+       "text": "Iterative clustering and abstraction: clusters of similar skills are synthesized into a higher-level parent/generalized skill node while retaining specific variants as child or alternative nodes",
+       "p": 0.28
+      },
+      {
+       "text": "Graph merge / alignment across separately built source graphs: individual skill graphs are first built per source/environment and then aligned and merged via entity/node resolution and cross-graph edge inference",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "When using the cross-environment static skill graph at test time on a target benchmark, is there an explicit target-environment grounding/translation step for retrieved skills, or are retrieved skills injected directly as prompt guidance?",
+     "options": [
+      {
+       "text": "Retrieved skill nodes/subgraphs are injected directly into the agent's prompt as structured guidance, relying on the actor LLM in its reasoning loop to adapt them to the target environment's valid actions",
+       "p": 0.48
+      },
+      {
+       "text": "Retrieved cross-domain skills/subgraphs first undergo a prompt-based grounding, specialization, or action-mapping step tailored to the target environment/task before or during the agent's execution loop",
+       "p": 0.4
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q105-Q108 revealed the core contribution: a training-free framework that offline-consolidates candidate skills from both recorded execution trajectories and pre-existing skill libraries/templates across multiple distinct environments/domains into a unified, verified, multi-relational skill graph (with standalone code/pseudocode nodes and LLM-classified composition, sequential, and alternative edges) for cross-domain transfer via test-time prompt augmentation. Next, I will use focused, high-coverage questions to pinpoint: (1) how cross-environment/heterogeneous skills are standardized or bridged, (2) the exact offline verification/consistency mechanism, (3) how duplicate vs. related skills are merged vs. linked, and (4) how cross-domain skills transfer to a target environment at test time.",
+   "guide_reason": "The candidate still misses SkillNet's core full-lifecycle skill infrastructure\u2014specifically its intrinsic multi-dimensional LLM/sandbox skill quality evaluation (Safety, Completeness, Executability, Maintainability, Cost-awareness) and broad repository curation\u2014while falsely claiming graph-level cycle/conflict resolution. We confirm unified skill canonicalization, deduplication vs. similarity edges, and direct prompt injection, while selecting None of the above on Q2 to steer toward multi-dimensional quality evaluation.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    4,
+    1,
+    1
+   ],
+   "cost": 6.760201593707955,
+   "K": 329.4681037514223,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 31,
+   "candidate": {
+    "setting_and_object": "A training-free framework for cross-environment skill consolidation and transfer in interactive LLM agents (evaluated on text and embodied benchmarks such as ALFWorld, ScienceWorld, WebShop, and BabyAI). Its central object is a static, non-numerical, cross-domain multi-relational skill graph constructed purely offline\u2014without live environment execution\u2014by unifying recorded interaction trajectories from multiple environments/tasks with pre-existing skill libraries, human-written code/pseudocode templates, or external workflow/code repositories. Candidate skills from these heterogeneous sources are canonicalized into a unified, self-contained structured code/pseudocode function interface (with parameters, control flow, and descriptions, without maintained scalar weights or cross-node calls). Exact or near-identical functional duplicates are merged into canonical skill nodes, while LLM-based relational classification links skills via three functional edge families: hierarchical composition (subskill/part-of), sequential order (prerequisite/precedes), and substitutability (alternative/equivalent/fallback variants across strategies or domains), followed by explicit offline verification, consistency checking, and pruning.",
+    "findings": [
+     "Canonicalizing heterogeneous execution trajectories and external skill libraries into a standardized pseudocode/DSL schema enables unifying fragmented cross-environment skills into a single multi-relational graph without environment interaction.",
+     "Separating functional deduplication (merging near-identical skills) from alternative/equivalence linking preserves diverse cross-domain strategies and fallback variants alongside compositional and sequential dependencies.",
+     "Explicit offline verification, structural consistency checking, and conflict/redundancy pruning improve the reliability of extracted skill nodes and multi-relational edges before deployment.",
+     "At test time, dynamically selecting task- and state-relevant skill nodes and multi-relational subgraphs from the read-only graph and injecting them directly as structured prompt guidance improves single-episode adaptation and cross-environment transfer."
+    ]
+   },
+   "p_submit": 0.55,
+   "questions": [
+    {
+     "question": "What specific mechanism drives the explicit offline verification, consistency-checking, and pruning step (Q108) on the canonicalized skill graph?",
+     "options": [
+      {
+       "text": "Graph-structural and relational consistency enforcement across the multi-relational edges (e.g., resolving conflicting edge types, breaking cycles in composition/sequential subgraphs, and pruning redundant/invalid edges or nodes\u2014alone or paired with node schema/LLM checks)",
+       "p": 0.48
+      },
+      {
+       "text": "Purely node- and pair-level LLM judge/critic semantic verification and schema validation (filtering low-quality skills and implausible pairwise relations without global graph-cycle or relational conflict rules)",
+       "p": 0.24
+      },
+      {
+       "text": "Offline trajectory alignment or trace-replay verification (checking whether canonicalized skills and relational chains accurately cover, reconstruct, or explain held-out offline trajectories)",
+       "p": 0.14
+      },
+      {
+       "text": "Static code or formal symbolic analysis only (AST/parser syntax checks, variable-binding validation, or formal pre-/post-condition satisfiability without LLM judges or graph-cycle rules)",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "At test time, how does task- or state-dependent selection from the static multi-relational skill graph (Q102, Q113) operate across an episode?",
+     "options": [
+      {
+       "text": "Stateless seed matching plus multi-relational subgraph expansion (matching task/observation to anchor skills and expanding composition, sequential, and alternative neighbors in one pass without stateful graph-cursor tracking or failure-triggered re-traversal)",
+       "p": 0.3
+      },
+      {
+       "text": "Stateful or event-/failure-triggered graph traversal across the episode (tracking progress along composition/sequential edges or dynamically querying/switching via alternative/fallback edges upon subgoal transitions, impasses, or action failures)",
+       "p": 0.36
+      },
+      {
+       "text": "Agent-invoked read-only graph query tools (exposing search/expand operations so the actor LLM decides on demand during its reasoning loop when to look up skills or follow relational edges)",
+       "p": 0.16
+      },
+      {
+       "text": "Global graph-algorithmic scoring or path extraction (e.g., Personalized PageRank, spreading activation, or optimal path/subgraph search over the multi-relational graph without stateful mid-episode cursor tracking)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q105-Q113 pin down the core contribution: non-interactive offline consolidation of heterogeneous sources (multi-environment execution trajectories plus external skill libraries/templates/repos) into a cross-domain, non-numerical, multi-relational skill graph via canonicalization into a unified self-contained pseudocode/DSL schema, deduplication of identical skills, LLM relational classification of composition, sequential, and alternative/fallback edges, and explicit offline verification/pruning, used read-only at test time via task/state-dependent prompt injection for single-episode transfer. Candidate already covers almost the full essence (p_submit=0.55). Two focused questions resolve the remaining specifics of offline verification (Q111) and test-time multi-relational selection/traversal.",
+   "guide_reason": "The candidate still misses SkillNet's open repository/infrastructure framing and its core multi-dimensional intrinsic skill evaluation protocol (grading Safety, Completeness, Executability via sandbox execution, Maintainability, and Cost-awareness), and all concrete options in Q1 and Q2 fabricate verification or test-time graph-traversal mechanisms not in the paper.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5
+   ],
+   "cost": 8.4397154729945,
+   "K": 337.9078192244168,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 32,
+   "candidate": {
+    "setting_and_object": "A training-free LLM agent framework for interactive text and embodied environments (such as ALFWorld, ScienceWorld, and WebShop) centered on the non-interactive offline construction, consolidation, and verification of a static, cross-environment, multi-relational skill graph from heterogeneous sources\u2014combining recorded execution trajectories with pre-existing skill libraries, seed skills, or code/pseudocode repositories.",
+    "findings": [
+     "Heterogeneous trajectories and external skill libraries from multiple environments and action spaces are canonicalized into a unified non-numerical schema storing standalone structured code/pseudocode skills without maintained scalar weights.",
+     "Candidate skills are consolidated by merging functionally identical duplicates into canonical skill nodes while using LLM-based relational classification over skill pairs/clusters to infer three functional edge types: hierarchical composition (subskill/part-of), sequential order (prerequisite/precedes), and substitutability (alternative/equivalent/fallback variants across methods or domains).",
+     "An explicit non-interactive offline verification, consistency-checking, and pruning stage validates extracted skill nodes and relational edges to ensure structural coherence, reusability, and conflict-free organization across heterogeneous sources.",
+     "At test time, the consolidated skill graph remains static and read-only: task- or state-dependent subsets/subgraphs are dynamically selected and injected directly into the agent's prompt as structured guidance during single-episode execution, allowing the actor LLM to adapt retrieved cross-domain skills into valid target-environment actions."
+    ]
+   },
+   "p_submit": 0.62,
+   "questions": [
+    {
+     "question": "What specific criteria or checks constitute the explicit non-interactive offline verification and pruning step (Q108) on the canonicalized skill graph?",
+     "options": [
+      {
+       "text": "Relational/algebraic graph consistency rules: enforcing structural constraints across edge types (e.g., acyclicity of composition and prerequisite DAGs, symmetry/transitivity of equivalence, and resolving conflicting edge labels between the same nodes)",
+       "p": 0.3
+      },
+      {
+       "text": "LLM-judge / critic quality and generalizability filtering: evaluating canonicalized skills and edges for clarity, domain-transferability/abstraction quality, schema compliance, and pruning overly specific, hallucinated, or low-utility nodes/edges",
+       "p": 0.28
+      },
+      {
+       "text": "Offline holdout-trajectory or LLM-simulated validation: testing whether candidate skills/subgraphs align with, reconstruct, or improve action prediction/planning on offline trajectories without live environment interaction",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    },
+    {
+     "question": "Why did standard retrieval descriptions fail for test-time selection (Q102, Q115)\u2014what governs how task- or state-dependent subsets of the static skill graph are selected during an episode?",
+     "options": [
+      {
+       "text": "Adaptive/conditional re-querying: an initial task-level subgraph is retrieved at episode start, and the graph is selectively re-queried (e.g., following alternative/fallback or sequential edges) only upon subgoal transition, stall, or action failure",
+       "p": 0.32
+      },
+      {
+       "text": "Agent-invoked graph tool/actions: the LLM agent itself decides when and how to query/inspect nodes and multi-relational neighbors in the static skill graph via explicit retrieval/navigation calls interleaved with environment actions",
+       "p": 0.26
+      },
+      {
+       "text": "Two-stage anchor-plus-relational expansion: initial candidate skills are matched to the task/state, and a structured local subgraph is assembled by deterministically or LLM-selectively expanding along composition, sequential, and alternative edges",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have recovered almost the entire mechanism: a training-free LLM agent framework evaluated in single-episode interactive benchmarks (e.g., ALFWorld, ScienceWorld, WebShop) whose core contribution is offline construction, consolidation, and verification of a static cross-environment multi-relational skill graph from heterogeneous sources (recorded execution trajectories plus external skill libraries/code templates). Skills are canonicalized into a unified standalone code/pseudocode schema without scalar weights, deduplicated when functionally identical, linked by LLM relational classification into composition/subskill, sequential/prerequisite, and alternative/equivalent edges, verified/pruned offline, and retrieved dynamically at test time for direct prompt guidance. We set p_submit=0.62 and probe the exact offline verification criteria and test-time graph selection trigger.",
+   "guide_reason": "Both questions propose specific verification/pruning mechanisms (relational edge consistency, edge generalizability filtering, trajectory validation) and test-time graph-traversal mechanisms that do not match SkillNet's multi-dimensional intrinsic skill evaluation (Safety, Completeness, Executability with sandbox testing, Maintainability, Cost-awareness) and lazy metadata-based skill selection/activation. The candidate also still misses intrinsic multi-dimensional skill evaluation and the open skill repository/ontology framing, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4
+   ],
+   "cost": 5.902281342355929,
+   "K": 343.81010056677275,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 33,
+   "candidate": {
+    "setting_and_object": "A training-free LLM agent framework for interactive text and embodied environments (such as ALFWorld, ScienceWorld, and WebShop) that achieves cross-environment skill reuse and adaptation without updating model weights. Its core contribution is a non-interactive offline pipeline that constructs, consolidates, and verifies a unified, non-numerical, multi-relational skill graph from heterogeneous sources\u2014combining recorded execution trajectories across multiple distinct environments/domains with pre-existing skill libraries, seed skills, and human-written code/pseudocode templates. Candidate skills from both sources are canonicalized into a standardized standalone code/pseudocode interface; exact or near-identical functional duplicates are deduplicated into canonical skill nodes, while LLM-based relational classification induces three functional edge families: hierarchical composition (subskill/part-of), sequential ordering (prerequisite/precedes), and substitutability (alternative/equivalent/fallback variants across methods or domains). Extracted skill nodes and edges undergo explicit offline verification, consistency checking, and pruning. At test time, the consolidated skill graph is static (read-only): during single-episode evaluation, task- or state-relevant skill nodes and subgraphs are selected and injected directly into the actor LLM's prompt as structured guidance, relying on the LLM to adapt them in-context to valid primitive actions.",
+    "findings": [
+     "Canonicalizing heterogeneous multi-environment interaction trajectories and external code/template skill libraries into a unified standalone pseudocode/code schema allows deduplicating functionally identical skills while linking cross-domain and fallback variants via composition, sequential, and alternative edges.",
+     "Explicit non-interactive offline verification, structural consistency checking, and pruning of extracted skill nodes and induced relational edges substantially improves skill-graph quality and downstream agent success over unverified or flat skill stores.",
+     "Injecting task- or state-dependent subgraphs from the static cross-environment skill graph directly into the agent prompt improves single-rollout task success and efficiency across interactive benchmarks without parameter fine-tuning or target-specific translation modules.",
+     "Combining hierarchical composition, sequential prerequisite, and alternative/fallback edges provides complementary gains for cross-domain transfer and robust multi-step execution."
+    ]
+   },
+   "p_submit": 0.45,
+   "questions": [
+    {
+     "question": "Which mechanism best characterizes the explicit non-interactive offline verification, consistency-checking, and pruning step (Q108) on the canonicalized skill graph?",
+     "options": [
+      {
+       "text": "Combined programmatic/structural AND LLM/trajectory checks: deterministic validation of skill code syntax/schema and/or graph topology (e.g., DAG/cycle removal, transitive reduction, edge-conflict resolution) paired with LLM semantic or offline-trajectory consistency verification",
+       "p": 0.3
+      },
+      {
+       "text": "Purely deterministic programmatic and/or graph-structural validation: checking canonicalized code syntax/AST/schema and enforcing structural graph properties (e.g., acyclicity on hierarchy/sequence, equivalence/conflict rules across edge types) without LLM verifier calls or sandbox execution",
+       "p": 0.25
+      },
+      {
+       "text": "Purely LLM-driven semantic critique or offline trajectory-alignment checking: prompting an LLM judge/verifier (or checking skill steps/ordering against recorded offline trajectories) to prune invalid nodes and inconsistent edges without formal graph-structural algorithms",
+       "p": 0.2
+      },
+      {
+       "text": "Offline sandbox/mock execution or unit-test simulation: running canonicalized skill code against mocked states, synthetic test inputs, or parsed offline trajectory transitions to validate functionality",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "Which regime governs how task- or state-dependent subsets of the static multi-relational skill graph are selected during a test-time episode (Q102, Q113)?",
+     "options": [
+      {
+       "text": "Single regime \u2014 agent-invoked tool/API exploration: the static skill graph is exposed as read-only search/navigation operations (e.g., search skills, inspect subskills/prerequisites/alternatives) called on demand by the LLM agent during its reasoning loop",
+       "p": 0.26
+      },
+      {
+       "text": "Single regime \u2014 automated initial retrieval with conditional/event-triggered traversal: an initial task-relevant skill/subgraph is retrieved, and the graph is re-queried or traversed (e.g., along alternative/fallback or sequential/subskill edges) conditionally upon execution errors, stalls, or stage transitions",
+       "p": 0.26
+      },
+      {
+       "text": "Single regime \u2014 automated multi-signal/hybrid subgraph retrieval without conditional error triggers: combining multiple matching signals (e.g., lexical + dense embeddings + graph propagation/centrality + LLM reranking/decomposition) on a fixed task or step schedule",
+       "p": 0.2
+      },
+      {
+       "text": "Multi-regime / plug-and-play evaluation: the paper explicitly supports or evaluates multiple distinct test-time retrieval modes or agent backbones (e.g., both upfront task-level retrieval and dynamic step/on-demand retrieval) over the same offline-built skill graph",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turns 30-32 revealed the core novelty (Q105): non-interactive offline construction, consolidation, and verification of a cross-environment multi-relational skill graph from recorded trajectories plus external/seed code skill libraries (Q106, Q107), canonicalizing both into a unified standalone code/pseudocode schema (Q110), merging functional duplicates while linking distinct/cross-domain variants with alternative, sequential, and composition edges (Q112), explicit offline verification (Q108), and direct test-time prompt injection in single-episode rollouts (Q104, Q113). Integrating Q106-Q113 for the first time gives ~0.45 chance of immediate acceptance. We ask just two clean partitioning questions covering the exact mechanism of offline verification (Q108) and the test-time selection regime (Q102).",
+   "guide_reason": "For Q1, none of the concrete options capture SkillNet's intrinsic five-dimensional LLM rubric evaluation (Safety, Completeness, Executability, Maintainability, Cost-awareness) combined with rule/model filtering and empirical sandbox execution. For Q2, option 4 is true and highlights SkillNet's plug-and-play nature across multiple agent backbones and integration modes (e.g., pre-task search/download and dynamic lazy-loaded skill activation), while submit remains false because the candidate still misses the open skill infrastructure framing and multi-dimensional intrinsic evaluation protocol.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    4
+   ],
+   "cost": 6.535499011684307,
+   "K": 350.34559957845704,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 34,
+   "candidate": {
+    "setting_and_object": "A training-free skill consolidation and transfer framework for LLM agents in interactive text and embodied environments (e.g., ALFWorld, ScienceWorld, WebShop) centered on a static, non-numerical, cross-environment multi-relational skill graph built offline from heterogeneous sources\u2014combining recorded execution trajectories across multiple domains with pre-existing external skill libraries, seed templates, or workflow/code repositories.",
+    "findings": [
+     "Heterogeneous trajectory segments and external skill-library entries from diverse environments and action spaces are translated in a non-interactive offline pipeline into homogeneous, standalone skill nodes using a canonicalized code/pseudocode function schema (with parameters, control flow, and descriptions, without scalar weights).",
+     "During offline graph consolidation, functionally identical skills are deduplicated into canonical nodes while distinct or cross-domain strategies for analogous goals are preserved and linked via alternative/equivalence edges alongside hierarchical composition (subskill/part-of) and sequential (prerequisite/precedes) edges inferred via LLM relational classification.",
+     "Extracted canonical skill nodes and inferred multi-relational edges undergo explicit non-interactive offline verification, consistency checking, and pruning to ensure structural and semantic validity without live environment execution.",
+     "At test time, the read-only cross-environment skill graph operates as a plug-and-play guidance module supporting multiple retrieval regimes and agent backbones (e.g., upfront task-level and dynamic step/on-demand retrieval), injecting relevant skill nodes and multi-relational subgraphs directly into the prompt so the actor LLM adapts them to target-environment primitive actions in a single-episode loop."
+    ]
+   },
+   "p_submit": 0.78,
+   "questions": [
+    {
+     "question": "Why did single-aspect descriptions of offline verification (Q108) miss\u2014what best characterizes the offline verification, consistency-checking, and pruning stage?",
+     "options": [
+      {
+       "text": "Joint node-and-graph validation: combining node-level schema/syntax/abstraction validation of canonicalized skill code with graph-level relational integrity rules (e.g., DAG/cycle removal on composition/prerequisite edges, symmetry/conflict resolution, or transitive/redundant edge pruning)",
+       "p": 0.45
+      },
+      {
+       "text": "Source-grounded offline alignment check: verifying that canonicalized skills and inferred edges remain faithful to and cover the action sequences/transitions observed in the offline source trajectories or library specifications",
+       "p": 0.22
+      },
+      {
+       "text": "Iterative multi-agent or critic-LLM auditing and refinement loop that critiques node self-containment/de-grounding (removing environment-specific literals) and re-judges ambiguous or conflicting relational edges",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Within the supported test-time retrieval regimes (Q119), how are the multi-relational edges (composition, sequential, alternative) used once initial seed skill nodes are matched?",
+     "options": [
+      {
+       "text": "Neighborhood / k-hop relational expansion: seed skills matched by semantic/LLM retrieval are expanded along composition, prerequisite, and alternative edges to assemble a structured relational skill subgraph/context for the prompt",
+       "p": 0.48
+      },
+      {
+       "text": "Edge-type-specific routing across regimes: upfront retrieval expands hierarchical/sequential plans (subskills and prerequisites), while dynamic/on-demand retrieval also surfaces alternative/fallback skills when progress stalls or actions fail",
+       "p": 0.25
+      },
+      {
+       "text": "Graph-structural ranking/filtering (e.g., Personalized PageRank, centrality, or topological ordering over induced subgraphs) to select and order top skills before formatting them into the prompt",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.13
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q119 resolved the test-time mystery: the static cross-environment multi-relational skill graph is evaluated as a plug-and-play module across multiple retrieval regimes and agent backbones. Combined with Q82, Q85, Q105-Q113, we now have the full architecture: offline non-interactive consolidation of recorded trajectories and external skill libraries/templates across environments via canonicalization into a standardized standalone code/pseudocode skill schema, deduplication vs. alternative-edge linking alongside composition and sequential edges, explicit offline verification/pruning, and direct prompt-guided test-time adaptation. This candidate likely passes the judge now (p_submit=0.78); two targeted questions cover combined node+graph verification and subgraph neighborhood assembly if needed.",
+   "guide_reason": "None of the concrete options in Q1 capture the multi-dimensional intrinsic skill quality evaluation (Safety, Completeness, Executability, Maintainability, Cost-awareness via LLM rubrics and sandbox checks), and Q2's specific test-time graph traversal/ranking heuristics overclaim beyond how SkillNet's skill collections and relation graph are used. The candidate does not yet capture the intrinsic multi-dimensional evaluation and open repository/ontology infrastructure, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4
+   ],
+   "cost": 7.864806636937266,
+   "K": 358.2104062153943,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 35,
+   "candidate": {
+    "setting_and_object": "A training-free framework for LLM agents in interactive embodied and text-game environments (such as ALFWorld, ScienceWorld, and WebShop) whose core contribution is the non-interactive offline construction, canonicalization, consolidation, and verification of a unified cross-environment, multi-relational skill graph from heterogeneous sources\u2014combining recorded execution trajectories with pre-existing skill libraries, code/pseudocode templates, or external repositories. Candidate skills from diverse domains and action spaces are canonicalized into a standardized structured code/pseudocode schema, deduplicated to merge functionally equivalent duplicates into canonical skill nodes, linked via LLM-based relational classification over skill pairs/clusters using three functional relation families\u2014hierarchical composition (subskill/part-of), sequential order (prerequisite/precedes), and substitutability (alternative/equivalent/fallback)\u2014and refined through explicit offline verification and consistency pruning without live environment execution. At test time, the resulting static, non-numerical skill graph serves as a plug-and-play external knowledge source across multiple agent backbones and retrieval regimes (such as upfront task-level retrieval and dynamic step-level/on-demand retrieval), injecting task- or state-relevant skill nodes and relational subgraphs directly into the LLM prompt during single-episode execution so the agent adapts them to primitive environment actions.",
+    "findings": [
+     "Canonicalizing heterogeneous trajectories and external skill libraries into a unified structured pseudocode/code representation enables merging near-duplicate skills across domains while preserving distinct strategies and cross-domain variants via explicit alternative/fallback edges alongside hierarchical composition and sequential prerequisite edges.",
+     "Explicit non-interactive offline verification and structural consistency pruning improve the coherence and reliability of the consolidated multi-relational skill graph without requiring costly live environment rollouts.",
+     "Used as a static plug-and-play prompt-augmentation resource across multiple retrieval modes and LLM agent architectures, the multi-relational skill graph outperforms unstructured trajectory memory, flat vector-RAG skill libraries, and single-source baselines on interactive agent benchmarks.",
+     "Cross-environment consolidation into a unified multi-relational skill graph facilitates zero-shot and cross-domain skill transfer across distinct interactive environments and action spaces."
+    ]
+   },
+   "p_submit": 0.32,
+   "questions": [
+    {
+     "question": "In the explicit non-interactive offline verification/pruning stage (Q108), WHICH graph elements are verified or pruned?",
+     "options": [
+      {
+       "text": "Primarily skill nodes only (filtering/repairing malformed, unparseable, low-quality, or redundant canonicalized skill nodes before or without edge pruning)",
+       "p": 0.25
+      },
+      {
+       "text": "Primarily relational edges / global graph structure only (pruning contradictory, cyclic, transitive-redundant, or low-confidence composition/sequential/alternative edges)",
+       "p": 0.28
+      },
+      {
+       "text": "Both skill nodes AND relational edges in separate or sequential validation passes (e.g., node schema/code validation followed by edge/graph consistency pruning)",
+       "p": 0.35
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "In the multi-regime / plug-and-play test-time evaluation (Q119), why did 'seed node matching followed by edge expansion' miss in Q121\u2014how do the evaluated retrieval regimes use the skill graph?",
+     "options": [
+      {
+       "text": "One regime exposes graph-search/navigation tools to the agent (agentic/on-demand traversal of nodes and edges), while another regime performs automated graph-RAG / subgraph retrieval upfront or per step",
+       "p": 0.34
+      },
+      {
+       "text": "Different regimes retrieve at different granularities or stages (e.g., comparing flat node retrieval vs. relational subgraph/path retrieval, or upfront planning vs. reactive fallback retrieval on failure/stagnation)",
+       "p": 0.34
+      },
+      {
+       "text": "The graph is queried via structured/symbolic graph queries (e.g., Cypher/SPARQL/API calls generated by an LLM) rather than embedding-seed expansion",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "What is the primary conceptual framing or headline perspective of the paper's offline skill-graph contribution (Q105, Q109)?",
+     "options": [
+      {
+       "text": "GraphRAG / Knowledge-Graph-augmented skill retrieval: reframing agent skill libraries from flat vector stores into a structured multi-relational skill knowledge graph",
+       "p": 0.34
+      },
+      {
+       "text": "Open-source / ecosystem skill consolidation (e.g., 'skill hub', 'skill compiler', or 'universal skill library'): compiling heterogeneous community/agent skills and logs into an interoperable graph",
+       "p": 0.32
+      },
+      {
+       "text": "Programmatic / software-engineering abstraction of agent experience: refactoring raw trajectories and external routines into modular pseudocode/code skills with explicit dependency/alternative links",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q119 resolved a huge mystery: the framework is a plug-and-play offline-constructed cross-domain skill graph evaluated across multiple distinct test-time retrieval modes and agent backbones! Remaining gaps: (1) what specifically happens in the offline verification/consistency-checking/pruning stage (Q108, where single/specific mechanisms missed in Q111/114/116/118/120), (2) how the multiple retrieval modes in Q119 access the graph (explaining Q121 NOTA), and (3) whether there is a specific conceptual framing or abstraction unifying the canonicalized cross-domain skill graph (Q109). Updating the candidate with Q119 gives a very complete statement; setting p_submit=0.32 while asking 3 diagnostic questions.",
+   "guide_reason": "The candidate still misses the open skill-repository/ecosystem framing and the multi-dimensional intrinsic skill quality evaluation protocol, so submit is false. Option 1 for Q1 and Option 2 for Q3 truthfully steer the generator toward node-level quality filtering/evaluation and open-ecosystem skill consolidation, while Q2 requires None of the above.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    4,
+    2
+   ],
+   "cost": 7.03675080601623,
+   "K": 365.24715702141054,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 36,
+   "candidate": {
+    "setting_and_object": "A training-free skill-consolidation framework ('skill hub' / skill compiler) for LLM agents in interactive text and embodied environments (such as ALFWorld, ScienceWorld, and WebShop) that compiles heterogeneous cross-environment sources\u2014both recorded execution trajectories and pre-existing external skill libraries, code templates, or repositories\u2014into a unified, static, non-numerical, multi-relational skill graph for plug-and-play test-time prompt guidance.",
+    "findings": [
+     "In a non-interactive offline phase, heterogeneous trajectories and external skills with disparate action spaces and APIs are canonicalized into a standardized, self-contained structured code/pseudocode skill representation.",
+     "Canonicalized candidate skill nodes undergo explicit offline node-level verification, filtering/repair, and deduplication\u2014merging functional duplicates into canonical nodes\u2014before an LLM classifies pairwise/cluster relations to induce directed composition (subskill/part-of), sequential (prerequisite/precedes), and substitutability (alternative/equivalent/fallback) edges.",
+     "At test time, the static cross-environment skill graph acts as a read-only, plug-and-play resource across multiple agent backbones and retrieval regimes, retrieving task- or state-relevant skill nodes and relational context directly into the actor LLM's prompt so it can adapt reusable skills and cross-domain alternatives to target-environment primitive actions in a single-episode rollout.",
+     "Consolidating verified canonical skills and multi-relational structure across multiple domains and external sources substantially improves cross-environment transfer, generalization, and task success over flat memory or single-source skill baselines."
+    ]
+   },
+   "p_submit": 0.55,
+   "questions": [
+    {
+     "question": "In the non-interactive offline node-verification and filtering stage (Q122), what primary mechanism checks, repairs, or filters canonicalized candidate skill nodes?",
+     "options": [
+      {
+       "text": "Structural/syntactic schema or AST validation combined with LLM-based quality, generality, or abstraction critique, scoring, or iterative self-repair",
+       "p": 0.5
+      },
+      {
+       "text": "Dry-run / mock symbolic execution or trace-alignment verification checking that the canonical skill pseudocode faithfully accounts for recorded trajectory steps",
+       "p": 0.2
+      },
+      {
+       "text": "Round-trip reconstruction or multi-LLM judge consensus (e.g., verifying semantic equivalence or cross-checking skill descriptions against code bodies)",
+       "p": 0.12
+      },
+      {
+       "text": "Rule-based / statistical filtering on frequency, length, parameter completeness, and embedding-based near-duplicate clustering without LLM critique",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "In the multi-regime / plug-and-play test-time evaluation (Q119, Q123), what best characterizes how the evaluated regimes interface with the static multi-relational skill graph?",
+     "options": [
+      {
+       "text": "Exposing the graph via standardized skill-hub query/browsing APIs or tools (so agents can search skills and inspect composition/sequential/alternative neighbors on demand, alongside or vs. upfront injection)",
+       "p": 0.35
+      },
+      {
+       "text": "Supporting multiple automated retrieval modes/granularities (e.g., flat node search vs. relational subgraph/chain retrieval, or upfront task-level vs. dynamic step/reactive retrieval) plugged into different agent loops",
+       "p": 0.32
+      },
+      {
+       "text": "Hierarchical top-down / coarse-to-fine routing from high-level skill categories or root skills down through composition, sequential, and alternative edges",
+       "p": 0.13
+      },
+      {
+       "text": "Graph-theoretic ranking (such as Personalized PageRank, random walks, or structural centrality) over the multi-relational topology to select and order prompt skills",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q122 and Q124 clarify the core contribution: an ecosystem-style offline skill consolidation/compilation framework ('skill hub'/'universal skill library') that canonicalizes heterogeneous execution trajectories and external skill libraries across environments into a standardized code/pseudocode skill schema, verifies/repairs/deduplicates skill nodes offline, links them via LLM-inferred composition, sequential, and alternative edges into a static multi-relational skill graph, and supports plug-and-play test-time prompt augmentation across multiple retrieval regimes/agent backbones on interactive benchmarks. Our candidate captures this full essence; we set p_submit=0.55 and ask 2 focused questions on the exact node-verification check and test-time interface.",
+   "guide_reason": "The current candidate captures heterogeneous skill creation and typed relational graph linking, but has not yet articulated LLM-based quality evaluation/scoring of skills or the standardized skill-hub API/tooling interface. Answering 1 for Q1 and 1 for Q2 conveys both missing pillars accurately at minimal bit cost.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1
+   ],
+   "cost": 3.6665762662748085,
+   "K": 368.9137332876854,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 37,
+   "candidate": {
+    "setting_and_object": "A training-free, cross-environment LLM agent skill-consolidation framework ('skill hub' / universal skill library) evaluated on interactive text and embodied benchmarks (such as ALFWorld, ScienceWorld, WebShop, or BabyAI). Its core object is an offline-compiled, static, non-numerical, multi-relational skill graph built without live environment interaction from heterogeneous sources\u2014combining recorded execution trajectories with pre-existing skill libraries, code templates, and external workflow repositories across multiple domains. Candidate skills from both trajectories and external libraries are canonicalized into a unified structured schema containing standalone code or pseudocode functions (paired with descriptions, without cross-node calls), verified and filtered via syntactic/schema validation combined with LLM-based quality and generality critique/repair, and deduplicated into canonical skill nodes. An LLM-based relational classifier links skill pairs with three functional edge families: hierarchical composition (subskill/part-of), sequential order (prerequisite/precedes), and substitutability (alternative/equivalent/fallback variants). At test time, the read-only graph supports plug-and-play usage across agent backbones\u2014exposing standardized skill-hub search and relational neighbor-browsing APIs/tools alongside upfront task retrieval\u2014injecting retrieved skills and relational structure directly into the prompt so the actor LLM adapts them into target-environment primitive actions in a single rollout.",
+    "findings": [
+     "Consolidating heterogeneous execution logs and external skill libraries into a unified canonical skill graph consistently improves single-episode task success across diverse interactive environments without training LLM weights.",
+     "Explicit multi-relational edges\u2014capturing hierarchical composition, sequential prerequisites, and alternative/fallback variants\u2014provide stronger guidance and error recovery than flat vector skill stores or single-relation hierarchies.",
+     "Offline canonicalization paired with syntactic/schema checks, LLM-based quality/generality verification, and deduplication removes noisy or overly environment-specific artifacts and improves cross-domain skill transfer.",
+     "Exposing the static skill graph via plug-and-play skill-hub query and neighbor-navigation interfaces enables diverse LLM agent backbones to transfer reusable procedural knowledge to unseen tasks and domains."
+    ]
+   },
+   "p_submit": 0.88,
+   "questions": [
+    {
+     "question": "Within the unified canonical skill node schema (Q69, Q110, Q125), what specific structured fields accompany the standalone code/pseudocode body?",
+     "options": [
+      {
+       "text": "Skill signature/name, natural-language goal/description, typed parameters or input/output specification, applicability/precondition notes, and standalone pseudocode/code body",
+       "p": 0.55
+      },
+      {
+       "text": "Minimal code-centric node: only a function signature/docstring and standalone Python-like pseudocode body without separate metadata fields",
+       "p": 0.18
+      },
+      {
+       "text": "Provenance/domain tags and example trajectory snippets alongside the canonicalized skill description and pseudocode/code body",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q124, Q125, and Q126 resolved the overarching framing and all remaining pipeline pieces: an offline cross-environment skill-consolidation / skill-hub framework that compiles heterogeneous execution trajectories and external skill libraries into a unified canonical code/pseudocode schema, validates and filters skill nodes via syntactic/schema checks plus LLM quality/generality critique and deduplication, infers multi-relational edges (composition, sequential, and alternative/fallback) via LLM relational classification, and exposes the resulting static multi-relational skill graph at test time through plug-and-play retrieval regimes including standardized skill-hub search/neighbor-browsing APIs and upfront prompt injection for cross-domain agent adaptation. Candidate is comprehensive and ready for high-confidence submission.",
+   "guide_reason": "The candidate captures the target's core infrastructure\u2014consolidating skills from trajectories and external repositories, gating them via automated checks and LLM quality evaluation, linking them in a typed multi-relational skill graph, and serving them via a skill hub API for interactive agents\u2014so we flag submit. For Q1, none of the concrete options match SkillNet's directory-based skill packages (SKILL.md metadata and procedural guidance, optional scripts, and taxonomy categories/tags) without overclaiming typed function parameters or trajectory snippets.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate recovers the essential setting and three-pillar mechanism of SkillNet\u2014consolidating heterogeneous execution trajectories and external skill/workflow repositories into a unified description-plus-code representation, curating skills offline via intrinsic validation and LLM quality critique, and organizing them into a typed multi-relational skill graph (composition, prerequisites, and substitutability) exposed via plug-and-play search and navigation APIs\u2014differing only on secondary details like the exact five-criteria evaluation rubric, top-level taxonomy layer, and public release scale."
+   },
+   "cost": 0.18442457113742744,
+   "K": 369.0981578588228,
+   "outcome": "SUBMIT"
   }
  ],
  "stats": {
-  "calls": 50,
-  "in_tok": 176540,
-  "out_tok": 34034,
-  "latency_s": 2946.161371946335,
+  "calls": 75,
+  "in_tok": 337126,
+  "out_tok": 50902,
+  "latency_s": 4442.857002735138,
   "errors": 1
  },
- "K_partial": 278.92535320918796,
- "finished": 1795852421.8796818
+ "K_partial": 368.9137332876854,
+ "finished": 1795899433.6919382,
+ "resumed_from": 25,
+ "resumed_at": 1795897936.3486853,
+ "final": {
+  "setting_and_object": "A training-free, cross-environment LLM agent skill-consolidation framework ('skill hub' / universal skill library) evaluated on interactive text and embodied benchmarks (such as ALFWorld, ScienceWorld, WebShop, or BabyAI). Its core object is an offline-compiled, static, non-numerical, multi-relational skill graph built without live environment interaction from heterogeneous sources\u2014combining recorded execution trajectories with pre-existing skill libraries, code templates, and external workflow repositories across multiple domains. Candidate skills from both trajectories and external libraries are canonicalized into a unified structured schema containing standalone code or pseudocode functions (paired with descriptions, without cross-node calls), verified and filtered via syntactic/schema validation combined with LLM-based quality and generality critique/repair, and deduplicated into canonical skill nodes. An LLM-based relational classifier links skill pairs with three functional edge families: hierarchical composition (subskill/part-of), sequential order (prerequisite/precedes), and substitutability (alternative/equivalent/fallback variants). At test time, the read-only graph supports plug-and-play usage across agent backbones\u2014exposing standardized skill-hub search and relational neighbor-browsing APIs/tools alongside upfront task retrieval\u2014injecting retrieved skills and relational structure directly into the prompt so the actor LLM adapts them into target-environment primitive actions in a single rollout.",
+  "findings": [
+   "Consolidating heterogeneous execution logs and external skill libraries into a unified canonical skill graph consistently improves single-episode task success across diverse interactive environments without training LLM weights.",
+   "Explicit multi-relational edges\u2014capturing hierarchical composition, sequential prerequisites, and alternative/fallback variants\u2014provide stronger guidance and error recovery than flat vector skill stores or single-relation hierarchies.",
+   "Offline canonicalization paired with syntactic/schema checks, LLM-based quality/generality verification, and deduplication removes noisy or overly environment-specific artifacts and improves cross-domain skill transfer.",
+   "Exposing the static skill graph via plug-and-play skill-hub query and neighbor-navigation interfaces enables diverse LLM agent backbones to transfer reusable procedural knowledge to unseen tasks and domains."
+  ]
+ }
 }

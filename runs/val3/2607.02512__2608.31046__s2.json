@@ -3,15 +3,15 @@
  "target": "2607.02512",
  "context": "2608.31046",
  "seed": 2,
- "max_turns": 25,
+ "max_turns": 40,
  "efforts": [
   "medium",
   "medium",
   "high"
  ],
  "started": 1795882373.1046753,
- "status": "failed",
- "K": Infinity,
+ "status": "passed",
+ "K": 236.7494012037575,
  "relation": 5,
  "context_dropped": true,
  "turns": [
@@ -2694,15 +2694,241 @@
    "cost": 8.4397154729945,
    "K": 219.7218358758919,
    "outcome": "ANSWER"
+  },
+  {
+   "t": 26,
+   "candidate": {
+    "setting_and_object": "A hypernetwork-based parameter-efficient adaptation framework for frozen autoregressive text LLMs that compiles natural-language task, skill, or system descriptions (T_H) directly into zero-shot weight-space LoRA updates (Delta W) without test-time gradient fine-tuning. A jointly fine-tuned pretrained causal decoder-only Transformer LM encodes T_H appended with M > 1 shared learnable latent tokens; hidden states of these latent tokens from a selected subset of layers are aggregated into a single global conditioning vector. For each equal-shape linear module group m across target LLM layers, two cross-layer shared banks of rank-r matrices {B^{(m)}_k}_{k=1}^K and {A^{(m)}_k}_{k=1}^K are learned, while independent per-module readout heads map the global conditioning vector to unconstrained signed coefficients alpha_{l,m}(x), beta_{l,m}(x) in R^K (initialized near zero) to form B_{l,m}(x) = sum_k beta_{l,m,k}(x) B^{(m)}_k, A_{l,m}(x) = sum_k alpha_{l,m,k}(x) A^{(m)}_k, and Delta W_{l,m}(x) = B_{l,m}(x) A_{l,m}(x). The causal LM encoder, latent tokens, readout heads, and shared factor banks are trained jointly in a single stage via end-to-end next-token SFT loss on synthetic multi-task data where an LLM synthesizes diverse task/skill descriptions T_H alongside query-response pairs.",
+    "findings": [
+     "Factorizing the hypernetwork output via separate per-module linear combinations of cross-layer shared A and B low-rank factor banks enables compact, expressive weight generation across all target LLM layers without requiring pre-trained LoRA libraries or auxiliary losses.",
+     "Aggregating multi-layer hidden states from multiple learnable latent tokens appended to a jointly fine-tuned causal LM effectively summarizes natural-language task/skill descriptions into a global weight-conditioning representation.",
+     "Training end-to-end on LLM-synthesized task/skill descriptions and synthetic query-response pairs enables zero-shot generalization to unseen tasks and newly curated skill-adaptation benchmarks without test-time gradient updates.",
+     "Applying the generated weight update Delta W alongside conditioning text T_H and user input X in the target LLM prompt allows parameter-space adaptation and in-context conditioning to work flexibly and complementarily at inference time."
+    ]
+   },
+   "p_submit": 0.75,
+   "questions": [
+    {
+     "question": "During TRAINING, how is the synthesized task/skill description T_H included or withheld in the prompt context T_M fed into the frozen target LLM?",
+     "options": [
+      {
+       "text": "Stochastic prompt/context dropout: T_H is randomly omitted from T_M on a fraction of training examples (alternating between T_M = X and T_M = (T_H, X)) so Delta W must internalize T_H while remaining compatible with in-context T_H at test time",
+       "p": 0.38
+      },
+      {
+       "text": "Always omitted from T_M during training (T_M contains only X or a modified prompt without T_H, i.e., context distillation into weights), even though both T_H and X can be supplied at test time",
+       "p": 0.24
+      },
+      {
+       "text": "Always included alongside X in T_M during training (T_M = (T_H, X), matching inference formatting), with end-to-end SFT gradients still driving Delta W to complement in-context conditioning",
+       "p": 0.26
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "At INFERENCE time on the unseen evaluation benchmarks (given Q70 and Q74 were None of the above), where does the conditioning text T_H come from?",
+     "options": [
+      {
+       "text": "Each task/instance in the newly constructed evaluation benchmark explicitly provides a paired natural-language system, persona, rule, or skill specification T_H alongside test queries X (created as part of the benchmark itself)",
+       "p": 0.45
+      },
+      {
+       "text": "The target base LLM itself (before applying Delta W) or the hypernetwork causal LM first generates a task/skill reflection or plan T_H from X, which is then encoded into Delta W and kept in-context with X",
+       "p": 0.28
+      },
+      {
+       "text": "T_H is synthesized from a small set of unlabeled test queries or few-shot examples of the unseen target task once per task/domain before evaluating individual queries X",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have recovered the complete architecture, mathematical parameterization, training objective, synthetic data pipeline, and dual conditioning structure: a jointly fine-tuned causal LM hypernetwork with M>1 learnable latent tokens pooled across a subset of layers into a global vector, independent per-module readout heads predicting unconstrained coefficients over cross-layer shared rank-r factor banks B^{(m)}_k and A^{(m)}_k multiplied as B_{l,m}(x)A_{l,m}(x), trained end-to-end via single-stage SFT on LLM-synthesized task/skill descriptions T_H and query-response pairs. Setting p_submit=0.75 balances immediate cheap acceptance (~0.42 bits) against a modest rejection cost while asking two targeted questions on training prompt dropout and inference T_H construction.",
+   "guide_reason": "The candidate already captures the core PAW mechanism\u2014compiling natural-language task descriptions via a fine-tuned causal LM with learnable prefix/latent tokens and multi-layer pooling into shared-basis LoRA weights alongside in-context task conditioning, trained end-to-end via SFT on synthetic task triples\u2014so we set submit=true. For Q1, the discrete pseudo-program is always prepended to X during both training and inference (Option 3); for Q2, an off-the-shelf frozen pseudo-compiler rewrites each unseen raw task specification into the pseudo-program at compile time, so none of Options 1-3 holds (Option 4).",
+   "submit_flag": true,
+   "preview": {
+    "recovered": false,
+    "judge_reason": "While both compile natural-language descriptions into basis-mixed LoRA weights for a frozen LM via end-to-end supervised likelihood training, the candidate describes a general zero-shot weight-space adaptation hypernetwork (using appended latent tokens and separate A/B factor banks) and misses both the gold paper's local fuzzy-function compiler-interpreter setting and its defining hybrid compiled program that pairs a generated discrete pseudo-program (paraphrase plus I/O examples) with the continuous LoRA module."
+   },
+   "answers": [
+    3,
+    4
+   ],
+   "cost": 7.002310160687202,
+   "K": 226.7241460365791,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 27,
+   "candidate": {
+    "setting_and_object": "Zero-shot weight-space task/skill adaptation for autoregressive LLMs that bridges in-context prompting and parameter-efficient fine-tuning by compiling natural-language task, skill, or system descriptions (T_H) directly into on-the-fly LoRA weight updates \u0394W(T_H) without test-time gradient updates. Training uses an LLM-driven synthetic data pipeline that generates diverse task/skill descriptions T_H paired with synthetic query-response examples (X, y). Both during training and at inference, the frozen target LLM receives T_H alongside the query X in-context (T_M = (T_H, X)) while applying \u0394W(T_H) to its linear modules so parameter-space adaptation complements in-context conditioning. To generate \u0394W(T_H), a jointly fine-tuned pretrained causal decoder-only Transformer LM encodes T_H appended with multiple (M > 1) learnable latent tokens; hidden states of these M latent tokens from a selected subset of Transformer layers are aggregated and projected into a single shared global conditioning vector. Independent per-module linear/MLP readout heads (initialized near zero, outputting unconstrained signed real coefficients) map this global vector to two K-dimensional coefficient vectors \u03b1_{l,m}(T_H), \u03b2_{l,m}(T_H) for each target module (l, m). Each equal-shape module group m across layers shares two learned cross-layer banks of K rank-r factor matrices {A^{(m)}_k}_{k=1}^K and {B^{(m)}_k}_{k=1}^K, forming \u0394W_{l,m}(T_H) = (\u03a3_{k=1}^K \u03b2_{l,m,k}(T_H) B^{(m)}_k)(\u03a3_{k=1}^K \u03b1_{l,m,k}(T_H) A^{(m)}_k). All hypernetwork parameters, latent tokens, readout heads, and shared factor banks are trained jointly from scratch in a single stage via standard next-token SFT loss on target responses y.",
+    "findings": [
+     "Compiling natural-language task/skill/system descriptions T_H into dynamic LoRA weight updates \u0394W(T_H) while also providing (T_H, X) in-context consistently improves zero-shot performance on unseen synthetic and downstream tasks over in-context prompting of the frozen base LLM alone and static/shared PEFT baselines.",
+     "Parameterizing \u0394W via cross-layer per-module-group shared rank-r A and B factor banks combined as separate K-way linear combinations (\u03a3 \u03b2 B_k)(\u03a3 \u03b1 A_k), driven by multi-layer latent-token representations from a jointly fine-tuned causal LM, achieves high expressivity with compact readout parameter overhead.",
+     "Single-stage end-to-end SFT training on diverse LLM-synthesized (T_H, X, y) tasks learns generalizable text-to-weight compilation from scratch without requiring any pre-collected library of task-specific LoRAs or auxiliary alignment losses.",
+     "Zero-shot hypernetwork-generated LoRA weights provide strong instant adaptation on held-out tasks and can also serve as an effective initialization if further task-specific fine-tuning is performed."
+    ]
+   },
+   "p_submit": 0.82,
+   "questions": [
+    {
+     "question": "What exact kind of natural-language text is T_H conceptually, and how is T_H supplied on held-out evaluation tasks (given Q70, Q74, Q75, Q77)?",
+     "options": [
+      {
+       "text": "LLM-synthesized held-out system prompts, personas, or domain/skill specifications generated offline as part of the newly constructed synthetic evaluation benchmark (and/or one offline LLM-synthesized task/skill description per downstream dataset)",
+       "p": 0.36
+      },
+      {
+       "text": "Self-generated at test time by the target base LLM itself (e.g., in a two-stage pass where the frozen base LLM first analyzes query X or few-shot examples to articulate a skill/strategy description T_H, then answers with \u0394W(T_H) applied)",
+       "p": 0.24
+      },
+      {
+       "text": "Synthesized from a small set of unlabeled test queries or few-shot task examples (x_i, y_i) per unseen task to induce a single task-level skill/rule description T_H shared across that task's test queries",
+       "p": 0.16
+      },
+      {
+       "text": "Background knowledge, documentation, or factual/procedural passages whose information is internalized into \u0394W(T_H) alongside in-context reading of (T_H, X)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q71-Q76 completed the full picture: an LLM synthesizes diverse task/skill/system descriptions T_H paired with synthetic (X, y) examples; during both single-stage end-to-end SFT training and zero-shot inference on unseen (T_H, X, y) benchmarks, T_H is kept in-context alongside X (T_M = (T_H, X)) in the frozen base LLM while simultaneously compiled into weight-space LoRA updates \u0394W(T_H) via a jointly fine-tuned causal LM with M learnable latent tokens, multi-layer subset pooling into one global vector, independent near-zero-initialized per-module readout heads, and cross-layer shared rank-r A/B factor banks combined as (\u03a3 \u03b2 B_k)(\u03a3 \u03b1 A_k). Candidate is ready for high p_submit, with one backup question on T_H's test-time nature.",
+   "guide_reason": "Options 1-4 all mischaracterize T_H: in the target paper, a user/benchmark provides a natural-language function specification per task, and a separate frozen off-the-shelf instruction-tuned LLM (the pseudo-compiler) rewrites it once at compile time into a discrete pseudo-program (paraphrase plus synthesized I/O examples). The candidate does not yet capture this hybrid pseudo-program + LoRA compiler-interpreter paradigm for running fuzzy functions on a small local interpreter LM, so submit remains false.",
+   "submit_flag": false,
+   "answers": [
+    5
+   ],
+   "cost": 5.310432456049533,
+   "K": 232.03457849262864,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 28,
+   "candidate": {
+    "setting_and_object": "Zero-shot weight-space adaptation of a frozen autoregressive text LLM that translates natural-language task, skill, or system descriptions (T_H) directly into task-specific LoRA weight updates \u0394W(T_H) in a single forward pass to complement in-context conditioning without test-time gradient fine-tuning. A jointly fine-tuned pretrained causal decoder-only Transformer LM encodes T_H followed by M > 1 shared learnable latent tokens; hidden states of these M latent tokens from a selected subset of the causal LM's layers are aggregated and projected into a single global conditioning vector z(T_H). Independent per-module readout heads map z(T_H) to unconstrained signed real coefficient vectors \u03b1_{l,m}(T_H), \u03b2_{l,m}(T_H) \u2208 R^K (initialized near zero so \u0394W starts near zero). Within each equal-shape target linear module group m across Transformer layers, a shared cross-layer bank of K rank-r factor matrices {A_k^{(m)}, B_k^{(m)}}_{k=1}^K is combined separately at the factor level before multiplication: A_{l,m}(T_H) = \u03a3_{k=1}^K \u03b1_{l,m,k}(T_H) A_k^{(m)}, B_{l,m}(T_H) = \u03a3_{k=1}^K \u03b2_{l,m,k}(T_H) B_k^{(m)}, and \u0394W_{l,m}(T_H) = B_{l,m}(T_H) A_{l,m}(T_H). All hypernetwork parameters, latent tokens, readout heads, and shared factor banks are trained jointly from scratch in a single stage using standard next-token SFT loss on target responses y over an LLM-synthesized dataset of diverse descriptions T_H paired with synthetic (X, y) examples, with T_H provided both to the hypernetwork and in-context alongside X (T_M = (T_H, X)) to the frozen target LLM during training and inference.",
+    "findings": [
+     "Combining hypernetwork-generated weight updates \u0394W(T_H) with in-context conditioning T_M = (T_H, X) consistently improves zero-shot unseen-task and skill adaptation over in-context prompting of the frozen base LLM alone as well as static multi-task LoRA and PEFT baselines trained on the same synthetic corpus.",
+     "Separate factor-level combinations of cross-layer per-module-type low-rank banks\u2014computing B_{l,m}(T_H) and A_{l,m}(T_H) independently before multiplying\u2014provide substantially greater expressivity per parameter than single-combination LoRA mixtures while avoiding the cost of predicting raw per-layer weight matrices.",
+     "Extracting hidden states across a selected subset of layers from multiple learnable latent tokens appended to a jointly fine-tuned causal LM yields stronger weight-generation representations than frozen encoders or single-layer pooling.",
+     "Single-stage end-to-end SFT on diverse LLM-synthesized (T_H, X, y) task data enables zero-shot generalization to unseen synthetic skill/task-adaptation and downstream benchmarks without requiring a pre-collected library of fine-tuned task LoRAs or test-time gradient updates."
+    ]
+   },
+   "p_submit": 0.72,
+   "questions": [
+    {
+     "question": "Why were Q70, Q74, Q77, and Q78 None of the above\u2014specifically, how is T_H supplied or produced at inference time across the paper's evaluations?",
+     "options": [
+      {
+       "text": "Hybrid / benchmark-dependent sourcing: held-out synthetic unseen-task benchmarks already contain pre-synthesized T_H in each (T_H, X, y) test task/instance from offline benchmark generation, while standard downstream benchmarks without explicit T_H use fixed task templates or LLM-generated descriptions",
+       "p": 0.34
+      },
+      {
+       "text": "Two-pass self-generation by the base target LLM (or causal LM backbone): given raw test query X, the model first autoregressively generates a task/skill description or analysis T_H, then computes \u0394W(T_H) via the hypernetwork and generates y from T_M = (T_H, X) with \u0394W(T_H) applied",
+       "p": 0.24
+      },
+      {
+       "text": "Task-level zero-shot LLM induction: once per unseen evaluation dataset/task (not per query), an LLM synthesizes a single task/skill description T_H from unlabeled sample queries or task instructions, reusing one generated \u0394W(T_H) across all test queries of that task",
+       "p": 0.16
+      },
+      {
+       "text": "Iterative or multi-candidate test-time refinement/selection of T_H (generating multiple candidate descriptions or refining T_H across turns/steps to update \u0394W(T_H) and T_M = (T_H, X))",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We now have the complete architectural, mathematical, training, and prompting pipeline confirmed (including Q71, Q72, Q75, Q76: single-stage end-to-end SFT on LLM-synthesized (T_H, X, y) triplets where T_H conditions both the causal-LM+latent-token hypernetwork via factor-level shared-bank LoRA \u0394W_{l,m}=(\u03a3_k \u03b2_k B_k)(\u03a3_k \u03b1_k A_k) and the frozen target LLM in-context via T_M=(T_H, X)). This uniquely identifies the paper's core contribution, warranting high p_submit (0.72). If not yet accepted, one targeted question resolves why Q70/Q74/Q77/Q78 hit None of the above by testing hybrid benchmark-dependent vs. self-generated vs. task-level inference sourcing of T_H.",
+   "guide_reason": "At compile/inference time in PAW, an off-the-shelf pseudo-compiler LLM rewrites the natural-language task specification once per unseen function/task into a discrete pseudo-program, and the compiled LoRA adapter is reused across all inputs of that task. We hold off on submitting until the candidate incorporates this compile-once-per-task workflow.",
+   "submit_flag": false,
+   "answers": [
+    3
+   ],
+   "cost": 4.480357457491845,
+   "K": 236.51493595012047,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 29,
+   "candidate": {
+    "setting_and_object": "Zero-shot weight-space task adaptation for frozen autoregressive LLMs that compiles natural-language task or skill descriptions T_H directly into LoRA weight updates \u0394W(T_H) to complement in-context prompting. Training data is built via end-to-end synthetic task generation in which an LLM synthesizes diverse natural-language task/skill descriptions T_H together with synthetic query-response pairs (X, y). A jointly fine-tuned pretrained causal decoder-only Transformer LM encodes T_H appended with M > 1 shared learnable latent tokens; hidden states at those latent token positions from a selected subset of the hypernetwork's layers are aggregated and projected into a single global conditioning vector z(T_H). Across the frozen target LLM, each equal-shape linear module group m (e.g., Q, K, V, O, MLP projections) shares cross-layer banks of K rank-r factor matrices {A_k^(m)}_{k=1}^K and {B_k^(m)}_{k=1}^K. For every target layer l and module m, independent per-module readout heads map z(T_H) to unconstrained real coefficient vectors \u03b1_{l,m}(T_H), \u03b2_{l,m}(T_H) in R^K (initialized near zero), forming separate factor combinations A_{l,m}(T_H) = \u03a3_{k=1}^K \u03b1_{l,m,k}(T_H) A_k^(m) and B_{l,m}(T_H) = \u03a3_{k=1}^K \u03b2_{l,m,k}(T_H) B_k^(m) whose product gives \u0394W_{l,m}(T_H) = B_{l,m}(T_H) A_{l,m}(T_H). The hypernetwork causal LM, latent tokens, shared projection neck, per-module readout heads, and shared A/B factor banks are trained jointly from scratch in a single-stage end-to-end next-token SFT objective on y given T_M = (T_H, X) with no pre-trained LoRA library or auxiliary losses. At inference on an unseen task, an LLM induces a single task/skill description T_H once per task (from task instructions or unlabeled sample queries), generating one reusable task-specific LoRA \u0394W(T_H) applied alongside T_M = (T_H, X) across all test queries.",
+    "findings": [
+     "Conditioning the target LLM simultaneously in weight space via \u0394W(T_H) and in context via T_M = (T_H, X) consistently outperforms prompting the frozen base LLM with the same task/skill description T_H in-context alone across unseen synthetic skill-adaptation and downstream benchmarks, without any test-time gradient updates.",
+     "Parameterizing \u0394W_{l,m}(T_H) as the product of two separate K-way linear combinations over module-group-shared cross-layer low-rank factor banks A^(m) and B^(m), driven by multi-layer learnable latent token representations from a causal LM hypernetwork, trains stably end-to-end from scratch via standard SFT loss without pre-collected task LoRAs.",
+     "Scaling LLM-synthesized multi-task training data\u2014pairing diverse generated task/skill descriptions T_H with synthetic (X, y) examples\u2014markedly improves zero-shot generalization of the hypernetwork to novel unseen tasks.",
+     "Generating a single task-level description T_H and corresponding LoRA \u0394W(T_H) once per unseen evaluation dataset amortizes hypernetwork overhead across all test queries of that task while approaching or matching gradient-based per-task PEFT baselines."
+    ]
+   },
+   "p_submit": 0.85,
+   "questions": [
+    {
+     "question": "Which primary empirical baseline comparison and headline finding anchors the paper's experiments (explaining why Q49, Q63, Q66, and Q69 were None of the above)?",
+     "options": [
+      {
+       "text": "Comparing dual conditioning (T_M = (T_H, X) + hypernetwork \u0394W(T_H)) against matched in-context prompting alone (frozen base LLM given the exact same induced/provided T_H in T_M = (T_H, X)) and/or ICL exemplars, showing consistent gains from compiling T_H into weights without test-time gradients",
+       "p": 0.45
+      },
+      {
+       "text": "Comparing zero-shot task-level T_H-to-LoRA generation against prior hypernetwork / LoRA-routing / LoRA-retrieval baselines (e.g., Text-to-LoRA, LoraHub, Arrow/MoE-LoRA) that rely on pre-trained LoRA libraries or lack synthetic task scaling",
+       "p": 0.25
+      },
+      {
+       "text": "Comparing test-time compute / adaptation efficiency and accuracy against test-time training (TTT), self-supervised/unlabeled test-time LoRA adaptation, or iterative prompt optimization on unseen tasks using only unlabeled test queries",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "All core components are now resolved: (1) compiling natural-language task/skill descriptions T_H into task-specific LoRA updates \u0394W(T_H) while also keeping T_H in-context alongside query X (T_M = (T_H, X)) during both training and inference; (2) jointly fine-tuned causal LM hypernetwork with M>1 learnable latent tokens extracted from a subset of layers into one global vector z(T_H); (3) per-module-type cross-layer shared rank-r banks {A_k^(m), B_k^(m)}_{k=1}^K combined via independent unconstrained per-module readouts \u03b1_{l,m}, \u03b2_{l,m} as \u0394W_{l,m} = (\u03a3_k \u03b2_{l,m,k} B_k^(m))(\u03a3_k \u03b1_{l,m,k} A_k^(m)); (4) single-stage end-to-end SFT on LLM-synthesized (T_H, X, y) tasks; (5) task-level zero-shot T_H induction and \u0394W reuse at test time. Submitting with p_submit=0.85.",
+   "guide_reason": "The candidate already captures the core hybrid compilation mechanism (LLM-rewritten task description prepended to the input plus one-pass hypernetwork-generated LoRA over shared module-type bases trained end-to-end via SFT on synthetic task-I/O data), so we set submit=true. For Question 1, none of the concrete options matches the target's actual headline comparisons against direct prompting of much larger LLMs (0.6B interpreter beating 32B prompting), same-data full fine-tuning/fixed LoRA, and symbolic LM-to-code distillation, so Option 4 is required.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "Despite framing the problem as zero-shot task adaptation rather than fuzzy-function compilation and differing on minor architectural details like appended latent tokens, the candidate recovers the full essence of the gold method: compiling a natural-language specification once per task into a hybrid artifact\u2014an LLM-induced discrete text prompt prepended to inputs plus a continuous LoRA mixed over shared learnable bases by a single-pass LM hypernetwork\u2014trained end-to-end via supervised likelihood through a frozen target LM."
+   },
+   "cost": 0.23446525363702297,
+   "K": 236.7494012037575,
+   "outcome": "SUBMIT"
   }
  ],
  "stats": {
-  "calls": 50,
-  "in_tok": 205702,
-  "out_tok": 39139,
-  "latency_s": 5901.0461440086365,
+  "calls": 60,
+  "in_tok": 259735,
+  "out_tok": 45415,
+  "latency_s": 6596.610467672348,
   "errors": 2
  },
- "K_partial": 219.7218358758919,
- "finished": 1795888737.4220586
+ "K_partial": 236.51493595012047,
+ "finished": 1795901257.6602035,
+ "resumed_from": 25,
+ "resumed_at": 1795900561.1641707,
+ "final": {
+  "setting_and_object": "Zero-shot weight-space task adaptation for frozen autoregressive LLMs that compiles natural-language task or skill descriptions T_H directly into LoRA weight updates \u0394W(T_H) to complement in-context prompting. Training data is built via end-to-end synthetic task generation in which an LLM synthesizes diverse natural-language task/skill descriptions T_H together with synthetic query-response pairs (X, y). A jointly fine-tuned pretrained causal decoder-only Transformer LM encodes T_H appended with M > 1 shared learnable latent tokens; hidden states at those latent token positions from a selected subset of the hypernetwork's layers are aggregated and projected into a single global conditioning vector z(T_H). Across the frozen target LLM, each equal-shape linear module group m (e.g., Q, K, V, O, MLP projections) shares cross-layer banks of K rank-r factor matrices {A_k^(m)}_{k=1}^K and {B_k^(m)}_{k=1}^K. For every target layer l and module m, independent per-module readout heads map z(T_H) to unconstrained real coefficient vectors \u03b1_{l,m}(T_H), \u03b2_{l,m}(T_H) in R^K (initialized near zero), forming separate factor combinations A_{l,m}(T_H) = \u03a3_{k=1}^K \u03b1_{l,m,k}(T_H) A_k^(m) and B_{l,m}(T_H) = \u03a3_{k=1}^K \u03b2_{l,m,k}(T_H) B_k^(m) whose product gives \u0394W_{l,m}(T_H) = B_{l,m}(T_H) A_{l,m}(T_H). The hypernetwork causal LM, latent tokens, shared projection neck, per-module readout heads, and shared A/B factor banks are trained jointly from scratch in a single-stage end-to-end next-token SFT objective on y given T_M = (T_H, X) with no pre-trained LoRA library or auxiliary losses. At inference on an unseen task, an LLM induces a single task/skill description T_H once per task (from task instructions or unlabeled sample queries), generating one reusable task-specific LoRA \u0394W(T_H) applied alongside T_M = (T_H, X) across all test queries.",
+  "findings": [
+   "Conditioning the target LLM simultaneously in weight space via \u0394W(T_H) and in context via T_M = (T_H, X) consistently outperforms prompting the frozen base LLM with the same task/skill description T_H in-context alone across unseen synthetic skill-adaptation and downstream benchmarks, without any test-time gradient updates.",
+   "Parameterizing \u0394W_{l,m}(T_H) as the product of two separate K-way linear combinations over module-group-shared cross-layer low-rank factor banks A^(m) and B^(m), driven by multi-layer learnable latent token representations from a causal LM hypernetwork, trains stably end-to-end from scratch via standard SFT loss without pre-collected task LoRAs.",
+   "Scaling LLM-synthesized multi-task training data\u2014pairing diverse generated task/skill descriptions T_H with synthetic (X, y) examples\u2014markedly improves zero-shot generalization of the hypernetwork to novel unseen tasks.",
+   "Generating a single task-level description T_H and corresponding LoRA \u0394W(T_H) once per unseen evaluation dataset amortizes hypernetwork overhead across all test queries of that task while approaching or matching gradient-based per-task PEFT baselines."
+  ]
+ }
 }

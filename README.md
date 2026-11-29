@@ -26,9 +26,10 @@ guide and the judge.
 ## Run
 
 ```bash
-python scripts/kbatch.py specs/bench.json runs/my_bench --workers 6 --protocol kpg3
+python scripts/kbatch.py specs/bench.json runs/my_bench --workers 6 --protocol kpg3 --max-turns 40
 python scripts/kcompare.py specs/bench.json baseline=runs/val2 relation=runs/bench_kpg3
 python scripts/kcalib.py eval specs/val3.json 0.7,0.5,0,-1,1 runs/val2 runs/val3
+python scripts/kcompare.py specs/heldout.json baseline=runs/heldout_kpg2 final=runs/heldout_kpg3
 ```
 
 ## Protocols
@@ -46,8 +47,10 @@ python scripts/kcalib.py eval specs/val3.json 0.7,0.5,0,-1,1 runs/val2 runs/val3
 
 - `specs/`: the directions of each test set (target, context, seed). `heldout.json` is the held-out set.
 - `runs/<set>/<target>__<context>__s<seed>.json`: one game each, with every question, stated probability, answer,
-  candidate and cost. `none` as context means no context paper. A game cut at 25 turns has `status: failed` and
-  `K_partial`.
+  candidate and cost. `none` as context means no context paper. Games first ran with a cap of 25 turns; every game cut
+  there was continued to 40 turns from its recorded history (`kbatch.py --resume --max-turns 40`), which gives the same
+  game as a 40-turn cap from the start. A game still not accepted at 40 turns has `status: failed` and `K_partial`, a
+  lower bound on its cost.
 - `data/memo/scores.csv`: title-only recall scores of the 127 papers.
 
 ## License

@@ -3,7 +3,7 @@
  "target": "2607.02512",
  "context": "2608.31046",
  "seed": 1,
- "max_turns": 25,
+ "max_turns": 40,
  "efforts": [
   "medium",
   "medium",
@@ -2601,15 +2601,1080 @@
    "cost": 9.024677973715656,
    "K": 231.2121607120369,
    "outcome": "ANSWER"
+  },
+  {
+   "t": 26,
+   "candidate": {
+    "setting_and_object": "Amortized zero-shot task adaptation and natural-language instruction-to-weight compilation for frozen pretrained LLMs via an end-to-end trained, shared-basis Text-to-LoRA hypernetwork. Given a task-level natural-language description, a separate pretrained text encoder (jointly fine-tuned during training) encodes and pools the description into a single fixed-size task representation. Separate per-layer, per-module linear/MLP projection heads map this pooled vector directly to linear combination coefficients (a_i, b_j) that independently construct the low-rank adapter factors A = sum_i a_i U_i and B = sum_j b_j V_j (forming Delta W = B A) from banks of low-rank basis matrices {U_i} and {V_j} shared across all Transformer layers per module type (matching matrix dimensions). Unlike two-stage hypernetworks that distill pre-collected per-task LoRA checkpoints, the text encoder, projection heads, and shared basis banks are all trained jointly end-to-end from scratch across a multi-task corpus using solely standard next-token cross-entropy loss on target responses while keeping the base LLM frozen and providing the task description alongside each example's input in context.",
+    "findings": [
+     "Generating task-conditioned LoRA weights in a single feed-forward pass (zero test-time gradient steps) consistently outperforms zero-shot and few-shot prompted frozen base LLMs on unseen general NLP, QA, reasoning, math, and coding benchmarks.",
+     "Task-conditioned adaptation over shared basis banks outperforms a task-agnostic multi-task LoRA trained on the same multi-task data and is competitive with per-task fine-tuned LoRAs and prior hypernetwork baselines.",
+     "Sharing low-rank basis banks {U_i, V_j} across layers per module type with decoupled (A, B) linear combinations drastically reduces hypernetwork and basis parameter count compared to predicting full LoRA matrices, enabling scalable end-to-end training purely from next-token cross-entropy without pre-trained LoRA libraries or auxiliary regularizers.",
+     "Empirical analyses demonstrate robustness across task-description variations (such as paraphrased or LLM-synthesized vs. human-written descriptions) and examine the interplay between weight-encoded task descriptions and in-context instructions or few-shot examples at inference time."
+    ]
+   },
+   "p_submit": 0.88,
+   "questions": [
+    {
+     "question": "Within Q77's confirmed analyses, which specific sub-aspect is featured in the paper's experiments?",
+     "options": [
+      {
+       "text": "Robustness to paraphrased and/or LLM-synthesized vs. human-written task descriptions (with in-context instructions retained)",
+       "p": 0.45
+      },
+      {
+       "text": "Evaluating performance when dropping or compressing the in-context task instruction at test time once compiled into LoRA weights",
+       "p": 0.35
+      },
+      {
+       "text": "Both description-phrasing/source robustness AND dropping in-context instructions at test time are explicitly evaluated",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "All core components are confirmed, including Q51 verifying that the jointly fine-tuned pooled text encoder, per-layer/module projection heads, and shared per-module-type low-rank basis banks (A = sum_i a_i U_i, B = sum_j b_j V_j) trained end-to-end with pure multi-task next-token cross-entropy loss constitute the complete parameterization. Q68, Q69, Q71, Q74, and Q77 confirm the exact input structure, framing, baselines, and robustness analyses. Our candidate captures the full essence of the setting, main object, and findings, so we submit with high confidence (p_submit=0.88) and include one compact fallback question dissecting Q77.",
+   "guide_reason": "The paper evaluates robustness to noisy and paraphrased specifications while retaining the in-context discrete program, rather than dropping in-context instructions at test time. The candidate still misses the hybrid discrete pseudo-program plus continuous LoRA compilation and the small local interpreter framing, so submit remains false.",
+   "submit_flag": false,
+   "answers": [
+    1
+   ],
+   "cost": 4.210896782498619,
+   "K": 235.42305749453553,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 27,
+   "candidate": {
+    "setting_and_object": "Zero-shot task-conditioned weight adaptation (instruction-to-weight / Text-to-LoRA compilation) for frozen pretrained LLMs. To internalize and reinforce natural-language task instructions in weight space alongside in-context prompting without per-task gradient updates or a pre-collected zoo of trained LoRA checkpoints, the paper proposes a parameter-efficient shared-basis hypernetwork trained end-to-end across a multi-task corpus using standard next-token cross-entropy loss. Specifically, a jointly fine-tuned pretrained text encoder encodes and pools a natural-language task description into a single fixed-size task vector; lightweight per-layer, per-module linear/MLP projection heads map this shared vector directly to unconstrained combination coefficients (a_i, b_j); and each target linear module constructs its low-rank adaptation matrices independently via linear combinations of learned rank-r basis banks shared across all layers per module type (A = sum_i a_i U_i, B = sum_j b_j V_j, yielding Delta W = B A). At inference on unseen tasks, the hypernetwork generates task-specific LoRA weights in a single feed-forward pass while the base LLM processes the task instruction and query (zero-shot or with few-shot examples) in context.",
+    "findings": [
+     "Zero-shot feed-forward LoRA generation from task descriptions consistently improves unseen downstream task performance over zero-shot and few-shot in-context prompted frozen base LLMs across diverse multi-task NLP, reasoning, QA, coding, and instruction benchmarks.",
+     "Task-conditioned shared-basis LoRA generation outperforms a task-agnostic multi-task LoRA trained on the same multi-task corpus and matches or rivals per-task fine-tuned LoRA adapters and prior hypernetwork baselines without test-time gradient steps.",
+     "Sharing learned low-rank basis banks {U_i} and {V_j} across layers per module type with decoupled A and B coefficient generation makes end-to-end hypernetwork training parameter-efficient and scalable across LLM layers.",
+     "The generated adapters remain robust across variations in task description phrasing, including paraphrased, human-written, and LLM-synthesized task descriptions while retaining in-context instructions."
+    ]
+   },
+   "p_submit": 0.85,
+   "questions": [
+    {
+     "question": "Which architectural ablation of the proposed hypernetwork is explicitly highlighted in the paper's experiments?",
+     "options": [
+      {
+       "text": "Varying the number of basis matrices (bank size) and/or basis rank r, showing strong gains even with a compact shared basis bank",
+       "p": 0.45
+      },
+      {
+       "text": "Comparing cross-layer shared basis banks against layer-unshared bases or direct full-LoRA hypernetwork generation",
+       "p": 0.22
+      },
+      {
+       "text": "Comparing jointly fine-tuning versus freezing the hypernetwork's pretrained text encoder",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q51 confirmed we have the complete core parameterization: a jointly fine-tuned pooled text encoder maps a task-level natural-language description to a task vector; per-layer, per-module projection heads output linear coefficients (a_i, b_j); and LoRA factors are synthesized independently from learned low-rank basis banks {U_i}, {V_j} shared across layers per module type (A = sum_i a_i U_i, B = sum_j b_j V_j), trained end-to-end with pure next-token cross-entropy while keeping the base LLM frozen and retaining instructions in context. Q68-Q80 confirmed the framing, baselines, and robustness findings. Confidence that this captures the full essence is high (~0.85); one backup question checks architectural ablations.",
+   "guide_reason": "The paper explicitly ablates cross-layer shared LoRA bases against per-layer (layer-unshared) bases in its mapper ablations, finding shared bases outperform per-layer bases; the candidate still misses the hybrid discrete pseudo-program plus continuous LoRA compiler-interpreter paradigm for small local fuzzy-function execution.",
+   "submit_flag": false,
+   "answers": [
+    2
+   ],
+   "cost": 4.921390165303634,
+   "K": 240.34444765983915,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 28,
+   "candidate": {
+    "setting_and_object": "For instant zero-shot task adaptation and natural-language instruction-to-weight compilation in frozen pretrained LLMs, the paper introduces an end-to-end hypernetwork that maps a task-level natural-language description directly into layer-wise LoRA adapters across all Transformer linear modules without requiring pre-trained per-task LoRA checkpoints. A pretrained text encoder (jointly fine-tuned during training and pooled into a single fixed-size task vector) feeds separate per-layer, per-module linear/MLP projection heads (without layer-index embeddings) that output unconstrained scalar coefficients (a_i, b_j) to linearly combine banks of learned low-rank basis matrices {U_i} and {V_j} shared across all layers per module type/matrix shape, constructing decoupled low-rank updates Delta W = B A with A = sum_i a_i U_i and B = sum_j b_j V_j. The text encoder, projection heads, and cross-layer shared basis banks are trained jointly end-to-end solely with multi-task next-token cross-entropy loss on target responses while keeping the base LLM frozen and providing the task description alongside per-example inputs in the base LLM's token context; at evaluation time on unseen tasks, adapters are generated in a single feed-forward pass alongside zero-shot or few-shot in-context prompts.",
+    "findings": [
+     "Zero-shot feed-forward LoRA generation from natural-language task descriptions consistently improves unseen-task performance over zero-shot and few-shot in-context prompted frozen base LLMs across multi-task NLP, QA, reasoning, math, or coding benchmarks.",
+     "Task-conditioned hypernetwork adaptation outperforms a task-agnostic multi-task LoRA trained on the same multi-task corpus and approaches or matches per-task fine-tuned LoRA / prior hypernetwork baselines without test-time gradient updates.",
+     "Sharing the learned low-rank basis banks {U_i} and {V_j} across layers per module type dramatically reduces trainable hypernetwork parameters while matching or outperforming layer-unshared basis banks and direct full-LoRA weight generation.",
+     "The hypernetwork generalizes robustly across different phrasings of task instructions, maintaining strong gains under paraphrased and LLM-synthesized versus human-written task descriptions."
+    ]
+   },
+   "p_submit": 0.9,
+   "questions": [
+    {
+     "question": "If any key element is still missing from our candidate statement of the defining mechanism or framing, which aspect does it concern?",
+     "options": [
+      {
+       "text": "Nothing essential is missing; the shared-basis decoupled (A, B) end-to-end Text-to-LoRA hypernetwork and findings already capture the core contribution",
+       "p": 0.55
+      },
+      {
+       "text": "A specific detail about how the task descriptions or training tasks are constructed/sampled (e.g., synthetic task generation or multi-source instruction mixtures)",
+       "p": 0.2
+      },
+      {
+       "text": "A specific theoretical or spectral motivation/analysis of why cross-layer shared low-rank subspaces work across Transformer layers",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have fully pinned down the setting, exact hypernetwork parameterization (jointly fine-tuned pooled text encoder, per-layer/module projection heads without layer embeddings, cross-layer per-module-type shared low-rank basis banks with decoupled A = sum_i a_i U_i and B = sum_j b_j V_j), pure end-to-end multi-task next-token cross-entropy training without teacher LoRA distillation or basis regularizers, test-time feed-forward adaptation alongside in-context instructions/few-shot examples, and all headline comparisons and ablations. Submitting with high confidence.",
+   "guide_reason": "The candidate still misses the central Program-as-Weights compiler-interpreter paradigm for fuzzy functions\u2014compiling a specification into a hybrid discrete pseudo-program (paraphrase plus synthesized I/O examples) and continuous LoRA executed by a small frozen local interpreter\u2014which falls outside options 1-3.",
+   "submit_flag": false,
+   "answers": [
+    4
+   ],
+   "cost": 6.643856189774725,
+   "K": 246.98830384961389,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 29,
+   "candidate": {
+    "setting_and_object": "Setting: Zero-shot task adaptation and instruction internalization (prompt-to-weight compilation) for frozen pretrained LLMs across general multi-task NLP, QA, reasoning, math, coding, and instruction benchmarks. Given a task-level natural-language description while retaining the task instruction and per-example input (zero-shot or few-shot) in the base LLM's token context, the goal is to instantly generate task-specific LoRA weights in a single feed-forward pass without test-time gradient updates. Main object: An end-to-end trained, shared-basis Text-to-LoRA hypernetwork. A separate pretrained text encoder (jointly fine-tuned) encodes and pools the natural-language task description into a single fixed-size vector. Separate per-layer, per-module linear/MLP projection heads map this vector directly to linear combination coefficients (a_i, b_j) that independently construct the two low-rank LoRA factors at each target linear module from banks of low-rank basis matrices (r >= 1) shared across all layers per module type: A = sum_i a_i U_i and B = sum_j b_j V_j (with Delta W = B A and standard LoRA scaling/zero-side initialization). The text encoder, projection heads, and shared basis banks {U_i}, {V_j} are trained jointly end-to-end using pure multi-task next-token cross-entropy loss on target responses, requiring no pre-trained teacher LoRAs, distillation losses, or explicit basis regularizers.",
+    "findings": [
+     "On unseen downstream tasks and benchmarks, generating task-specific LoRA adapters zero-shot from natural-language task descriptions (zero test-time gradient steps) consistently outperforms zero-shot and few-shot in-context prompted frozen base LLMs.",
+     "Task-conditioned shared-basis LoRA generation outperforms a task-agnostic multi-task LoRA trained on the same multi-task corpus as well as competing adapter/hypernetwork baselines, demonstrating the benefit of conditioning weight updates on task descriptions alongside in-context prompts.",
+     "Sharing the jointly learned low-rank basis banks {U_i} and {V_j} across layers per module type substantially reduces trainable parameters while matching or outperforming layer-unshared basis parameterizations and direct full-LoRA hypernetwork weight generation.",
+     "The hypernetwork is robust to variations in task-description phrasing, maintaining strong generalization across paraphrased and LLM-synthesized versus human-written task descriptions (with in-context instructions retained)."
+    ]
+   },
+   "p_submit": 0.88,
+   "questions": [
+    {
+     "question": "If submission is not yet accepted, what characterizes how the task-level descriptions (X_hyper) are obtained or paired with examples during training and evaluation?",
+     "options": [
+      {
+       "text": "Generated or summarized by an LLM from a handful of unlabeled or labeled task examples (or dataset metadata/cards) per task/cluster",
+       "p": 0.3
+      },
+      {
+       "text": "Sampled per training step from multiple diverse LLM-generated/human paraphrases of each task's instruction to enforce phrasing invariance",
+       "p": 0.28
+      },
+      {
+       "text": "Extracted by separating the shared system/task-level instruction prefix from the per-instance query in existing instruction-tuning mixtures",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q80 confirmed robustness to paraphrased and LLM-synthesized vs. human-written task descriptions (with in-context instructions retained). Q81 confirmed architectural ablations comparing cross-layer shared basis banks against layer-unshared bases or direct full-LoRA generation. Q82 ('None of the above') indicates no major element of the defining mechanism or framing is missing. Together with Q51 confirming the complete parameterization, our candidate captures the full essence of the setting, architecture, end-to-end training, and four core empirical findings. We set p_submit=0.88 and ask one low-cost backup question on task-description provenance in case submission does not trigger.",
+   "guide_reason": "The candidate still misses the compiler-interpreter 'Program-as-Weights' paradigm for fuzzy functions and the hybrid program structure combining a discrete LLM-rewritten pseudo-program (paraphrase + I/O examples) with the continuous LoRA adapter, so submit is false. None of options 1-3 accurately describe how the natural-language function specifications are generated (two-stage synthetic spec-then-I/O generation) and compiled via a task-rewriting pseudo-compiler.",
+   "submit_flag": false,
+   "answers": [
+    4
+   ],
+   "cost": 5.380821783940931,
+   "K": 252.3691256335548,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 30,
+   "candidate": {
+    "setting_and_object": "Problem & motivation: In-context prompting adapts a frozen pretrained LLM to unseen tasks using only natural-language instructions without target-task data or gradient steps, but operates purely in token/activation space without specializing model weights; conversely, LoRA fine-tuning adapts weights effectively but requires task-specific labeled data and costly per-task optimization (while a single task-agnostic multi-task LoRA cannot specialize per task, and naive hypernetworks generating full LoRAs across all layers incur massive parameter overhead and poor generalization). Main object: An end-to-end Text-to-LoRA hypernetwork with cross-layer shared low-rank basis banks that translates a task-level natural-language description into layer- and module-specific LoRA updates alongside standard in-context prompting. A separate pretrained text encoder (jointly fine-tuned) encodes and pools the task description into a single vector, from which separate per-layer, per-module projection heads (without layer embeddings) output linear coefficients (a_i, b_j) that independently combine learnable low-rank basis banks {U_i} and {V_j} (rank r >= 1, shared across all layers per module type/matrix shape) to form A = sum_i a_i U_i and B = sum_j b_j V_j, Delta W = B A. All hypernetwork, encoder, and basis parameters are trained jointly via standard multi-task next-token cross-entropy loss with the base LLM frozen and no pretrained LoRA zoo or auxiliary regularizers, enabling zero-shot feed-forward weight generation on unseen tasks.",
+    "findings": [
+     "Zero-shot feed-forward LoRA generation from task descriptions consistently outperforms zero-shot and few-shot prompted frozen base LLMs on unseen multi-task NLP, QA, reasoning, math, coding, and instruction benchmarks without test-time gradient updates.",
+     "Task-conditioned shared-basis LoRA generation outperforms a task-agnostic multi-task LoRA trained on the same multi-task corpus (and compares favorably against per-task LoRAs and hypernetwork baselines), confirming beneficial task-specific weight modulation.",
+     "Sharing low-rank basis banks {U_i} and {V_j} across Transformer layers per module type dramatically reduces trainable parameters and improves unseen-task generalization compared to layer-unshared bases or direct full-LoRA hypernetwork generation.",
+     "The jointly fine-tuned encoder and shared-basis hypernetwork remain robust to task-description phrasing on unseen benchmarks, preserving gains across paraphrased as well as LLM-synthesized versus human-written task descriptions (with in-context instructions retained)."
+    ]
+   },
+   "p_submit": 0.45,
+   "questions": [
+    {
+     "question": "Which macro-framing best captures the PRIMARY opening motivation / organizing thesis of the target paper?",
+     "options": [
+      {
+       "text": "Hypernetwork scalability & generalization: direct full-LoRA hypernetworks suffer from massive output-head parameter blowup, overfitting, or reliance on pre-collected LoRA zoos; cross-layer shared basis banks make end-to-end Text-to-LoRA compact and generalizable",
+       "p": 0.2
+      },
+      {
+       "text": "Bridging zero-shot prompting and task-specific PEFT: prompting needs no target data/gradients but leaves weights static, whereas LoRA adapts weights but needs labeled target data and gradient steps; generating LoRAs from task descriptions gives zero-shot weight adaptation",
+       "p": 0.22
+      },
+      {
+       "text": "Complementary weight-space + context-space conditioning: processing instructions solely as context tokens underutilizes parameter-space adaptation; compiling/reinforcing task descriptions into dynamic LoRA weights complements in-context prompting",
+       "p": 0.14
+      },
+      {
+       "text": "Cross-layer shared LoRA subspace / reusable skill hypothesis: task-specific LoRA updates across layers share a low-dimensional subspace (reusable latent skill bases), motivating cross-layer shared basis banks combined per layer from task descriptions",
+       "p": 0.12
+      },
+      {
+       "text": "Amortized multi-task specialization vs. task interference: a single static multi-task LoRA suffers from cross-task interference while per-task LoRAs are costly to train/manage; task-description-conditioned shared bases dynamically specialize one module per task",
+       "p": 0.12
+      },
+      {
+       "text": "Mitigating prompt sensitivity / surface-form brittleness by grounding weight updates in semantic task embeddings from a jointly fine-tuned encoder",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which statement accurately characterizes how task-level descriptions (X_hyper) are constructed and paired with examples across training and unseen evaluation?",
+     "options": [
+      {
+       "text": "Stochastic paraphrase pool augmentation: each training task is paired with multiple diverse human- and/or LLM-generated task description paraphrases sampled during training to prevent memorizing fixed task strings, while unseen eval uses one description per task",
+       "p": 0.22
+      },
+      {
+       "text": "LLM-synthesized dataset summaries: an LLM automatically synthesizes task-level descriptions from a few dataset examples or metadata for training tasks and/or unseen benchmarks that lack explicit task definitions",
+       "p": 0.18
+      },
+      {
+       "text": "Canonical benchmark task definitions: training uses standard multi-task datasets that separate a task-level definition/instruction (X_hyper) from per-example inputs, with human-written vs. LLM-synthesized/paraphrased descriptions compared at evaluation",
+       "p": 0.22
+      },
+      {
+       "text": "Test-time query-to-description inference: training uses dataset-level descriptions, while at test time an LLM can infer/generate a task description from the test input or few-shot examples when no explicit task description is provided",
+       "p": 0.12
+      },
+      {
+       "text": "Multi-granularity / domain-clustered descriptions: examples are paired with coarse domain/capability descriptions or a mixture of domain-level and task-level descriptions",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "Beyond the core architecture already confirmed, which additional element is a prominent part of the paper's main contribution or training/deployment method?",
+     "options": [
+      {
+       "text": "Two-stage initialization or warm-starting (e.g., initializing basis banks from SVD of pre-trained/multi-task LoRAs before end-to-end training, or alternating optimization stages data/steps_wise for basis vs. hypernetwork-heads_encoder_parameters )",
+       "p": 0.1
+      },
+      {
+       "text": "Instruction / context dropout or mismatch augmentation during training (e.g., randomly dropping or varying the in-context instruction in X_LLM relative to X_hyper so the model relies on the generated LoRA weights rather than in-context shortcuts )",
+       "p": 0.18
+      },
+      {
+       "text": "Empirical or theoretical subspace / spectral analysis (e.g., analyzing singular values, effective rank, cross-layer LoRA subspace similarity, or geometry/interpolation of task embeddings and generated coefficients )",
+       "p": 0.18
+      },
+      {
+       "text": "Task-level weight merging for zero-latency inference (generating Delta W once per task description and merging into frozen base weights across all task queries with zero per-query overhead) or linear task-weight interpolation",
+       "p": 0.16
+      },
+      {
+       "text": "Specific normalization/gating on basis matrices or coefficients (e.g., L2/RMS normalization of U_i, V_j or coefficients, or asymmetric rank/count design between A and B banks )",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.26
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 29 candidate did not pass the judge despite Q51 confirming the complete hypernetwork parameterization. Likely causes: over-committing to narrow 'prompt-to-weight compilation' sub-claims rejected in Q72/Q75/Q76/Q79, missing the true opening motivation, missing how task descriptions X_hyper are constructed/augmented (Q70/Q73/Q78/Q83), or missing a co-equal subspace analysis / training trick (e.g., instruction dropout or weight merging). We broaden and de-bias the candidate framing while using three exhaustive partition questions on motivation, X_hyper construction, and remaining core elements.",
+   "guide_reason": "The candidate still misses the target's defining compiler-interpreter paradigm for fuzzy functions (compiling a specification once into a hybrid program consisting of a discrete LLM-rewritten pseudo-program with I/O examples plus a continuous LoRA adapter for a tiny local interpreter, trained on a large synthetic spec-I/O corpus). Every concrete option in Q1, Q2, and Q3 misstates the primary motivation, data construction, or additional core mechanism, so 'None of the above' is required for all three.",
+   "submit_flag": false,
+   "answers": [
+    7,
+    6,
+    6
+   ],
+   "cost": 8.50866282671199,
+   "K": 260.8777884602668,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 31,
+   "candidate": {
+    "setting_and_object": "Setting: Instant, zero-gradient task adaptation and instruction-to-weight compilation for frozen pretrained LLMs across unseen tasks using natural-language task descriptions. Main object: An end-to-end Text-to-LoRA hypernetwork that maps a task-level natural-language description (X_hyper) to layer-wise low-rank LoRA weight updates (Delta W = B A) applied to a frozen base LLM whose token context (X_LLM) retains the task instruction/system prompt alongside each per-example input. Specifically, a jointly fine-tuned pretrained text encoder encodes and pools X_hyper into a single fixed-size task vector; separate per-layer, per-module linear/MLP projection heads (without layer-index embeddings) map this vector to unconstrained linear combination coefficients (a_i, b_j); and banks of learnable low-rank basis matrices {U_i} and {V_j} shared across all Transformer layers per linear module type (matrix shape) are combined independently for the two LoRA factors at each module (A = sum_i a_i U_i, B = sum_j b_j V_j, with standard initialization and scaling). The text encoder, projection heads, and shared basis banks are trained jointly end-to-end on a multi-task corpus via standard next-token cross-entropy loss with no pre-trained LoRA distillation or basis regularizers, enabling feed-forward task-level adapter generation and weight merging on unseen tasks.",
+    "findings": [
+     "On unseen downstream benchmarks spanning general NLP, QA, reasoning, math, coding, or tool use, feed-forward zero-gradient LoRA generation from natural-language task descriptions consistently outperforms zero-shot and few-shot prompted frozen base LLMs.",
+     "Task-conditioned shared-basis LoRA generation outperforms a task-agnostic multi-task LoRA trained on the same multi-task corpus (as well as hypernetwork baselines), demonstrating effective task-specific weight specialization.",
+     "Sharing low-rank basis banks across layers per module type matches or outperforms layer-unshared bases and direct full-LoRA hypernetwork weight prediction while drastically reducing trainable hypernetwork parameters.",
+     "Performance is robust to paraphrased task descriptions and to LLM-synthesized versus human-written task descriptions (with in-context task instructions retained)."
+    ]
+   },
+   "p_submit": 0.55,
+   "questions": [
+    {
+     "question": "Which broad organizing thesis best captures how the paper frames its primary problem and contribution?",
+     "options": [
+      {
+       "text": "Scaling end-to-end hypernetwork / Text-to-LoRA weight generation to LLMs by replacing massive per-layer output heads or pre-trained LoRA-zoo distillation with cross-layer shared low-rank basis banks",
+       "p": 0.3
+      },
+      {
+       "text": "Bridging in-context prompting and per-task fine-tuning by compiling task-level instructions into synergistic weight-space LoRA modulations alongside in-context prompts for unseen-task generalization",
+       "p": 0.3
+      },
+      {
+       "text": "Overcoming task interference and static-weight compromises in multi-task instruction tuning (multi-task LoRA) via continuous natural-language-conditioned composition of shared basis adapters",
+       "p": 0.18
+      },
+      {
+       "text": "Preventing catastrophic forgetting in continual/lifelong or modular multi-domain adaptation by keeping the base LLM frozen and generating mergeable zero-latency task adapters from text",
+       "p": 0.08
+      },
+      {
+       "text": "Investigating the intrinsic low-dimensional cross-layer weight subspace of task adapters and the mapping from natural-language task semantics into parameter space",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "In A = sum_i a_i U_i and B = sum_j b_j V_j (per module type across layers), what is the exact shape structure of the basis elements and generated coefficients?",
+     "options": [
+      {
+       "text": "A bank of K (or K_A, K_B) rank-r (r > 1) basis matrices U_i in R^(r x d_in) and V_j in R^(d_out x r), combined at each layer/module by scalar coefficients a_i, b_j in R",
+       "p": 0.52
+      },
+      {
+       "text": "Shared higher-rank basis matrices U in R^(R x d_in) and V in R^(d_out x R) (equivalently R rank-1 basis vectors) projected at each layer/module by generated small matrices C_A in R^(r x R) and C_B in R^(R x r) so A = C_A U and B = V C_B",
+       "p": 0.25
+      },
+      {
+       "text": "A bank of rank-r (r > 1) basis matrices U_i, V_j combined using per-rank vector coefficients (a_i in R^r) or small per-basis r x r mixing matrices rather than single scalars",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q51, Q82, and Q86 confirm we have the complete core parameterization, yet the candidate was not accepted by Turn 30. The two remaining sources of potential mismatch with the judge's rubric are (1) the primary organizing motivation/framing (where narrow options repeatedly hit 'None of the above') and (2) the exact algebraic shape of the shared basis linear combination (bank of K rank-r matrices with scalar coefficients vs. shared higher-rank basis projected by small generated mixing matrices). We refine the candidate to state all confirmed elements cleanly without unverified claims, set p_submit=0.55, and ask 2 broad, high-information questions.",
+   "guide_reason": "The paper's organizing thesis is a compiler-interpreter programming paradigm for fuzzy functions (compiling specs via a larger LLM into a hybrid discrete pseudo-program plus continuous LoRA for a tiny local interpreter), so none of Question 1's framings apply; Question 2 Option 1 matches the N=64 shared rank-64 basis matrices combined via scalar mixing coefficients.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    1
+   ],
+   "cost": 6.154313254132251,
+   "K": 267.03210171439906,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 32,
+   "candidate": {
+    "setting_and_object": "Zero-shot task-conditioned parameter generation (instruction-to-LoRA compilation / amortized task adaptation) for frozen pretrained LLMs. Given a natural-language task-level description, a hypernetwork generates layer- and module-specific low-rank weight updates (Delta W = B A) in a single feed-forward pass without test-time gradient steps, while the frozen base LLM processes the task description alongside each example input (and optional few-shot examples) in context. Specifically: (1) a pretrained text encoder (jointly fine-tuned) encodes the task description and pools it into a single fixed-size vector; (2) separate lightweight per-layer, per-module linear/MLP projection heads map this pooled vector directly (without layer-index embeddings) to unconstrained scalar coefficients {a_i} and {b_j}; and (3) for each Transformer module type, banks of K rank-r (r > 1) basis matrices {U_i in R^(r x d_in)} and {V_j in R^(d_out x r)} are shared across all layers of that module type and combined independently via A = sum_i a_i U_i and B = sum_j b_j V_j. The text encoder, projection heads, and cross-layer shared basis banks are trained jointly end-to-end on a multi-task instruction corpus using pure autoregressive next-token cross-entropy loss on target responses, requiring no pre-trained per-task LoRA bank, distillation loss, or orthogonality/sparsity regularizers.",
+    "findings": [
+     "Zero-shot feed-forward generation of task-specific LoRA weights from natural-language task descriptions consistently outperforms zero-shot and few-shot in-context prompted frozen base LLMs on unseen downstream NLP, reasoning, QA, math, coding, and instruction benchmarks.",
+     "Conditioning LoRA updates on the task description via the shared-basis hypernetwork outperforms a task-agnostic multi-task LoRA trained on the same multi-task corpus as well as alternative hypernetwork baselines.",
+     "Sharing decoupled rank-r basis banks {U_i} and {V_j} across layers per module type drastically reduces trainable parameters while matching or outperforming layer-unshared basis banks and direct full-LoRA hypernetwork generation.",
+     "The generated adapters generalize robustly at inference time across human-written, paraphrased, and LLM-synthesized task descriptions without any test-time fine-tuning."
+    ]
+   },
+   "p_submit": 0.82,
+   "questions": [
+    {
+     "question": "Which hyperparameter sensitivity or scaling study of the shared-basis hypernetwork is also prominently reported in the paper?",
+     "options": [
+      {
+       "text": "Varying the number of basis matrices K (basis bank size) and/or basis rank r, showing graceful scaling of unseen-task accuracy with modest K and r",
+       "p": 0.45
+      },
+      {
+       "text": "Scaling the number or diversity of training tasks in the multi-task corpus, showing unseen-task generalization improves with training task diversity",
+       "p": 0.2
+      },
+      {
+       "text": "Evaluating across multiple base LLM scales or model families to demonstrate architecture-agnostic effectiveness",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q88 confirmed the exact basis parameterization: shared per-module-type banks of K rank-r (r > 1) low-rank matrices U_i in R^(r x d_in) and V_j in R^(d_out x r), linearly combined via unconstrained scalar weights a_i, b_j generated by per-layer/module heads from a pooled, jointly fine-tuned pretrained text encoder, trained end-to-end with pure next-token cross-entropy while keeping the base LLM frozen and retaining in-context task instructions. Q51 and Q82 confirmed no major mechanism is missing. Incorporating Q88 explicitly into the candidate gives a complete, faithful statement of the setting, main object, and findings; I set p_submit=0.82 and ask one low-cost ablation question as backup.",
+   "guide_reason": "None of the three concrete scaling or sensitivity studies are prominently reported as central findings in the target paper, which focuses on a small local interpreter paradigm rather than standard multi-scale Text-to-LoRA ablations. The candidate still misses the hybrid discrete pseudo-program plus continuous LoRA compiler-interpreter mechanism for fuzzy functions, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    4
+   ],
+   "cost": 5.210896782498618,
+   "K": 272.24299849689766,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 33,
+   "candidate": {
+    "setting_and_object": "We study feed-forward task-specific weight adaptation (instruction-to-weight compilation / internalization) for frozen pretrained LLMs, translating task-level natural-language descriptions directly into low-rank weight updates alongside in-context prompting without per-task test-time gradient steps or pre-trained oracle LoRA teachers. Given a natural-language task description X_hyper, a separate pretrained text encoder (jointly fine-tuned during training) encodes and pools the text into a single fixed-size task vector. Separate lightweight per-layer, per-module linear/MLP projection heads (without learned layer-index embeddings) map this shared task vector to unconstrained scalar coefficients a_i, b_j in R for each adapted linear module at every Transformer layer. Across all layers of each module type (matching matrix dimensions), the model shares banks of low-rank basis matrices {U_i} in R^(r x d_in) and {V_j} in R^(d_out x r) with rank r > 1, constructing decoupled LoRA factors A = sum_i a_i U_i and B = sum_j b_j V_j to form the layer-wise weight update Delta W = B A (amortizable once per task description). The text encoder, projection heads, and shared basis banks are trained end-to-end jointly across a multi-task instruction corpus using pure autoregressive next-token cross-entropy loss while keeping the base LLM frozen (no distillation loss or basis orthogonality/sparsity regularizer), with the base LLM conditioned on X_LLM (task instruction plus per-example input, supporting zero-shot and few-shot prompting at evaluation).",
+    "findings": [
+     "Feed-forward LoRA generation from natural-language task descriptions consistently improves unseen downstream task performance over prompted frozen base LLMs (zero-shot and few-shot in-context instructions without weight updates) across general NLP, QA, reasoning, math, coding, or agentic benchmarks.",
+     "Task-conditioned shared-basis LoRA adaptation outperforms a task-agnostic multi-task LoRA trained on the same multi-task corpus (and compares favorably against per-task LoRAs or prior hypernetwork baselines), showing the benefit of input-task-specific weight modulation.",
+     "Sharing banks of rank-r basis matrices {U_i} and {V_j} across layers per module type yields superior parameter efficiency and unseen-task generalization compared to layer-unshared bases or direct full-LoRA hypernetwork generation.",
+     "The hypernetwork remains robust to variations in how tasks are described at test time, maintaining gains across paraphrased as well as LLM-synthesized versus human-written task descriptions (with in-context instructions retained)."
+    ]
+   },
+   "p_submit": 0.45,
+   "questions": [
+    {
+     "question": "Which single broad bucket best captures the PRIMARY motivating problem or central thesis presented in the paper's introduction?",
+     "options": [
+      {
+       "text": "In-context prompting leaves model weights static (underperforming weight adaptation or being prompt-sensitive), while per-task fine-tuning needs labeled data and gradient steps\u2014so task descriptions are compiled into instant task-specific LoRA updates.",
+       "p": 0.32
+      },
+      {
+       "text": "Hypernetwork / Text-to-LoRA scalability and generalization: generating full per-layer LoRAs directly is overparameterized or relies on pre-trained oracle LoRA teachers, which cross-layer shared basis banks overcome for pure end-to-end training.",
+       "p": 0.24
+      },
+      {
+       "text": "Cross-task interference vs. task specialization: a single static multi-task LoRA (or token-routed adapter) cannot specialize cleanly across diverse tasks, whereas natural-language task descriptions modulate shared basis LoRAs per task.",
+       "p": 0.22
+      },
+      {
+       "text": "Modular / continual post-training or efficient multi-task serving: adapting a frozen base LLM to many tasks without modifying base weights, forgetting pretraining skills, or storing separate per-task LoRA checkpoints.",
+       "p": 0.1
+      },
+      {
+       "text": "Subspace structure of LLM adaptations: demonstrating that task-specific weight updates across layers lie in a shared low-dimensional basis subspace controllable by natural language.",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "How are the task-level natural-language descriptions (X_hyper) sourced in the paper's multi-task training corpus and unseen evaluation benchmarks?",
+     "options": [
+      {
+       "text": "Existing human-written dataset/task definitions from multi-task instruction corpora (optionally augmented with LLM paraphrases), paired with brief human- or LLM-written task descriptions for unseen benchmarks.",
+       "p": 0.34
+      },
+      {
+       "text": "LLM-synthesized task or cluster descriptions inferred from unlabeled/ungrouped SFT examples or benchmark examples (optionally compared against human-written descriptions at evaluation).",
+       "p": 0.3
+      },
+      {
+       "text": "Fully or largely synthetic tasks and task descriptions generated together by an LLM pipeline for training, then evaluated zero-shot on standard unseen downstream benchmarks.",
+       "p": 0.16
+      },
+      {
+       "text": "System prompts, role/persona descriptions, or domain specifications paired with general instruction-following, reasoning, or coding datasets.",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "In Q35, besides zero gradient steps at test time, which specific evaluation setup or capability is actually present in the paper?",
+     "options": [
+      {
+       "text": "Evaluating with few-shot in-context examples in the base LLM prompt X_LLM (in addition to zero-shot prompting), while X_hyper remains the task description.",
+       "p": 0.36
+      },
+      {
+       "text": "Inferring, retrieving, or refining the task description X_hyper (e.g., via an LLM or retriever from queries or few-shot examples) when an explicit task description is not given.",
+       "p": 0.24
+      },
+      {
+       "text": "Composing or handling multi-skill / multi-constraint task descriptions (or combining generated basis coefficients across skills) on unseen tasks.",
+       "p": 0.18
+      },
+      {
+       "text": "Including few-shot examples directly inside the hypernetwork input X_hyper alongside or instead of the task description.",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 32 rejected before Q88 confirmed exact rank-r (r>1) shared basis banks U_i in R^(r x d_in), V_j in R^(d_out x r) combined by scalar coefficients a_i, b_j in R. Prior 'None of the above' answers stemmed from overly conjunctive options. We update the candidate with Q88's exact parameterization and clean confirmed facts, set p_submit=0.45, and ask 3 clean disjunctive questions partitioning the organizing thesis (Q90), task-description sourcing (Q91), and Q35's test-time setup (Q92).",
+   "guide_reason": "The candidate still misses the compiler-interpreter paradigm for fuzzy functions (compiling a spec via a larger compiler LM into a tiny frozen local interpreter LM) and the hybrid program structure combining a discrete LLM-rewritten pseudo-program with continuous LoRA weights. All offered concrete options in Q1-Q3 misstate or omit central aspects of the thesis, FuzzyBench evaluation/pseudo-compilation, and test-time compilation pipeline, requiring None of the above.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    5
+   ],
+   "cost": 11.88717444996572,
+   "K": 284.13017294686335,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 34,
+   "candidate": {
+    "setting_and_object": "Zero-shot task-conditioned weight adaptation (instruction-to-weight / Text-to-LoRA generation) of a frozen pretrained LLM from natural-language task descriptions, bridging static in-context prompting and gradient-based per-task or static multi-task LoRA without requiring pre-trained teacher LoRAs. A hypernetwork maps a task-level description X_hyper in one feed-forward pass (zero test-time gradient steps) into low-rank updates Delta W_{l,m} = (alpha/r) B_{l,m} A_{l,m} across layers. Specifically, a jointly fine-tuned pretrained text encoder pools X_hyper into a single vector fed directly to separate per-layer, per-module linear/MLP heads (without layer embeddings) that output unconstrained scalar coefficients a_{l,m} in R^{K_A} and b_{l,m} in R^{K_B}. For each module type across layers, two shared banks of rank-r (r>1) basis matrices {U_i^{(m)}} in R^{r x d_in} and {V_j^{(m)}} in R^{d_out x r} are learned end-to-end jointly with the hypernetwork under pure multi-task next-token cross-entropy loss, forming A_{l,m} = sum_i a_{l,m,i} U_i^{(m)} and B_{l,m} = sum_j b_{l,m,j} V_j^{(m)}, applied while retaining task instructions with per-example inputs in the base LLM context X_LLM.",
+    "findings": [
+     "On unseen multi-task NLP, QA, reasoning, math, coding, and instruction benchmarks, zero-shot feed-forward LoRA generation from task descriptions outperforms zero-shot and few-shot prompted frozen base LLMs without test-time gradient updates.",
+     "Task-conditioned shared-basis LoRA generation outperforms a task-agnostic multi-task LoRA trained on the same multi-task corpus as well as prior adapter/hypernetwork baselines.",
+     "Sharing decoupled rank-r basis banks across layers per module type outperforms layer-unshared bases and direct full-LoRA hypernetwork generation while substantially reducing trainable parameters.",
+     "Performance remains robust across paraphrased and LLM-synthesized versus human-written task descriptions with in-context instructions retained."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "Which explicit rationale motivates parameterizing Delta W via cross-layer shared basis banks with decoupled A = sum a_i U_i and B = sum b_j V_j?",
+     "options": [
+      {
+       "text": "Primarily avoiding hypernetwork output-head parameter explosion and overfitting when predicting per-layer LoRA weights directly, using cross-layer basis sharing as a compact structural prior",
+       "p": 0.28
+      },
+      {
+       "text": "Primarily overcoming limitations of coupled adapter/LoRA-MoE combinations (sum w_k B_k A_k), achieving K_A x K_B bilinear expressivity that collapses into a single standard rank-r LoRA without per-token routing overhead",
+       "p": 0.2
+      },
+      {
+       "text": "Both the compact cross-layer parameter-sharing rationale AND the decoupled K_A x K_B bilinear expressivity / single rank-r collapse over coupled multi-LoRA combinations are explicitly highlighted",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.24
+      }
+     ]
+    },
+    {
+     "question": "How are the multi-task training corpus and its task-level descriptions (X_hyper) constructed in the paper?",
+     "options": [
+      {
+       "text": "Built from existing multi-task meta-datasets that natively group examples by task with task definitions (e.g., Super-NaturalInstructions / FLAN / P3 style), optionally augmented with LLM-paraphrased task descriptions",
+       "p": 0.3
+      },
+      {
+       "text": "Constructed from general SFT / instruction corpora that lack task-level descriptions by clustering or grouping examples into tasks/domains and using an LLM to summarize/generate a task description per group",
+       "p": 0.26
+      },
+      {
+       "text": "Generated synthetically via an LLM pipeline that first creates diverse task descriptions and then synthesizes corresponding input-output training examples",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.26
+      }
+     ]
+    },
+    {
+     "question": "Does the paper feature a motivating empirical diagnostic, formal theoretical proposition, or post-training subspace/coefficient analysis as a prominent component?",
+     "options": [
+      {
+       "text": "Yes: a motivating empirical diagnostic before introducing the method (e.g., SVD/subspace similarity across layers/tasks of trained LoRAs, or diagnosing failure modes of prompting / static LoRA / hypernetworks)','",
+       "p": 0.2
+      },
+      {
+       "text": "Yes: a formal theoretical result/proposition (e.g., rank/subspace expressivity, parameter complexity, generalization bound, or relationship to attention/prompting update subspaces)','",
+       "p": 0.18
+      },
+      {
+       "text": "Yes: post-training analysis of learned basis subspaces or task coefficients (e.g., task clustering in coefficient space, layer/module basis specialization, or algebraic task composition/interpolation) \u2014 alone or alongside a diagnostic/theorem",
+       "p": 0.32
+      },
+      {
+       "text": "None of the above (no prominent diagnostic study, formal theoretical proposition, or geometric/subspace analysis beyond benchmark results and architectural ablations)','",
+       "p": 0.3
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Since submission happens iff the judge accepts the candidate, Turn 33 was rejected\u2014likely either because rank-r (r>1) shared basis structure (Q88) was only just clarified, a prior candidate included unverified framing claims, or a key motivating analysis/data-construction element remains missing. Every architectural piece is locked down (Q18-Q51, Q88), as are four findings (Q71, Q74, Q80, Q81). We present a clean, faithful synthesis with p_submit=0.50 (1 bit symmetric cost) and ask 3 focused, non-overlapping questions resolving: (1) the exact rationale for cross-layer decoupled bases, (2) how multi-task data and task descriptions X_hyper are constructed, and (3) whether a motivating diagnostic, theorem, or subspace/coefficient analysis is central.",
+   "guide_reason": "The candidate still misses the central Program-as-Weights compiler-interpreter paradigm for fuzzy functions, including compiling specs into a hybrid artifact (a discrete rewritten pseudo-program with examples plus a continuous LoRA) for a tiny local interpreter. Question 2 option 3 accurately captures the two-stage synthetic data generation (specs first, then I/O examples), while Questions 1 and 3 have no fully supported concrete option.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    3,
+    4
+   ],
+   "cost": 7.269790471552187,
+   "K": 291.39996341841555,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 35,
+   "candidate": {
+    "setting_and_object": "Zero-shot prompt-to-weight compilation / amortized task-conditioned adaptation of a frozen pretrained LLM using natural-language task descriptions, trained end-to-end on a fully synthetic multi-task corpus. First, an LLM-driven synthetic data pipeline generates diverse natural-language task descriptions and corresponding input-output training examples. Second, a hypernetwork encodes each task description using a jointly fine-tuned pretrained text encoder pooled into a single fixed-size vector, and applies separate per-layer, per-module projection heads to output unconstrained scalar coefficients (a_i, b_j). These coefficients linearly combine cross-layer shared banks of learned low-rank (rank r > 1) basis matrices {U_i} and {V_j} (shared across layers per linear module type) to construct decoupled LoRA adapters A = sum_i a_i U_i and B = sum_j b_j V_j (Delta W = B A). The text encoder, projection heads, and shared basis banks are trained jointly end-to-end using pure next-token cross-entropy loss on target responses while keeping the base LLM frozen and providing the task description alongside each example input in the base LLM's context.",
+    "findings": [
+     "In a single feed-forward pass with zero test-time gradient updates, the synthetic-data-trained task-conditioned hypernetwork consistently outperforms zero-shot and few-shot prompted frozen base LLMs on unseen downstream benchmarks across general NLP, QA, reasoning, math, and coding tasks.",
+     "Conditioning shared-basis LoRA weights on the natural-language task description outperforms a single task-agnostic multi-task LoRA trained on the same synthetic multi-task corpus as well as competing hypernetwork baselines.",
+     "Sharing low-rank basis matrix banks {U_i} and {V_j} across layers per module type significantly reduces trainable parameters while matching or outperforming layer-unshared basis parameterizations and direct full-LoRA hypernetwork generation.",
+     "The hypernetwork generalizes robustly across different phrasings of unseen task instructions, maintaining strong performance across human-written, paraphrased, and LLM-synthesized task descriptions."
+    ]
+   },
+   "p_submit": 0.78,
+   "questions": [
+    {
+     "question": "At evaluation time on unseen public benchmarks, how are the hypernetwork's task description (X_hyper) and the base LLM's context (X_LLM) constructed?",
+     "options": [
+      {
+       "text": "Each benchmark is paired with a short human-written or LLM-generated task-level description for X_hyper, while X_LLM evaluates standard zero-shot and/or few-shot in-context prompting (task prompt + optional few-shot examples + test query)",
+       "p": 0.55
+      },
+      {
+       "text": "At test time, an LLM (or the base model itself) automatically infers/synthesizes X_hyper from the test query and/or a handful of unlabeled or few-shot benchmark examples before generating the LoRA",
+       "p": 0.22
+      },
+      {
+       "text": "Standard per-example instruction/system prompts from the evaluation benchmarks are fed directly as X_hyper (and kept in X_LLM alongside the query) without separate dataset-level authoring",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How prominently does the synthetic task-description-and-example generation pipeline figure in the paper's central thesis and contribution?",
+     "options": [
+      {
+       "text": "It is a co-equal core pillar: overcoming the scarcity of diverse task-annotated datasets (and avoiding pre-trained LoRA zoos) by synthesizing tasks + data end-to-end to train a generalizable Text-to-LoRA hypernetwork",
+       "p": 0.62
+      },
+      {
+       "text": "It is used as a practical training dataset construction choice, while the paper's main thesis centers primarily on the parameter-efficient shared-basis hypernetwork for instruction internalization",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q94 revealed a key piece: the multi-task training data is generated synthetically via an LLM pipeline that first synthesizes diverse task descriptions and then generates corresponding input-output examples! Q95 confirmed there is no extra diagnostic or theoretical component. Incorporating this synthetic task-description-first data generation pipeline alongside the shared-basis Text-to-LoRA hypernetwork likely completes the core contribution. We set p_submit=0.78 and ask two targeted questions about unseen test-time evaluation setup and whether scalable synthetic task-and-data generation is central to the framing.",
+   "guide_reason": "The candidate still misses the central Program-as-Weights compiler-interpreter paradigm for executing fuzzy functions on a small local frozen LM and the hybrid compiled program combining an LLM-rewritten discrete pseudo-program (paraphrase plus synthesized I/O examples) with continuous LoRA weights. Neither Q1's test-time prompt descriptions nor Q2's thesis characterizations match the target paper.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    3
+   ],
+   "cost": 8.828280760912152,
+   "K": 300.2282441793277,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 36,
+   "candidate": {
+    "setting_and_object": "Zero-shot feed-forward task-to-weight adaptation (instruction-to-LoRA compilation) of a frozen pretrained LLM from natural-language task descriptions, combining two core components: (1) an LLM synthetic data-generation pipeline that first creates diverse natural-language task descriptions and then synthesizes corresponding input-output training examples, eliminating reliance on pre-trained oracle LoRA libraries or human-curated multi-task datasets; and (2) a parameter-efficient cross-layer shared-basis LoRA hypernetwork. Given a task-level description X_hyper, a jointly fine-tuned separate pretrained text encoder is pooled into a single vector and fed to separate per-layer, per-module linear/MLP projection heads (without layer-index embeddings) that output unconstrained scalar coefficients a_i, b_j. Shared per-module-type banks of learnable rank-r (r > 1) basis matrices {U_i} and {V_j} across all Transformer layers form decoupled LoRA updates A = sum_i a_i U_i and B = sum_j b_j V_j (Delta W = B A). The encoder, heads, and basis banks are trained jointly end-to-end via pure next-token cross-entropy loss on target responses while keeping the task instruction plus example input in the frozen base LLM's context during training and inference.",
+    "findings": [
+     "Zero-shot feed-forward LoRA generation from task descriptions consistently outperforms zero-shot and few-shot in-context prompted frozen base LLMs across unseen general NLP, QA, math, coding, and reasoning benchmarks with zero test-time gradient steps.",
+     "Task-conditioned shared-basis LoRA generation outperforms a single static task-agnostic multi-task LoRA trained on the same synthetic multi-task corpus, showing dynamic task-specific weight modulation beats static parameter sharing.",
+     "Sharing rank-r basis banks across layers per module type with decoupled scalar combinations (A = sum_i a_i U_i, B = sum_j b_j V_j) substantially reduces trainable parameters and improves unseen-task generalization over layer-unshared bases or direct full-LoRA hypernetwork generation.",
+     "The learned hypernetwork is robust to task-description phrasing at test time, maintaining strong gains across human-written, paraphrased, and LLM-synthesized task descriptions alongside in-context instructions."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "Which statement best characterizes the LLM synthetic task-and-example generation pipeline (Q94) and its role in the paper's framing?",
+     "options": [
+      {
+       "text": "An external strong/frontier LLM synthesizes a diverse pool of task descriptions (optionally with multiple paraphrases per task) and corresponding input-output examples to enable scalable end-to-end training without pre-trained per-task LoRAs",
+       "p": 0.4
+      },
+      {
+       "text": "The frozen base LLM itself self-synthesizes the task descriptions and input-output training examples (self-supervised / self-adapted prompt-to-weight compilation without an external teacher model or labeled data-collection",
+       "p": 0.25
+      },
+      {
+       "text": "An LLM expands seed tasks, personas, or domain taxonomies via multi-stage filtering/verification to build a large synthetic instruction-tuning corpus specifically tailored for hypernetwork generalization",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "At evaluation time on unseen benchmarks (clarifying Q96), how is the task description X_hyper obtained and used alongside the base LLM's input X_LLM?",
+     "options": [
+      {
+       "text": "Each unseen benchmark (or subtask) is assigned one task-level description X_hyper (human-written or LLM-generated once per benchmark, producing one task LoRA merged/reused across its examples) while X_LLM prepends that instruction/system prompt to each test item",
+       "p": 0.35
+      },
+      {
+       "text": "For each unseen test query or unlabeled few-shot batch, an LLM (e.g., the base LLM itself) first infers/generates an explicit task description X_hyper before running the hypernetwork and answering X_LLM",
+       "p": 0.25
+      },
+      {
+       "text": "Evaluation tests both held-out synthetic tasks from the generation pipeline and public benchmarks, formatting X_hyper as a chat system prompt in X_LLM while feeding X_hyper alone to the hypernetwork encoder",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.25
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q94 revealed a major missing component from prior turns: the multi-task training corpus and its task-level descriptions are generated synthetically via an LLM pipeline that first creates diverse task descriptions and then synthesizes corresponding input-output examples. Incorporating this synthetic pipeline alongside the exact shared-basis decoupled (A, B) Text-to-LoRA hypernetwork architecture gives a ~0.50 chance our candidate now passes the judge. We set p_submit=0.50 and ask two orthogonal questions clarifying (1) whether the synthetic pipeline uses an external teacher LLM or the base LLM itself plus multi-paraphrase descriptions, and (2) how unseen benchmark task descriptions and contexts are paired at test time (Q96).",
+   "guide_reason": "In Q1, the synthetic dataset (FuzzyBench-10M) models everyday fuzzy functions under a compiler-interpreter paradigm rather than framing around avoiding pre-trained per-task LoRA libraries, and neither self-synthesis nor persona/seed-expansion applies. In Q2, compilation uses an off-the-shelf pseudo-compiler to rewrite each unseen specification into a discrete pseudo-program (paraphrase plus I/O examples) used alongside the spec and prepended to interpreter inputs, so none of the options hold.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4
+   ],
+   "cost": 5.321928094887362,
+   "K": 305.5501722742151,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 37,
+   "candidate": {
+    "setting_and_object": "Setting: Zero-shot, feed-forward task adaptation and instruction internalization (prompt-to-weight compilation) for frozen pretrained LLMs from natural-language task descriptions, without per-task training data, pre-trained LoRA banks, or test-time gradient updates. Main object: An end-to-end Text-to-LoRA hypernetwork that maps a task-level natural-language description into layer- and module-specific LoRA updates (Delta W = B A). A separate pretrained text encoder (jointly fine-tuned during training) encodes and pools the task description into a single vector, from which separate per-layer, per-module linear/MLP projection heads (without layer-index embeddings) predict unconstrained scalar coefficients (a_i, b_j) that independently combine cross-layer shared banks of rank-r (r > 1) basis matrices {U_i} and {V_j} (shared per linear module type across layers) into A = sum_i a_i U_i and B = sum_j b_j V_j. The hypernetwork and shared basis banks are trained jointly end-to-end using pure next-token cross-entropy loss on a multi-task corpus synthetically generated by an LLM pipeline (which first synthesizes diverse task descriptions and then generates corresponding input-output examples), while keeping the task instruction alongside each example input in the frozen base LLM's context during training and evaluation.",
+    "findings": [
+     "Generating task-conditioned LoRA weights zero-shot in a single forward pass from natural-language task descriptions consistently outperforms zero-shot and few-shot prompted frozen base LLMs across unseen general NLP, QA, reasoning, math, coding, and instruction benchmarks.",
+     "Task-conditioned shared-basis LoRA generation outperforms a task-agnostic multi-task LoRA trained on the same multi-task corpus as well as prior hypernetwork and adapter baselines.",
+     "Parameterizing Delta W via cross-layer shared rank-r basis banks per module type with decoupled (A, B) scalar coefficient predictions outperforms layer-unshared bases and direct full-LoRA hypernetwork generation while substantially reducing hypernetwork output parameters.",
+     "At test time, the hypernetwork remains robust across human-written, paraphrased, and LLM-synthesized task descriptions with in-context instructions retained."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "Which single theme is highlighted FIRST or MOST PROMINENTLY in the paper's abstract and introduction as the primary motivation for the proposed method?",
+     "options": [
+      {
+       "text": "Scalable, parameter-efficient end-to-end Text-to-LoRA training: predicting scalar weights over cross-layer shared rank-r bases avoids massive per-layer generator heads and eliminates pre-training a bank of per-task LoRAs",
+       "p": 0.28
+      },
+      {
+       "text": "Lightweight per-task adapter footprint and serving efficiency: representing each task's adapter via tiny scalar coefficient vectors over shared basis matrices minimizes storage, memory, or multi-task serving overhead",
+       "p": 0.16
+      },
+      {
+       "text": "Expressive compositional skill subspace and cross-task generalization: decoupled bilinear combinations (A = sum a_i U_i, B = sum b_j V_j) over a shared cross-layer subspace regularize adaptation and transfer better to unseen tasks",
+       "p": 0.2
+      },
+      {
+       "text": "Dynamic task-specific weight adaptation from instructions alone: bridging the gap between static in-context prompting and fine-tuning while avoiding task interference in a single static multi-task LoRA",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which statement accurately describes the synthetic task-description-and-example training corpus (Q94) and its role in the paper?",
+     "options": [
+      {
+       "text": "The authors build a dedicated LLM pipeline to overcome the scarcity of datasets pairing explicit task-level descriptions with multi-example instances for large-scale end-to-end task-to-adapter training",
+       "p": 0.3
+      },
+      {
+       "text": "The paper reuses or lightly adapts an existing synthetic corpus from prior work (or combines synthetic task-description data with public instruction datasets) simply as its experimental training set",
+       "p": 0.22
+      },
+      {
+       "text": "The LLM pipeline synthesizes diverse personas, system prompts, or domain taxonomies with strong teacher-LLM responses, effectively distilling teacher capabilities across tasks into the hypernetwork",
+       "p": 0.2
+      },
+      {
+       "text": "The pipeline incorporates explicit quality filtering, verification, curriculum/difficulty control, or systematic task-description paraphrase augmentation during training",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "In the paper's main unseen-benchmark evaluation, how is the task description X_hyper fed to the hypernetwork obtained?",
+     "options": [
+      {
+       "text": "A single static dataset-level task description per evaluation benchmark (written manually and/or generated once per benchmark by an LLM)",
+       "p": 0.32
+      },
+      {
+       "text": "Dynamically generated or inferred per individual test query/instance by an LLM (either the frozen base LLM itself or an auxiliary LLM)",
+       "p": 0.2
+      },
+      {
+       "text": "Taken directly from native task definitions or system-prompt fields already provided by the evaluation benchmark suite",
+       "p": 0.18
+      },
+      {
+       "text": "Evaluated across multiple modes, combining static dataset-level descriptions with per-query inferred descriptions or raw prompts",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "All core architectural and training mechanics are confirmed (Q1-Q95): a jointly fine-tuned pooled text encoder maps task descriptions via per-layer/module projection heads to scalar coefficients (a_i, b_j) combining cross-layer shared rank-r basis banks {U_i}, {V_j} into decoupled LoRA matrices A = sum a_i U_i and B = sum b_j V_j, trained end-to-end with next-token cross-entropy on LLM-synthesized task descriptions and input-output examples while keeping instructions in context. Prior rejections on Q93 and Q96-Q99 likely stemmed from compound options. We present a clean, speculation-free candidate at p_submit=0.50 and ask three atomic questions resolving lead motivation, synthetic corpus role, and test-time X_hyper sourcing.",
+   "guide_reason": "The candidate still misses the central Program-as-Weights compiler-interpreter paradigm for fuzzy functions and the hybrid compiled artifact (an LLM-rewritten discrete pseudo-program with I/O examples plus the hypernetwork-generated LoRA), so submit is false. For Q1, Q2, and Q3, none of the concrete options accurately reflect the fuzzy-function motivation, the dual train-and-benchmark role of FuzzyBench-10M, or per-specification compilation with the pseudo-compiler.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5
+   ],
+   "cost": 9.954288645824258,
+   "K": 315.5044609200393,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 38,
+   "candidate": {
+    "setting_and_object": "We propose an end-to-end trained, shared-basis Text-to-LoRA hypernetwork for instant (zero-gradient-step) task-specific weight adaptation and instruction internalization in frozen pretrained LLMs. Given a natural-language task description, a jointly fine-tuned pretrained text encoder produces a pooled fixed-size task representation, which separate per-layer and per-module linear/MLP projection heads (without layer-index embeddings) map to unconstrained scalar coefficients (a_i, b_j). At each adapted linear module, low-rank LoRA matrices A and B are formed independently as linear combinations of rank-r (r > 1) basis banks shared across all layers per module type: A = sum_i a_i U_i (U_i in R^(r x d_in)) and B = sum_j b_j V_j (V_j in R^(d_out x r)), yielding Delta W = B A alongside standard in-context prompting (concatenating the task description/system prompt with the task input). The hypernetwork and shared basis banks are trained jointly end-to-end with pure next-token cross-entropy loss\u2014without oracle LoRA distillation or basis regularizers\u2014on a synthetic multi-task corpus created by an LLM pipeline that first generates diverse task descriptions and then synthesizes input-output examples.",
+    "findings": [
+     "Feed-forward task-conditioned LoRA generation from natural-language task descriptions consistently outperforms zero-shot and few-shot in-context prompted frozen base LLMs across unseen multi-task NLP, reasoning, math, coding, and instruction benchmarks with zero test-time gradient steps.",
+     "Task-conditioned shared-basis LoRA generation outperforms a task-agnostic multi-task LoRA trained on the same multi-task corpus as well as competing adapter/hypernetwork baselines.",
+     "Sharing the rank-r basis banks {U_i} and {V_j} across layers per module type substantially reduces trainable parameters while matching or outperforming layer-unshared bases and direct full-LoRA hypernetwork generation.",
+     "Performance remains robust across paraphrased and LLM-synthesized versus human-written task descriptions when instructions are retained in the base LLM context."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "Which single atomic statement best captures the paper's primary motivating problem or central framing?",
+     "options": [
+      {
+       "text": "Making end-to-end Text-to-LoRA hypernetworks compact and scalable without oracle LoRA checkpoints or massive output heads",
+       "p": 0.28
+      },
+      {
+       "text": "Giving frozen LLMs instant zero-shot task-specific weight adaptation from task descriptions to bridge prompting and per-task fine-tuning",
+       "p": 0.26
+      },
+      {
+       "text": "Reinforcing task instructions in weight space alongside in-context prompts so LLMs follow task specifications more effectively",
+       "p": 0.2
+      },
+      {
+       "text": "Overcoming multi-task interference of a single static adapter via task-conditioned subspace/basis modulation",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "In the paper's main evaluation on unseen tasks, what is fed as X_hyper to the hypernetwork?",
+     "options": [
+      {
+       "text": "A single fixed task-level description per benchmark/task (human-written or from the dataset's native task instruction) AND/OR an LLM-synthesized task-level description evaluated as main settings",
+       "p": 0.34
+      },
+      {
+       "text": "An LLM-synthesized task description inferred per individual test query/example (or extracted from each test prompt itself) at inference time",
+       "p": 0.26
+      },
+      {
+       "text": "Task descriptions from held-out tasks generated by the synthetic task-generation pipeline itself as a primary evaluation alongside or instead of public benchmarks",
+       "p": 0.16
+      },
+      {
+       "text": "An LLM-synthesized task description generated once per benchmark from a few task examples",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "In Q35, which single aspect of the second clause actually occurs at evaluation time in the paper?",
+     "options": [
+      {
+       "text": "Standard few-shot in-context examples are placed in the base LLM's prompt X_LLM on benchmarks evaluated in a few-shot prompting regime",
+       "p": 0.38
+      },
+      {
+       "text": "Prompts or task descriptions are rewritten/refined by an LLM to produce X_hyper",
+       "p": 0.24
+      },
+      {
+       "text": "Multi-skill or compositional task descriptions are tested at inference time",
+       "p": 0.14
+      },
+      {
+       "text": "Task descriptions are retrieved from a description bank or few-shot examples are passed into X_hyper",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Prior 'None of the above' answers on motivation (Q72-Q100), unseen-eval X_hyper (Q96-Q102), and Q35's second clause (Q39-Q92) likely stemmed from multi-clause compound options where a sub-detail was false. Meanwhile, the complete architecture (Q51, Q88), end-to-end cross-entropy training without distillation/regularizers (Q28), synthetic task-description-to-example training pipeline (Q94), base-LLM prompt concatenation (Q68), and headline comparisons/ablations (Q71, Q74, Q80, Q81, Q95) are all confirmed. We state a clean, strictly verified candidate with p_submit=0.50 and ask 3 atomic, single-clause questions on primary framing, test-time X_hyper, and Q35's exact test-time feature.",
+   "guide_reason": "The candidate still misses the central compiler-interpreter 'Program-as-Weights' paradigm for fuzzy functions: compiling a specification once (with a larger compiler) into a hybrid artifact (an LLM-rewritten discrete pseudo-program with synthesized I/O examples prepended to the interpreter input, plus LoRA weights) executed locally by a tiny frozen interpreter LM. Q1 and Q3 have no fully true concrete option, while Q2 option 3 accurately identifies FuzzyBench's held-out synthetic specifications evaluated alongside public benchmarks.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    3,
+    5
+   ],
+   "cost": 9.761643567881864,
+   "K": 325.2661044879212,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 39,
+   "candidate": {
+    "setting_and_object": "Prompt-to-weight compilation / zero-shot task-conditioned adaptation of a frozen pretrained LLM via an end-to-end trained Text-to-LoRA hypernetwork with cross-layer shared low-rank basis banks, trained and evaluated using an LLM-synthesized multi-task corpus. Given a task-level natural-language description, a separate pretrained text encoder (jointly fine-tuned and pooled into a fixed-size vector) feeds dedicated per-layer, per-module projection heads (without layer-index embeddings) that output unconstrained scalar coefficients (a_i, b_j) combining shared per-module-type banks of rank-r (r > 1) basis matrices {U_i} and {V_j} across layers to construct decoupled LoRA updates independently as A = sum_i a_i U_i and B = sum_j b_j V_j (Delta W = B A). All hypernetwork, encoder, head, and shared-basis parameters are trained jointly end-to-end using standard autoregressive next-token cross-entropy loss on target responses (without pretrained LoRA banks, distillation, or orthogonality regularizers) over a synthetic multi-task dataset generated by an LLM pipeline that first creates diverse task descriptions and then synthesizes corresponding input-output examples, while concatenating the task description (or a paraphrase) with each example's input in the frozen base LLM's context during both training and zero-shot feed-forward inference.",
+    "findings": [
+     "Zero-shot feed-forward LoRA generation from natural-language task descriptions consistently outperforms zero-shot and few-shot prompted frozen base LLMs on unseen held-out tasks from the synthetic task-generation pipeline and downstream multi-task evaluations without any test-time gradient updates.",
+     "Conditioning weights on task descriptions via the shared-basis hypernetwork outperforms a task-agnostic single multi-task LoRA trained on the same synthetic multi-task corpus and compares favorably against per-task LoRA or alternative hypernetwork baselines.",
+     "Sharing the learned rank-r basis banks {U_i} and {V_j} across layers per module type substantially reduces trainable parameters while matching or outperforming layer-unshared basis parameterizations and direct full-LoRA weight generation.",
+     "The hypernetwork generalizes robustly across variations in task-description phrasing, maintaining gains across paraphrased as well as LLM-synthesized versus human-written task descriptions while keeping instructions in context."
+    ]
+   },
+   "p_submit": 0.8,
+   "questions": [
+    {
+     "question": "If any defining aspect of the synthetic task-generation pipeline or overall framing is still missing for judge acceptance, which is it?",
+     "options": [
+      {
+       "text": "Evaluation is conducted purely on held-out synthetic tasks (or splits thereof) rather than external public benchmarks, isolating compositional or out-of-distribution task-description generalization",
+       "p": 0.25
+      },
+      {
+       "text": "Evaluation covers both held-out synthetic tasks and standard unseen public benchmarks where each benchmark uses a fixed dataset-level natural-language task description",
+       "p": 0.35
+      },
+      {
+       "text": "The synthetic task-generation pipeline uses a specific structured taxonomy, persona/domain combinatorics, or iterative filtering/verification step that is a named core part of the method",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q94 and Q104 resolved the missing data and evaluation pieces: an LLM pipeline first synthesizes diverse natural-language task descriptions and then generates corresponding input-output examples, and evaluation uses held-out tasks from this synthetic pipeline alongside/instead of standard benchmarks while retaining task descriptions in-context. Combined with the exact hypernetwork parameterization (jointly fine-tuned pooled text encoder, per-layer/module projection heads, cross-layer per-module-type shared rank-r basis banks with decoupled scalar combinations A = sum_i a_i U_i and B = sum_j b_j V_j, trained end-to-end with next-token cross-entropy), the core setting, main object, and findings are complete. Setting p_submit=0.80 and asking one low-cost question in case a framing nuance remains.",
+   "guide_reason": "Datasets and evaluation suites do not constitute the missing defining aspect; the candidate still omits the compiler-interpreter framing for fuzzy functions (compiling specs via larger compiler LMs into a hybrid discrete pseudo-program plus continuous LoRA for a tiny local frozen interpreter).",
+   "submit_flag": false,
+   "answers": [
+    4
+   ],
+   "cost": 4.643856189774725,
+   "K": 329.90996067769595,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 40,
+   "candidate": {
+    "setting_and_object": "Zero-shot, purely feed-forward task-conditioned low-rank weight adaptation (instruction-to-LoRA / prompt-to-weight generation) of a frozen pretrained LLM from natural-language task descriptions, trained on a synthetic multi-task corpus generated by an LLM pipeline that first creates diverse task descriptions and then synthesizes corresponding input-output examples. Given a task-level natural-language description X_hyper, a jointly fine-tuned pretrained bidirectional or causal text encoder pools the description into a single fixed-size task vector, which separate per-layer, per-module linear/MLP projection heads (without layer-index embeddings) map to unconstrained scalar coefficients a_i^(l,m), b_j^(l,m) in R. These coefficients independently combine rank-r (r > 1) basis banks U_i^(m) in R^(r x d_in) and V_j^(m) in R^(d_out x r) that are shared across all Transformer layers per target module type, forming decoupled LoRA updates A^(l,m) = sum_i a_i^(l,m) U_i^(m) and B^(l,m) = sum_j b_j^(l,m) V_j^(m) (Delta W = B A with standard initialization and scaling). The encoder, projection heads, and shared basis banks are trained jointly end-to-end via pure multi-task next-token cross-entropy loss on target responses (without teacher-LoRA distillation or orthogonality/sparsity regularizers) while the base LLM stays frozen and receives the concatenated task description (or paraphrase/system prompt) and example input X_LLM alongside the generated LoRA weights at both training and test time.",
+    "findings": [
+     "Zero-shot feed-forward LoRA generation from unseen task descriptions outperforms zero-shot and few-shot prompted frozen base LLMs on held-out tasks from the synthetic task-generation pipeline (and unseen downstream benchmarks) without test-time gradient updates.",
+     "Task-conditioned LoRA generation via the shared-basis hypernetwork outperforms a task-agnostic single multi-task LoRA trained on the same multi-task corpus, demonstrating the benefit of dynamic task-specific weight modulation even when instructions remain in-context.",
+     "Sharing decoupled rank-r basis banks across layers per module type substantially reduces trainable parameters while matching or outperforming layer-unshared bases and direct full-LoRA hypernetwork generation in architectural ablations.",
+     "The hypernetwork remains robust across paraphrased task descriptions and across LLM-synthesized versus human-written task descriptions with in-context instructions retained."
+    ]
+   },
+   "p_submit": 0.78,
+   "questions": [
+    {
+     "question": "In the paper's evaluation setup (clarifying Q64 and Q104), what benchmarks and task domains are evaluated?",
+     "options": [
+      {
+       "text": "Both held-out synthetic tasks and standard unseen public NLP/QA/reasoning/instruction benchmarks (using dataset-level human-written or LLM-synthesized task descriptions)",
+       "p": 0.52
+      },
+      {
+       "text": "Exclusively (or primarily) held-out unseen tasks from the synthetic task-generation pipeline spanning diverse general instruction-following, NLP, and reasoning tasks",
+       "p": 0.22
+      },
+      {
+       "text": "Specifically focused on tool-use, function-calling, API, or agentic instruction tasks",
+       "p": 0.08
+      },
+      {
+       "text": "Specifically focused on math, coding, or symbolic/logical reasoning benchmarks",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Among the confirmed aspects of the work, which pillar is emphasized most strongly as the paper's central organizing contribution?",
+     "options": [
+      {
+       "text": "Complementing in-context prompting with dynamic task-conditioned weight modulation that outperforms both static prompting and a single task-agnostic multi-task LoRA (reusable across queries of a task/system prompt)",
+       "p": 0.32
+      },
+      {
+       "text": "A parameter-efficient cross-layer shared-basis decoupled (A, B) hypernetwork architecture that makes end-to-end cross-entropy text-to-LoRA training scalable without pre-trained teacher LoRAs",
+       "p": 0.3
+      },
+      {
+       "text": "Scaling an LLM-driven synthetic (task description, input-output examples) meta-training pipeline to enable zero-shot text-to-LoRA generalization to unseen tasks",
+       "p": 0.2
+      },
+      {
+       "text": "Amortizing task-specific LoRA adaptation into a single zero-shot feed-forward pass from a natural-language task specification without per-task training data or gradient updates",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q104 resolved the missing evaluation piece: primary evaluation uses task descriptions from held-out tasks of the synthetic LLM task-and-example generation pipeline (alongside or instead of public benchmarks), while Q51/Q88/Q95/Q106 confirm the shared-basis decoupled (A,B) hypernetwork, end-to-end cross-entropy training, and synthetic meta-training pipeline are complete without auxiliary modules or theoretical diagnostics. Integrating Q94 and Q104 cleanly into our candidate should pass the judge with high probability (p_submit=0.78). As backup, two focused questions resolve whether public benchmarks are included alongside held-out synthetic tasks (and which domain) and which of the four confirmed pillars leads the paper's framing.",
+   "guide_reason": "The candidate still misses the target's defining compiler-interpreter paradigm for fuzzy functions (compiling a natural-language spec via a larger compiler into a hybrid discrete pseudo-program with synthesized I/O examples plus continuous LoRA weights executed locally by a tiny frozen interpreter LM). In Q1 and Q2, none of the concrete options accurately describe the fuzzy-function/WRENCH/multimodal evaluation setup or the central Program-as-Weights organizing contribution.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5
+   ],
+   "cost": 9.150208855799514,
+   "K": 339.06016953349547,
+   "outcome": "ANSWER"
   }
  ],
  "stats": {
-  "calls": 50,
-  "in_tok": 247490,
-  "out_tok": 38669,
-  "latency_s": 4756.533276557922,
+  "calls": 80,
+  "in_tok": 468405,
+  "out_tok": 58193,
+  "latency_s": 7322.822474956512,
   "errors": 1
  },
- "K_partial": 231.2121607120369,
- "finished": 1795852579.4911656
+ "K_partial": 339.06016953349547,
+ "finished": 1795900505.1677139,
+ "resumed_from": 25,
+ "resumed_at": 1795897936.3459754
 }

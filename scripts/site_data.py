@@ -60,6 +60,7 @@ def kind(t, c):
     return 'close' if (t, c) in CLOSE or (c, t) in CLOSE else 'far'
 
 
+YC = 100 * math.ceil(max(u['K'] for v in V2.values() for x in v.values() for u in x['turns']) / 100)
 order = ['2603.04448', '2609.02749', '2607.05394', '2608.31046', '2604.20796', '2605.12500', '2607.02512', '2609.04199']
 panels = []
 for t in order:
@@ -72,7 +73,7 @@ for t in order:
             marks.append({'type': 'line', 'color': KIND[k][0], 'width': 1.6, 'alpha': 1.0, 'pts': pts})
             if x['status'] == 'passed':
                 marks.append({'type': 'dots', 'color': KIND[k][0], 'r': 3, 'pts': [pts[-1]]})
-    panels.append({'xlim': [0, 25], 'ylim': [0, 300], 'xticks': ticks([0, 10, 20]), 'yticks': ticks([0, 100, 200]),
+    panels.append({'xlim': [0, 40], 'ylim': [0, YC], 'xticks': ticks([0, 10, 20, 30, 40]), 'yticks': ticks(range(0, YC, 100)),
                    'label': T(N[t], N[t]), 'marks': marks})
 F['fig-curves'] = {'title': T('Cost of describing each paper, turn by turn', '描述每篇论文的累计代价'),
                    'quantity': T('Bits so far', '累计 bits'), 'xlabel': T('Turn', '轮次'), 'cols': 4, 'height': 150,
@@ -172,6 +173,27 @@ F['fig-bits'] = {'title': T('Total bits for nine directions', '九个方向的�
                                        {'type': 'bars', 'vals': [round(v[1]) for v in vals], 'color': RED, 'dx': 0.18, 'w': 0.34,
                                         'labels': [f'{v[1]:,.0f}' for v in vals], 'name': T('Mapped', '映射后')}]}]}
 
+# 7. the two changes on the bench and on the held-out set
+fin = []
+for lab, sp, sets in ((T('Bench, 16 directions', '基准集，16 个方向'), 'bench', ['val2', 'bench_kpg3', 'bench_kpg4']),
+                      (T('Held-out, 16 directions', '留出集，16 个方向'), 'heldout', ['heldout_kpg2', 'heldout_kpg3'])):
+    vals = []
+    for d in sets:
+        R = kcalib.load(f'{ROOT}/specs/{sp}.json', [f'{ROOT}/runs/{d}'])
+        vals.append((kcalib.total(R, kcalib.ID), kcalib.total(R, MAP)))
+    cats = [T('Generator writes relation options', '生成器自己写关系选项'), T('Fixed relation question', '固定的关系问题'),
+            T('Plus calibration hints', '再加校准提示')][:len(sets)]
+    fin.append({'xlim': [-0.6, 2.6], 'ylim': [0, 3800], 'yticks': ticks([0, 1000, 2000, 3000]), 'label': lab, 'cats': cats,
+                'marks': [{'type': 'bars', 'vals': [round(v[0]) for v in vals], 'color': BLUE, 'dx': -0.18, 'w': 0.34,
+                           'labels': [f'{v[0]:,.0f}' for v in vals], 'name': T('Stated', '原价')},
+                          {'type': 'bars', 'vals': [round(v[1]) for v in vals], 'color': RED, 'dx': 0.18, 'w': 0.34,
+                           'labels': [f'{v[1]:,.0f}' for v in vals], 'name': T('Mapped', '映射后')}]})
+    print(sp, [(d, round(a), round(b)) for d, (a, b) in zip(sets, vals)])
+F['fig-final'] = {'title': T('Total bits on the bench and on the held-out papers', '基准集与留出集上的总 bits'), 'quantity': T('Bits', 'bits'),
+                  'cols': 2, 'height': 230,
+                  'legend': [[T('Stated probabilities', '按给出的概率计价'), BLUE, 'box'], [T('Fixed price map', '固定价格映射'), RED, 'box']],
+                  'panels': fin}
+
 # record
 def rowset(d, spec=None):
     xs = []
@@ -205,13 +227,23 @@ REC = [
     dict(name=T('Fixed relation question, 9 directions', '固定关系问题，9 个方向'), proto=T('Fixed relation question', '固定的关系问题'),
          **summ(rowset('val3'), 18), figs=['fig-ratio', 'fig-bits'], state='Done'),
     dict(name=T('Fixed relation question, 3 more bench directions', '固定关系问题，补 3 个基准方向'), proto=T('Fixed relation question', '固定的关系问题'),
-         **summ(rowset('bench_kpg3', extra), 6), figs=['fig-ratio'], state='Running'),
+         **summ(rowset('bench_kpg3', extra), 6), figs=['fig-ratio', 'fig-final'], state='Running'),
     dict(name=T('Calibration hints in the prompt, bench', '提示中加入校准信息，基准集'), proto=T('Relation question, calibration hints, None priced at least 0.2', '关系问题、校准提示、"以上都不是"至少 0.2'),
-         **summ(rowset('bench_kpg4'), 32), figs=[], state='Running'),
+         **summ(rowset('bench_kpg4'), 32), figs=['fig-final'], state='Running'),
     dict(name=T('Baseline on the held-out set', '留出集上的基线'), proto=T('Up to 4 questions per turn', '每轮最多 4 个问题'),
-         **summ(rowset('heldout_kpg2'), 32), figs=[], state='Running'),
+         **summ(rowset('heldout_kpg2'), 32), figs=['fig-final'], state='Running'),
+    dict(name=T('Final protocol on the held-out set', '留出集上的最终协议'), proto=T('Fixed relation question, then the fixed price map', '固定的关系问题，再用固定价格映射'),
+         **summ(rowset('heldout_kpg3'), 32), figs=['fig-final'], state='Running'),
 ]
+EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/0d6afa2/{}'   # the public export commit (scripts/export_public.py)
+CODE = [('scripts/memo_batch.py', 'data/memo/scores.csv'), ('scripts/kpg.py', 'runs/val1'), ('scripts/kpg2.py', 'runs/val2'),
+        ('scripts/kpg3.py', 'runs/val3'), ('scripts/kpg3.py', 'runs/bench_kpg3'), ('scripts/kpg4.py', 'runs/bench_kpg4'),
+        ('scripts/kpg2.py', 'runs/heldout_kpg2'), ('scripts/kpg3.py', 'runs/heldout_kpg3')]
+for r, (code, data) in zip(REC, CODE if os.environ.get('KYD_CODE_LINKS') else []):   # set once the repo is public
+    r['code'] = [[T('Code', '代码'), EXPORT.format('blob', code)],
+                 [T('Data', '数据'), EXPORT.format('blob' if '.' in data.split('/')[-1] else 'tree', data)]]
 for r in REC:
+    r['wandb'] = 'none'   # API games, no W&B run; exp-org.js and the release checker read 'none' as no link
     if r['state'] == 'Running' and r.get('end'):
         r['state'] = 'Done'
 os.makedirs(f'{SITE}/assets/data', exist_ok=True)

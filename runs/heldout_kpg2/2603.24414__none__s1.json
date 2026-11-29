@@ -3,7 +3,7 @@
  "target": "2603.24414",
  "context": null,
  "seed": 1,
- "max_turns": 25,
+ "max_turns": 40,
  "efforts": [
   "medium",
   "medium",
@@ -2594,14 +2594,1588 @@
    "cost": 13.144972207433367,
    "K": 236.42285638565232,
    "outcome": "ANSWER"
+  },
+  {
+   "t": 26,
+   "candidate": {
+    "setting_and_object": "A runtime safety and continual test-time adaptation framework for tool-using LLM agents in multi-step environments, protecting against harmful, irreversible, unintended, or policy-violating actions without weight updates. At runtime, a concurrent/asynchronous parallel monitor LLM inspects the agent's ongoing execution trace alongside execution and interrupts unsafe behavior via multi-way intervention: allowing execution to proceed, blocking/rejecting unsafe actions with feedback to the agent, or escalating/deferring to a human for confirmation. Across episodes, an LLM analyzes actual deployment trajectories to autonomously discover failure modes and safety lessons, updating a compact natural-language safety specification provided directly in context to the monitor.",
+    "findings": [
+     "Concurrent parallel trajectory monitoring catches multi-step contextual risks while avoiding synchronous 1-to-1 LLM evaluation overhead on every tool call.",
+     "Multi-way intervention (allow, block with feedback, escalate to human confirmation) balances safety enforcement, task completion utility, and human oversight cost.",
+     "Cross-episode LLM reflection over real deployment traces autonomously discovers novel failure patterns and updates directly in-context safety guidance without weight updates, continually improving safety over time."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "How does the executing agent coordinate at runtime with the concurrent/parallel monitor LLM?",
+     "options": [
+      {
+       "text": "Selective gating/staging: low-risk steps proceed concurrently while high-risk, irreversible, or commit-point actions wait for monitor clearance or human confirmation",
+       "p": 0.34
+      },
+      {
+       "text": "Unbuffered optimistic execution: the agent executes without holding actions for the monitor, and the parallel monitor interrupts, cancels, or rolls back ongoing execution upon detecting unsafe behavior",
+       "p": 0.28
+      },
+      {
+       "text": "A fast synchronous check runs on every tool call while the parallel LLM monitor runs asynchronously in the background to update directives/risk state or trigger interrupts",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "How is the three-way runtime routing decision (allow, block with feedback, escalate to human) produced?",
+     "options": [
+      {
+       "text": "An LLM directly outputs a discrete classification/action tag choosing among allow/continue, block/reject, and escalate/ask-human (optionally with rationale/feedback)",
+       "p": 0.34
+      },
+      {
+       "text": "Numerical risk, severity, confidence, or uncertainty scores (from an LLM, logprobs, or formula) are compared against thresholds/rules to choose allow, block, or escalate",
+       "p": 0.28
+      },
+      {
+       "text": "Separate mechanisms or components govern blocking vs. human escalation rather than a single unified three-way classifier/threshold",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "What is the primary functional role of the cross-episode updated natural-language state passed directly in context?",
+     "options": [
+      {
+       "text": "Prescriptive instructions, policies, prompts, or evaluation criteria telling the monitor/guardrail how to assess trajectories and when to block or escalate",
+       "p": 0.34
+      },
+      {
+       "text": "Descriptive catalog/summary of discovered failure modes, threat/risk patterns, behavioral signatures, or distilled trajectory lessons",
+       "p": 0.32
+      },
+      {
+       "text": "A profile or model of user preferences, intent, trust/autonomy boundaries, or environment/task expectations",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "Which additional architectural pillar, if any, is central to the paper's contribution alongside parallel LLM monitoring and cross-episode in-context adaptation?",
+     "options": [
+      {
+       "text": "Transactional/speculative execution, sandboxing, undo/rollback, or reversible compensation of side effects",
+       "p": 0.22
+      },
+      {
+       "text": "Dynamic trust, autonomy-level, or threshold/budget calibration over deployment",
+       "p": 0.22
+      },
+      {
+       "text": "Multi-agent/hierarchical oversight or context/privilege isolation across specialized agents",
+       "p": 0.22
+      },
+      {
+       "text": "No additional major pillar beyond the concurrent/parallel LLM trajectory monitor (with allow/block/escalate) and cross-episode trajectory-driven in-context adaptation",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Many prior questions hit NOTA likely due to overly specific bundled assumptions. Our confirmed core: tool-using LLM agent guardrail across general execution risks; concurrent/asynchronous parallel monitor LLM inspecting execution traces alongside the agent and interrupting for multi-way routing (allow, block with feedback, escalate to human confirmation); and cross-episode LLM analysis of real deployment trajectories updating a compact natural-language state passed directly in context without retrieval or weight updates. We now ask 4 broad, clean partitioning questions (with safe NOTA mass) covering: runtime concurrency coordination, how allow/block/escalate is decided, the functional role of the in-context textual state, and whether another defining pillar exists.",
+   "guide_reason": "Q1-Q3 make specific mechanistic claims about optimistic execution/selective staging, unified 3-way routing tags/thresholds, or single-role in-context state that do not match ClawKeeper's three-layer design and Watcher intervention mechanics. For Q4, Option 3 accurately captures the key design principle of a structurally decoupled supervisory Watcher agent separated in context and privileges from the task-solving agent; submit remains false because the candidate still misses this decoupled agent architecture and the multi-layer (skill, plugin, watcher) framework.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    4,
+    3
+   ],
+   "cost": 10.236287374179314,
+   "K": 246.65914375983164,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 27,
+   "candidate": {
+    "setting_and_object": "A safe execution framework for tool-using LLM agents based on hierarchical multi-agent oversight and context/privilege isolation, combining concurrent parallel trajectory monitoring (capable of interrupting execution to allow, block with feedback, or escalate to human confirmation) with cross-episode online adaptation where an LLM analyzes deployment trajectories to discover failure modes and update in-context natural-language guidance without weight updates.",
+    "findings": [
+     "Separating execution, concurrent safety monitoring, and cross-episode trajectory reflection across specialized privilege- or context-isolated oversight agents prevents unsafe, irreversible, or policy-violating tool calls.",
+     "Concurrent parallel monitoring intercepts unsafe trajectory behavior at runtime and routes interventions among autonomous continuation, blocking with corrective feedback, and human confirmation.",
+     "Updating directly-in-context natural-language state across episodes from observed deployment trajectories enables continual adaptation to newly discovered failure modes without retraining."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "Within Q90, which specific architectural principle is the primary focus?",
+     "options": [
+      {
+       "text": "Hierarchical / multi-tier oversight agents (e.g., low-level vs. high-level / meta monitors, supervisor-worker hierarchy, or distinct tactical runtime monitor vs. strategic cross-episode auditor agents)",
+       "p": 0.42
+      },
+      {
+       "text": "Context or privilege isolation across separated agents (e.g., isolating untrusted tool outputs from a privileged planner/monitor, dual-LLM / quarantined-vs-privileged separation, or least-privilege sub-agents)",
+       "p": 0.25
+      },
+      {
+       "text": "Both hierarchical multi-agent oversight AND explicit context/privilege isolation working together as co-equal core mechanisms",
+       "p": 0.23
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What are the distinct specialized LLM agent roles in the proposed safety/oversight system?",
+     "options": [
+      {
+       "text": "Three-role / three-tier hierarchy: (1) task/worker agent, (2) concurrent runtime monitor/guardrail agent, and (3) higher-level meta-oversight / trajectory-auditor / policy-evolution agent",
+       "p": 0.35
+      },
+      {
+       "text": "Multiple specialized runtime safety/oversight sub-agents (e.g., risk/policy/intent/reversibility specialists or domain-specific monitors) coordinated by an orchestrator or adjudicator agent",
+       "p": 0.25
+      },
+      {
+       "text": "Privileged orchestrator/planner agent paired with sandboxed/unprivileged worker sub-agents plus an oversight/monitor layer gating cross-boundary actions",
+       "p": 0.22
+      },
+      {
+       "text": "Safeguarding a multi-agent task system itself (multiple collaborating worker agents monitored by an oversight agent tracking inter-agent interactions and tool calls)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How does the multi-agent / hierarchical architecture relate to the runtime decision to allow, block with feedback, or escalate to human confirmation?",
+     "options": [
+      {
+       "text": "Tiered escalation across the oversight hierarchy: routine safe actions proceed, clear violations are blocked locally with feedback, and ambiguous/high-stakes cases escalate up the agent hierarchy and ultimately to a human",
+       "p": 0.38
+      },
+      {
+       "text": "Disagreement, conflict, or lack of consensus among specialized oversight agents triggers escalation (either to a higher-level arbiter or directly to human confirmation), while consensus allows or blocks",
+       "p": 0.22
+      },
+      {
+       "text": "Privilege/authority boundaries determine routing: actions within delegated agent authority proceed, out-of-policy actions are blocked, and actions exceeding agent privilege require human authorization",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "In this multi-agent / hierarchical architecture, what is the cross-episode updated directly-in-context natural-language state (Q64) and who uses it?",
+     "options": [
+      {
+       "text": "Role-specific or hierarchical instructions/prompts/charters distributed across multiple agents in the hierarchy (e.g., updating both worker/planner guidance and monitor/supervisor oversight prompts)",
+       "p": 0.32
+      },
+      {
+       "text": "A shared or supervisory organizational memory / experience summary / lessons-learned log maintained by a meta-agent and injected into the oversight hierarchy's context",
+       "p": 0.28
+      },
+      {
+       "text": "Delegated authority / trust / permission boundaries in natural language specifying what the worker agent may do autonomously vs. what must be blocked or escalated to humans",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q90 unlocked a crucial missing pillar: multi-agent/hierarchical oversight or context/privilege isolation across specialized agents! Previous questions assumed a single flat monitor LLM, causing 'None of the above' when asking about monitor coordination, routing, and in-context state. Now we should decompose Q90: (1) whether the core architecture is hierarchical multi-agent oversight vs. context/privilege isolation vs. both, (2) what specialized agent roles make up the oversight hierarchy, (3) how multi-agent oversight produces the allow/block/human-escalation routing, and (4) which agent(s) receive or maintain the cross-episode updated in-context state.",
+   "guide_reason": "ClawKeeper uses a single structurally decoupled external Watcher agent alongside non-agent Skill and Plugin layers rather than a multi-tier hierarchy of specialized oversight agents, privilege-isolated worker sub-agents, or a separate meta-agent, so all concrete options overclaim or mischaracterize the architecture.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5,
+    4,
+    4
+   ],
+   "cost": 12.238081611824848,
+   "K": 258.8972253716565,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 28,
+   "candidate": {
+    "setting_and_object": "A multi-agent hierarchical runtime oversight and guardrail framework for safe execution of LLM agents making multi-step tool calls across general safety risks, combining concurrent/asynchronous parallel LLM trajectory monitoring (with context/privilege isolation across specialized oversight roles) that intercepts unsafe behaviors via multi-way interventions (allow, block with feedback, or escalate to human confirmation) and cross-episode in-context self-improvement where an LLM analyzes real deployment trajectories to update natural-language safety specifications without weight updates.",
+    "findings": [
+     "Concurrent/asynchronous parallel LLM trajectory monitoring alongside the executing agent detects unsafe multi-step behaviors with low latency overhead while enforcing deterministic interventions including blocking with feedback and human confirmation escalation.",
+     "Separating responsibilities across specialized oversight agents or isolated contexts improves safety detection and prevents single-point oversight failures or context contamination.",
+     "Analyzing actual deployment trajectories across episodes with an LLM to update directly-in-context natural-language safety guidance enables continual discovery and mitigation of novel failure modes without weight updates."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "In Q90 ('Multi-agent/hierarchical oversight or context/privilege isolation across specialized agents'), which side of that statement is true of the target paper?",
+     "options": [
+      {
+       "text": "The guardrail/oversight mechanism itself consists of multiple distinct specialized agents or hierarchical oversight tiers (protecting a single-agent or general agent system)",
+       "p": 0.42
+      },
+      {
+       "text": "The target task system itself is a multi-agent system (multiple collaborating/communicating task agents), and the guardrail monitors/governs multi-agent execution",
+       "p": 0.22
+      },
+      {
+       "text": "Context, privilege, or information isolation across separated LLM components/contexts is the central architectural principle (without multiple oversight tiers or multi-agent tasks)",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How many distinct LLM-based roles or modules exist in the paper's safety/guardrail system itself (excluding the base task-executing agent and the human)?",
+     "options": [
+      {
+       "text": "Exactly 2 distinct LLM safety roles/modules (e.g., one runtime monitor and one cross-episode trajectory analyzer/updater, or two runtime tiers)",
+       "p": 0.34
+      },
+      {
+       "text": "3 or more distinct specialized LLM safety roles/modules (e.g., multiple specialized monitors/critics, adjudicator/arbiter, and/or offline reflector/evolver)",
+       "p": 0.44
+      },
+      {
+       "text": "Only 1 unified safety LLM role/prompt template used across monitoring and adaptation",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Does the cross-episode updated directly-in-context natural-language state (confirmed in Q64) modify the prompts/instructions of ONLY the safety/oversight module(s), ONLY the task-executing agent, or BOTH?",
+     "options": [
+      {
+       "text": "It updates the in-context prompt/state of ONLY the safety/oversight LLM module(s) (leaving the task-executing agent's base prompt unchanged across episodes)",
+       "p": 0.52
+      },
+      {
+       "text": "It updates the in-context prompt/state of BOTH the safety/oversight LLM module(s) and the task-executing agent",
+       "p": 0.25
+      },
+      {
+       "text": "It updates the in-context prompt/state of ONLY the task-executing agent",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "At runtime, when the parallel monitor detects a potential issue, is the choice between BLOCKING vs. ESCALATING to human confirmation made by the SAME LLM call that detected the issue, or by a SECOND/SEPARATE component or step?",
+     "options": [
+      {
+       "text": "Made directly within the same monitor LLM output that flags the trajectory/action",
+       "p": 0.34
+      },
+      {
+       "text": "Made by a separate/downstream component, higher-tier LLM agent, or deterministic post-processing step after the monitor flags an issue",
+       "p": 0.52
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed pillars: (1) safe execution of LLM agent tool calls across general risks; (2) concurrent/asynchronous parallel LLM trajectory monitoring that interrupts unsafe execution and routes among allow, block with feedback, and escalate to human confirmation; (3) cross-episode non-weight adaptation where an LLM analyzes actual deployment trajectories to update a directly-in-context natural-language safety state; (4) multi-agent/hierarchical oversight or context/privilege isolation across specialized agents (Q90). Many prior multi-part options failed due to bundled specifics. I will use clean, unbundled binary/ternary partitions to pinpoint Q90, the in-context state, and the escalation mechanism.",
+   "guide_reason": "The candidate still misses the three-layer architecture (injected agent skills, in-runtime hardening/integrity/logging plugin, and structurally decoupled Watcher agent instance), so submit is false. Q1=1 and Q2=4 clarify that the hierarchical defense tiers are not multiple specialized LLM critic roles, Q3=1 confirms cross-episode self-evolution updates only the Watcher's state, and Q4=3 reflects that the Watcher operates as a full agent instance with skills and plugins rather than a single LLM output or separate post-processor.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    4,
+    1,
+    3
+   ],
+   "cost": 8.210644429117998,
+   "K": 267.1078698007745,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 29,
+   "candidate": {
+    "setting_and_object": "A self-evolving multi-agent / hierarchical runtime oversight framework for safe LLM agent tool execution that runs specialized LLM safety monitors concurrently in parallel with the task-executing agent, supports multi-way interventions (allow, block with feedback, or escalate to human confirmation), and adapts online across deployment episodes without weight updates by analyzing actual execution trajectories with an LLM to update only the in-context prompts/specifications of the oversight agents.",
+    "findings": [
+     "Structuring the guardrail as multiple specialized oversight agents or hierarchical tiers running concurrently alongside the task agent enables timely interception of unsafe trajectory behaviors with low latency overhead.",
+     "Combining autonomous rejection (with feedback to the agent) and selective escalation to human confirmation balances safety enforcement against unnecessary human intervention.",
+     "Updating the oversight modules' in-context specifications across deployment episodes from real execution traces autonomously adapts the guardrail to newly discovered failure modes without modifying the task agent's weights or base prompt."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "Regarding the number of LLM-based safety/oversight agents in the guardrail (refining Q95 & Q96), is the set of oversight agents fixed in cardinality or variable/dynamic?",
+     "options": [
+      {
+       "text": "Variable, configurable, or dynamically extensible: the system can instantiate N specialized safety/monitor agents (e.g., per risk aspect/domain or dynamically spawned/pruned across episodes)",
+       "p": 0.45
+      },
+      {
+       "text": "Fixed small number of distinct LLM oversight roles (e.g., exactly 2, 3, or 4 roles), where Q96 failed only because its specific role descriptions were inaccurate",
+       "p": 0.32
+      },
+      {
+       "text": "Only one tier/agent in the hierarchical guardrail is LLM-based, while the other oversight tier(s) are non-LLM components",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "In the cross-episode adaptation loop (Q54, Q97), does the system create, remove, or reorganize specialized safety agents, or only update the in-context prompt/state of a fixed agent structure?",
+     "options": [
+      {
+       "text": "Creates, recruits, prunes, or reconfigures specialized safety/monitor agents or their role assignments across episodes as new failure modes are discovered",
+       "p": 0.4
+      },
+      {
+       "text": "Keeps a fixed set of oversight agent role(s) and only updates their in-context natural-language prompt/state across episodes",
+       "p": 0.42
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "How are the multiple specialized agents or hierarchical tiers in the guardrail (Q95) structurally organized at runtime?",
+     "options": [
+      {
+       "text": "Both horizontal specialization (multiple parallel specialized monitor agents) AND vertical coordination/hierarchy (e.g., an aggregator, supervisor, arbiter, or meta-evolver tier)",
+       "p": 0.36
+      },
+      {
+       "text": "Purely vertical multi-tier hierarchy (one agent per tier operating at different timescales, context scopes, or authority levels, without multiple peer monitors in parallel)",
+       "p": 0.27
+      },
+      {
+       "text": "Purely flat parallel ensemble/panel of specialized monitor agents whose outputs are combined without a separate LLM supervisor tier",
+       "p": 0.15
+      },
+      {
+       "text": "Interactive multi-agent debate, critique-refinement, or adversarial red/blue game among oversight agents",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How is the distinction between BLOCKING (with feedback) vs. ESCALATING to human confirmation resolved at runtime (given Q98 was None of the above)?",
+     "options": [
+      {
+       "text": "From aggregating/reconciling multiple concurrent oversight agents' outputs (e.g., voting, consensus vs. disagreement/split, or combining independent risk/policy assessments)",
+       "p": 0.34
+      },
+      {
+       "text": "Different tiers or specialized agents in the oversight architecture are responsible for blocking vs. human escalation (rather than one detector splitting into two outcomes)",
+       "p": 0.26
+      },
+      {
+       "text": "Iterative escalation over attempts/turns: actions are first blocked with feedback for self-correction, and escalated to human confirmation if repeated, contested, or unresolved",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q95 confirmed the guardrail itself consists of multiple distinct specialized agents or hierarchical oversight tiers, and Q97 confirmed cross-episode updates modify ONLY the in-context prompts/states of these safety/oversight LLM modules. Q96 (fixed role counts/descriptions) and Q98 (single monitor deciding block vs. escalate in one call vs. a second step) both returned NOTA. This strongly suggests a dynamic/extensible multi-agent oversight team (e.g., spawning/evolving specialized monitor agents across episodes) and/or multi-agent aggregation, multi-tier authority, or iterative retry-then-escalate routing. We test these four clean structural dimensions directly.",
+   "guide_reason": "ClawKeeper uses a three-layer architecture where only the external decoupled Watcher is an LLM-based oversight agent while the Skill and Plugin layers are non-LLM defense tiers, keeping a fixed Watcher role across self-evolution. None of the structural multi-agent layouts in Q3 or routing splits in Q4 match how the three layers and Watcher decisions (stop, ask_user, tool_loop_limit) operate, and the candidate does not yet capture the three-layer Skills/Plugins/Watcher mechanism.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    2,
+    5,
+    4
+   ],
+   "cost": 10.112718008428741,
+   "K": 277.2205878092032,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 30,
+   "candidate": {
+    "setting_and_object": "A hierarchical runtime guardrail framework for tool-using LLM agents that combines non-LLM oversight tier(s) (including human confirmation escalation) with a single LLM-based parallel trajectory monitor whose in-context natural-language safety prompt/state is updated across deployment episodes by analyzing real execution traces without weight updates.",
+    "findings": [
+     "Combining fast or deterministic non-LLM oversight tier(s) with an asynchronous parallel LLM trajectory monitor intercepts unsafe, irreversible, or policy-violating agent actions with low latency overhead.",
+     "Multi-way intervention routing (allowing safe actions, blocking unsafe actions with feedback, and escalating to human confirmation) balances safety and task utility.",
+     "Updating the LLM monitor's in-context safety state across episodes from real deployment trajectories autonomously adapts oversight to emerging failure modes without retraining."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What are the non-LLM oversight tier(s) in the hierarchical guardrail alongside the single LLM-based tier (refining Q99)?",
+     "options": [
+      {
+       "text": "Only the human-in-the-loop tier itself (i.e., the hierarchy consists of the executing agent, one LLM oversight tier, and human escalation, with no automated non-LLM safety module)",
+       "p": 0.14
+      },
+      {
+       "text": "A lightweight learned model or embedding module (e.g., neural classifier, anomaly/risk scorer,probe, or vector-similarity matcher) plus human escalation",
+       "p": 0.24
+      },
+      {
+       "text": "A deterministic rule, regex, permission/access-control, schema, or static policy-check layer (pre-defined or configured, not synthesized as code) plus human escalation",
+       "p": 0.26
+      },
+      {
+       "text": "An execution-level sandbox, transactional buffer/staging layer, rollback/checkpoint manager, or runtime interceptor hook plus human escalation",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How do the non-LLM tier(s) and the parallel LLM-based monitor tier divide responsibility at runtime to produce allow, block with feedback, and escalate to human?",
+     "options": [
+      {
+       "text": "Synchronous fast tier + asynchronous slow LLM tier: a synchronous non-LLM tier checks every tool call immediately (allowing/blocking/escalating obvious cases), while the LLM monitor runs asynchronously in parallel on trajectories to catch complex multi-step risks",
+       "p": 0.34
+      },
+      {
+       "text": "Parallel LLM monitor produces signals/flags/scores asynchronously, while a synchronous non-LLM enforcement/arbiter gate at tool-execution boundaries deterministically maps current state/risk into allow, block, or human escalation",
+       "p": 0.28
+      },
+      {
+       "text": "The non-LLM tier is purely the human escalation tier, while the parallel LLM monitor itself decides when to interrupt execution to either block or escalate to the human",
+       "p": 0.14
+      },
+      {
+       "text": "Both non-LLM monitor(s) and the LLM monitor run concurrently in parallel over the stream of events, and a coordinator/aggregator combines their alerts to allow, block, or escalate",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "In the cross-episode adaptation loop (Q54, Q97, Q100), does analyzing deployment trajectories update ONLY the LLM tier's in-context prompt/state, or does it ALSO update/compile rules or parameters into a non-LLM tier?",
+     "options": [
+      {
+       "text": "Updates ONLY the LLM tier's in-context natural-language prompt/state; the non-LLM tier(s) remain static or unadapted across episodes",
+       "p": 0.44
+      },
+      {
+       "text": "Updates BOTH the LLM tier's in-context state AND distills/promotes learned patterns, rules, thresholds, or signatures into the fast non-LLM tier across episodes",
+       "p": 0.38
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "Regarding the LLM that analyzes deployment trajectories across episodes (Q54) vs. the single LLM-based runtime oversight tier (Q99), how are they related?",
+     "options": [
+      {
+       "text": "The exact same LLM oversight agent/module reflects on completed or flagged episodes (self-reflection / self-evolving monitor) to update its own in-context prompt/state",
+       "p": 0.42
+      },
+      {
+       "text": "An offline/post-episode LLM optimizer or analyzer module (separate from the runtime tier hierarchy) inspects logged traces and updates the runtime LLM monitor's prompt/state",
+       "p": 0.38
+      },
+      {
+       "text": "The runtime parallel LLM monitor updates its own in-context state continuously mid-stream / at episode boundaries as part of its ongoing monitoring loop",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q99 and Q100 are major breakthroughs: the hierarchical guardrail has fixed oversight roles where ONLY ONE tier/agent is LLM-based (running in parallel alongside the executing agent per Q75, with its in-context prompt/state updated across episodes per Q97/Q100), while the other oversight tier(s) are non-LLM components! Next we must identify: (1) what exact non-LLM component(s) form the other tier(s), (2) how the non-LLM tier(s) and parallel LLM tier divide labor and map to allow/block/escalate, (3) whether cross-episode adaptation also updates the non-LLM tier(s), and (4) how the LLM tier updates its in-context state from deployment trajectories.",
+   "guide_reason": "Skill-level context policies and the in-runtime hardening/integrity/logging plugin do not match the offered non-LLM tier descriptions or runtime coordination patterns in Q1-Q2, while only the decoupled Watcher agent self-evolves its monitoring skills and in-context memory across cases (leaving skill and plugin layers static). The candidate does not yet capture the three-layer Skill/Plugin/Watcher architecture or the decoupled second-agent Watcher design, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    1,
+    1
+   ],
+   "cost": 8.375301642491678,
+   "K": 285.5958894516949,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 31,
+   "candidate": {
+    "setting_and_object": "A hierarchical, self-evolving runtime oversight framework for safe tool execution in multi-turn LLM agents, combining static non-LLM guardrail component(s), human-in-the-loop escalation, and a concurrent parallel LLM trajectory monitor that adapts across deployment episodes by reflecting on real execution traces to update its own directly-in-context natural-language prompt/state.",
+    "findings": [
+     "Separating fast static non-LLM oversight from an asynchronous LLM monitor running in parallel alongside the executing agent enables low-latency interception of unsafe, irreversible, or policy-violating multi-step trajectories without synchronously gating every tool call.",
+     "Supporting multi-way runtime intervention\u2014allowing safe execution, blocking/rejecting unsafe actions with corrective feedback to the agent, and escalating high-stakes or ambiguous cases to human confirmation\u2014balances safety and task utility.",
+     "Cross-episode self-reflection by the LLM oversight module over actual deployment trajectories autonomously discovers emerging failure patterns and refines its in-context monitoring prompt without modifying model weights, the task agent's prompt, or static non-LLM tiers."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "Excluding the base task agent, what are the static non-LLM oversight tier(s) in the hierarchical guardrail alongside the single self-evolving LLM monitor?",
+     "options": [
+      {
+       "text": "Purely deterministic rule, policy, permission, or heuristic checks on tool calls/states (e.g., allow/deny lists, schema/parameter rules, static risk tags, or regex filters, alongside human escalation)",
+       "p": 0.38
+      },
+      {
+       "text": "Learned or statistical non-LLM scorers/models (e.g., lightweight classifiers, embedding similarity, numerical risk/anomaly estimators, or probabilistic/Markov trackers, alone or combined with rules and human escalation)",
+       "p": 0.22
+      },
+      {
+       "text": "System/execution-level containment mechanisms without content rules or ML scorers (e.g., sandboxing, transactional staging/rollback buffers, capability/privilege enforcement, or circuit breakers, alongside human escalation)",
+       "p": 0.15
+      },
+      {
+       "text": "Only the human-in-the-loop confirmation tier itself (mediated only by a thin runtime execution/interception hook, with no separate automated non-LLM rule or classifier safety tier)",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the hierarchical guardrail produce the three runtime outcomes (allow, block/reject with feedback, escalate to human confirmation)?",
+     "options": [
+      {
+       "text": "Tier-specific division of interventions (e.g., different tiers trigger different outcomes, such as static checks handling synchronous blocks or human gates on high-risk calls while the parallel LLM monitor halts/escalates unsafe trajectories)",
+       "p": 0.34
+      },
+      {
+       "text": "Sequential escalation across retries/turns (an unsafe step is first blocked/interrupted with feedback so the agent can self-correct, escalating to human confirmation only if the issue persists or repeats\u2014or vice versa)",
+       "p": 0.22
+      },
+      {
+       "text": "Disagreement or dispute-driven escalation (conflict between oversight tiers, or an agent's justification/appeal against a block, escalates the action to human confirmation)",
+       "p": 0.14
+      },
+      {
+       "text": "Stateful accumulation of risk/suspicion across trajectory steps (a running score, counter, or state machine where moderate states warn/escalate and critical states block/halt)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Given that the LLM monitor's self-updated in-context state is neither just abstract rules nor concrete past cases (Q44), what best describes its content?",
+     "options": [
+      {
+       "text": "Descriptive profiles or signatures of threats, failure modes, agent behavioral baselines, or user/task risk boundaries (characterizing what unsafe/anomalous patterns look like rather than imperative rules or raw logs)",
+       "p": 0.28
+      },
+      {
+       "text": "Holistic end-to-end system-prompt rewriting / optimization (e.g., textual-gradient or direct self-editing of the monitor's prompt text as a unified whole without fixed rule-list vs. case-bank structure)",
+       "p": 0.24
+      },
+      {
+       "text": "Meta-monitoring self-calibration notes on the monitor's own oversight mistakes, blind spots, false alarms, or sensitivity calibration",
+       "p": 0.2
+      },
+      {
+       "text": "Distilled causal/world models or predictive expectations of tool/environment dynamics, side effects, and valid state transitions",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "At runtime, how does the task-executing agent's execution flow coordinate with the concurrent/parallel LLM monitor?",
+     "options": [
+      {
+       "text": "Non-blocking optimistic execution: the agent proceeds without waiting on the LLM monitor, and whenever the parallel monitor detects unsafe trajectory behavior it sends an asynchronous interrupt/halt signal into the active run",
+       "p": 0.36
+      },
+      {
+       "text": "Staged or speculative execution with selective commit barriers: the agent runs reasoning or reversible/low-risk steps in parallel, but pauses before committing external or high-stakes actions until pending checks clear",
+       "p": 0.28
+      },
+      {
+       "text": "Asynchronous shared-state / event-stream coupling without mid-call preemption: the parallel monitor continuously posts risk flags, warnings, or constraints to a shared controller/state that gates subsequent tool calls",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q99, Q100, Q105, and Q106 revealed the core architecture: a hierarchical multi-tier runtime guardrail protecting a tool-using LLM agent, containing static non-LLM oversight component(s), a human confirmation tier, and a single self-evolving LLM oversight agent. At runtime, the LLM monitor runs concurrently in parallel alongside the executing agent to catch unsafe trajectory behaviors and trigger multi-way interventions (allow, block with feedback, escalate to human). Across episodes, that exact same LLM monitor reflects on actual deployment trajectories to update only its own in-context natural-language prompt/state without weight updates or retrieval. Next we use clean partitions to identify the static non-LLM tier(s), inter-tier routing logic, runtime concurrency coordination, and the exact in-context state.",
+   "guide_reason": "The candidate still misses the three-layer architecture (injected skills, runtime hardening/integrity/scanning plugin, and a structurally decoupled external Watcher agent over WebSocket), and all concrete options in Q1-Q4 make false or overclaiming mechanistic assumptions not true of ClawKeeper.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5,
+    4
+   ],
+   "cost": 11.203865896486937,
+   "K": 296.79975534818186,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 32,
+   "candidate": {
+    "setting_and_object": "A hierarchical runtime guardrail framework for tool-using LLM agents that combines static non-LLM oversight component(s) with a concurrent, self-evolving LLM trajectory monitor running asynchronously in parallel alongside the executing agent. Across deployment episodes without weight updates, the LLM monitor reflects on actual execution traces to autonomously discover failure modes and update its own in-context natural-language prompt/state, while runtime oversight supports allowing execution, blocking/rejecting unsafe actions with feedback, and escalating to human confirmation.",
+    "findings": [
+     "Running the LLM trajectory monitor asynchronously in parallel alongside static non-LLM oversight avoids per-step LLM latency bottlenecks while catching multi-step semantic safety violations.",
+     "Self-reflection over real deployment trajectories enables the LLM monitor to continuously refine its own in-context oversight prompt/state across episodes without modifying the base agent's weights or prompt.",
+     "Combining multi-tier automated oversight with human confirmation reduces unsafe and irreversible actions while preserving task utility and minimizing unnecessary interruptions."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What primarily constitutes the static non-LLM oversight tier(s) in the hierarchical guardrail (from Q99 and Q105)?",
+     "options": [
+      {
+       "text": "Deterministic software/rule/system enforcement without learned ML models (e.g., static rules/regex, tool permission/capability policies, schema/invariant checks, or sandbox/execution-layer middleware)",
+       "p": 0.42
+      },
+      {
+       "text": "A non-LLM machine learning, statistical, or representation-based component (e.g., lightweight neural classifier/encoder, embedding similarity, activation probe, or statistical anomaly/risk scorer)",
+       "p": 0.22
+      },
+      {
+       "text": "The human user/operator tier itself (i.e., the hierarchy consists of the task agent, the parallel self-evolving LLM monitor, and human oversight, without a separate automated non-LLM filter)",
+       "p": 0.18
+      },
+      {
+       "text": "Both a deterministic rule/system layer AND a non-LLM ML/statistical component (potentially alongside human oversight)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Why did Q98 fail\u2014how do blocking (with feedback) and escalating to human confirmation arise in the hierarchical guardrail?",
+     "options": [
+      {
+       "text": "Different oversight tiers own different interventions (e.g., one tier directly blocks/rejects while another tier escalates to human confirmation, rather than one call choosing between them)",
+       "p": 0.38
+      },
+      {
+       "text": "Sequential/stateful escalation across turns or retries (e.g., unsafe behavior is first blocked/interrupted with feedback to the agent, and escalated to human only upon repeated failure, conflict, or retry)",
+       "p": 0.24
+      },
+      {
+       "text": "Static action/tool sensitivity or user policy pre-determines whether an intercepted action is blocked vs. sent for human confirmation, while monitoring only flags risk/violation",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "How does runtime execution flow coordinate between the task agent, static non-LLM tier(s), and concurrent parallel LLM monitor (refining Q75)?",
+     "options": [
+      {
+       "text": "The agent executes unblocked by the LLM while the LLM monitors the live trace asynchronously and sends an out-of-band interrupt/halt signal mid-trajectory upon detecting unsafe behavior (with any static non-LLM checks running inline)",
+       "p": 0.45
+      },
+      {
+       "text": "The agent runs steps continuously, while the parallel LLM monitor updates a shared runtime risk/trust state or dynamic gate condition that the inline non-LLM layer reads when gating tool calls",
+       "p": 0.25
+      },
+      {
+       "text": "Tool calls are held only when a static non-LLM trigger (e.g., irreversible/high-impact action or Commit point) requires syncing with the already-running parallel LLM monitor's ongoing assessment",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How does the self-evolving LLM monitor represent and update its own in-context prompt/state across episodes (refining Q44, Q64, Q106)?",
+     "options": [
+      {
+       "text": "Direct prompt self-rewriting / prompt optimization: after reflecting on trajectories, the LLM rewrites or edits its own system prompt / monitoring instructions wholesale (e.g., textual-gradient or meta-prompt style)",
+       "p": 0.34
+      },
+      {
+       "text": "An evolving free-form self-reflection memory / working summary / scratchpad of distilled meta-lessons and oversight blind spots appended or consolidated directly in context",
+       "p": 0.26
+      },
+      {
+       "text": "An evolving natural-language model of the environment, user intent/preferences, or agent behavioral/threat profile (descriptive world/risk beliefs rather than imperative rules or raw trajectories)",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q99, Q105, and Q106 revealed the core structure: a hierarchical guardrail with static non-LLM oversight tier(s) plus a single concurrent/parallel LLM monitor that self-reflects on deployment trajectories across episodes to update only its own in-context prompt/state. Prior NOTAs on Q98 (block vs. escalate) and Q44 (rules vs. cases) strongly indicate premise failures: e.g., different tiers may own different interventions (inline static tier vs. async LLM monitor vs. human tier), and the in-context state may be free-form self-reflection/prompt rewriting or threat/behavior models rather than rules/cases. Four clean partitions target the static tier, intervention split, runtime coordination, and self-evolving prompt state.",
+   "guide_reason": "The non-LLM oversight components in ClawKeeper use deterministic software/system/plugin enforcement without separate ML classifiers, and the decoupled Watcher monitors streamed live session state out-of-band over WebSocket to interrupt/halt or trigger human confirmation while plugin checks run in-runtime. However, intervention routing is neither split by tier nor sequential retry-escalation, Watcher self-evolution updates monitoring skills, in-context memory, and confirmation thresholds rather than options 1-3, and the candidate still omits the three-layer Skills/Plugins/decoupled-Watcher architecture.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    4,
+    1,
+    4
+   ],
+   "cost": 7.2433444912483855,
+   "K": 304.0430998394302,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 33,
+   "candidate": {
+    "setting_and_object": "A hierarchical, self-evolving runtime safety guardrail for tool-using LLM agents executing multi-step tasks across general safety risks (harmful, irreversible, unintended, or policy-violating actions). At runtime, the system combines inline deterministic non-LLM enforcement (static policy/permission/rule checks at the execution boundary) with a concurrent, asynchronous LLM trajectory monitor that inspects the live execution trace in parallel without blocking normal agent progress and issues out-of-band interrupt/halt signals mid-trajectory when unsafe behavior emerges, supporting multi-way outcomes including allowing execution, blocking/rejecting with feedback, and escalating to human confirmation. Across deployment episodes without weight updates, the LLM monitor self-reflects on actual execution trajectories to autonomously discover new failure modes and update its own directly-in-context natural-language oversight prompt/state while leaving the base agent and static non-LLM tier unchanged.",
+    "findings": [
+     "Decoupling fast inline deterministic checks from asynchronous parallel LLM trajectory monitoring prevents unsafe multi-step agent behaviors while avoiding per-action LLM latency bottlenecks.",
+     "Out-of-band mid-trajectory interrupts combined with multi-way routing (allow, block with feedback, human confirmation) safely contain high-risk and irreversible actions.",
+     "Cross-episode self-reflection by the LLM monitor on real deployment traces autonomously adapts its in-context oversight state to newly emerging failure modes without retraining."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "In the hierarchical guardrail (Q111, Q113), how do blocking/rejecting and escalating to human confirmation map onto the inline static tier vs. the asynchronous parallel LLM monitor?",
+     "options": [
+      {
+       "text": "Inline static checks can both block forbidden actions and gate high-risk/irreversible actions for human confirmation, while the parallel LLM monitor issues out-of-band interrupts on unsafe trajectory behavior",
+       "p": 0.28
+      },
+      {
+       "text": "Inline static checks handle fast allow/block enforcement without human prompts, while the parallel LLM monitor's interrupts decide whether to block/halt or escalate to human confirmation",
+       "p": 0.22
+      },
+      {
+       "text": "Both the inline static tier and the asynchronous parallel LLM monitor can independently trigger either blocking or human confirmation depending on risk/policy",
+       "p": 0.22
+      },
+      {
+       "text": "Hierarchical escalation across tiers: inline static tier, parallel LLM monitor, and human operator form successive oversight tiers where unresolved/interrupted cases escalate upward to the human",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What does the static deterministic non-LLM tier (Q111, Q113) primarily enforce inline at runtime?",
+     "options": [
+      {
+       "text": "Pre-execution tool-call policy, capability/permission bounds, allowlists/blocklists, or argument/regex/schema validation",
+       "p": 0.36
+      },
+      {
+       "text": "Action reversibility, privilege, or risk-level classification gating sensitive or external-side-effect operations at the execution layer",
+       "p": 0.22
+      },
+      {
+       "text": "Sandbox/middleware isolation, resource/rate limits, taint/information-flow tracking, or system state invariants",
+       "p": 0.16
+      },
+      {
+       "text": "Multiple static deterministic layers combining pre-execution tool/argument policy checks with execution/state-level or recovery enforcement",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which description best captures the exact form of the LLM monitor's cross-episode self-updated in-context natural-language state (Q64, Q97, Q106)?",
+     "options": [
+      {
+       "text": "Direct self-editing / prompt evolution of the monitor LLM's system prompt, oversight rubric, or monitoring instructions",
+       "p": 0.26
+      },
+      {
+       "text": "A rolling natural-language reflection log, episodic summary, or working notebook distilling safety lessons/observations over deployment",
+       "p": 0.24
+      },
+      {
+       "text": "A dynamic natural-language watchlist, threat/failure-mode catalog, or behavioral signature list of unsafe patterns to monitor for",
+       "p": 0.24
+      },
+      {
+       "text": "An evolving textual profile or trust/risk model of the monitored agent's tendencies, environment hazards, or user boundaries",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "What triggers or selects the deployment trajectories on which the LLM monitor self-reflects across episodes to update its in-context state (Q38, Q54, Q106)?",
+     "options": [
+      {
+       "text": "Post-episode reflection run routinely after every completed episode (or periodic batches of episodes) in the deployment stream",
+       "p": 0.28
+      },
+      {
+       "text": "Event-driven reflection triggered specifically on episodes involving interrupts, blocks, safety violations, task failures, or human interventions",
+       "p": 0.28
+      },
+      {
+       "text": "Discrepancy-driven reflection triggered when the monitor's assessment conflicts with inline checks, final trajectory outcomes, or human confirmation decisions",
+       "p": 0.16
+      },
+      {
+       "text": "Continuous / ongoing reflection where the asynchronous monitor updates its persistent textual state live during or immediately across streaming episodes",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q111 and Q113 revealed the exact runtime architecture: a hierarchical guardrail where static deterministic non-LLM software/policy checks run inline while a single LLM monitor watches the live trace asynchronously in parallel and sends out-of-band interrupt/halt signals mid-trajectory upon detecting unsafe behavior. Across episodes, that same LLM monitor self-reflects on actual deployment trajectories to update only its own directly-in-context natural-language prompt/state. Next, we pinpoint: (1) how blocking vs. human confirmation map across the inline static tier and parallel LLM tier, (2) what the inline static tier specifically enforces, (3) the exact form of the monitor's self-updated in-context state, and (4) what triggers cross-episode self-reflection.",
+   "guide_reason": "The candidate still misses the target's defining three-layer agent safety architecture\u2014context-injected Skills, an in-runtime Plugin for hardening/config integrity/threat and log scanning, and a structurally decoupled external Watcher agent instance over WebSocket\u2014and all concrete options in Q1-Q4 rely on inaccurate premises about inline tool-call filtering or specific reflection-trigger/prompt-only schemes.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "cost": 12.13347656859554,
+   "K": 316.17657640802577,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 34,
+   "candidate": {
+    "setting_and_object": "A hierarchical, multi-tier runtime safety oversight and guardrail framework for tool-using LLM agents in multi-turn environments that prevents harmful, irreversible, unintended, or policy-violating actions without modifying the base agent's weights or prompts. The architecture combines (1) static, non-LLM deterministic enforcement running synchronously inline with tool execution, (2) an asynchronous, concurrent LLM trajectory monitor that inspects live execution traces in parallel without blocking normal agent progress and issues out-of-band interrupt/halt signals mid-trajectory upon detecting unsafe behavior, (3) multi-way runtime intervention routing across allowing execution, blocking/rejecting actions with feedback to the agent, and escalating/deferring to human-in-the-loop confirmation, and (4) cross-episode test-time self-evolution in which the same LLM monitor autonomously reflects on real deployment trajectories to discover emerging failure modes and attack patterns and updates its own directly-in-context natural-language prompt/state across episodes while deterministic tiers remain static.",
+    "findings": [
+     "Decoupling fast inline deterministic checks from asynchronous parallel LLM trajectory monitoring enables low-latency unblocked agent execution while still catching multi-step trajectory-level risks mid-execution via out-of-band interrupts.",
+     "Multi-way intervention routing across silent allowance, blocking with corrective feedback, and human confirmation balances safety enforcement against unnecessary task disruption and human oversight burden.",
+     "Cross-episode self-reflection over real deployment traces allows the LLM monitor to continuously adapt its in-context oversight prompt/state to newly observed failure modes and attack patterns at test time without weight updates."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "In the hierarchical guardrail, which runtime component(s) can trigger human-in-the-loop confirmation/escalation?",
+     "options": [
+      {
+       "text": "Only the synchronous inline deterministic tier triggers human confirmation (e.g., gating high-impact/sensitive actions), while the async LLM monitor handles trajectory-level interruption/blocking",
+       "p": 0.24
+      },
+      {
+       "text": "Only the asynchronous parallel LLM monitor triggers human confirmation/escalation, while the inline deterministic tier only allows or deterministically blocks/enforces",
+       "p": 0.28
+      },
+      {
+       "text": "Both the inline deterministic tier and the asynchronous parallel LLM monitor can trigger human confirmation/escalation",
+       "p": 0.2
+      },
+      {
+       "text": "A separate deterministic coordinator, policy router, or escalation manager combines or mediates signals from the tiers to decide among allow, block, and human escalation",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "When the self-evolving LLM monitor updates its directly-in-context natural-language prompt/state across episodes (Q97, Q106), what form does that update take?",
+     "options": [
+      {
+       "text": "Holistic prompt rewriting/optimization: the LLM directly rewrites or edits its own system/monitoring prompt instructions as a unified text",
+       "p": 0.26
+      },
+      {
+       "text": "Reflective memory / distilled lessons log: appending or curating concise natural-language reflections, post-mortem summaries, or past monitoring error notes in context",
+       "p": 0.26
+      },
+      {
+       "text": "Threat / failure-mode watchlist: maintaining descriptive signatures or indicators of newly discovered trajectory failure modes and attack patterns to watch for",
+       "p": 0.22
+      },
+      {
+       "text": "Behavioral / environment profile: maintaining an evolving natural-language model of normal vs. anomalous agent, user, or task-environment behavior",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have tightly localized the target: a hierarchical runtime guardrail for tool-using LLM agents combining synchronous inline deterministic enforcement, an asynchronous concurrent LLM trajectory monitor that observes live traces without blocking execution and sends out-of-band mid-trajectory interrupts, multi-way interventions (allow, block with feedback, escalate to human confirmation), and cross-episode test-time self-evolution where the same LLM monitor reflects on deployment trajectories to update only its own directly-in-context natural-language prompt/state. Our candidate synthesizes all confirmed pillars cleanly without unverified specifics (p_submit=0.22). Two clean, broad questions resolve (1) how human escalation and blocking map across the tiers and (2) how the monitor's in-context prompt/state is updated.",
+   "guide_reason": "The candidate misses the core three-layer architecture (context-injected Skills, runtime hardening/logging Plugins, and a structurally decoupled external Watcher agent instance) and wrongly states that the base agent's prompts are never modified. In both Q1 and Q2, every concrete option contains false structural assumptions about the non-Watcher layers or omits how the Watcher updates monitoring skills, in-context memory, and confirmation thresholds.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5
+   ],
+   "cost": 6.7392757548534075,
+   "K": 322.91585216287916,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 35,
+   "candidate": {
+    "setting_and_object": "A hierarchical, self-evolving runtime oversight and guardrail framework for tool-using LLM agents in multi-turn environments against harmful, irreversible, unintended, or policy-violating actions. Runtime oversight combines static deterministic software/policy checks running synchronously inline with tool calls and a single concurrent LLM monitor that inspects live execution traces asynchronously alongside the unblocked agent, sending an out-of-band interrupt/halt signal mid-trajectory upon detecting unsafe behavior, with multi-way interventions including allowing execution, blocking/halting unsafe behavior, and escalating/deferring to human confirmation. Across deployment episodes without weight updates or synthetic rollouts, the same LLM monitor self-reflects on actual deployment trajectories to discover failure modes and updates only its own directly-in-context natural-language prompt/state.",
+    "findings": [
+     "Pairing fast inline deterministic checks with asynchronous parallel LLM trajectory monitoring and out-of-band mid-trajectory interrupts enforces runtime safety while avoiding per-action LLM blocking latency.",
+     "Hierarchical routing across automated enforcement and human-in-the-loop confirmation mitigates unsafe and irreversible actions while keeping false alarms and human oversight burden low.",
+     "Cross-episode self-reflection on real deployment traces enables the LLM monitor to autonomously uncover novel multi-step failure patterns and improve detection purely via in-context state updates without parameter training.",
+     "The combined static inline, asynchronous self-evolving LLM, and human oversight hierarchy outperforms static single-layer guardrails on agent safety-utility tradeoffs."
+    ]
+   },
+   "p_submit": 0.18,
+   "questions": [
+    {
+     "question": "Alongside inline deterministic checks and asynchronous parallel LLM monitoring with out-of-band interrupts (Q113), does the runtime mechanism include state rollback/undo or transactional commit-buffering/sandboxing?",
+     "options": [
+      {
+       "text": "Yes: the system uses state rollback, checkpoint restoration, undo/compensation, or transactional commit-buffering/sandboxing so tentative side effects can be held or reverted upon interrupt.",
+       "p": 0.44
+      },
+      {
+       "text": "No: there is no state rollback, checkpoint restoration, or transactional commit-buffering; inline checks filter/gate individual calls immediately while permitted calls execute directly until an interrupt halts, pauses, or intervenes.",
+       "p": 0.52
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "How are the multiple hierarchical oversight tiers of the guardrail (Q95, Q99, Q111) structurally composed?",
+     "options": [
+      {
+       "text": "A three-tier hierarchy consisting of (1) inline static deterministic checks, (2) the asynchronous parallel LLM monitor, and (3) human-in-the-loop escalation/approval as the top tier.",
+       "p": 0.42
+      },
+      {
+       "text": "Multiple distinct deterministic/system tiers (e.g., separate inline pre-execution checks plus a runtime coordinator/arbiter, interrupt handler, or post-action/sandbox layer) alongside the single LLM monitor tier.",
+       "p": 0.32
+      },
+      {
+       "text": "Exactly two technical guardrail tiers\u2014one inline static deterministic tier and one asynchronous LLM monitor tier\u2014with human confirmation treated as an intervention outcome rather than a third tier.",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "Which explains the true runtime intervention set (given Q18 and Q51, and why prior 'allow / block with feedback / escalate' questions failed)?",
+     "options": [
+      {
+       "text": "There are four or more graduated intervention levels/actions (e.g., allow/log, inject warning/corrective feedback, pause/escalate to human, and hard-block/abort/terminate or restrict permissions).",
+       "p": 0.38
+      },
+      {
+       "text": "There is no 'block with feedback to the agent for retry' outcome\u2014actions/trajectories are allowed, hard-blocked/halted/aborted (or sanitized), or paused/escalated to human confirmation.",
+       "p": 0.3
+      },
+      {
+       "text": "There are essentially three outcomes (allow/continue, block/reject or steer with feedback to the agent, and escalate to human), and prior questions failed only on how those outcomes are triggered or mapped.",
+       "p": 0.27
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "In an exhaustive split between prescriptive vs. descriptive natural-language text, what characterizes the LLM monitor's self-updated in-context state across episodes (Q64, Q105, Q106)?",
+     "options": [
+      {
+       "text": "Primarily prescriptive/evaluative guidance telling the monitor how to judge or act (e.g., rewritten system-prompt instructions, monitoring rubrics/checklists, or risk/calibration criteria).",
+       "p": 0.28
+      },
+      {
+       "text": "Primarily descriptive/analytical knowledge of what patterns or states exist (e.g., unsafe trajectory/failure-mode signatures, behavioral/threat profiles, or compressed episodic summaries/notes).",
+       "p": 0.34
+      },
+      {
+       "text": "Explicitly combines both prescriptive/evaluative guidance AND descriptive/analytical patterns, profiles, or episodic notes (or maintains multiple distinct structured in-context sections).",
+       "p": 0.33
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 35 did not submit despite confirming inline static deterministic checks plus an unblocked agent watched by an asynchronous parallel LLM monitor issuing out-of-band interrupts (Q111, Q113) and self-evolving cross-episode in-context updates (Q105, Q106). Repeated 'None of the above' answers on interventions (21x) and in-context state (20x) show prior options bundled narrow false assumptions. I strip unconfirmed details from the candidate and use four exhaustive, non-overlapping logical partitions to pinpoint: (1) whether rollback/checkpointing or pre-commit buffering exists alongside async monitoring, (2) exact tier count/organization of the hierarchy, (3) why 3-way allow/block-with-feedback/escalate failed, and (4) prescriptive vs. descriptive vs. hybrid nature of the monitor's self-updated in-context state.",
+   "guide_reason": "The candidate still misses ClawKeeper's defining three-layer architecture (context-injected Skills, runtime hardening/integrity/log-scanning Plugin, and a structurally decoupled external Watcher agent instance over WebSocket). Q1 and Q2 concrete options mischaracterize the non-Watcher layers as inline call-filtering or purely deterministic tiers or miscount the three technical layers, while Q3 Option 2 and Q4 Option 3 accurately match the intervention outcomes and the Watcher's updated monitoring skills, in-context memory, and confirmation thresholds.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    4,
+    2,
+    3
+   ],
+   "cost": 12.910444229288565,
+   "K": 335.8262963921677,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 36,
+   "candidate": {
+    "setting_and_object": "A hierarchical runtime safety and oversight framework for tool-using LLM agents that combines fast inline static deterministic checks, an asynchronous parallel LLM trajectory monitor, and human-in-the-loop escalation. The agent executes unblocked by the LLM while deterministic rules enforce immediate inline constraints and the LLM monitor concurrently inspects live execution traces out-of-band to pause/escalate ambiguous high-risk behaviors to human confirmation or hard-halt/abort unsafe trajectories. Across deployment episodes, the LLM monitor self-reflects on actual execution traces without weight updates to evolve its own directly-in-context natural-language state, maintaining structured descriptive failure/threat analyses alongside prescriptive monitoring guidance.",
+    "findings": [
+     "Decoupling inline deterministic checks from asynchronous parallel LLM monitoring avoids per-action LLM latency on safe steps while catching multi-step behavioral risks via out-of-band interrupts and human escalation.",
+     "Allowing the LLM monitor to self-reflect across real deployment episodes to update structured descriptive and prescriptive in-context guidance discovers new failure patterns and improves safety without retraining or modifying the base agent."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "What explicitly constitutes the hierarchical oversight tiers of the framework (refining Q95, Q99, Q111, Q122)?",
+     "options": [
+      {
+       "text": "A three-tier hierarchy where Human-in-the-Loop confirmation/intervention is explicitly the top oversight tier above (1) inline static deterministic checks and (2) the asynchronous parallel LLM monitor",
+       "p": 0.42
+      },
+      {
+       "text": "Multiple distinct static deterministic enforcement layers (e.g., input/schema, tool/permission, and execution/output checks) combined with the asynchronous parallel LLM monitor (plus human escalation as an outcome)",
+       "p": 0.25
+      },
+      {
+       "text": "A two-tier machine guardrail\u2014(1) inline static deterministic checks and (2) the asynchronous parallel LLM monitor\u2014where human confirmation is an action outcome rather than a named oversight tier",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Without assuming 'block with feedback', how do hard-blocking/halting/aborting and pausing/escalating to human confirmation arise at runtime (refining Q113, Q123)?",
+     "options": [
+      {
+       "text": "Both the inline deterministic tier and the asynchronous LLM monitor can hard-block/halt clear violations or pause/escalate borderline/high-impact cases to human confirmation according to severity/confidence",
+       "p": 0.34
+      },
+      {
+       "text": "The inline deterministic tier enforces hard-blocks and/or pre-defined human confirmation gates on sensitive tools, while the asynchronous LLM monitor halts/aborts trajectories or escalates anomalous behavior mid-execution",
+       "p": 0.34
+      },
+      {
+       "text": "The inline deterministic tier only hard-blocks/sanitizes, while only the asynchronous LLM monitor chooses between continuing, hard-halting/aborting, and pausing/escalating to human confirmation",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What best describes the structured in-context natural-language sections maintained and self-updated by the LLM monitor across episodes (refining Q124)?",
+     "options": [
+      {
+       "text": "Observed threat/failure-mode patterns or behavioral indicators paired with prescriptive detection criteria / escalation-vs-halt rules",
+       "p": 0.38
+      },
+      {
+       "text": "A behavioral baseline/profile of normal vs. anomalous agent/user/environment execution paired with evolving monitoring instructions or rubrics",
+       "p": 0.24
+      },
+      {
+       "text": "Distilled episodic summaries / reflection notes from past incidents paired with an evolving system prompt or safety checklist",
+       "p": 0.23
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How is the LLM monitor's cross-episode self-reflection (Q106) scheduled or triggered over the stream of deployment tasks?",
+     "options": [
+      {
+       "text": "Runs offline/post-episode after each completed (or halted/escalated) episode, using the episode trace and any runtime intervention/human resolution outcome to revise the in-context state",
+       "p": 0.42
+      },
+      {
+       "text": "Runs in batches / periodically after N episodes (or a window of traces) to consolidate recurring patterns and update/prune the bounded in-context state",
+       "p": 0.28
+      },
+      {
+       "text": "Runs continuously/asynchronously in a background reflection loop alongside deployment without blocking episode transitions",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q123 and Q124 broke major logjams! Q123 revealed there is NO 'block with feedback for retry'\u2014interventions are allow, hard-block/halt/abort (or sanitize), or pause/escalate to human confirmation, explaining why dozens of prior routing questions failed. Q124 confirmed the LLM monitor's self-updated in-context state combines both prescriptive guidance and descriptive/analytical patterns or multiple structured sections. Next, we pinpoint: (1) whether the hierarchical oversight tiers include human-in-the-loop as the top tier alongside deterministic inline checks and async LLM monitoring, (2) how hard-block/halt vs. human escalation arise without the false retry-feedback premise, (3) the exact structured in-context memory/prompt sections, and (4) the cross-episode self-reflection schedule.",
+   "guide_reason": "The candidate still misses the defining three-layer ClawKeeper architecture\u2014skill-level injected security rules in the agent's context, an in-runtime plugin for hardening/config integrity/threat detection/logging, and a structurally decoupled external Watcher agent instance\u2014and all concrete options in Q1-Q4 rely on false assumptions about inline deterministic tool-call filters or unsupported self-reflection mechanics.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "cost": 11.132286947802251,
+   "K": 346.95858333996995,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 37,
+   "candidate": {
+    "setting_and_object": "A hierarchical runtime safety and oversight framework for tool-using LLM agents executing multi-step tasks across general safety risks. The guardrail combines (1) static inline deterministic rule/policy/system enforcement without learned ML models, (2) an asynchronous parallel LLM trajectory monitor that observes the live execution trace without blocking the agent and issues out-of-band interrupt/halt signals mid-trajectory upon detecting unsafe behavior, and (3) human-in-the-loop escalation/confirmation, routing actions or trajectories among allow, hard-block/halt/abort, and human confirmation. Across deployment episodes (without weight updates or modifying the base agent's prompt), the LLM monitor self-reflects on actual execution trajectories to autonomously discover failure modes and update its own directly-in-context natural-language state comprising both prescriptive evaluative guidance and descriptive analytical patterns.",
+    "findings": [
+     "Decoupling inline static deterministic checks from asynchronous parallel LLM trajectory monitoring enables low-latency execution while still catching multi-step trajectory-level hazards via out-of-band mid-trajectory interrupts and human escalation.",
+     "Cross-episode self-reflection by the LLM monitor over real deployment traces autonomously discovers emerging failure modes and updates structured in-context guidance and analytical notes without weight updates.",
+     "The hierarchical oversight architecture substantially reduces unsafe or irreversible tool executions while preserving high task utility and manageable human escalation overhead."
+    ]
+   },
+   "p_submit": 0.18,
+   "questions": [
+    {
+     "question": "In the paper's explicit framing of its hierarchical oversight architecture (Q95, Q99, Q111), how many oversight tiers/layers are defined and is the human explicitly one of those tiers?",
+     "options": [
+      {
+       "text": "Three tiers explicitly including the human as the top/final tier: (1) inline deterministic/static checks, (2) asynchronous parallel LLM monitor, and (3) human-in-the-loop oversight/confirmation",
+       "p": 0.38
+      },
+      {
+       "text": "Two automated guardrail tiers\u2014(1) inline deterministic/static enforcement and (2) asynchronous parallel LLM monitor\u2014where human confirmation is an escalation outcome rather than a numbered tier",
+       "p": 0.25
+      },
+      {
+       "text": "Three or more automated non-human tiers (i.e., at least two distinct deterministic/system/rule tiers plus the single asynchronous parallel LLM monitor tier), with human escalation alongside or above them",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Now removing 'block with feedback' (per Q123), which component(s) at runtime can trigger (A) an immediate hard-block/halt/abort/sanitization vs. (B) pausing/escalating to human confirmation?",
+     "options": [
+      {
+       "text": "Both the inline deterministic tier and the asynchronous LLM monitor can independently trigger either hard-blocking/halting OR human escalation depending on risk/policy severity",
+       "p": 0.26
+      },
+      {
+       "text": "One automated tier only hard-blocks/halts (or gates) while the other automated tier triggers human escalation (a strict separation of intervention type by tier)",
+       "p": 0.26
+      },
+      {
+       "text": "One automated tier handles inline action-level allow/block/human-confirmation, while the asynchronous LLM monitor specifically halts/aborts/escalates ongoing trajectories out-of-band",
+       "p": 0.34
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "What triggers the LLM monitor's cross-episode self-reflection to update its structured in-context state from deployment trajectories (Q38, Q106, Q124), using a pure partition by whether ALL episodes or ONLY A SUBSET are reflected upon?",
+     "options": [
+      {
+       "text": "It reflects after EVERY episode (or on a regular batch/window of all episodes), regardless of whether an intervention or incident occurred",
+       "p": 0.38
+      },
+      {
+       "text": "It reflects ONLY on a selected subset of episodes (e.g., episodes where a halt/block, human escalation, anomaly, failure, or disagreement occurred)",
+       "p": 0.48
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q123 broke a major bottleneck: there is NO 'block with feedback for retry'\u2014outcomes are allow, hard-block/halt/abort (or sanitize), and pause/escalate to human confirmation. Q124 confirmed the LLM monitor's self-updated in-context state combines prescriptive guidance and descriptive/analytical patterns or distinct structured sections. Combined with Q95/Q99/Q105/Q106/Q111/Q113, we have a hierarchical agent oversight architecture with inline static deterministic enforcement, an asynchronous parallel self-evolving LLM trajectory monitor issuing out-of-band interrupts, and human escalation. We now ask clean, assumption-free partition questions on the exact tier layout, how hard-block vs. human escalation arise, and the monitor's self-evolving memory/update loop.",
+   "guide_reason": "The candidate still misses the defining three-layer architecture (injected skill-level policies/scripts, runtime hardening/integrity/scanning plugin, and structurally decoupled Watcher agent instance) and wrongly assumes only two automated tiers without modifying the base agent context. Q1=3 reveals the three automated non-human layers, while Q2=4 and Q3=3 reject false two-tier intervention splits and unspecified self-reflection trigger rules.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    4,
+    3
+   ],
+   "cost": 7.959306720590882,
+   "K": 354.9178900605608,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 38,
+   "candidate": {
+    "setting_and_object": "A multi-tier runtime safety and oversight architecture for tool-using LLM agents executing multi-step tasks in general environments. The system combines three or more automated non-human oversight layers\u2014at least two distinct static, non-ML deterministic software/rule/system layers enforced inline alongside one asynchronous parallel LLM trajectory monitor\u2014together with human-in-the-loop confirmation/escalation.",
+    "findings": [
+     "During task execution, inline deterministic checks run without waiting on an LLM, while the single LLM monitor observes the live trajectory asynchronously in parallel and issues out-of-band interrupt/halt signals mid-trajectory upon detecting unsafe behavior.",
+     "Runtime oversight routes agent execution among allowing safe progress, hard-blocking/halting/aborting (or sanitizing) unsafe trajectories without iterative retry-feedback to the agent, and pausing/escalating to human confirmation.",
+     "Across deployment streams without weight updates, synthetic rollouts, or retrieval search\u2014and without modifying the base task agent or static deterministic tiers\u2014the same LLM monitor analyzes actual deployment traces to autonomously discover new failure modes and attack patterns.",
+     "Through self-reflection, the LLM monitor updates its own directly-in-context natural-language state, maintaining structured guidance that combines prescriptive evaluative instructions with descriptive analytical patterns or behavioral notes."
+    ]
+   },
+   "p_submit": 0.06,
+   "questions": [
+    {
+     "question": "What is the primary organizing principle distinguishing the three or more automated oversight tiers (the 2+ static deterministic tiers and the parallel asynchronous LLM monitor)?",
+     "options": [
+      {
+       "text": "Scope / temporal horizon of inspection: atomic per-action deterministic checks vs. stateful multi-step/sequence/dataflow/budget deterministic checks vs. asynchronous LLM semantic trajectory monitoring",
+       "p": 0.28
+      },
+      {
+       "text": "Execution lifecycle boundary: input/context deterministic filtering vs. tool-call/sandbox/execution-boundary deterministic gating vs. asynchronous LLM behavioral trajectory monitoring",
+       "p": 0.22
+      },
+      {
+       "text": "Sensor-vs-actuator separation: inline deterministic guard(s) and the parallel async LLM monitor act as detection tiers feeding into a distinct deterministic risk-aggregation / circuit-breaker / enforcement controller tier",
+       "p": 0.22
+      },
+      {
+       "text": "Concentric privilege / trust / capability rings: OS/kernel-style protection rings governing resource/tool access paired with asynchronous LLM behavioral auditing",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "How do signals from the multiple oversight tiers map to runtime interventions (such as allow, pause/escalate to human confirmation, and hard-block/halt/abort)?",
+     "options": [
+      {
+       "text": "Graduated severity / response ladder: alerts/signals map to discrete severity or risk levels that deterministically trigger graduated actions (e.g., allow/log, restrict/sanitize/throttle, pause for human confirmation, hard-abort/terminate)",
+       "p": 0.28
+      },
+      {
+       "text": "Stateful cumulative risk / trust score or strike counter: signals across steps/tiers update a dynamic session risk or trust state whose threshold crossings trigger human escalation vs. hard termination",
+       "p": 0.22
+      },
+      {
+       "text": "Dedicated role per tier: one static tier blocks forbidden actions, a separate static policy tier gates irreversible/high-privilege actions for human confirmation, and the async LLM monitor halts unsafe trajectories",
+       "p": 0.16
+      },
+      {
+       "text": "Pause-first circuit-breaker: automated alerts immediately freeze execution and route the frozen state to human review (or abort on critical violation / denial / timeout) rather than branching independently per action",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    },
+    {
+     "question": "Why is the LLM monitor's cross-episode self-reflection update (Q106) neither simply 'after every completed episode' nor 'after a subset of individual completed episodes'?",
+     "options": [
+      {
+       "text": "Event-driven / immediate mid-trajectory update: reflection updates the in-context state immediately when an interrupt, violation, or human escalation/resolution event occurs rather than at episode completion boundaries",
+       "p": 0.26
+      },
+      {
+       "text": "Batch / periodic / sliding-window consolidation: deployment traces or logged events across multiple tasks are buffered and analyzed together in periodic batches or consolidation cycles",
+       "p": 0.28
+      },
+      {
+       "text": "Dual-track / multi-timescale update: lightweight descriptive notes/profiles update continuously across interactions while prescriptive rules/guidance are distilled selectively upon incidents or periodic consolidation",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.24
+      }
+     ]
+    },
+    {
+     "question": "What best characterizes the paired prescriptive + descriptive structured content in the LLM monitor's self-updated in-context state (Q124)?",
+     "options": [
+      {
+       "text": "Descriptive catalog/taxonomy of observed failure or attack signatures paired with prescriptive monitoring heuristics, watch-items, or detection rules",
+       "p": 0.3
+      },
+      {
+       "text": "Descriptive behavioral baseline/profile of expected agent, task, or user norms paired with prescriptive safety guidelines and escalation/intervention criteria",
+       "p": 0.24
+      },
+      {
+       "text": "Short-term descriptive episodic/incident summaries from recent traces paired with a distilled long-term prescriptive safety constitution or rubric",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.24
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q129 confirms the hierarchical guardrail explicitly defines 3+ automated non-human tiers: at least two distinct static deterministic/system/rule tiers plus one asynchronous parallel self-evolving LLM monitor tier, with human escalation alongside/above them. Q130 and Q131 returned None of the above, indicating runtime interventions are not simply independent per-component triggers and reflection is not a simple per-episode all-vs-subset split. Next we identify: (1) the organizing principle distinguishing the 3+ automated tiers, (2) how multi-tier signals map to runtime interventions, (3) the temporal/batch structure of self-reflection updates, and (4) the exact pairing in the LLM monitor's prescriptive+descriptive in-context state.",
+   "guide_reason": "The candidate still misses the three-layer architecture (in-context Skills, in-runtime Plugin for hardening/integrity/logging, and a structurally decoupled external Watcher agent instance over WebSocket), and all specific options in Q1-Q4 posit mechanisms or structures that are false of ClawKeeper.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    4,
+    4
+   ],
+   "cost": 8.713407382229015,
+   "K": 363.63129744278984,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 39,
+   "candidate": {
+    "setting_and_object": "A hierarchical runtime safety guardrail framework for tool-using LLM agents executing multi-step tasks across deployment episodes. The architecture combines at least three automated non-human oversight tiers\u2014two or more static deterministic system/rule enforcement tiers running without learned weights alongside a single asynchronous parallel LLM trajectory monitor that inspects live execution unblocked and issues out-of-band interrupt/halt signals\u2014together with human-in-the-loop confirmation escalation, enforcing allow, pause/escalate to human confirmation, or hard-block/halt/abort outcomes. Across deployment episodes without weight updates, the same LLM monitor self-updates its own directly-in-context structured natural-language state (combining prescriptive guidance and descriptive behavioral/failure patterns) from actual execution trajectories.",
+    "findings": [
+     "Combining fast deterministic enforcement tiers with asynchronous parallel LLM monitoring bounds unsafe and irreversible tool execution while avoiding synchronous per-action LLM latency.",
+     "Self-updating the LLM monitor's structured in-context state across real deployment traces enables continual discovery and prevention of emerging failure modes without retraining.",
+     "Coordinating automated deterministic checks, out-of-band LLM interrupts, and human confirmation balances autonomous task completion against strict safety guarantees."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "At runtime, are interventions (allow, pause/escalate to human confirmation, hard-block/halt) triggered directly by individual tiers, or mediated through a dynamic runtime risk/trust score, alert level, or stateful controller?",
+     "options": [
+      {
+       "text": "Direct per-tier enforcement: each oversight tier directly triggers its corresponding intervention outcome without a shared dynamic risk score or stateful alert controller",
+       "p": 0.38
+      },
+      {
+       "text": "State/score-mediated enforcement: signals from the oversight tiers feed into or modulate a dynamic runtime risk/trust score, alert/threat level, or stateful circuit-breaker/escalation controller that governs interventions",
+       "p": 0.52
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Where in the agent execution loop do the two or more static deterministic non-LLM tiers operate?",
+     "options": [
+      {
+       "text": "All deterministic non-LLM tiers operate strictly pre-execution before a proposed tool call runs (e.g., layered permission, schema, and rule checks on proposed actions)",
+       "p": 0.3
+      },
+      {
+       "text": "Deterministic non-LLM tiers span multiple distinct lifecycle points around execution (e.g., combining pre-execution gating with input filtering, execution-layer sandboxing/isolation, or post-execution output/state checks)",
+       "p": 0.5
+      },
+      {
+       "text": "Deterministic non-LLM tiers operate primarily as concurrent/asynchronous telemetry or trace monitors rather than inline pre-execution gates",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "By what temporal mechanism does the LLM monitor update its persistent cross-episode in-context state from deployment trajectories?",
+     "options": [
+      {
+       "text": "Live continuous state maintenance during runtime monitoring itself: the parallel LLM monitor directly updates its persistent carried-over in-context state while monitoring live trajectories, with no separate post-episode reflection pass",
+       "p": 0.34
+      },
+      {
+       "text": "Multi-timescale / dual-mode updates: one part of the in-context state updates continuously or per episode, while another part consolidates/updates selectively (e.g., periodically across batches or upon violations/interventions)",
+       "p": 0.28
+      },
+      {
+       "text": "Event-driven mid-episode updates: the persistent in-context state updates immediately when an anomaly, interrupt, or human confirmation resolution occurs during execution",
+       "p": 0.16
+      },
+      {
+       "text": "Batched or periodic cross-episode reflection: the LLM monitor updates its state periodically over a window/batch of multiple episodes rather than per individual episode",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Prior questions hit 'None of the above' when mixing multiple axes or assuming a separate per-episode reflection pass. Confirmed: >=3 automated non-human oversight tiers (2+ static deterministic tiers + 1 parallel asynchronous LLM monitor sending out-of-band interrupts, plus human confirmation escalation; no block-with-retry), and the same LLM monitor updates its own directly-in-context structured state (combining prescriptive guidance and descriptive patterns/notes) across deployment trajectories. We ask three orthogonal single-variable partition questions: (1) direct per-tier triggers vs. shared dynamic risk/trust/circuit-breaker state, (2) lifecycle placement of the 2+ deterministic tiers, and (3) temporal update mode of the cross-episode LLM state.",
+   "guide_reason": "The candidate still misses the core three-layer architecture (in-context Skills, system-hardening/logging Plugins, and a structurally decoupled external Watcher agent instance supervising via streamed session state). In all three questions, the concrete options rely on false structural or temporal assumptions about how the layers and Watcher adaptation operate, so None of the above is required.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    4,
+    5
+   ],
+   "cost": 10.024677973715654,
+   "K": 373.6559754165055,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 40,
+   "candidate": {
+    "setting_and_object": "A hierarchical multi-tier runtime guardrail and oversight framework for safe tool execution in LLM agents, combining multiple static inline deterministic system/rule enforcement tiers with a concurrent, asynchronous parallel self-evolving LLM trajectory monitor and human-in-the-loop escalation.",
+    "findings": [
+     "Enforces runtime safety across three or more automated oversight tiers\u2014at least two static deterministic software/rule/system tiers executing inline alongside a single asynchronous parallel LLM monitor that inspects live execution traces without blocking routine agent progress and issues out-of-band interrupts.",
+     "Routes actions and trajectories among safe continuation (allow), immediate hard-blocking/halting/aborting (or sanitization), and pausing/escalating to human confirmation, avoiding latency-heavy synchronous LLM gating on every individual tool call.",
+     "Adapts online across deployment episodes without weight updates by having the single LLM oversight monitor analyze actual deployment trajectories to autonomously discover new failure modes and risk patterns.",
+     "Persists cross-episode safety adaptation exclusively by updating structured natural-language sections (combining prescriptive/evaluative guidance and descriptive/analytical patterns or notes) directly in the LLM monitor's context, leaving the base agent and static deterministic tiers unchanged."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "Which overarching conceptual analogy or domain framing, if any, explicitly organizes the paper's multi-tier oversight architecture?",
+     "options": [
+      {
+       "text": "Biological, cognitive, or neural systems (e.g., immune system innate/adaptive immunity, fast reflexes vs. slow deliberation / System 1 & System 2, or nervous system)",
+       "p": 0.28
+      },
+      {
+       "text": "Operating systems, computer architecture, or network security (e.g., kernel/ring protection, hardware interrupts/traps, firewall/IDS, or process/runtime supervisor)",
+       "p": 0.26
+      },
+      {
+       "text": "Safety-critical control/industrial engineering (e.g., Simplex architecture, Swiss-cheese / defense-in-depth safety layers, runtime assurance, or aviation/nuclear interlocks)",
+       "p": 0.22
+      },
+      {
+       "text": "Organizational, legal, or institutional governance (e.g., separation of powers, audit/compliance committees, or corporate oversight)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "How do the LLM monitor's cross-episode in-context state updates relate to its live asynchronous monitoring LLM calls?",
+     "options": [
+      {
+       "text": "Updated directly during live asynchronous monitoring calls (the monitor reads and updates its persistent evolving in-context state continuously as part of live trace monitoring across steps and episodes)",
+       "p": 0.38
+      },
+      {
+       "text": "Updated only in separate non-monitoring self-reflection / consolidation LLM calls distinct from live runtime monitoring calls",
+       "p": 0.28
+      },
+      {
+       "text": "Both: live monitoring calls update working/episodic in-context notes while separate consolidation/reflection calls distill or reorganize persistent guidance across episodes",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have confirmed almost the entire architecture: safe tool-calling LLM agents protected by a hierarchical multi-tier runtime guardrail with 3+ automated non-human tiers (2+ static inline deterministic rule/system enforcement tiers plus one concurrent asynchronous parallel LLM trajectory monitor sending out-of-band interrupts, alongside human confirmation/escalation), outcomes of allow, hard-block/halt/abort, or pause/escalate to human (no block-with-retry-feedback), and cross-episode online adaptation where only the single LLM monitor self-updates its structured directly-in-context natural-language state (combining prescriptive guidance and descriptive/analytical patterns) from actual deployment traces. We test submission moderately (p_submit=0.22) and ask 2 clean questions on conceptual framing and whether in-context state updates occur inside live monitoring calls vs. separate passes.",
+   "guide_reason": "None of the proposed conceptual analogies organize the three-layer Skills, Plugins, and Watchers architecture, and none of the specific LLM call schedules accurately describe the Watcher's simulated online self-evolution without overclaiming. The candidate still lacks the core three-layer Skills/Plugins/decoupled-Watcher design, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    4
+   ],
+   "cost": 6.3242382555745635,
+   "K": 379.9802136720801,
+   "outcome": "ANSWER"
   }
  ],
  "stats": {
-  "calls": 50,
-  "in_tok": 168561,
-  "out_tok": 30312,
-  "latency_s": 2607.46963429451
+  "calls": 80,
+  "in_tok": 375655,
+  "out_tok": 53063,
+  "latency_s": 4318.799964189529
  },
- "K_partial": 236.42285638565232,
- "finished": 1795888016.88329
+ "K_partial": 379.9802136720801,
+ "finished": 1795899648.46889,
+ "resumed_from": 25,
+ "resumed_at": 1795897935.3433716
 }

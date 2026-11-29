@@ -3,15 +3,15 @@
  "target": "2609.04199",
  "context": "2604.20796",
  "seed": 2,
- "max_turns": 25,
+ "max_turns": 40,
  "efforts": [
   "medium",
   "medium",
   "high"
  ],
  "started": 1795854037.5004103,
- "status": "failed",
- "K": Infinity,
+ "status": "passed",
+ "K": 282.4286702396452,
  "turns": [
   {
    "t": 1,
@@ -2637,14 +2637,827 @@
    "cost": 8.923700325990835,
    "K": 221.29375937851586,
    "outcome": "ANSWER"
+  },
+  {
+   "t": 26,
+   "candidate": {
+    "setting_and_object": "An end-to-end automated zero-shot prompt-to-LoRA (task-to-adapter) synthesis system that converts a natural-language task specification (optionally with a few user-provided seed examples) into a trained task-specific LoRA adapter without labeled task data. Designed for narrow, practical bespoke micro-tasks\u2014such as structured JSON/data extraction, custom classification, formatting, text transformation, and enterprise workflows\u2014to replace costly large-LLM API prompting, the pipeline employs budget-aware multi-teacher synthetic data generation across general-purpose instruct LLMs spanning different size and cost tiers: configurable or preset sample-count proportions allocate bulk example generation to cheaper/smaller models while frontier models contribute higher-quality or harder examples. Each teacher is prompted in batches with the task specification using sampling/prompt variations to emit formatted (input, output) pairs without explicit CoT traces or a separate schema-compilation stage. Generated pairs pass through deterministic programmatic and schema validators (e.g., JSON/schema parsing, regex, allowed labels, length rules), deduplication, and balancing before training a student LoRA via standard next-token cross-entropy SFT with a short task instruction or raw input at inference, targeting both ultra-small/quantized local models and shared-backbone multi-LoRA serving.",
+    "findings": [
+     "Task-specific LoRA adapters automatically synthesized solely from a task specification via multi-teacher synthetic SFT match or rival large general-purpose LLMs on narrow structured extraction, classification, and formatting micro-tasks while slashing inference cost and latency.",
+     "Allocating synthetic generation volume across heterogeneous teacher size/cost tiers\u2014bulk examples from cheaper models paired with higher-quality/harder examples from frontier models\u2014achieves strong quality-per-dollar compared to single-frontier-teacher synthesis.",
+     "Deterministic programmatic and schema validation combined with deduplication and balancing substantially improves synthetic dataset reliability and structured-output compliance for small student models.",
+     "The resulting compact LoRA adapters deploy effectively on both ultra-small/quantized on-device models and high-throughput shared-backbone multi-LoRA serving setups."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "Within Q71, which part of the pipeline holds the primary missing algorithmic detail needed for the candidate to capture the target paper's essence?",
+     "options": [
+      {
+       "text": "Teacher prompting / batch prompt variation (how teacher prompts, roles, few-shot context, or sampling variations are constructed across batches or tiers)",
+       "p": 0.24
+      },
+      {
+       "text": "Synthetic data curation, deduplication, balancing, or train/validation splitting (how generated pairs are cleaned, deduplicated, balanced, repaired, or partitioned)",
+       "p": 0.28
+      },
+      {
+       "text": "Student LoRA SFT training or hyperparameter/model configuration (how loss masking, prompt formatting, tier weighting, hyperparameters/ranks, or candidate sweeps are handled)",
+       "p": 0.28
+      },
+      {
+       "text": "A joint mechanism linking two or more of prompting, curation/splitting, and student LoRA training",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which broad family of mechanisms, if any, characterizes how teacher batch prompts are varied or differentiated during synthetic (input, output) generation?",
+     "options": [
+      {
+       "text": "Tier-differentiated prompting roles: frontier teachers and cheaper bulk teachers receive distinct prompt instructions or roles (e.g., hard/edge/reference cases vs bulk variations)",
+       "p": 0.22
+      },
+      {
+       "text": "Explicit diversity conditioning across batches: prompts systematically vary sub-topics, styles/personas, input lengths, difficulty, or edge/adversarial/negative cases",
+       "p": 0.22
+      },
+      {
+       "text": "Pool bootstrapping or anti-repetition feedback: batch prompts inject sampled seed/validated examples or negative summaries of prior batches to avoid duplicates",
+       "p": 0.18
+      },
+      {
+       "text": "Stateless stochastic/template variation: batches vary decoding parameters (e.g., temperature/top-p) and/or prompt phrasings without tier-specific roles or stateful feedback",
+       "p": 0.23
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Beyond basic programmatic/schema checks, which curation, deduplication, balancing, or splitting mechanism is MOST central to preparing the multi-teacher dataset?",
+     "options": [
+      {
+       "text": "Text/hash/embedding similarity deduplication (exact/normalized string, lexical/n-gram/MinHash, or embedding similarity) paired with class, length, or source balancing",
+       "p": 0.3
+      },
+      {
+       "text": "Validation-driven retry, repair, or deficit re-prompting until target valid sample counts or per-class/tier quotas are met",
+       "p": 0.2
+      },
+      {
+       "text": "Stratified or tier-aware train/validation split construction (e.g., reserving seed or frontier-teacher examples or strict deduplicated held-out validation splits)",
+       "p": 0.2
+      },
+      {
+       "text": "Statistical/model-based quality or outlier filtering (e.g., token probability/perplexity, student loss, or length/distribution anomaly filtering)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "Which broad mechanism in student LoRA training or configuration selection is MOST central to the target paper's methodology?",
+     "options": [
+      {
+       "text": "Completion-only loss masking on output tokens and/or stripping verbose teacher instructions/schemas to a minimal inference prompt (prompt internalization)",
+       "p": 0.24
+      },
+      {
+       "text": "Automatic heuristic scaling or tuning of LoRA rank/alpha, target modules, learning rate, batch size, or epochs from dataset/task/model properties or validation early stopping",
+       "p": 0.24
+      },
+      {
+       "text": "Tier- or seed-aware student training (e.g., upweighting, oversampling, or curriculum ordering between frontier/seed examples and cheap-teacher bulk examples)",
+       "p": 0.16
+      },
+      {
+       "text": "Sweeping or comparing multiple student base-model sizes/quantizations or multiple LoRA ranks/configs to select an optimal accuracy-efficiency operating point",
+       "p": 0.14
+      },
+      {
+       "text": "Specific PEFT stabilization/quantization/adapter formulation on synthetic data (e.g., QLoRA details, dropout/weight decay, label smoothing, NEFTune, or DoRA/rsLoRA/LoRA+)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 25 was not accepted and Q74-Q76 all returned NOTA, meaning narrow mechanism guesses missed while Q71's broader statement remains true: a defining algorithmic detail inside prompt variation, data curation/filtering, or student LoRA training/hyperparameter selection is still missing. To avoid another NOTA, we partition Q71 exhaustively in Q1 and use broad, mutually-exclusive mechanism families across Q2 (prompting/batch variation), Q3 (curation/dedup/balancing/splitting), and Q4 (student loss masking, hyperparameter scaling, tier-aware training, sweeps, and regularization). Keep p_submit low (0.05) since no new positive detail was confirmed last turn.",
+   "guide_reason": "The missing core elements\u2014such as warm-starting the LoRA from an amortized hypernetwork weight predictor, co-training a prompt scaffold on a shared frozen interpreter, overlapping synthesis with training in a streaming compiler, and packaging composable neural function artifacts\u2014are not covered by any of the listed prompting, curation, or standard SFT hyperparameter options.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5,
+    6
+   ],
+   "cost": 12.157572244213002,
+   "K": 233.45133162272887,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 27,
+   "candidate": {
+    "setting_and_object": "An end-to-end automated zero-shot task-to-LoRA (prompt-to-adapter) synthesis pipeline that converts a natural-language task specification (optionally with a few seed examples) into a compact, task-specific LoRA/QLoRA adapter for narrow bespoke micro-tasks (such as structured JSON extraction, custom classification, formatting, and text transformation), replacing costly large-LLM API prompting with ultra-small/quantized local models or shared-backbone multi-LoRA serving. Given the verbose task specification, the system performs direct batched prompting across multiple heterogeneous general-purpose instruct LLMs spanning cost/capability tiers using configurable budget-aware sample proportions\u2014where cheaper models synthesize bulk (input, output) pairs and frontier models supply higher-quality or harder/edge-case examples\u2014followed by deterministic programmatic/schema validation (e.g., JSON/schema, regex, label, and length checks), deduplication, and balancing, and finally standard next-token cross-entropy SFT (without CoT traces) so the student LoRA internalizes the task rules and runs with minimal or raw input prompts at inference.",
+    "findings": [
+     "Multi-tier synthetic data generation with budget-aware volume allocation across cheaper bulk teachers and frontier teachers lowers synthesis cost while preserving data diversity and hard-case coverage compared to single-teacher synthesis.",
+     "Deterministic programmatic/schema validation alongside deduplication and balancing filters malformed teacher outputs and stabilizes zero-shot adapter training on structured micro-tasks.",
+     "Distilling verbose task specifications into task-specific LoRA/QLoRA adapters via direct (input, output) SFT enables ultra-small quantized models and multi-LoRA servers to match or rival large prompted API LLMs at a fraction of inference cost and latency."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "To resolve Q71 vs Q74/Q77, which stage (or combination of stages) contains the missing algorithmic detail(s) needed for our candidate?",
+     "options": [
+      {
+       "text": "Exclusively teacher prompt construction, prompt variation, or sampling during synthetic generation",
+       "p": 0.2
+      },
+      {
+       "text": "Exclusively post-generation data curation, validation, deduplication, balancing, or splitting",
+       "p": 0.2
+      },
+      {
+       "text": "Exclusively student LoRA/QLoRA architecture, training objective/schedule, or hyperparameter configuration",
+       "p": 0.2
+      },
+      {
+       "text": "Multiple stages jointly (either missing details in two or more of the three stages, or one mechanism that couples two stages together setting-wide tuning/weighting/curriculum/internalization natively across them natively without isolation) ",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which of these cross-stage or specification-handling mechanisms is a central part of the target paper's pipeline?",
+     "options": [
+      {
+       "text": "Prompt/context internalization: teachers see the full verbose task specification/examples, whereas the student LoRA is trained to map raw inputs (or a minimal task tag) directly to outputs without the verbose system prompt at inference",
+       "p": 0.24
+      },
+      {
+       "text": "Source-tier weighting, curriculum ordering, or oversampling: examples from frontier teachers (or user seed examples) receive higher loss weights, oversampling, or staged ordering relative to bulk cheap-teacher examples during SFT",
+       "p": 0.2
+      },
+      {
+       "text": "Explicit edge-case / boundary / adversarial / negative input elicitation via dedicated prompt templates or diversity dimensions alongside standard task examples",
+       "p": 0.22
+      },
+      {
+       "text": "Automated task-specification analysis that classifies the task type or output structure to automatically configure validation rules, label balancing, and/or LoRA training hyperparameters",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "Which of these concrete curation or SFT mechanics is a prominent, explicitly described part of the target paper's methodology?",
+     "options": [
+      {
+       "text": "Output-only (completion-only) cross-entropy loss masking on target responses paired with chat-template formatting and/or sequence packing",
+       "p": 0.22
+      },
+      {
+       "text": "Semantic/fuzzy input deduplication (e.g., embedding cosine, MinHash, or n-gram similarity) combined with output-class or length/pattern distribution balancing",
+       "p": 0.24
+      },
+      {
+       "text": "Automated train/validation splitting with validation-driven early stopping, best-checkpoint selection, or automatic hyperparameter scaling (e.g., rank, LR, epochs by dataset size/model size target) ",
+       "p": 0.22
+      },
+      {
+       "text": "Validation-triggered repair or retry loop that re-prompts or fixes teacher outputs failing deterministic format/schema checks rather than simply discarding them",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q71 confirmed our candidate misses a specific algorithmic detail inside prompt variation, data curation/filtering, or student LoRA training/hyperparameter selection, yet Q74-Q80 returned NOTA, likely because our options narrowed single stages with overly specific mechanisms or missed cross-stage/coupled mechanisms (e.g., prompt internalization, tier-aware weighting/curriculum, edge-case targeting, retry/repair on validation failure, or coupled auto-configuration). We refine the candidate to include prompt internalization and ask three clean, orthogonal diagnostic questions: one strictly partitioning single-stage vs multi-stage location, and two testing distinct cross-stage and algorithmic mechanisms.",
+   "guide_reason": "None of the listed prompt-variation, data-curation, or SFT-tuning options match the target's actual core mechanisms (compiler framing against a fast one-pass amortized weight-predictor compiler, warm-starting the LoRA + prompt scaffold from that hypernetwork, and streaming compilation overlapping teacher synthesis with training). Selecting None of the above on all three questions is truthful and redirects the generator away from generic SFT/curation heuristics.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5
+   ],
+   "cost": 8.361105638298135,
+   "K": 241.81243726102701,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 28,
+   "candidate": {
+    "setting_and_object": "Problem & Motivation: Relying on large frontier LLMs via repeated API prompting for narrow, practical bespoke micro-tasks (e.g., structured JSON/data extraction, custom classification, formatting, text transformation, and enterprise workflows) incurs high inference cost, latency, and API dependency. Specializing small models is bottlenecked by scarce labeled task data, while single-teacher synthetic data generation faces a cost-quality trade-off between expensive frontier models and lower-quality cheap models. Main Object & Core Mechanism: An end-to-end automated zero-shot task-to-LoRA (prompt-to-adapter) synthesis pipeline that turns a natural-language task description, skill specification, or system prompt (optionally with a few seed examples and output constraints) directly into a trained task-specific LoRA adapter on a heterogeneous compact pretrained student LLM without labeled task data. Core Pipeline: (1) Budget-aware tiered multi-teacher synthesis independently queries multiple general-purpose instruct LLMs across size/cost tiers via direct batched prompting in configurable or preset sample-count proportions\u2014cheaper/smaller models generate bulk formatted (input, output) pairs while frontier models supply higher-quality or harder examples, without CoT traces; (2) Deterministic programmatic/schema validation (JSON/schema parsing, regex, allowed labels, length rules) filters outputs alongside deduplication and balancing/mixing; (3) Cross-architecture next-token cross-entropy SFT trains the student LoRA on re-tokenized synthetic pairs (using only raw input or a short instruction at inference), targeting both ultra-small/quantized local deployment and shared-backbone multi-LoRA serving.",
+    "findings": [
+     "Tiered multi-teacher synthetic data allocation (combining bulk examples from cheaper instruct LLMs with higher-quality/harder examples from frontier LLMs) achieves near-frontier task quality on student LoRAs at substantially lower synthesis cost than frontier-only generation and outperforms single-cheap-teacher synthesis.",
+     "Deterministic programmatic and schema validation (e.g., JSON/schema checks, regex, label and length constraints) paired with deduplication and balancing reliably prevents malformed or repetitive synthetic outputs from degrading compact student LoRA SFT.",
+     "Fine-tuning lightweight LoRA adapters on narrow bespoke micro-tasks enables ultra-small/quantized student LLMs to approach or match large-LLM API prompting accuracy while eliminating long prompt overhead and cutting inference latency and cost.",
+     "The resulting compact task-specific LoRA adapters deploy effectively across both ultra-small quantized local/edge runtimes and high-throughput shared-backbone multi-LoRA serving."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "Where, if anywhere, does our current candidate still miss or misstate an essential aspect of the target paper's setting and main object?",
+     "options": [
+      {
+       "text": "Upstream specification or teacher synthesis: how user inputs/configs/schemas are specified or how multiple teachers are prompted, coordinated, or allocated",
+       "p": 0.22
+      },
+      {
+       "text": "Midstream curation or student training: how synthetic examples are validated, repaired, filtered, deduplicated, balanced, split, or trained into the student LoRA",
+       "p": 0.18
+      },
+      {
+       "text": "Downstream evaluation, verification, runtime routing, or serving: how trained LoRAs are tested, gated, iteratively refined, packaged, routed, or served",
+       "p": 0.24
+      },
+      {
+       "text": "Overarching main-object framing, motivation, or scope: the candidate mischaracterizes what the central artifact/contribution fundamentally is or omits a co-equal pillar",
+       "p": 0.22
+      },
+      {
+       "text": "Nothing essential is missing from setting_and_object (at most minor phrasing, emphasis, or empirical-finding alignment remains open for acceptance, or None of the above): None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "Beyond tiered multi-teacher batched (input, output) synthesis, deterministic programmatic/schema validation with dedup/balancing, and student LoRA SFT, which additional element is a central part of the target paper's core system/methodology?",
+     "options": [
+      {
+       "text": "Declarative end-to-end build configuration (e.g., structured YAML/JSON/DSL spec defining task, schema/validators, teacher mix, training, and export targets) driving reproducible adapter compilation",
+       "p": 0.17
+      },
+      {
+       "text": "Automated synthetic test-set generation (e.g., frontier-generated held-out evaluation split) and post-training benchmarking/verification against base student and/or teacher models",
+       "p": 0.22
+      },
+      {
+       "text": "Programmatic output repair/canonicalization or validation-driven retry/resampling loops until valid sample-count and balance quotas are satisfied",
+       "p": 0.16
+      },
+      {
+       "text": "Dynamic inference-time multi-LoRA routing, confidence/validator-based fallback to frontier LLMs, or continuous online distillation from live traffic",
+       "p": 0.14
+      },
+      {
+       "text": "Explicit prompt/context compression ('prompt baking') distilling long system instructions, schemas, and few-shot prompts into LoRA weights so student inference runs with minimal/zero prompt overhead",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "What best characterizes the target paper's primary experimental evaluation design and headline empirical comparisons?",
+     "options": [
+      {
+       "text": "Both a suite of practical bespoke micro-tasks comparing compact student LoRAs against frontier LLM prompting and unadapted/single-teacher baselines, AND ablations on multi-teacher cost-quality mixes, validation/curation, and quantized/multi-LoRA deployment efficiency",
+       "p": 0.36
+      },
+      {
+       "text": "Primarily a suite of practical bespoke micro-tasks (extraction, classification, formatting/transformation) comparing compact student LoRAs against large-LLM prompting and/or base student models without extensive multi-teacher ablations",
+       "p": 0.16
+      },
+      {
+       "text": "Primarily synthesis design-space and cost-quality ablations across teacher tier proportions, dataset sizes, validation/filtering rules, and student model sizes",
+       "p": 0.16
+      },
+      {
+       "text": "Primarily systems, economic break-even, and deployment benchmarks (synthesis cost/time, serving latency/throughput, memory footprint across local quantized and shared-backbone multi-LoRA runtimes) or real-world case studies",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q75-Q83 all returned NOTA, including Q81 testing whether any of {prompt variation, curation, LoRA training} holds a missing algorithmic detail. This indicates Q71 was forced among narrow options and the remaining gap\u2014if our clean synthesis does not already pass\u2014lies outside standard SFT/dedup micro-heuristics: e.g., declarative pipeline config, synthetic held-out benchmark/evaluation gating, validation retry/repair, prompt-compression framing, runtime routing, or the evaluation/findings framing (where Q10/13/16/29/44/70 all hit NOTA). We state a complete, faithful candidate uniting every confirmed mechanism and ask three clean, exhaustive partition questions (exact gap locus, unconfirmed architectural pillar, and evaluation/findings structure) with pure 'None of the above' options.",
+   "guide_reason": "The candidate still omits the core 'compile by training' framing and pillars: turning natural-language specs into packaged composable neural-function artifacts by warm-starting LoRA (+ prompt scaffold) from a fast one-pass amortized hypernetwork compiler, contrasted against that fast compiler on hard specs, and served via an interactive streaming compile service overlapping synthesis and training. All concrete options in Q2 and Q3 misstate the pipeline components or primary baselines/ablations.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    6,
+    5
+   ],
+   "cost": 7.66066592015704,
+   "K": 249.47310318118406,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 29,
+   "candidate": {
+    "setting_and_object": "An automated zero-shot task-to-LoRA specialization system and framework that transforms a natural-language task specification (optionally with a few seed examples) into a compact, deployable task-specific LoRA adapter for heterogeneous small/quantized student LLMs without requiring labeled task data. To bridge teacher-student architectural mismatches and minimize synthesis cost, the pipeline uses configurable budget-aware volume allocation across multiple general-purpose instruct LLMs of different size and cost tiers\u2014using cheaper models for bulk generation and frontier models for harder, higher-quality examples\u2014via direct batched prompting to synthesize formatted (input, output) pairs without explicit chain-of-thought traces. Synthesized examples undergo deterministic programmatic and schema validation alongside deduplication and balancing before standard next-token cross-entropy SFT of the student LoRA, targeting ultra-small/quantized local models and high-throughput shared-backbone multi-LoRA serving on narrow practical bespoke micro-tasks.",
+    "findings": [
+     "Zero-shot multi-teacher synthetic data generation from a natural-language task specification enables small specialized student LoRA adapters to replace costly frontier-LLM API prompting on narrow structured and bespoke tasks without downstream labeled datasets.",
+     "Tiered budget-aware allocation across cheaper and frontier instruct LLMs achieves a strong synthesis cost-quality trade-off compared to relying solely on a single frontier teacher or a single small teacher.",
+     "Deterministic programmatic and schema filtering paired with deduplication and class/format balancing substantially improves synthetic training data reliability and downstream student LoRA accuracy.",
+     "The resulting compact LoRA adapters support efficient deployment on both ultra-small quantized local/edge backbones and shared-backbone multi-LoRA serving engines."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "Regarding Q84, which best describes how the target paper's central contribution differs from 'merely a standalone prompt-to-LoRA synthesis pipeline'?",
+     "options": [
+      {
+       "text": "It includes a co-equal runtime/serving/application pillar (e.g., multi-LoRA routing, confidence cascade/fallback to large LLMs, or decomposing compound AI / agent workflows into micro-LoRAs)",
+       "p": 0.22
+      },
+      {
+       "text": "It is primarily an empirical/scientific study, benchmark, or scaling/economic analysis evaluating synthetic multi-teacher task-to-LoRA specialization rather than pitching a novel pipeline alone",
+       "p": 0.2
+      },
+      {
+       "text": "It is an broader end-to-end model-specialization platform/SDK/compiler whose scope spans more than single-shot SFT LoRAs (e.g., automated synthetic evaluation/benchmarking, iterative feedback loops, or multiple training/export targets)",
+       "p": 0.22
+      },
+      {
+       "text": "It introduces a large-scale public artifact/ecosystem (e.g., a massive hub/zoo of prebuilt task LoRAs, synthetic micro-task datasets, or a formal benchmark suite) co-equal with the generation pipeline",
+       "p": 0.14
+      },
+      {
+       "text": "The pipeline mechanics are the whole system, but the central problem framing/thesis (e.g., zero-data-exposure privacy, software-2.0 compilation, or cross-family capability transfer) is fundamentally different from generic API cost reduction",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What overarching problem framing or thesis MOST centrally defines the target paper's motivation and positioning?",
+     "options": [
+      {
+       "text": "Data privacy, confidentiality, or sovereignty: training on-premise/local task models using only abstract task specs sent to external teachers so sensitive real user/enterprise data is never exposed",
+       "p": 0.18
+      },
+      {
+       "text": "Compound AI / multi-agent / LLM workflow optimization: replacing prompt-heavy LLM calls or agent sub-steps in structured pipelines with specialized micro-LoRAs",
+       "p": 0.2
+      },
+      {
+       "text": "Zero-data cold-start & democratized ML engineering: compiling declarative natural-language specs directly into production-ready specialized models without ML expertise or existing datasets",
+       "p": 0.24
+      },
+      {
+       "text": "Systematic empirical characterization (cost-accuracy Pareto frontier, scaling with teacher mix/synthetic volume/student size, or task taxonomy) of small LoRAs vs. zero/few-shot frontier prompting",
+       "p": 0.2
+      },
+      {
+       "text": "Cross-architecture capability distillation / adapter portability across heterogeneous open-weight model families without shared tokenizers or weights",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "If the target paper has a co-equal pillar or broader technical scope omitted from our candidate, what is that pillar?",
+     "options": [
+      {
+       "text": "Automated synthetic test-set / benchmark generation and model evaluation/selection from the same task specification alongside training-data synthesis",
+       "p": 0.22
+      },
+      {
+       "text": "Dynamic multi-LoRA inference serving, semantic task-to-adapter routing, or hybrid local-LoRA + cloud-LLM fallback/verification",
+       "p": 0.2
+      },
+      {
+       "text": "Continual / closed-loop online self-improvement from real deployment traffic, production logs, or user feedback after zero-shot cold-start initialization",
+       "p": 0.16
+      },
+      {
+       "text": "Supporting multiple adaptation/distillation modes beyond LoRA SFT (e.g., full-parameter small-LM fine-tuning, preference optimization/DPO, or GGUF/ONNX/WebGPU compilation & packaging)",
+       "p": 0.18
+      },
+      {
+       "text": "No omitted technical subsystem; the missing essence is benchmark/dataset creation or empirical/economic analysis rather than another software module",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q84 revealed the key remaining gap: our candidate mischaracterizes what the central artifact/contribution fundamentally is or omits a co-equal pillar, whereas Q85 confirmed no extra mid-pipeline synthesis/validation/SFT sub-step was missed. We therefore ask three orthogonal questions to pinpoint: (1) whether the gap is an omitted co-equal system pillar vs. a fundamental reframing of what the central artifact is, (2) the exact overarching motivation/thesis framing the work, and (3) what co-equal component or scope expansion exists alongside the prompt-to-LoRA synthesis pipeline.",
+   "guide_reason": "All concrete options in Q1-Q3 mischaracterize the paper: it is a neural-function compiler ('compile by training') and streaming build service that warm-starts LoRA+prompt-scaffold training from an amortized weight-predictor compiler to produce composable local program artifacts, rather than a democratized-ML platform, multi-LoRA routing/cascade runtime, or multi-target distillation suite.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    6,
+    6
+   ],
+   "cost": 11.005569150767952,
+   "K": 260.478672331952,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 30,
+   "candidate": {
+    "setting_and_object": "An end-to-end automated system and pipeline for zero-shot, specification-driven LoRA synthesis (task-to-LoRA) that turns a natural-language task description (optionally with a few seed examples and output constraints) into a compact task-specific student LoRA adapter without downstream labeled task data. To bridge heterogeneous model families cost-effectively, the system performs budget-aware batched prompting across multiple general-purpose instruct teacher LLMs spanning size and cost tiers\u2014using cheaper/smaller teachers for bulk examples and frontier teachers for higher-quality or harder examples\u2014filters and curates the synthesized (input, output) pairs via deterministic programmatic/schema validators (e.g., JSON/schema, regex, label, and length checks) plus deduplication and balancing, and fine-tunes small pretrained student LLMs via standard next-token SFT (without CoT traces) for narrow bespoke tasks in both ultra-small/quantized local and shared-backbone multi-LoRA serving deployments.",
+    "findings": [
+     "Synthesizing task-specific (input, output) training data solely from a natural-language specification enables small student LoRAs to match or approach large frontier-LLM prompting on narrow structured extraction, classification, formatting, and transformation micro-tasks at far lower inference cost and latency.",
+     "Combining multiple general-purpose teacher LLMs across cost and capability tiers via configurable volume proportions achieves a superior synthesis cost-quality tradeoff compared to relying solely on a frontier or cheap single teacher.",
+     "Enforcing deterministic programmatic and schema validation alongside deduplication and class/format balancing reliably eliminates malformed synthetic outputs and improves student adapter reliability on structured tasks.",
+     "The resulting lightweight adapters support both ultra-small quantized on-device/local execution and high-throughput shared-backbone multi-LoRA serving while keeping inference prompts minimal."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "What does the target paper fundamentally present as its central artifact or primary main-object noun ('We introduce X, a ...')?",
+     "options": [
+      {
+       "text": "An automated method or pipeline for zero-shot / specification-driven LoRA adapter or small-LM synthesis",
+       "p": 0.28
+      },
+      {
+       "text": "An open-source software toolkit, library, CLI, SDK, or declarative config-to-adapter developer platform",
+       "p": 0.2
+      },
+      {
+       "text": "A benchmark suite, task/adapter dataset, or systematic empirical and economic study of synthetic-data LoRA distillation",
+       "p": 0.14
+      },
+      {
+       "text": "A multi-teacher / heterogeneous synthetic data generation or knowledge-distillation framework evaluated via student LoRAs",
+       "p": 0.12
+      },
+      {
+       "text": "A serving, routing, LLM-gateway, or multi-LoRA skill-management / agentic runtime system incorporating adapter synthesis",
+       "p": 0.1
+      },
+      {
+       "text": "A compiler or declarative programming framework for structured LLM operations / prompt-to-weight compilation",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Regarding Q84, besides the single-adapter pipeline (spec -> tiered multi-teacher synthesis -> programmatic validation/dedup/balancing -> student LoRA SFT), what explains the remaining main-object gap?",
+     "options": [
+      {
+       "text": "No extra technical pillar is omitted and mechanics are accurate; the gap is primarily overarching motivation, genre, or positioning",
+       "p": 0.22
+      },
+      {
+       "text": "Our candidate over-specifies or elevates secondary implementation details into core claims, distorting a simpler/broader core idea",
+       "p": 0.16
+      },
+      {
+       "text": "An omitted benchmark, automated evaluation/test-set generation, or empirical scaling/cost-law analysis pillar",
+       "p": 0.15
+      },
+      {
+       "text": "An omitted deployment, quantization/format export (e.g., GGUF/ONNX/vLLM), or dynamic multi-LoRA routing/composition pillar",
+       "p": 0.14
+      },
+      {
+       "text": "An omitted declarative specification DSL/contract layer or integration into an upstream LLM proxy/workflow/agent system",
+       "p": 0.13
+      },
+      {
+       "text": "An omitted comparison or hybrid with another adaptation paradigm (e.g., hypernetworks/prompt-to-weights, ICL, merging, or RL/DPO on validators/judges) ",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which overarching problem framing or thesis MOST centrally organizes and motivates the target paper?",
+     "options": [
+      {
+       "text": "Inference economics and latency: replacing costly, slow frontier-LLM API prompting on narrow bespoke tasks with tiny specialized LoRAs",
+       "p": 0.26
+      },
+      {
+       "text": "Data privacy, confidentiality, or sovereignty: specializing local models without exposing any sensitive domain/user data to external APIs",
+       "p": 0.17
+      },
+      {
+       "text": "Zero-data / no-code democratization: removing labeled-data collection and ML expertise barriers so anyone can spin up custom adapters from a spec",
+       "p": 0.15
+      },
+      {
+       "text": "Prompt compression / instruction internalization: distilling lengthy system prompts, schemas, and rules out of context windows into adapter weights",
+       "p": 0.13
+      },
+      {
+       "text": "Structured-output and behavioral reliability: achieving deterministic schema/format adherence on small models where raw prompting is brittle",
+       "p": 0.11
+      },
+      {
+       "text": "Multi-teacher synthetic distillation science: overcoming single-teacher bias, mode collapse, and cost-quality bottlenecks via heterogeneous teachers",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q84 revealed that our pipeline mechanics (task spec, tiered multi-teacher synthesis, programmatic/schema validation with dedup/balancing, and student LoRA SFT) are essentially covered, while the remaining gap lies in overarching main-object identity, motivation, candidate over-specification, or an omitted co-equal pillar. Because Q87-Q89 hit NOTA with narrow guesses, we now use three orthogonal, near-exhaustive taxonomic partitions: (1) primary artifact identity/noun, (2) whether an omitted co-equal pillar vs candidate over-specification vs pure framing gap explains Q84, and (3) overarching problem thesis/motivation. Keeping p_submit low (0.04) minimizes non-submission overhead.",
+   "guide_reason": "The paper introduces a prompt-to-weight compiler ('Compile by Training') that both warm-starts from and compares against an amortized hypernetwork weight predictor (PAW), rather than being organized around any of the listed theses in Q3.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    6,
+    7
+   ],
+   "cost": 10.49860916204807,
+   "K": 270.97728149400007,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 31,
+   "candidate": {
+    "setting_and_object": "A prompt-to-weight compiler and declarative programming framework for structured LLM operations that compiles a declarative task specification (natural-language description, typed input/output schema or constraints, and optional seed examples) into a compact task-specific LoRA/QLoRA adapter on a smaller, heterogeneous student LLM without labeled task data. To compile a specification into weights, the system performs budget-aware synthetic data generation across multiple general-purpose instruct teacher LLMs spanning size and cost tiers (using cheaper models for bulk volume and frontier models for higher-quality/harder examples via configurable sample proportions), enforces deterministic programmatic/schema validation alongside deduplication and class/format balancing, and fine-tunes (and optionally further aligns or hybridizes) the student LoRA via standard next-token cross-entropy SFT on re-tokenized direct (input, output) pairs for ultra-small quantized local deployment and shared-backbone multi-LoRA serving.",
+    "findings": [
+     "Compiling declarative structured LLM specifications into task-specific student LoRA weights via tiered multi-teacher synthesis and deterministic schema/programmatic filtering matches or approaches large teacher LLM and prompt/ICL baselines on narrow structured micro-tasks at a fraction of inference cost and latency.",
+     "Allocating synthetic example volume across heterogeneous frontier and smaller/cheaper instruct teachers provides a favorable synthesis-cost-versus-accuracy Pareto frontier compared to single-teacher distillation.",
+     "Deterministic programmatic and schema validation with deduplication and balancing substantially improves structural validity and downstream accuracy of compiled adapters, comparing favorably against or complementing alternative zero-shot adaptation paradigms.",
+     "Compiled LoRA/QLoRA modules enable both ultra-small quantized local inference and high-throughput shared-backbone multi-LoRA serving across diverse bespoke enterprise and structured extraction/classification workflows."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "Within Q90 ('a compiler or declarative programming framework for structured LLM operations / prompt-to-weight compilation'), which specific abstraction best describes the main object?",
+     "options": [
+      {
+       "text": "A declarative typed-function / signature compiler (like DSPy/BAML/Pydantic-style typed input-output specs + natural-language contract) that compiles LLM functions directly into task-specific LoRA adapters",
+       "p": 0.36
+      },
+      {
+       "text": "A prompt-to-weight / specification-to-LoRA compiler ('compiling prompts/specs into weights') that frames multi-teacher synthetic distillation + validation + SFT as ahead-of-time compilation of natural-language prompts/schemas into specialized adapters",
+       "p": 0.34
+      },
+      {
+       "text": "A multi-operator / compound AI program compiler that compiles a DAG or pipeline of multiple structured LLM calls/steps into a suite of specialized per-step LoRA adapters served on a shared backbone",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "Within Q91, what exact role and identity does the other adaptation paradigm have?",
+     "options": [
+      {
+       "text": "Hybrid pipeline combining SFT with RL / preference optimization (e.g., DPO, GRPO, or rejection/RLVR) using the deterministic programmatic/schema validators (or teacher judge) as reward/preference signals",
+       "p": 0.24
+      },
+      {
+       "text": "Head-to-head comparison or hybrid with zero-shot hypernetwork / single-pass prompt-to-LoRA weight generators (e.g., Text-to-LoRA / HyperLoRA / task-vector routing), contrasting amortized weight prediction vs synthetic-distillation compilation",
+       "p": 0.28
+      },
+      {
+       "text": "Head-to-head comparison or hybrid with declarative prompt/ICL compilers (e.g., DSPy few-shot/prompt optimization) and context-distillation / prefix caching, compiling prompts into weights rather than longer prompts",
+       "p": 0.24
+      },
+      {
+       "text": "Hybrid with LoRA composition / merging / routing from a library of adapters alongside on-demand synthetic compilation",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "In this compiler/framework, what exact inputs constitute a compilable unit specification provided by the developer/user?",
+     "options": [
+      {
+       "text": "A natural-language task/system prompt plus an explicit output schema/type definition (e.g., JSON Schema / Pydantic / enum labels / regex constraints) and optional seed examples",
+       "p": 0.44
+      },
+      {
+       "text": "A declarative DSL / YAML / config file specifying task instructions, input/output schemas, deterministic validators/assertions, teacher tier mix/budget, and target base model/quantization",
+       "p": 0.32
+      },
+      {
+       "text": "Only an unstructured natural-language prompt (from which the compiler automatically infers or extracts schemas/validators before synthesis)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q90 and Q91 unlocked the exact missing framing and pillar: (1) Q90 confirms the central artifact is presented as a compiler or declarative programming framework for structured LLM operations / prompt-to-weight compilation; (2) Q91 reveals an omitted comparison or hybrid with another adaptation paradigm (such as hypernetworks/direct prompt-to-weights, in-context learning/prompt optimization, model merging, or RL/DPO on programmatic validators). We ask three targeted questions to pinpoint the exact compiler/declarative abstraction, the exact hybrid or compared adaptation paradigm in Q91, and how declarative specifications tie to validators and compilation.",
+   "guide_reason": "Q1 option 2 captures the specification-to-LoRA ahead-of-time compilation framing, while Q2 option 2 directly reveals the central hybrid warm-start and head-to-head comparison with single-pass amortized hypernetwork weight prediction (PAW). Q3 is None of the above because a specification is just natural language without required explicit output schemas, config DSLs, or automatic schema/validator extraction; submit remains false until the candidate incorporates the amortized weight-predictor warm-start/comparison and drops the schema-compiler overclaims.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2,
+    4
+   ],
+   "cost": 6.572082539012786,
+   "K": 277.54936403301286,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 32,
+   "candidate": {
+    "setting_and_object": "A prompt-to-weight (specification-to-LoRA) compiler framework that frames ahead-of-time compilation of natural-language task prompts/specifications into compact, specialized task-specific LoRA adapters for heterogeneous target LLMs\u2014contrasting and/or combining amortized zero-shot prompt-to-LoRA weight generation (e.g., hypernetwork/Text-to-LoRA style single-pass weight prediction) with synthetic-distillation compilation. In its compilation pipeline, budget-aware tiered ensembles of general-purpose instruct teacher LLMs (bulk generation from cheaper/smaller models paired with higher-quality/harder examples from frontier models under configurable proportions, optionally seeded with a few examples) synthesize batched (input, output) pairs directly from the specification; deterministic programmatic/schema validators (e.g., JSON/schema parsing, regex, label/length rules) filter, deduplicate, and balance the dataset; and standard next-token cross-entropy SFT compiles the curated examples into a lightweight student LoRA targeting both ultra-small/quantized local models and high-throughput shared-backbone multi-LoRA serving on narrow bespoke tasks (structured extraction, classification, formatting, transformation).",
+    "findings": [
+     "Ahead-of-time prompt-to-LoRA compilation via multi-teacher synthetic distillation and programmatic validation produces small specialized student adapters that match or rival large prompted teacher LLMs on bespoke structured extraction, classification, and formatting tasks while substantially outperforming single-pass zero-shot hypernetwork/Text-to-LoRA weight generators on narrow task accuracy and schema adherence.",
+     "Budget-aware tiered allocation across heterogeneous general-purpose instruct teachers\u2014combining bulk examples from inexpensive models with high-quality/hard examples from frontier models\u2014achieves strong compilation quality at a fraction of frontier-only synthesis cost.",
+     "Deterministic programmatic and schema-based validation, deduplication, and class/format balancing are critical to preventing synthetic noise and format drift before compiling synthetic data into student LoRA weights.",
+     "Compiled adapters support both ultra-small/quantized on-device deployment and shared-backbone multi-LoRA serving, eliminating repeated long-prompt inference overhead and cutting latency and serving cost by orders of magnitude."
+    ]
+   },
+   "p_submit": 0.35,
+   "questions": [
+    {
+     "question": "In Q94, how exactly do zero-shot hypernetwork / single-pass prompt-to-LoRA weight generators relate to the multi-teacher synthetic-distillation SFT compiler?",
+     "options": [
+      {
+       "text": "Purely an evaluated baseline/paradigm comparison: the compiler uses synthetic distillation + validation + SFT, and experiments benchmark it head-to-head against hypernetwork/Text-to-LoRA weight generators (and/or prompted LLMs)",
+       "p": 0.42
+      },
+      {
+       "text": "Hybrid initialization: a prompt-to-LoRA hypernetwork (or task-vector/adapter basis) predicts initial LoRA weights from the specification, which are then refined via multi-teacher synthetic SFT",
+       "p": 0.22
+      },
+      {
+       "text": "Multi-tier compiler optimization levels (e.g., -O0/-O1/-O2 or JIT vs AOT): instant hypernetwork/zero-shot adapter generation is one fast compilation mode alongside full multi-teacher synthetic-distillation SFT as a higher-optimization mode",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "To resolve Q95, what is the exact developer-provided input artifact accepted by this prompt-to-weight compiler?",
+     "options": [
+      {
+       "text": "Just a plain natural-language prompt / system prompt (optionally with output JSON/Pydantic schema and/or a few seed input-output examples and compilation budget/target-model config)",
+       "p": 0.48
+      },
+      {
+       "text": "Existing LLM API call-sites / prompt templates extracted or intercepted from application code (drop-in replacement of OpenAI/LLM chat-completion calls with compiled LoRAs)",
+       "p": 0.2
+      },
+      {
+       "text": "A declarative YAML/JSON/TOML compilation manifest or spec file defining task prompt, input/output contracts/validators, teacher tier mix, and target base model",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Does our current candidate now capture all essential components of the target paper's setting and main object needed for the judge, or is one concrete piece still missing?",
+     "options": [
+      {
+       "text": "Captures the essence once Q96 and Q97 answers are folded in (no further major missing mechanism)",
+       "p": 0.55
+      },
+      {
+       "text": "Still missing an intermediate representation (IR) or compiler-pass decomposition (e.g., front-end spec analysis, middle-end data/IR optimization, back-end target-model codegen/LoRA compilation)",
+       "p": 0.22
+      },
+      {
+       "text": "Still missing a runtime routing, fallback, or drift/recompilation mechanism between compiled LoRA and teacher/frontier LLM",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q90-Q94 unlocked the defining main object: a prompt-to-weight / specification-to-LoRA compiler ('compiling prompts/specs into weights') that frames ahead-of-time compilation of prompts/specs into specialized LoRA adapters via tiered multi-teacher synthetic (input, output) generation, deterministic programmatic/schema validation with deduplication/balancing, and student LoRA SFT\u2014paired with or contrasted against zero-shot hypernetwork / amortized prompt-to-LoRA weight generation. We now clarify whether hypernetwork weight generation is an integrated component (e.g., initialization or compiler optimization tiers like fast JIT vs thorough AOT) vs purely a baseline, clarify the exact compiler input/IR (resolving Q95 NOTA), and check if the candidate is ready to pass.",
+   "guide_reason": "Q1=2 specifies that the amortized prompt-to-weight hypernetwork warm-starts the LoRA weights before multi-teacher synthetic SFT, and Q2=1 confirms the compiler accepts a plain natural-language specification. Once those two pieces are folded in next turn, the candidate will state the complete defining mechanism (Q3=1), so submit remains false for now.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1,
+    1
+   ],
+   "cost": 4.7273031131873315,
+   "K": 282.27666714620017,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 33,
+   "candidate": {
+    "setting_and_object": "An ahead-of-time prompt-to-weight (specification-to-LoRA) compiler that compiles a plain natural-language prompt or system prompt\u2014optionally accompanied by an output JSON/Pydantic schema, a few seed input-output examples, and a compilation budget/target-model configuration\u2014into a specialized LoRA adapter for a heterogeneous target student LLM without requiring labeled downstream training data. Targeting practical bespoke micro-tasks (such as structured JSON/data extraction, custom classification, formatting, text transformation, and enterprise workflows) for both ultra-small/quantized local or on-device models and shared-backbone multi-LoRA serving, the compiler combines two adaptation paradigms in a hybrid pipeline: (1) zero-shot initialization, where a prompt-to-LoRA hypernetwork (or task-vector/adapter basis predictor) generates initial student LoRA weights directly from the task specification; (2) budget-aware multi-teacher synthetic data generation, independently batch-prompting multiple general-purpose instruct LLMs across size/cost tiers (using configurable or preset sample-count proportions where cheaper models produce bulk examples and frontier models contribute higher-quality/harder examples) to emit formatted (input, output) pairs without CoT traces; (3) deterministic programmatic and schema validation/filtering (JSON/Pydantic parsing, regex, label, and length rules) with deduplication and cross-teacher balancing; and (4) standard text-level next-token cross-entropy SFT on the re-tokenized synthetic pairs to refine the initialized student LoRA for compact inference with raw inputs or minimal instructions.",
+    "findings": [
+     "Hybrid prompt-to-weight compilation\u2014predicting initial LoRA weights from the task specification via a zero-shot prompt-to-LoRA hypernetwork (or adapter basis) and refining them via curated multi-teacher synthetic SFT\u2014substantially outperforms standalone amortized weight prediction, zero/few-shot prompting on small models, and single-paradigm baselines.",
+     "Budget-aware allocation across heterogeneous instruct teacher tiers (combining bulk synthetic examples from cheaper/smaller models with higher-quality/harder examples from frontier models) achieves a superior accuracy-versus-compilation-cost tradeoff compared to single-teacher synthesis.",
+     "Deterministic programmatic and schema-based filtering (such as JSON/Pydantic validation, regex, and label/length checks) alongside deduplication and balancing markedly improves output validity and downstream student LoRA accuracy on structured bespoke micro-tasks.",
+     "Compiling verbose task prompts and output schemas ahead of time into compact LoRA weights allows ultra-small/quantized on-device models and shared-backbone multi-LoRA servers to approach or match frontier LLM API quality while drastically reducing inference latency, token overhead, and serving cost."
+    ]
+   },
+   "p_submit": 0.9,
+   "questions": [
+    {
+     "question": "In Q96's hybrid initialization stage, which specific zero-shot weight-prediction mechanism initializes the student LoRA before multi-teacher synthetic SFT refinement?",
+     "options": [
+      {
+       "text": "A neural prompt-to-LoRA hypernetwork (text-conditioned weight generator such as Text-to-LoRA / HyperLoRA) that maps the task description embedding directly to initial LoRA matrices",
+       "p": 0.55
+      },
+      {
+       "text": "Retrieval, routing, or linear combination over a library/basis of pretrained LoRA adapters or task vectors conditioned on the task specification",
+       "p": 0.3
+      },
+      {
+       "text": "Optional/pluggable warm-start supporting either a prompt-to-LoRA hypernetwork or standard random/Kaiming LoRA initialization within the same compiler",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q98 confirms our candidate captures the essence once Q96 (hybrid initialization from a prompt-to-LoRA hypernetwork or adapter/task-vector basis refined by multi-teacher synthetic SFT) and Q97 (plain natural-language/system prompt input optionally with JSON/Pydantic schema, seed examples, and budget/target-model config) are integrated. I fold Q93, Q96, and Q97 cleanly into the candidate and set a high p_submit (0.90) with one targeted backup question.",
+   "guide_reason": "The candidate now accurately states the defining compile-by-training mechanism: compiling natural-language specifications into local specialized LoRA functions on a small quantized shared backbone by warm-starting from an amortized prompt-to-weight hypernetwork and refining via SFT on validated multi-teacher synthetic input-output pairs. For Q1, option 1 accurately describes the neural hypernetwork (amortized PAW) initialization.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate recovers the essential setting and defining compile-by-training mechanism\u2014turning a natural-language specification into a reusable local/shared-backbone LoRA adapter by warm-starting from a zero-shot prompt-to-LoRA weight predictor and refining via gradient training on multi-teacher synthetic input-output pairs\u2014while omitting or varying only secondary details such as streaming build-service overlap and schema-based data filtering."
+   },
+   "cost": 0.15200309344504995,
+   "K": 282.4286702396452,
+   "outcome": "SUBMIT"
   }
  ],
  "stats": {
-  "calls": 52,
-  "in_tok": 236898,
-  "out_tok": 35369,
-  "latency_s": 3624.188684463501
+  "calls": 69,
+  "in_tok": 348454,
+  "out_tok": 47311,
+  "latency_s": 4639.431682109833
  },
- "K_partial": 221.29375937851586,
- "finished": 1795857661.945969
+ "K_partial": 282.27666714620017,
+ "finished": 1795898951.633417,
+ "resumed_from": 25,
+ "resumed_at": 1795897936.353274,
+ "final": {
+  "setting_and_object": "An ahead-of-time prompt-to-weight (specification-to-LoRA) compiler that compiles a plain natural-language prompt or system prompt\u2014optionally accompanied by an output JSON/Pydantic schema, a few seed input-output examples, and a compilation budget/target-model configuration\u2014into a specialized LoRA adapter for a heterogeneous target student LLM without requiring labeled downstream training data. Targeting practical bespoke micro-tasks (such as structured JSON/data extraction, custom classification, formatting, text transformation, and enterprise workflows) for both ultra-small/quantized local or on-device models and shared-backbone multi-LoRA serving, the compiler combines two adaptation paradigms in a hybrid pipeline: (1) zero-shot initialization, where a prompt-to-LoRA hypernetwork (or task-vector/adapter basis predictor) generates initial student LoRA weights directly from the task specification; (2) budget-aware multi-teacher synthetic data generation, independently batch-prompting multiple general-purpose instruct LLMs across size/cost tiers (using configurable or preset sample-count proportions where cheaper models produce bulk examples and frontier models contribute higher-quality/harder examples) to emit formatted (input, output) pairs without CoT traces; (3) deterministic programmatic and schema validation/filtering (JSON/Pydantic parsing, regex, label, and length rules) with deduplication and cross-teacher balancing; and (4) standard text-level next-token cross-entropy SFT on the re-tokenized synthetic pairs to refine the initialized student LoRA for compact inference with raw inputs or minimal instructions.",
+  "findings": [
+   "Hybrid prompt-to-weight compilation\u2014predicting initial LoRA weights from the task specification via a zero-shot prompt-to-LoRA hypernetwork (or adapter basis) and refining them via curated multi-teacher synthetic SFT\u2014substantially outperforms standalone amortized weight prediction, zero/few-shot prompting on small models, and single-paradigm baselines.",
+   "Budget-aware allocation across heterogeneous instruct teacher tiers (combining bulk synthetic examples from cheaper/smaller models with higher-quality/harder examples from frontier models) achieves a superior accuracy-versus-compilation-cost tradeoff compared to single-teacher synthesis.",
+   "Deterministic programmatic and schema-based filtering (such as JSON/Pydantic validation, regex, and label/length checks) alongside deduplication and balancing markedly improves output validity and downstream student LoRA accuracy on structured bespoke micro-tasks.",
+   "Compiling verbose task prompts and output schemas ahead of time into compact LoRA weights allows ultra-small/quantized on-device models and shared-backbone multi-LoRA servers to approach or match frontier LLM API quality while drastically reducing inference latency, token overhead, and serving cost."
+  ]
+ }
 }

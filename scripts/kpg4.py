@@ -56,6 +56,6 @@ def clean4(g: dict) -> list[dict]:
     return out
 
 
-def run(target_id, context_id, seed, out_path, max_turns=25):
+def run(target_id, context_id, seed, out_path, max_turns=25, resume=None):
     return kpg3.run(target_id, context_id, seed, out_path, max_turns, gen_base=GEN_SYS4, clean=clean4,
-                    protocol="kpg4-calib")
+                    protocol="kpg4-calib", resume=resume)

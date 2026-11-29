@@ -19,7 +19,7 @@ import json, math, os, sys, time
 sys.path.insert(0, ROOT + "/scripts")
 import papers  # noqa: E402
 from kpg import carbon, GEN_EFFORT, GUIDE_EFFORT, JUDGE_EFFORT, MIN_P  # noqa: E402
-from kpg2 import GEN_SYS, GEN_SCHEMA, GUIDE_SYS, GUIDE_SCHEMA, clean_questions, gen_ok, fmt_history, judge  # noqa: E402
+from kpg2 import GEN_SYS, GEN_SCHEMA, GUIDE_SYS, GUIDE_SCHEMA, clean_questions, gen_ok, fmt_history, judge, rebuild_history, resume_state  # noqa: E402
 from tech_tree_arena.evaluation.research import _fmt_idea  # noqa: E402
 
 REL = [
@@ -52,7 +52,7 @@ GEN_SCHEMA_REL["required"] = GEN_SCHEMA["required"] + ["relation_p"]
 
 
 def run(target_id: str, context_id: str | None, seed: int, out_path: str, max_turns: int = 25,
-        gen_base: str = GEN_SYS, clean=clean_questions, protocol: str = "kpg3-relq") -> dict:
+        gen_base: str = GEN_SYS, clean=clean_questions, protocol: str = "kpg3-relq", resume: dict | None = None) -> dict:
     P = {p["id"]: p for p in papers.load()}
     gold = P[target_id]["summary"]
     rel_txt = "\n".join(f"  {i+1}. {r}" for i, r in enumerate(REL))
@@ -66,13 +66,19 @@ def run(target_id: str, context_id: str | None, seed: int, out_path: str, max_tu
     rec = {"protocol": protocol, "target": target_id, "context": context_id, "seed": seed, "max_turns": max_turns,
            "efforts": [GEN_EFFORT, GUIDE_EFFORT, JUDGE_EFFORT], "started": time.time(), "status": "running", "K": None,
            "relation": None, "context_dropped": False, "turns": turns, "stats": stats}
+    t0 = 0
+    if resume is not None:
+        rec, turns, stats, K, t0 = resume_state(resume, max_turns)
+        hist, dropped = rebuild_history(turns, DROP)
+        if dropped or rec.get("context_dropped"):
+            gen_sys = gen_base
 
     def save():
         tmp = out_path + ".tmp"
         json.dump(rec, open(tmp, "w"), indent=1)
         os.replace(tmp, out_path)
 
-    for t in range(max_turns):
+    for t in range(t0, max_turns):
         ask_rel = context_id is not None and t == 0
         schema = GEN_SCHEMA_REL if ask_rel else GEN_SCHEMA
 

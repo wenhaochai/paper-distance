@@ -3,7 +3,7 @@
  "target": "2608.13546",
  "context": null,
  "seed": 1,
- "max_turns": 25,
+ "max_turns": 40,
  "efforts": [
   "medium",
   "medium",
@@ -2038,15 +2038,963 @@
    "cost": 5.473931188332412,
    "K": 169.3135113770352,
    "outcome": "ANSWER"
+  },
+  {
+   "t": 26,
+   "candidate": {
+    "setting_and_object": "Real-time interactive 6-DoF camera-controllable video world modeling via a few-step chunk-wise causal autoregressive video Diffusion Transformer (DiT) coupled with an explicit, persistent 3D spatial memory of multiple local 3D point-cloud submaps. During streaming inference, generation runs in a chunk-synchronous loop alongside recent-frame context: after generating each short video chunk, an auxiliary fast feed-forward 3D reconstruction/depth model lifts the generated RGB frames into 3D and directly unprojects them using the commanded 6-DoF camera poses into a shared world frame, storing each chunk/keyframe as its own local point-cloud submap rather than fusing a noisy monolithic cloud. To generate the next chunk, top-K FOV-overlapping submaps are retrieved and rendered via pixel-wise depth-buffered / confidence-weighted compositing into a single 2D RGB projection per target view. Camera control enters the DiT solely through these rendered 2D projections without separate pose embeddings: projections are encoded by the video VAE, filtered by visibility mask into sparse visible patch tokens (omitting unobserved regions), concatenated sequence-wise into the causal DiT, and dropped from the KV cache once the chunk is generated. For real-time few-step generation with faithful 6-DoF geometry, the causal student is trained on offline ground-truth 3D projections using a hybrid objective pairing causal rollout distribution-matching distillation (with a projection-unconditioned frozen real-score teacher) and a co-trained conditional flow-matching velocity MSE loss on noisy posed video chunks.",
+    "findings": [
+     "Storing per-chunk/keyframe local 3D point-cloud submaps and rendering top-K FOV-overlapping submaps with pixel-wise depth buffering/blending avoids the cross-time depth inconsistency and ghosting of a single fused global cloud, enabling consistent revisit memory over long horizons.",
+     "Injecting 6-DoF camera control and 3D scene memory solely as temporary, visibility-masked sparse 2D projection VAE tokens concatenated into the DiT sequence (and discarded after each chunk) achieves accurate trajectory control without extra pose embeddings while keeping attention and KV-cache overhead low for real-time streaming.",
+     "Pairing a projection-unconditioned frozen DMD score teacher on causal student rollouts with a co-trained conditional flow-matching loss on ground-truth posed chunks preserves both few-step visual realism and strict 3D geometric alignment without requiring a projection-conditioned score teacher.",
+     "Integrating fast feed-forward online 3D submap reconstruction with distilled causal chunk generation achieves real-time interactive streaming rates while outperforming prior video world models in long-horizon stability, revisit consistency, and 6-DoF camera adherence."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "Beyond chunk-synchronous local 3D submaps, depth-buffered 2D RGB projection into temporary sparse DiT tokens, and hybrid unconditioned-DMD plus conditional flow-matching training, which area contains the most important remaining technical mechanism of the paper (if any)?",
+     "options": [
+      {
+       "text": "DiT token positional encoding (RoPE), attention mask structure, or short-term KV-cache management",
+       "p": 0.24
+      },
+      {
+       "text": "3D submap construction (specific 3D/depth model alignment), outlier/point filtering, or handling dynamic scene objects",
+       "p": 0.24
+      },
+      {
+       "text": "Training stage curriculum, synthetic projection/mask augmentation to bridge the train-inference gap, or noise/timestep scheduling",
+       "p": 0.22
+      },
+      {
+       "text": "Asynchronous/pipelined multi-GPU streaming system execution or interactive scene/object editing",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    },
+    {
+     "question": "During long-horizon causal streaming inference, how are the initial input and short-term video context structured alongside the temporary sparse 3D submap projection tokens?",
+     "options": [
+      {
+       "text": "Image-to-world (or text-generated initial frame) with a rolling/sliding-window KV cache of recent clean generated chunks (plus optional initial/sink frame) in the causal DiT",
+       "p": 0.45
+      },
+      {
+       "text": "Only immediately preceding boundary frame(s) are kept as short-term DiT context without a multi-chunk sliding KV cache, relying on 3D submap projections for historical memory",
+       "p": 0.18
+      },
+      {
+       "text": "Text-to-video streaming without an initial reference image, maintaining a sliding-window KV cache of recent clean generated chunks alongside the sparse 3D projection tokens",
+       "p": 0.15
+      },
+      {
+       "text": "Compressed or selectively pruned KV cache of historical video frames combined with the temporary sparse 3D projection tokens",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Questions Q1-Q58 have established the full core architecture and training paradigm: chunk-synchronous causal video DiT world modeling with FOV-indexed local 3D point-cloud submaps unprojected via commanded 6-DoF poses, depth-buffered top-K 2D RGB projection encoded by the VAE into temporary mask-filtered sparse patch tokens (providing pose-free 6-DoF control and dropped after each chunk), and hybrid training combining causal rollout DMD (using a projection-unconditioned teacher) with co-trained conditional flow matching on offline GT projections. Many micro-detail guesses hit None of the above, costing bits. We synthesize a clean, comprehensive candidate with p_submit=0.50 and ask two broad partition questions to identify any remaining pillar and clarify short-term KV-cache/input context.",
+   "guide_reason": "The candidate completely omits the paper's second core pillar\u2014designing a linear-scaling, sparsely-attending long-horizon distillation teacher with per-chunk text conditioning for full-window (~30s) DMD rollout supervision\u2014which none of Q1's options cover, and Evoke uses a bounded multi-tier recurrent latent history without KV caching rather than any KV-cache scheme in Q2.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5
+   ],
+   "cost": 6.243318260190996,
+   "K": 175.5568296372262,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 27,
+   "candidate": {
+    "setting_and_object": "Real-time, long-horizon 6-DoF camera-controllable interactive world modeling / streaming video generation using a chunk-wise causal Diffusion Transformer (DiT) coupled in a chunk-synchronous loop with an explicit persistent 3D memory of local point-cloud submaps, conditioned via temporary sparse VAE-encoded 2D target-view RGB projection tokens, and distilled for few-step streaming via a hybrid causal DMD plus conditional flow-matching objective.",
+    "findings": [
+     "Chunk-synchronous local 3D submap memory: After generating each video chunk, a fast feed-forward 3D/depth model lifts the RGB frames and unprojects them with the commanded 6-DoF camera poses into a shared world frame as local point-cloud submaps (avoiding global-cloud depth ghosting); for the next chunk, FOV-overlapping submaps are retrieved and composited via depth-buffering or confidence/overlap blending into a single 2D RGB projection per target frame, serving as the sole 6-DoF camera control input to the DiT.",
+     "Temporary sparse-token DiT conditioning: Target-view 2D RGB projections are encoded by the video VAE, mask-filtered to retain only visible (non-empty) patch tokens, and concatenated sequence-wise into the causal DiT alongside recent short-term frame KV-cache context without altering latent channels, then dropped from the KV cache after denoising the chunk.",
+     "Hybrid causal distillation without a 3D-conditioned teacher: Using sparse 3D projection tokens constructed offline from ground-truth posed videos, a few-step causal student is trained jointly with causal-rollout distribution matching distillation (supervised by a frozen projection-unconditioned text/I2V score teacher) and a conditional flow-matching velocity MSE loss on noisy ground-truth posed chunks to combine perceptual rollout stability with accurate 6-DoF geometric alignment.",
+     "Real-time spatially consistent exploration: Integrating few-step causal streaming diffusion, lightweight temporary sparse projection tokens, and incremental submap retrieval achieves real-time interactive 6-DoF video generation over long horizons with reduced drift and consistent geometry when revisiting previously explored scene regions."
+    ]
+   },
+   "p_submit": 0.8,
+   "questions": [
+    {
+     "question": "If a key aspect of the paper's core contribution is still missing from the candidate above, which category does it belong to?",
+     "options": [
+      {
+       "text": "Handling dynamic objects / scene motion separately from static 3D point-cloud submaps",
+       "p": 0.12
+      },
+      {
+       "text": "Aligning monocular/feed-forward depth scale or intrinsics across consecutive chunks using overlap with existing 3D submaps or metric depth",
+       "p": 0.13
+      },
+      {
+       "text": "A specific KV-cache eviction / attention-sink policy or custom attention mask / RoPE indexing between sparse projection tokens and causal video tokens",
+       "p": 0.12
+      },
+      {
+       "text": "A specific fake-score / discriminator update or noise-schedule curriculum within the hybrid DMD + flow-matching training",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.55
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q1-Q50 established all core pillars of the paper, and Q51-Q60 returned None-of-the-above on peripheral details, indicating the core mechanism is already fully identified. I will synthesize a clean, comprehensive candidate strictly adhering to all confirmed mechanisms without unconfirmed speculation, set p_submit=0.80 so the guide can profitably submit, and ask one low-cost fallback question in case a subtle piece remains.",
+   "guide_reason": "The candidate still misses the second core pillar of the paper (designing a linear-cost, sparsely-attending long-horizon teacher with per-chunk text conditioning for full-window ~30s rollout DMD supervision, alongside a bounded recurrent KV-cache-free student history), and none of the concrete options in Q1 describe this.",
+   "submit_flag": false,
+   "answers": [
+    5
+   ],
+   "cost": 3.1844245711374275,
+   "K": 178.74125420836364,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 28,
+   "candidate": {
+    "setting_and_object": "Real-time interactive, long-horizon 6-DoF camera-controllable world modeling and streaming video simulation via a few-step causal autoregressive video diffusion Transformer (DiT) coupled with persistent 3D scene memory. The framework unifies three core mechanisms: (1) Chunk-synchronous local 3D point-cloud submap memory and projection-only camera control: after generating each short video chunk, an off-the-shelf fast feed-forward 3D/depth model lifts the frames and directly unprojects them using the commanded 6-DoF camera poses into per-chunk/keyframe local 3D RGB point-cloud submaps in a shared world frame without cross-submap pose registration (avoiding the cross-time depth drift and ghosting of a monolithic fused cloud). For the next chunk, top-K frustum/FOV-overlapping submaps are retrieved, separately rendered into the target 6-DoF views, and composited via pixel-wise depth buffering or confidence/overlap-weighted blending into a single 2D RGB projection per target frame, which serves as the sole carrier of both 3D memory and 6-DoF camera control without separate pose/ray inputs to the DiT. (2) Temporary sparse conditioning tokens: each target-view 2D RGB projection is encoded by the video VAE, filtered by its visibility mask to drop empty/unobserved regions, and concatenated sequence-wise into the causal DiT alongside short-term video context as sparse visible patch tokens that are evicted from the KV cache once the chunk is generated. (3) Hybrid causal rollout distillation: using conditioning projections rendered offline from ground-truth historical frames/submaps along posed training videos, the few-step causal student is trained by pairing a frozen projection-unconditioned (text/I2V-only) DMD/Self-Forcing score teacher on causal rollouts with a co-trained supervised conditional flow-matching velocity MSE loss on noisy posed ground-truth chunks to enforce strict 6-DoF geometric alignment without requiring a projection-conditioned teacher.",
+    "findings": [
+     "Representing persistent spatial memory as pose-indexed local 3D point-cloud submaps\u2014retrieved by FOV overlap and composited across top-K views rather than naively merged into one global cloud\u2014prevents cross-time depth inconsistency and ghosting while preserving long-term revisited-place consistency.",
+     "Encoding target-view 2D RGB projections via the video VAE into mask-filtered sparse visible patch tokens that are dropped from the KV cache after each chunk achieves accurate 6-DoF camera control without explicit pose/Plucker embeddings while keeping attention cost and KV-cache size bounded over long streaming rollouts.",
+     "Co-training conditional flow-matching velocity MSE on offline-rendered posed video chunks alongside a projection-unconditioned causal rollout DMD score teacher prevents conditioning neglect and pose drift during few-step distillation without needing online 3D reconstruction in training or a projection-conditioned teacher.",
+     "The resulting chunk-synchronous generation-and-reconstruction loop enables real-time interactive streaming world exploration with superior geometric stability, revisited-view fidelity, and throughput compared to prior camera-conditioned diffusion and 3D-memory world models."
+    ]
+   },
+   "p_submit": 0.75,
+   "questions": [
+    {
+     "question": "Inside the causal DiT, what primary mechanism associates each sparse visible 2D projection patch token with its target video patch location while distinguishing it from noisy target tokens?",
+     "options": [
+      {
+       "text": "Exact matching target-patch (t, h, w) 3D RoPE indices (inherited prior to mask-filtering), distinguished from noisy target tokens via clean/zero-noise timestep conditioning, a token-type/mask embedding, or dedicated conditioning projections/LoRA",
+       "p": 0.35
+      },
+      {
+       "text": "Shifted/offset 3D RoPE indices relative to the target chunk (a temporal offset on t and/or spatial offset on h, w) so sparse conditioning tokens preserve grid layout without sharing identical RoPE coordinates with target tokens",
+       "p": 0.2
+      },
+      {
+       "text": "Explicit 3D spatial or depth-derived positional embeddings added to or replacing standard grid RoPE on the sparse conditioning tokens",
+       "p": 0.08
+      },
+      {
+       "text": "Cross-attention or dedicated conditioning blocks where noisy target tokens query the sparse projection tokens rather than sharing uniform sequence-concatenated RoPE self-attention",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.3
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q59 and Q61 both returned None of the above when asking what category of core contribution might still be missing, indicating the three core pillars are all identified. If Turn 27 was rejected or held back, it was likely due to over-specifying one branch of an 'or' answer (e.g., stating only z-buffering vs. confidence/overlap compositing) or under-explaining the organizing motivation of pairing an unconditioned DMD teacher with conditional flow matching. I refine the candidate to synthesize every confirmed mechanism cleanly without unconfirmed specifics, set p_submit=0.75, and ask one low-cost question on sparse-token DiT indexing.",
+   "guide_reason": "None of the concrete options accurately captures how visibility-mapped noise conditioning at the coarsest pyramid stage works, nor is RoPE indexing part of the central contribution. Submit is false because the candidate misses the paper's core linear-scaling long-horizon distillation teacher (sparse + retrieved + linear attention with per-chunk text prompts over full-window rollouts) and bounded recurrent KV-cache-free design.",
+   "submit_flag": false,
+   "answers": [
+    5
+   ],
+   "cost": 3.7369655941662066,
+   "K": 182.47821980252985,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 29,
+   "candidate": {
+    "setting_and_object": "A real-time interactive 6-DoF camera-controlled long-horizon streaming video world model built on a chunk-wise causal autoregressive video Diffusion Transformer (DiT) coupled in a chunk-synchronous loop with online incremental 3D reconstruction. After generating each short video chunk, an auxiliary fast feed-forward 3D/depth model lifts generated RGB frames into 3D and directly unprojects them using the commanded 6-DoF camera poses into a shared world frame without cross-submap pose registration. Rather than merging points into one noisy global cloud, each chunk or keyframe maintains a local 3D RGB point-cloud submap indexed by frustum (FOV) overlap; top-K overlapping submaps are separately projected into upcoming target views and composited via pixel-wise depth-buffering or confidence/overlap-weighted blending into one 2D RGB projection per frame, encoded by the video VAE as the sole camera-control and long-term 3D memory signal. Only mask-filtered sparse visible patch tokens (omitting unobserved regions) are concatenated sequence-wise into the causal DiT alongside recent-frame context and dropped after each chunk. Real-time few-step streaming is achieved via hybrid training combining causal rollout distribution-matching distillation (DMD/Self-Forcing) under a frozen projection-unconditioned score teacher with a co-trained conditional flow-matching velocity MSE loss on posed video chunks using offline ground-truth 3D projections.",
+    "findings": [
+     "Storing separate per-chunk or keyframe local 3D point-cloud submaps retrieved by FOV overlap and composited via depth-buffered or overlap-weighted rendering avoids cross-time depth inconsistency and ghosting compared to a single merged global point cloud, enabling consistent place revisiting over long horizons.",
+     "Encoding composited 2D target-view RGB projections via the video VAE and injecting only mask-filtered sparse visible patch tokens sequence-wise into the causal DiT\u2014then evicting them after chunk generation\u2014provides unified 6-DoF camera control and spatial memory without channel modifications or unbounded KV-cache growth.",
+     "Co-training few-step causal rollout score/distribution matching distillation using an unconditioned frozen DMD teacher alongside a conditional flow-matching MSE loss with offline ground-truth 3D projections achieves real-time interactive streaming speed while preserving visual quality and 6-DoF geometric alignment without online 3D reconstruction during training.",
+     "Combining short-term causal video context with the chunk-synchronous 3D submap memory loop mitigates compounding error and spatial drift in long-horizon interactive world exploration."
+    ]
+   },
+   "p_submit": 0.42,
+   "questions": [
+    {
+     "question": "In the hybrid causal training objective, how do the causal rollout DMD branch and the co-trained conditional flow-matching MSE branch use the sparse 3D projection conditioning and training data?",
+     "options": [
+      {
+       "text": "Decoupled branches: causal DMD rollouts run without sparse 3D projection tokens (unconditioned text/I2V rollouts, optionally on general unposed data) matching the unconditioned DMD teacher, while sparse 3D projection conditioning is supervised solely via the conditional flow-matching MSE loss on posed videos",
+       "p": 0.38
+      },
+      {
+       "text": "Conditioned DMD rollouts: the student's multi-chunk causal DMD rollouts do take offline ground-truth sparse 3D projection tokens along posed training videos (while DMD score networks remain unconditioned), jointly optimized with the conditional flow-matching MSE loss",
+       "p": 0.25
+      },
+      {
+       "text": "Stochastic condition dropout / mixed rollouts: sparse 3D projection tokens are randomly dropped or alternated during causal DMD rollouts (across posed or mixed posed/unposed batches) alongside the conditional flow-matching MSE loss",
+       "p": 0.19
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 28's candidate did not pass yet despite Q59 and Q61 returning None of the above for external missing modules, indicating either Turn 28 included unverified assumptions or missed clarifying the centerpiece hybrid causal distillation interaction (implied by Q23, Q37, Q45, Q47, Q50). Specifically, Q37 returned None of the above on how 2D projections are produced during DMD rollouts while Q45 confirmed offline GT projections in whichever stage uses sparse conditioning, strongly suggesting decoupled unconditioned DMD rollouts paired with conditioned flow-matching MSE (or conditioned/dropout DMD). We present a clean, comprehensive candidate faithful to Q1-Q50 and ask one focused question on the hybrid distillation structure.",
+   "guide_reason": "In long-distill, the multi-chunk self-forced DMD rollout runs without 3D warp conditioning to match the projection-unconditioned teacher while the auxiliary supervised warp-conditioning loss regularizes camera controllability on posed videos; submit is false because the candidate still omits the linear-scaling long-horizon teacher and per-chunk text supervision pillar.",
+   "submit_flag": false,
+   "answers": [
+    1
+   ],
+   "cost": 2.1818038709782916,
+   "K": 184.66002367350814,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 30,
+   "candidate": {
+    "setting_and_object": "A real-time, interactive 6-DoF camera-controllable world model built on few-step chunk-wise causal streaming video diffusion with an explicit, persistent 3D submap memory for long-horizon spatial consistency and drift-free place revisiting.",
+    "findings": [
+     "Chunk-synchronous local 3D point-cloud submap memory: during streaming rollouts, after generating each short video chunk, a fast feed-forward 3D/depth model lifts the generated RGB frames using the commanded 6-DoF camera poses into per-chunk/keyframe 3D RGB point-cloud submaps in a shared world frame, avoiding cross-time depth ghosting and geometric drift from globally merging noisy clouds.",
+     "Pose-embedding-free 2D target-view conditioning: to generate the next chunk, top-K FOV-overlapping local submaps are retrieved by camera pose/frustum overlap and composited via depth-buffered or confidence/overlap-weighted rendering into a single 2D RGB projection per target frame, serving as the sole 6-DoF camera trajectory control signal.",
+     "Ephemeral sparse DiT token injection: the rendered 2D RGB projections are encoded by the video VAE, mask-filtered to keep only visible (non-empty) patch tokens, concatenated sequence-wise into the causal DiT alongside recent causal video context, and dropped after generating the chunk so memory tokens do not accumulate in the KV cache.",
+     "Decoupled hybrid causal distillation and flow-matching training: co-trains (1) a few-step causal rollout score/distribution-matching distillation (DMD / Self-Forcing style) branch run without sparse 3D projection tokens against a frozen unconditioned video diffusion teacher to preserve visual/motion quality and fast few-step generation (unlocking unposed video data), and (2) a conditional flow-matching velocity MSE branch on posed videos using offline-rendered sparse 3D submap projections to enforce accurate 6-DoF camera control and 3D spatial consistency without online 3D rollouts during training."
+    ]
+   },
+   "p_submit": 0.85,
+   "questions": [
+    {
+     "question": "If the judge requires one additional defining technical detail beyond the decoupled hybrid DMD + flow-matching training, ephemeral sparse DiT projection tokens, and chunk-synchronous local 3D submap memory, where does it lie?",
+     "options": [
+      {
+       "text": "How the causal DiT encodes, routes, or restricts attention/positional embeddings between the sparse 2D projection tokens and the noisy target video tokens",
+       "p": 0.25
+      },
+      {
+       "text": "How the feed-forward 3D/depth estimator maintains cross-chunk depth/scale alignment or filters noisy boundary/dynamic points when building local submaps",
+       "p": 0.22
+      },
+      {
+       "text": "How parameters, adapters, or multi-stage training schedules are shared or alternated between the unconditioned causal DMD branch and the posed flow-matching branch",
+       "p": 0.23
+      },
+      {
+       "text": "How short-term causal video context (KV cache / anchor or sink frames) is maintained across long streaming rollouts alongside the dropped sparse 3D tokens",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q63 resolved the crucial previously-inaccurate assumption in our candidate: the hybrid training objective uses decoupled branches\u2014causal DMD/Self-Forcing rollouts run WITHOUT sparse 3D projection tokens against the unconditioned video diffusion score teacher (preserving motion/visual priors and allowing unposed videos), while sparse 3D projection conditioning is supervised solely via the co-trained conditional flow-matching MSE loss on posed videos with offline-rendered projections. Combined with chunk-synchronous local 3D RGB submaps in a shared world frame, FOV-retrieved depth/confidence-composited 2D RGB projections as sole 6-DoF control, and ephemeral mask-filtered sparse DiT patch tokens, the complete core contribution is captured. Submitting with high confidence (p_submit=0.85) and one fallback diagnostic question.",
+   "guide_reason": "The candidate completely omits the paper's other core pillar\u2014designing a linear-cost long-horizon distillation teacher (sparse/linear attention with per-chunk text conditioning) for full-window (~30s) DMD rollout supervision\u2014which falls outside options 1-4.",
+   "submit_flag": false,
+   "answers": [
+    5
+   ],
+   "cost": 5.473931188332412,
+   "K": 190.13395486184055,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 31,
+   "candidate": {
+    "setting_and_object": "A real-time, interactive 6-DoF camera-controllable causal streaming video world model built on a few-step chunk-wise causal video Diffusion Transformer (DiT) coupled with an explicit persistent 3D memory of local RGB point-cloud submaps, trained via a decoupled hybrid of unconditioned causal rollout distribution-matching distillation (DMD) and sparse-projection-conditioned flow matching.",
+    "findings": [
+     "Chunk-synchronous local 3D submap memory: during streaming inference, after generating each short video chunk, a fast feed-forward 3D/depth model lifts the generated frames into a per-chunk local 3D RGB point-cloud submap unprojected directly into a shared world coordinate frame via the commanded 6-DoF camera poses, avoiding cross-time depth ghosting without cross-submap pose registration.",
+     "Camera-pose-free DiT control via depth-buffered 2D projections: to condition the next chunk, top-K frustum/FOV-overlapping historical submaps are retrieved and composited via pixel-wise depth-buffering/blending into a single 2D RGB projection per target view; explicit 6-DoF camera poses are not fed to the DiT\u2014trajectory control and long-term spatial consistency enter solely through these 2D target-view projections alongside short-term causal video context.",
+     "Ephemeral sparse conditioning tokens: each target-view 2D RGB projection is VAE-encoded and mask-filtered to retain only visible/observed patch tokens (omitting unobserved regions), concatenated sequence-wise into the causal DiT attention without altering latent channel counts, and dropped from the KV cache once the chunk is generated so inference remains real-time over long horizons.",
+     "Decoupled hybrid causal distillation and flow-matching training: to enable real-time few-step causal streaming with 3D memory conditioning without a projection-conditioned teacher or online 3D reconstruction during training, the student co-trains (1) causal DMD/Self-Forcing rollouts run without sparse 3D projection tokens against a frozen unconditioned score teacher and (2) a conditional flow-matching denoising MSE loss on posed videos with offline-rendered sparse historical 3D projections."
+    ]
+   },
+   "p_submit": 0.88,
+   "questions": [
+    {
+     "question": "In the decoupled co-training of unconditioned causal DMD rollouts and sparse-projection-conditioned flow matching, how are parameters shared or parameterized between the two branches in the causal DiT?",
+     "options": [
+      {
+       "text": "A single shared DiT backbone processes both branches natively (with projection tokens simply omitted during unconditioned DMD rollouts and concatenated during posed flow-matching)",
+       "p": 0.55
+      },
+      {
+       "text": "LoRA / lightweight adapter or dedicated projection-token projection layers trained for 3D conditioning while preserving or Alternating updates with the DMD backbone",
+       "p": 0.2
+      },
+      {
+       "text": "Two-stage schedule: causal DMD distillation is performed or initialized first, followed by co-training both decoupled losses jointly to prevent forgetting few-step capability",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q63 uncovered the exact missing piece: decoupled hybrid training where causal DMD/Self-Forcing rollouts run without sparse 3D projection tokens against the unconditioned score teacher, while sparse 3D projection conditioning is supervised solely via a co-trained conditional flow-matching MSE loss on posed videos with offline-rendered historical projections. Q64 confirmed no further defining technical detail is needed for judge acceptance. Updating candidate cleanly with Q63 and setting p_submit=0.88.",
+   "guide_reason": "The candidate completely omits the paper's second core pillar\u2014designing a linear-scaling sparsely-attending long-horizon teacher with per-chunk text conditioning for full-window (~30s) DMD rollouts\u2014so submit is false. None of the concrete options accurately describe the progressive training schedule and coarse-to-fine geometry injection/supervision setup.",
+   "submit_flag": false,
+   "answers": [
+    4
+   ],
+   "cost": 6.380821783940931,
+   "K": 196.51477664578147,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 32,
+   "candidate": {
+    "setting_and_object": "A real-time, interactive 6-DoF camera-controllable causal streaming video diffusion world model that achieves long-horizon spatial consistency via an explicit persistent 3D scene memory composed of multiple local 3D RGB point-cloud submaps, trained via decoupled hybrid few-step causal distillation and conditional flow matching.",
+    "findings": [
+     "During streaming chunk-wise autoregressive generation, each newly generated video chunk is lifted into a local 3D RGB point-cloud submap using an online feed-forward 3D/depth model and known 6-DoF camera poses in a shared world frame; maintaining separate per-chunk/keyframe submaps avoids cross-time depth drift and ghosting, and top-K FOV-overlapping submaps are composited via depth-buffered/weighted rendering into a single 2D RGB target-view projection per frame.",
+     "Camera trajectory control and long-term 3D spatial memory enter the causal DiT solely through these rendered 2D target-view RGB projections (with no separate 6-DoF pose/ray input): projections are VAE-encoded, filtered to retain only sparse visible patch tokens (omitting unobserved regions), concatenated into the DiT token sequence for the current chunk alongside short-term frame context, and dropped from the KV cache afterward.",
+     "To achieve real-time few-step causal generation while preserving 6-DoF geometric alignment without needing a 3D-conditioned teacher or online 3D reconstruction during training, the causal student is trained with a decoupled hybrid objective: causal Self-Forcing/DMD rollouts run without sparse 3D projection tokens (matching a frozen unconditioned text/I2V DMD score teacher), while sparse 3D projection conditioning is co-trained solely via a conditional flow-matching denoising velocity MSE loss on posed videos using offline ground-truth 3D unprojections.",
+     "Combining chunk-synchronous local 3D submap memory, ephemeral sparse projection token conditioning, and decoupled causal DMD plus flow-matching co-training enables real-time, spatially consistent long-horizon interactive 3D world exploration that reliably revisits previously seen locations without compounding drift."
+    ]
+   },
+   "p_submit": 0.85,
+   "questions": [
+    {
+     "question": "In the decoupled co-training objective, how are the few-step causal DMD updates and the conditional flow-matching MSE updates scheduled or combined?",
+     "options": [
+      {
+       "text": "Alternating optimization steps (or separate batches per iteration) on the same shared causal DiT weights\u2014one pass/step running unconditioned causal DMD rollouts (at few-step inference noise levels) and another pass/step optimizing sparse-projection-conditioned flow matching across continuous/sampled noise levels",
+       "p": 0.45
+      },
+      {
+       "text": "Pre-training / fine-tuning with conditional flow matching first, or freezing the base causal DMD backbone and only updating projection-specific adapter/token layers, rather than simultaneous shared-weight co-training",
+       "p": 0.15
+      },
+      {
+       "text": "Evaluating the flow-matching MSE loss exclusively on the discrete few-step causal timestep schedule used by the student rather than full continuous timesteps",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.28
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 31 confirmed the crucial decoupled co-training mechanism in Q63 (causal DMD rollouts run without sparse 3D projection tokens against an unconditioned DMD score teacher, while sparse 3D projection conditioning is supervised solely via conditional flow-matching MSE on posed videos using offline GT depth/point-cloud renders), and Q64's 'None of the above' indicates no further major missing mechanism remains. Updating the candidate to incorporate Q63 should satisfy the judge. Setting high p_submit (0.85) with one cheap question as a safeguard.",
+   "guide_reason": "The candidate still misses the second core pillar\u2014the linear-scaling sparsely-attending long-horizon teacher with per-chunk text conditioning for full-window (~30s) DMD supervision, as well as the bounded recurrent local history\u2014and none of the concrete options in Q1 accurately describe the progressive training plus retained auxiliary warp-conditioning regularizer.",
+   "submit_flag": false,
+   "answers": [
+    4
+   ],
+   "cost": 4.573466861883326,
+   "K": 201.0882435076648,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 33,
+   "candidate": {
+    "setting_and_object": "A real-time interactive streaming 6-DoF camera-controlled video world model built on a few-step chunk-wise causal video Diffusion Transformer (DiT) augmented with an online local 3D point-cloud submap memory. In a chunk-synchronous streaming loop, a fast feed-forward 3D reconstruction/depth model lifts each newly generated video chunk into a per-chunk local 3D point-cloud submap in a shared world frame via direct unprojection with the commanded 6-DoF camera poses (avoiding a noisy merged global cloud). Before generating the next chunk, top-K FOV-overlapping submaps are retrieved and composited via depth-buffered/weighted rendering into a single 2D target-view RGB projection per frame\u2014the sole 6-DoF camera control signal to the DiT, with no separate pose embeddings. Each VAE-encoded 2D projection is filtered by visibility mask into sparse visible patch tokens concatenated into the DiT sequence alongside short-term context during chunk denoising and dropped from the KV cache afterward. Training co-trains two decoupled branches: projection-unconditioned causal DMD/Self-Forcing rollouts against a frozen unconditioned text/I2V score teacher, and conditional flow-matching velocity MSE on posed videos using offline-rendered sparse 3D projection tokens.",
+    "findings": [
+     "Storing separate per-chunk local 3D point-cloud submaps in a shared world frame and compositing top-K FOV-overlapping submaps via depth-buffered/weighted 2D projections avoids cross-time depth inconsistency and ghosting from global cloud merging while enabling consistent long-term place revisitation without explicit camera-pose embeddings.",
+     "Representing 2D submap projections as mask-filtered sparse visible patch tokens concatenated into the causal DiT sequence only during current-chunk denoising and immediately evicted from the KV cache avoids wasted compute on unobserved regions and keeps streaming memory and latency bounded.",
+     "Decoupling projection-unconditioned few-step causal DMD rollouts (supervised by a frozen text/I2V score teacher without online 3D reconstruction) from projection-conditioned flow-matching MSE on posed videos enables real-time few-step 3D-consistent generation while preserving visual quality, dynamics, and long-horizon rollout stability.",
+     "The chunk-synchronous loop pairing fast feed-forward 3D submap updates with the distilled causal video DiT achieves real-time interactive long-horizon 6-DoF world exploration with stronger spatial memory consistency and trajectory fidelity than prior camera-controlled and memory-based world models."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "In the decoupled co-training setup, how are training datasets used across the unconditioned causal DMD branch and the projection-conditioned flow-matching branch, and what capability does this unlock?",
+     "options": [
+      {
+       "text": "Unconditioned causal DMD trains on open-domain/dynamic unposed videos or text-I2V prompts while conditional flow matching trains on posed 3D/static video datasets, preserving scene dynamics and open-world diversity alongside 6-DoF 3D consistency",
+       "p": 0.42
+      },
+      {
+       "text": "Both branches train on the same posed video dataset; decoupling is strictly to avoid needing a 3D-conditioned score teacher or expensive online 3D reconstruction during multi-chunk DMD rollouts",
+       "p": 0.28
+      },
+      {
+       "text": "Conditional flow matching trains on synthetic/game-engine posed 3D sequences with exact geometry while unconditioned causal DMD trains on real-world videos for sim-to-real visual realism",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "During long-horizon causal streaming inference, how is short-term video context managed across chunks alongside the ephemeral sparse 3D submap projection tokens?",
+     "options": [
+      {
+       "text": "Sliding-window KV cache of recent clean chunks combined with a persistent initial/attention-sink frame KV cache",
+       "p": 0.26
+      },
+      {
+       "text": "Pure sliding-window KV cache of only the most recent clean chunk(s) without a persistent sink frame, relying on 3D submap projections when revisiting initial views",
+       "p": 0.24
+      },
+      {
+       "text": "No persistent cross-chunk DiT KV cache: each chunk conditions only on VAE-encoded overlapping boundary/anchor frame(s) from the previous chunk plus the sparse 3D projection tokens",
+       "p": 0.18
+      },
+      {
+       "text": "Periodic KV-cache clearing/recaching or noisy context conditioning (Diffusion/Rolling Forcing style) across chunks to prevent KV accumulation drift",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "When lifting each newly generated video chunk into the shared 3D world frame via direct unprojection with commanded 6-DoF poses, how is depth scale consistency maintained across chunks?",
+     "options": [
+      {
+       "text": "Pose-conditioned feed-forward 3D estimation: commanded 6-DoF camera poses are passed as input into the 3D/depth model so predicted depths are inherently scale-aligned to those poses",
+       "p": 0.24
+      },
+      {
+       "text": "Scale (or scale-shift) alignment of newly predicted chunk depths against the rendered depth buffer of existing 3D submaps or overlapping previous-chunk depths",
+       "p": 0.24
+      },
+      {
+       "text": "Predicting both depth and relative poses in the feed-forward 3D model, computing the scale factor aligning predicted poses to commanded 6-DoF poses, and rescaling depth before unprojection",
+       "p": 0.18
+      },
+      {
+       "text": "Stateful/recurrent streaming 3D reconstruction (e.g., CUT3R/Stream3R) or direct zero-shot metric depth estimation paired with consistently scaled camera poses without per-chunk rescaling",
+       "p": 0.19
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 32 was not accepted, meaning either prior phrasing omitted/speculated something or one factual piece from the NOTA clusters (data synergy in decoupled co-training, short-term streaming KV-cache management, or cross-chunk depth-to-pose scale alignment) is part of the target's core essence. We synthesize all confirmed mechanisms cleanly\u2014chunk-synchronous per-chunk 3D submaps in a shared world frame, depth-buffered top-K FOV rendering as sole 6-DoF control, ephemeral sparse visible DiT tokens dropped post-chunk, and decoupled unconditioned causal DMD plus posed offline-rendered flow-matching co-training\u2014set p_submit=0.50, and ask three orthogonal concrete questions.",
+   "guide_reason": "The candidate still misses the paper's second core pillar\u2014designing a linear-cost sparsely-attending long-horizon distillation teacher with per-chunk text conditioning to supervise ~30s self-forced rollouts\u2014and instead assumes a standard unconditioned frozen teacher with dataset-split co-training. All concrete options in Q1-Q3 make false claims about dataset splitting, KV-cache/boundary-only context (the model uses a tiered 19-frame local history with no KV caching), and cross-chunk depth-scale alignment.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5,
+    5
+   ],
+   "cost": 9.210896782498619,
+   "K": 210.29914029016342,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 34,
+   "candidate": {
+    "setting_and_object": "Real-time interactive 6-DoF camera-controlled streaming video world modeling using a few-step chunk-wise causal video diffusion Transformer (DiT) coupled with an online persistent local 3D point-cloud submap memory. In a chunk-synchronous inference loop, each generated video chunk is lifted into a local 3D RGB point-cloud submap by a fast feed-forward 3D/depth model and directly unprojected into a shared world frame using the commanded 6-DoF camera poses without cross-submap registration. For the next chunk, top-K FOV-overlapping local submaps are retrieved and composited via pixel-wise depth buffering/weighting into a single 2D RGB target-view projection per frame\u2014serving as the sole 6-DoF camera control and long-term spatial memory input without separate camera-pose embeddings. Projections are VAE-encoded, filtered into sparse visible patch tokens concatenated into the DiT sequence, and dropped from the KV cache after generating the chunk. Training combines offline-rendered ground-truth 3D projections in a conditional flow-matching velocity MSE branch on posed videos with a decoupled, projection-unconditioned causal rollout DMD/Self-Forcing distillation branch.",
+    "findings": [
+     "Maintaining separate per-chunk/keyframe local 3D point-cloud submaps and compositing top-K FOV-overlapping submaps via pixel-wise z-buffering avoids cross-time depth inconsistency and ghosting from naive global point-cloud fusion while preserving long-horizon spatial consistency when revisiting locations.",
+     "Unifying 6-DoF camera trajectory control and long-term 3D scene memory solely through target-view 2D RGB submap projections eliminates separate camera-pose/Plucker ray embeddings inside the diffusion backbone.",
+     "Encoding 2D RGB projections into mask-filtered sparse visible VAE patch tokens (omitting unobserved regions) and evicting them from the DiT KV cache immediately after each chunk keeps streaming attention compute and memory bounded for real-time generation.",
+     "Decoupling few-step causal DMD rollouts (supervised by a frozen unconditioned text/I2V score teacher without 3D projections) from co-trained conditional flow matching on offline-rendered posed video chunks achieves real-time few-step streaming and accurate 3D geometric control without online 3D reconstruction during training or a 3D-conditioned teacher."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "What primary challenge or capability motivates decoupling the unconditioned causal DMD rollout branch from the sparse-projection-conditioned flow-matching branch?",
+     "options": [
+      {
+       "text": "Preserving rich scene/object dynamics and general visual priors (from dynamic text/video prompts or data-free rollouts) while learning 6-DoF 3D control from static-heavy posed 3D datasets without static-scene overfitting",
+       "p": 0.38
+      },
+      {
+       "text": "Bypassing the computational bottleneck and instability of running online 3D reconstruction/rendering inside multi-chunk student DMD rollouts or training a separate 3D-conditioned score teacher",
+       "p": 0.24
+      },
+      {
+       "text": "Enabling single-stage joint adaptation from a base video diffusion model into a 3D-memory-conditioned few-step causal generator without sequential stage degradation",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.24
+      }
+     ]
+    },
+    {
+     "question": "Which mechanism is used in 3D submap construction or projection conditioning to maintain geometric/visual robustness across chunks?",
+     "options": [
+      {
+       "text": "Filtering unreliable 3D points when constructing submaps (e.g., confidence thresholding, sky/background removal, depth-discontinuity/edge pruning, or dynamic-object masking)",
+       "p": 0.28
+      },
+      {
+       "text": "Applying random masking, patch dropout, corruption, or non-adjacent historical frame sampling to offline 2D projections during flow-matching training to bridge the train-inference projection gap",
+       "p": 0.24
+      },
+      {
+       "text": "Running a stateful or overlapping-window multi-view 3D/depth predictor (e.g., CUT3R/Stream3R/VGGT) or aligning predicted chunk scale/depths to commanded poses or prior submaps",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.28
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "All previous candidates were rejected by the judge, though Q63 (decoupled causal DMD vs projection-conditioned flow matching) was only confirmed on Turn 31. We synthesize a clean, zero-hallucination candidate integrating every confirmed pillar: interactive 6-DoF streaming world modeling, chunk-synchronous local 3D RGB point-cloud submaps unprojected with commanded poses, top-K FOV-overlap z-buffered 2D RGB projections as the sole camera-control and spatial-memory interface, ephemeral mask-filtered sparse VAE patch tokens dropped after each chunk, and decoupled co-training of unconditioned causal DMD rollouts with offline-rendered sparse-projection flow matching. We set p_submit=0.50 and ask two broad non-conjunctive questions on the motivation of decoupled training and submap/projection robustness.",
+   "guide_reason": "The candidate still misses the second core pillar: designing a linear-cost sparsely-attending long-horizon teacher with per-chunk text conditioning for ~30s full-window DMD rollout supervision. All concrete options in Q1 and Q2 mischaracterize either the distillation motivation or the world state bank construction, so None of the above is selected for both.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4
+   ],
+   "cost": 4.895394956770689,
+   "K": 215.19453524693412,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 35,
+   "candidate": {
+    "setting_and_object": "Real-time interactive 6-DoF camera-controllable streaming video diffusion world modeling for long-horizon generation with persistent 3D spatial consistency. The method couples a few-step causal autoregressive video DiT with an online local-submap 3D point-cloud memory, ephemeral sparse projection conditioning, and decoupled hybrid distillation: (1) in a chunk-synchronous streaming loop, after generating each short video chunk (using short-term video context/KV cache), a fast feed-forward 3D/depth model lifts generated RGB frames into a per-chunk local 3D RGB point-cloud submap directly unprojected into a shared world frame via the commanded 6-DoF camera poses, avoiding a single noisy fused global cloud; (2) for the next chunk, FOV-overlapping submaps are retrieved and top-K submaps are composited via depth-buffering or overlap/confidence blending into a single 2D RGB projection per target frame encoded by the video VAE, with no separate camera-pose embeddings fed to the DiT so 6-DoF control enters solely through these 2D projections; (3) unobserved projection regions are masked out so only sparse visible patch tokens are concatenated sequence-wise into DiT attention without altering latent channels, then evicted after generating the chunk; (4) training adapts a causal/distilled video DiT by co-training projection-unconditioned causal DMD/Self-Forcing student rollouts (against a frozen unconditioned score teacher) alongside standard conditional flow-matching velocity MSE on noisy posed ground-truth chunks conditioned on offline-rendered sparse 3D submap projections.",
+    "findings": [
+     "Maintaining separate per-chunk local 3D RGB point-cloud submaps and compositing FOV-overlapping views via depth-buffering/blending preserves long-horizon 3D geometric consistency when revisiting prior locations while avoiding ghosting and cross-time depth drift from naive global point-cloud fusion.",
+     "Masking out empty projection regions into sparse visible DiT conditioning tokens and dropping them from the KV cache after each chunk bounds attention and memory cost, enabling real-time interactive streaming alongside chunk-synchronous feed-forward 3D reconstruction.",
+     "Representing 6-DoF camera trajectory control purely through target-view 2D RGB submap projections achieves accurate interactive camera steering without adding explicit ray/pose embeddings or modifying DiT latent channels.",
+     "Decoupling few-step causal DMD rollouts (run without 3D projection tokens) from offline sparse-projection-conditioned flow-matching co-training instills 3D memory adherence without online 3D reconstruction during training rollouts or a projection-conditioned score teacher."
+    ]
+   },
+   "p_submit": 0.8,
+   "questions": [
+    {
+     "question": "Which single additional capability or system feature, if any, is most prominently highlighted as part of the paper's core contribution beyond the components in our candidate?",
+     "options": [
+      {
+       "text": "Preserving natural scene dynamics and open-domain visual diversity (e.g., image/text-to-world across indoor and outdoor scenes) enabled by keeping the causal DMD rollout branch unconditioned on static posed datasets",
+       "p": 0.25
+      },
+      {
+       "text": "Interactive mid-rollout text-prompt switching or controllable scene editing while maintaining the persistent 3D spatial layout",
+       "p": 0.12
+      },
+      {
+       "text": "Explicit dynamic-object segmentation/masking during 3D lifting so moving foreground entities are excluded from static 3D submaps",
+       "p": 0.1
+      },
+      {
+       "text": "Asynchronous multi-stream/multi-GPU pipelining that overlaps feed-forward 3D submap updates with causal DiT chunk generation",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.4
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q1-Q63 establish the complete architecture and training recipe, while Q59/Q61/Q64-Q71 returned None-of-the-above because the target summary does not specify micro-details like RoPE indexing or depth-scale solvers, and Turn 34 likely held p_submit too low after consecutive None-of-the-above answers. We synthesize every confirmed component cleanly: chunk-synchronous local 3D RGB submap reconstruction unprojected with commanded 6-DoF poses, FOV-overlap top-K retrieval with depth-buffered/weighted 2D RGB compositing, pose-free DiT camera control solely via ephemeral sparse visible VAE projection tokens dropped from the KV cache after each chunk, and decoupled co-training of projection-unconditioned causal DMD rollouts with offline sparse-projection-conditioned flow matching. Setting p_submit=0.80 and asking one low-cost question in case an extra capability is highlighted.",
+   "guide_reason": "Option 2 is true and central: mid-session per-chunk text-prompt responsiveness ('evocation') alongside the persistent 3D geometric world state bank is a core capability, whereas the candidate still misses both this and the custom linear-scaling long-horizon distillation teacher.",
+   "submit_flag": false,
+   "answers": [
+    2
+   ],
+   "cost": 5.380821783940931,
+   "K": 220.57535703087507,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 36,
+   "candidate": {
+    "setting_and_object": "A real-time interactive streaming 3D-consistent world model built on a few-step chunk-wise causal video diffusion Transformer (DiT) controlled by 6-DoF camera trajectories and interactive text prompts (supporting mid-rollout prompt switching and controllable scene dynamics/editing). Long-term spatial memory is maintained as multiple local 3D RGB point-cloud submaps in a chunk-synchronous loop: after generating each short video chunk, a fast feed-forward 3D reconstruction/depth model lifts the generated frames and directly unprojects them into a shared world frame using the commanded 6-DoF poses (keeping per-chunk/keyframe submaps separate to avoid cross-time ghosting). For the next chunk, top-K frustum/FOV-overlapping submaps are retrieved and rendered via pixel-wise depth-buffered selection or confidence/overlap-weighted blending into a single 2D RGB projection per target view\u2014the sole pathway through which 6-DoF camera control enters the DiT\u2014which is VAE-encoded, mask-filtered to retain only visible patch tokens, concatenated ephemerally into the DiT token sequence alongside short-term recent frame/KV-cache context, and dropped after chunk generation. Few-step streaming generation is trained via a decoupled hybrid objective combining projection-free causal rollout score/distribution-matching distillation (DMD/Self-Forcing style) against a frozen unconditioned video teacher with conditional flow-matching velocity MSE supervision on posed videos using offline-rendered sparse 3D projections.",
+    "findings": [
+     "Maintaining separate per-chunk local 3D point-cloud submaps aligned in a shared world frame via commanded 6-DoF poses and rendering FOV-overlapping submaps via depth-buffered/weighted compositing maintains long-horizon spatial consistency when revisiting locations while avoiding global point-cloud drift and ghosting.",
+     "Encoding target-view 3D submap projections as mask-filtered sparse visible VAE patch tokens concatenated only for the current chunk (and then evicted from the KV cache) provides accurate 6-DoF camera control without extra pose embeddings or unbounded context growth.",
+     "Decoupling unconditioned causal DMD rollouts from sparse-projection-conditioned flow-matching supervision achieves real-time few-step generation with 3D geometric fidelity while preserving open-domain visual dynamics and interactive mid-rollout text-prompt switching or scene editing on a persistent 3D layout."
+    ]
+   },
+   "p_submit": 0.75,
+   "questions": [
+    {
+     "question": "How does interactive mid-rollout text-prompt switching or controllable scene editing operate alongside the persistent 3D submap memory and decoupled training?",
+     "options": [
+      {
+       "text": "Decoupled DMD rollouts on text-video data preserve open-domain promptability and dynamics missing from static posed 3D datasets, allowing mid-rollout text-prompt changes to inject new dynamic events/objects or visual edits while sparse 3D submap projections preserve scene geometry",
+       "p": 0.48
+      },
+      {
+       "text": "When switching text prompts to edit scene style/appearance or content mid-rollout, historical RGB point-cloud submaps are selectively cleared, re-stylized, or overridden by Depth/Control conditioning so edits persist consistently in 3D",
+       "p": 0.18
+      },
+      {
+       "text": "Dynamic objects/edits triggered by text prompts are segmented out when updating static 3D point-cloud submaps so transient motion does not corrupt persistent background 3D geometry",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q72 confirmed interactive mid-rollout text-prompt switching or controllable scene editing while preserving persistent 3D spatial layout. Integrating this with all confirmed mechanisms\u2014chunk-synchronous local 3D point-cloud submaps unprojected via commanded 6-DoF poses, FOV-based retrieval and z-buffered/blended 2D RGB rendering as the sole camera-control signal, VAE-encoded mask-filtered sparse visible patch tokens appended ephemerally to the causal DiT alongside short-term context, and decoupled hybrid training combining projection-free causal DMD rollouts with offline-rendered sparse-projection conditional flow matching\u2014gives a complete picture of the paper. Setting p_submit=0.75 and asking one focused question on how interactive text-prompt switching/editing interacts with the 3D memory and decoupled training.",
+   "guide_reason": "The candidate misses the second core pillar (designing a linear-cost sparsely-attending long-horizon teacher with per-chunk text conditioning for ~30s full-window DMD supervision), and none of the offered explanations for mid-rollout prompt switching match how 'evocation' is trained.",
+   "submit_flag": false,
+   "answers": [
+    4
+   ],
+   "cost": 4.321928094887362,
+   "K": 224.89728512576244,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 37,
+   "candidate": {
+    "setting_and_object": "A real-time interactive 6-DoF camera- and text-controllable streaming video world model built by adapting a few-step causal autoregressive video Diffusion Transformer (DiT) with an explicit persistent 3D submap memory and decoupled causal distillation.",
+    "findings": [
+     "Maintains long-horizon spatial consistency via a chunk-synchronous loop: after generating each video chunk, a fast feed-forward 3D/depth model lifts the frames and commanded 6-DoF poses into local 3D RGB point-cloud submaps in a shared world frame, avoiding cross-time ghosting from a monolithic global cloud.",
+     "Retrieves FOV-overlapping local 3D submaps and composites them via pixel-wise depth-buffered/weighted rendering into a single 2D RGB projection per target view\u2014providing the sole 6-DoF camera trajectory signal without separate pose inputs\u2014which is VAE-encoded into sparse visible patch tokens temporarily concatenated into the causal DiT sequence and dropped from the KV cache after each chunk.",
+     "Trains few-step streaming generation via a decoupled hybrid objective: unconditioned causal DMD / Self-Forcing rollouts (without sparse 3D projection tokens) match a frozen unconditioned video score teacher to preserve visual quality and dynamics, while sparse 3D projection conditioning is supervised solely via conditional flow-matching MSE on offline-projected posed videos.",
+     "Achieves real-time long-horizon 6-DoF exploration with consistent 3D place revisiting as well as interactive mid-rollout text-prompt switching and controllable scene editing while preserving the underlying 3D spatial layout."
+    ]
+   },
+   "p_submit": 0.65,
+   "questions": [
+    {
+     "question": "If one defining mechanism is still missing or understated in our candidate, what does it specifically involve?",
+     "options": [
+      {
+       "text": "Selective 3D submap invalidation, replacement, or re-coloring / depth-only projection when text prompts switch or scene edits occur",
+       "p": 0.18
+      },
+      {
+       "text": "Starting directly from an already-distilled causal video DiT (e.g., Self-Forcing / CausVid) and co-training decoupled DMD rollouts as anti-forgetting regularization while learning 3D projection conditioning",
+       "p": 0.22
+      },
+      {
+       "text": "Masking or dropping out portions of the 2D submap projections / historical KV cache during training or prompt switching so text prompts can override stale RGB appearance",
+       "p": 0.18
+      },
+      {
+       "text": "Handling dynamic objects vs. static background separately when constructing or projecting the 3D point-cloud submaps",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.3
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q72 confirmed interactive mid-rollout text-prompt switching or controllable scene editing while preserving persistent 3D spatial layout, while Q73 ruled out our initial guesses for its mechanism. Incorporating this capability clearly into the candidate alongside the chunk-synchronous local 3D point-cloud submaps, depth-buffered 2D RGB projection into temporary sparse visible DiT patch tokens (serving as the sole 6-DoF camera control), and decoupled causal DMD rollout + conditional flow-matching MSE co-training gives a complete characterization of the paper's core idea. We set p_submit=0.65 and ask one targeted question to uncover any missing mechanism in how editing/dynamics or model adaptation works if the judge still withholds acceptance.",
+   "guide_reason": "All four concrete options describe mechanisms absent from the target paper, whose missing second pillar is a custom linear-scaling sparse/linear-attention long-horizon distillation teacher with per-chunk text conditioning rather than submap invalidation, anti-forgetting from a pre-distilled checkpoint, projection dropout for editing, or dynamic/static separation.",
+   "submit_flag": false,
+   "answers": [
+    5
+   ],
+   "cost": 3.2515387669959646,
+   "K": 228.1488238927584,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 38,
+   "candidate": {
+    "setting_and_object": "A real-time interactive streaming 6-DoF camera- and text-controllable video world model built on a few-step chunk-wise causal Diffusion Transformer (DiT) augmented with persistent explicit 3D spatial memory, enabling long-horizon exploration without geometric drift as well as interactive mid-rollout text-prompt switching and controllable scene editing while preserving the 3D spatial layout. During streaming inference, the system runs a chunk-synchronous loop with an auxiliary fast feed-forward 3D/depth model that lifts each generated video chunk into a local 3D RGB point-cloud submap directly in a shared world frame using the commanded 6-DoF camera poses (storing per-chunk/keyframe submaps rather than a single merged cloud to avoid depth ghosting). Before generating the next chunk, top-K FOV-overlapping submaps are retrieved and composited via depth-buffered / confidence-weighted rendering into a single 2D target-view RGB projection per frame, VAE-encoded, filtered to keep only visible sparse patch tokens, concatenated sequence-wise into the causal DiT alongside short-term video context (serving as the sole 6-DoF camera-control signal without changing latent channels), and dropped from the KV cache after the chunk is generated. Few-step real-time generation is trained via a decoupled hybrid objective that co-trains unconditioned (text/I2V-only) causal DMD / Self-Forcing student rollouts (without sparse 3D projection tokens, matched against a frozen unconditioned score teacher) alongside a conditional flow-matching velocity MSE loss on posed videos conditioned on offline-rendered ground-truth 3D submap projections.",
+    "findings": [
+     "Maintaining multiple local per-chunk/keyframe 3D point-cloud submaps indexed by camera frustum/FOV overlap and composited via depth-buffered rendering preserves long-horizon 3D consistency when revisiting locations while avoiding cross-time depth drift and ghosting of a monolithic global point cloud.",
+     "Encoding 2D RGB target-view submap projections as ephemeral sparse visible patch tokens concatenated into the causal DiT sequence injects 6-DoF camera trajectory and long-term 3D memory without modifying latent channels or accumulating long-term projection tokens in the KV cache.",
+     "Decoupling causal rollout score distillation (run without 3D projection tokens against a frozen text/I2V score teacher) from sparse-projection-conditioned flow-matching MSE supervision on posed videos enables real-time few-step streaming generation with accurate 6-DoF geometric control and without needing a 3D-conditioned teacher or online 3D reconstruction during training.",
+     "Combining persistent 3D submap conditioning with text-conditioned causal generation preserves strong text alignment and dynamic generation capabilities, allowing users to interactively switch text prompts or edit scene dynamics/content mid-rollout while maintaining coherent 3D scene geometry."
+    ]
+   },
+   "p_submit": 0.78,
+   "questions": [
+    {
+     "question": "How does the decoupled training or 3D submap conditioning specifically support interactive mid-rollout text-prompt switching / controllable scene dynamics?",
+     "options": [
+      {
+       "text": "Unconditioned causal DMD rollouts on diverse text-video data preserve rich dynamic motion and prompt-following priors (preventing static posed-dataset bias), so changing text prompts mid-rollout generates new dynamics/events within the persistent 3D layout",
+       "p": 0.35
+      },
+      {
+       "text": "Unobserved / newly revealed image regions (omitted by sparse visible projection tokens) are guided freely by the updated text prompt while visible projected tokens anchor previously seen 3D structures",
+       "p": 0.25
+      },
+      {
+       "text": "Selective submap updating, flushing, or re-coloring / style-editing when the text prompt changes mid-rollout",
+       "p": 0.12
+      },
+      {
+       "text": "Dynamic-object masking or segmentation removes moving regions from the persistent 3D submaps while text prompts drive dynamic agents/events",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q72 confirmed interactive mid-rollout text-prompt switching / controllable scene editing while maintaining the persistent 3D spatial layout, and Q74 answered None of the above on missing mechanisms. Incorporating this interactive mid-rollout text control alongside the chunk-synchronous local 3D point-cloud submap memory, depth-buffered 2D RGB projection into ephemeral sparse DiT tokens, and decoupled causal DMD + conditional flow-matching co-training completes the full picture. We set p_submit=0.78 and ask one focused question on how mid-rollout text switching and decoupled co-training interact.",
+   "guide_reason": "Mid-session prompt responsiveness ('evocation') comes from distilling long (~30s) self-forced rollouts against a specially designed linear-scaling sparsely-attending long-horizon teacher trained with independent per-chunk text conditions, which none of options 1-4 describe; the candidate also still misses this central long-horizon teacher pillar, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    5
+   ],
+   "cost": 4.50635266602479,
+   "K": 232.65517655878318,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 39,
+   "candidate": {
+    "setting_and_object": "A real-time interactive streaming world model that adapts a chunk-wise causal video Diffusion Transformer (DiT) with an explicit persistent local 3D point-cloud submap memory for long-horizon 6-DoF camera-controllable video generation and interactive mid-rollout text-prompt switching or controllable scene editing while preserving 3D spatial layout. In a chunk-synchronous inference loop, each generated video chunk is lifted into 3D by a fast feed-forward 3D reconstruction/depth model and directly unprojected with the commanded 6-DoF camera poses into a shared world frame as a local RGB point-cloud submap. For the next chunk, top-K FOV-overlapping submaps are rendered into target views and composited via pixel-wise depth buffering or confidence/overlap blending into a single 2D RGB projection per frame\u2014serving as the sole 6-DoF camera control signal without separate pose embeddings. Projections are VAE-encoded, mask-filtered into sparse visible patch tokens, concatenated sequence-wise into the causal DiT alongside short-term video context, and dropped after each chunk. Few-step causal distillation decouples unconditioned text/I2V causal DMD rollouts (with an unconditioned frozen DMD teacher) from an offline co-trained conditional flow-matching MSE loss on posed videos supervising the sparse 3D projection conditioning.",
+    "findings": [
+     "Storing separate per-chunk/keyframe local 3D RGB point-cloud submaps in a shared posed world frame and compositing top-K FOV-overlapping submaps via pixel-wise z-buffering or confidence blending avoids cross-time depth ghosting and enables drift-free revisiting of past locations using 2D RGB projections alone for 6-DoF camera control.",
+     "Encoding composited 2D projections via the video VAE, keeping only mask-filtered sparse visible patch tokens concatenated into the causal DiT sequence, and evicting them immediately after each chunk maintains real-time streaming throughput and bounded KV-cache memory.",
+     "Decoupling training into unconditioned causal DMD rollouts (supervised by a frozen text/I2V score teacher) co-trained with an offline conditional flow-matching velocity MSE loss on posed videos achieves few-step real-time generation and 3D geometric adherence without requiring a 3D-conditioned score teacher or online 3D reconstruction during training.",
+     "Coupling the persistent 3D submap memory with text-conditioned causal streaming diffusion supports interactive mid-rollout text-prompt switching and controllable scene editing while maintaining consistent underlying 3D spatial structure."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "Which high-level mechanism characterizes the interactive mid-rollout text-prompt switching or controllable scene editing capability confirmed in Q72?",
+     "options": [
+      {
+       "text": "Mid-rollout text-prompt switching supported by KV-cache refreshing/recaching, resetting, or sliding eviction of past video KV entries while retaining 3D submap guidance",
+       "p": 0.28
+      },
+      {
+       "text": "Mid-rollout text-prompt switching supported by modifying 3D submap usage or projections upon prompt change (e.g., dropping/downweighting RGB projections, using geometry/depth only, or refreshing/clearing submaps during training or inference transitions, or augmenting projections during training so prompts can alter appearance/dynamics without rigid RGB copying",
+       "p": 0.24
+      },
+      {
+       "text": "Mid-rollout text-prompt switching that works directly by supplying a new text prompt for subsequent chunks without special KV-reset or submap clearing, while 3D projections preserve spatial layout",
+       "p": 0.18
+      },
+      {
+       "text": "Controllable 2D/3D scene editing where an edited frame/image or edited 3D submap updates the persistent 3D submap memory so subsequent 6-DoF rollouts render the edit consistently across views",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the fast feed-forward 3D reconstruction/depth model produce local 3D point-cloud submaps aligned with the commanded 6-DoF poses in the shared world frame across chunks?",
+     "options": [
+      {
+       "text": "A camera-pose-conditioned feed-forward 3D/depth model takes the known/commanded 6-DoF camera poses (intrinsics/extrinsics) directly as input alongside chunk RGB frames to output pose-aligned metric depths/points",
+       "p": 0.34
+      },
+      {
+       "text": "A stateful/streaming recurrent feed-forward 3D model (maintaining persistent latent 3D state across chunks) or depth-prior-conditioned model maintains consistent scale across chunks",
+       "p": 0.22
+      },
+      {
+       "text": "A standard feed-forward multi-view or monocular depth/3D model runs per chunk (with optional frame overlap or depth/point outlier filtering) without pose inputs to the 3D estimator",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "How are the sparse visible 2D projection patch tokens processed across the few denoising steps of each target video chunk inside the causal DiT?",
+     "options": [
+      {
+       "text": "Processed once per chunk (e.g., at clean/zero noise timestep) to write temporary KV-cache entries that noisy target chunk tokens attend to across all denoising steps, then evicted after the chunk finishes",
+       "p": 0.42
+      },
+      {
+       "text": "Concatenated with the noisy target chunk tokens and re-processed at every denoising step of the chunk using shared DiT backbone weights, then discarded after the chunk finishes",
+       "p": 0.26
+      },
+      {
+       "text": "Processed at every denoising step (or into KV cache) using dedicated conditioning parameters (e.g., LoRA, separate QKV/projection layers, or adapter weights distinct from the unconditioned DMD path), then discarded after the chunk finishes",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "During long-horizon causal streaming inference, how is short-term video context maintained across chunks in the causal DiT alongside the temporary sparse 3D projection tokens?",
+     "options": [
+      {
+       "text": "Rolling/sliding local KV cache of recent chunk(s) paired with pinned initial/sink frame KV entries (attention sink), optionally refreshed on prompt changes",
+       "p": 0.34
+      },
+      {
+       "text": "Rolling/sliding local KV cache of recent chunk(s) without a permanently pinned first-frame attention sink (older chunks are evicted completely while 3D submaps provide long-term memory natively",
+       "p": 0.28
+      },
+      {
+       "text": "Re-encoding clean boundary/overlap latent frame(s) from the end of the previous chunk as conditioning for the next chunk without keeping a persistent multi-chunk DiT KV cache",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 38 was not accepted after adding Q72, while narrow multi-clause options in Q73-Q75 and earlier architecture/3D questions hit None of the above. Using clean, broad, mutually exclusive single-concept buckets, we resolve the four remaining structural unknowns: (1) which exact Q72 capability (mid-rollout prompt switching vs 3D-consistent scene editing) and high-level mechanism is used, (2) how the feed-forward 3D model produces pose-aligned submaps in the shared world frame, (3) how sparse visible projection tokens are processed across denoising steps and KV cache in the causal DiT, and (4) how short-term cross-chunk video context is managed alongside the evicted projection tokens.",
+   "guide_reason": "The candidate still misses the second core pillar (the linear-cost sparsely-attending long-horizon DMD teacher with per-chunk text conditioning over ~30s self-forced rollouts) and misstates geometry injection and local history. For Q2, Depth Anything 3 runs per chunk without pose inputs before known-pose unprojection (option 3), while Q1, Q3, and Q4 are None of the above due to per-chunk teacher prompt training, coarsest-stage-only pyramid geometry injection, and 16/2/1 multi-tier latent history without KV caching.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    3,
+    4,
+    4
+   ],
+   "cost": 10.564281383732698,
+   "K": 243.21945794251587,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 40,
+   "candidate": {
+    "setting_and_object": "Real-time interactive long-horizon 6-DoF camera- and text-controllable streaming video world modeling using a chunk-wise causal video diffusion transformer (DiT) coupled in a chunk-synchronous loop with an online local 3D point-cloud submap memory and trained via decoupled causal distribution-matching distillation (DMD) and conditional flow matching.",
+    "findings": [
+     "After each generated video chunk, a fast feed-forward 3D/depth model (without pose inputs) lifts frames into a per-chunk local 3D RGB point-cloud submap directly unprojected into a shared world frame via commanded 6-DoF camera poses; for the next chunk, top-K FOV-overlapping submaps are depth-buffered/blended into a single 2D RGB projection per target view.",
+     "Target-view 2D RGB submap projections are encoded by the video VAE, filtered by visibility mask into sparse visible patch tokens (omitting unobserved regions), concatenated sequence-wise into the causal DiT alongside recent video context without changing latent channels or feeding explicit camera poses to the DiT, and dropped after chunk generation.",
+     "Training decouples few-step causal distillation from 3D conditioning: unconditioned causal DMD rollouts match a frozen projection-unconditioned score teacher without online 3D reconstruction, while sparse 3D projection conditioning is supervised jointly via conditional flow-matching velocity MSE on noisy posed video chunks using offline-constructed 3D projections.",
+     "This design achieves real-time streaming generation with stable long-term 3D spatial consistency when revisiting viewpoints while supporting interactive mid-rollout text-prompt switching and controllable scene dynamics within the persistent 3D spatial layout."
+    ]
+   },
+   "p_submit": 0.35,
+   "questions": [
+    {
+     "question": "Ignoring parameter sharing details, how is the training pipeline initialized and staged with respect to sparse 3D projection conditioning and causal DMD?",
+     "options": [
+      {
+       "text": "Multi-stage from a bidirectional/non-causal video diffusion backbone: sparse-3D-projection flow matching is trained first, followed by decoupled causal DMD + sparse-projection flow-matching co-training",
+       "p": 0.25
+      },
+      {
+       "text": "Single-stage (or post-ODE-warmup) from a bidirectional/non-causal video diffusion backbone: sparse 3D projection conditioning is learned directly during decoupled causal DMD + flow-matching co-training without a prior 3D-conditioned stage",
+       "p": 0.22
+      },
+      {
+       "text": "Post-distillation adaptation initialized from an already causal / few-step distilled autoregressive video model (e.g., Self-Forcing / CausVid / LongLive), co-training sparse-projection flow matching with unconditioned causal DMD to preserve few-step quality",
+       "p": 0.43
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Considering ONLY positional encoding (ignoring token-type embeddings, timesteps, and attention masks), how are the sparse visible 2D projection patch tokens positionally indexed inside the causal DiT?",
+     "options": [
+      {
+       "text": "Exact same 3D (temporal and spatial) RoPE indices as the corresponding noisy target video chunk patches they spatially and temporally align with",
+       "p": 0.48
+      },
+      {
+       "text": "Matching spatial (height, width) RoPE indices as the corresponding target patches, but shifted, negative, or separate temporal RoPE indices from the target chunk",
+       "p": 0.25
+      },
+      {
+       "text": "Explicit 3D world-coordinate, camera-ray, or depth positional embeddings, or sequential 1D indices rather than matching target spatial RoPE",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the primary mechanism enabling the interactive mid-rollout text-prompt switching or controllable scene editing capability while preserving 3D spatial layout?",
+     "options": [
+      {
+       "text": "Refreshing / recomputing (recaching) or clearing the DiT's video KV cache under the new text prompt while conditioning on the persistent 3D submap projections for spatial layout",
+       "p": 0.3
+      },
+      {
+       "text": "Decoupled unconditioned DMD training preserves strong text-driven dynamics so mid-rollout prompts introduce new actions, entities, or dynamic events without restyling existing 3D RGB submaps",
+       "p": 0.28
+      },
+      {
+       "text": "Selective 2D/3D editing, masking, or updating/replacing of 3D point-cloud submaps when an edit occurs so modified scene content persists across future camera views",
+       "p": 0.16
+      },
+      {
+       "text": "Attenuating, dropping, or noise-corrupting the 3D RGB projection tokens (across steps, tokens, or strength) during prompt switches so new prompt appearance overrides stale submap RGB colors",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Considering ONLY how recent video frames are retained across chunks during streaming inference (ignoring the temporary sparse 3D projection tokens), how is short-term video context structured?",
+     "options": [
+      {
+       "text": "Persistent initial attention-sink frame(s) combined with a local sliding-window KV cache of recent generated chunks",
+       "p": 0.28
+      },
+      {
+       "text": "Only immediately preceding boundary frame(s) or a single prior chunk are retained/re-encoded as clean context, relying on 3D submaps rather than a multi-chunk rolling KV cache",
+       "p": 0.24
+      },
+      {
+       "text": "Camera-pose/FOV-selected or compressed historical KV cache tokens retained alongside recent frames",
+       "p": 0.2
+      },
+      {
+       "text": "Standard rolling/sliding-window or full causal KV cache of recent chunks without special sink frames or pose-based KV eviction",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Previous questions suffered from bundled claims causing repeated None-of-the-above answers across four areas: training initialization/stages, sparse projection token RoPE indexing, interactive mid-rollout prompt switching (confirmed in Q72), and cross-chunk short-term video context. First, we strip all unconfirmed speculation from the candidate while synthesizing every confirmed component cleanly (chunk-synchronous pose-unprojected local 3D RGB submaps, depth-buffered 2D RGB rendering into temporary mask-filtered sparse VAE tokens without pose inputs to DiT, decoupled unconditioned causal DMD plus projection-conditioned flow-matching MSE, and mid-rollout prompt switching). Second, we ask four strictly single-axis, unbundled questions partitioning those four remaining mechanisms.",
+   "guide_reason": "The candidate still misses the second core pillar\u2014designing a linear-cost, chunk-wise sparsely-attending long-horizon teacher with per-chunk text prompts for full-window (~30s) rollout DMD\u2014and none of the offered options match Evoke's Helios-based progressive staging, pyramid coarse-stage warp injection, per-chunk teacher prompt distillation for evocation, or KV-cache-free 16/2/1 multi-tier recurrent latent history.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    5,
+    5
+   ],
+   "cost": 13.646166350461925,
+   "K": 256.8656242929778,
+   "outcome": "ANSWER"
   }
  ],
  "stats": {
-  "calls": 50,
-  "in_tok": 193677,
-  "out_tok": 31259,
-  "latency_s": 3478.476795911789,
-  "errors": 1
+  "calls": 80,
+  "in_tok": 363288,
+  "out_tok": 49871,
+  "latency_s": 6424.450753211975,
+  "errors": 2
  },
- "K_partial": 169.3135113770352,
- "finished": 1795891327.275291
+ "K_partial": 256.8656242929778,
+ "finished": 1795901292.0616229,
+ "resumed_from": 25,
+ "resumed_at": 1795897935.3404725
 }

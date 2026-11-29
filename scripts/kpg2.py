@@ -126,7 +126,33 @@ def judge(gold: dict, cand: dict, stats: dict) -> dict:
                   VERDICT_SCHEMA, "essence_verdict", effort=JUDGE_EFFORT, stats=stats)
 
 
-def run(target_id: str, context_id: str | None, seed: int, out_path: str, max_turns: int = 25) -> dict:
+def rebuild_history(turns: list[dict], drop: set | None = None) -> tuple[list[dict], bool]:
+    """The generator's history after the recorded turns, and whether A was dropped (kpg3's relation question).
+    The generator sees only these question/answer pairs, so a game continued from them is the same game as one that
+    was never cut."""
+    hist, dropped = [], False
+    for t in turns:
+        for q, a in zip(t["questions"], t.get("answers") or []):
+            if q.get("fixed"):
+                if drop is not None and a - 1 in drop:
+                    dropped = True
+                else:
+                    hist.append({"question": "How does B relate to context paper A?", "answer": q["options"][a - 1]["text"]})
+                continue
+            hist.append({"question": q["question"], "answer": q["options"][a - 1]["text"]})
+    return hist, dropped
+
+
+def resume_state(resume: dict, max_turns: int):
+    """Continue a game cut at its turn cap: same record, cap raised to max_turns."""
+    rec = resume
+    t0 = len(rec["turns"])
+    rec.update(status="running", K=None, max_turns=max_turns, resumed_from=t0, resumed_at=time.time())
+    return rec, rec["turns"], rec["stats"], float(rec.get("K_partial") or 0.0), t0
+
+
+def run(target_id: str, context_id: str | None, seed: int, out_path: str, max_turns: int = 25,
+        resume: dict | None = None) -> dict:
     P = {p["id"]: p for p in papers.load()}
     gold = P[target_id]["summary"]
     gen_sys = GEN_SYS + (CTX_BLOCK.format(ctx=papers.flat(P[context_id]["summary"])) if context_id else "")
@@ -138,13 +164,17 @@ def run(target_id: str, context_id: str | None, seed: int, out_path: str, max_tu
     rec = {"protocol": "kpg2-batchq", "target": target_id, "context": context_id, "seed": seed, "max_turns": max_turns,
            "efforts": [GEN_EFFORT, GUIDE_EFFORT, JUDGE_EFFORT], "started": time.time(), "status": "running", "K": None,
            "turns": turns, "stats": stats}
+    t0 = 0
+    if resume is not None:
+        rec, turns, stats, K, t0 = resume_state(resume, max_turns)
+        hist, _ = rebuild_history(turns)
 
     def save():
         tmp = out_path + ".tmp"
         json.dump(rec, open(tmp, "w"), indent=1)
         os.replace(tmp, out_path)
 
-    for t in range(max_turns):
+    for t in range(t0, max_turns):
         g = carbon(gen_sys, f"[seed {seed}] Turn {t+1}.\nHistory of your questions and the guide's answers:\n"
                    f"{fmt_history(hist)}\n\nWrite your candidate, p_submit, and your next 1-4 questions.",
                    GEN_SCHEMA, "generator_turn", effort=GEN_EFFORT, stats=stats, check=gen_ok)

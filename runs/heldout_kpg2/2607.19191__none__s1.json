@@ -3,7 +3,7 @@
  "target": "2607.19191",
  "context": null,
  "seed": 1,
- "max_turns": 25,
+ "max_turns": 40,
  "efforts": [
   "medium",
   "medium",
@@ -2512,15 +2512,1584 @@
    "cost": 7.733074415685092,
    "K": 210.38169873047843,
    "outcome": "ANSWER"
+  },
+  {
+   "t": 26,
+   "candidate": {
+    "setting_and_object": "A full-stack real-time, minute-scale interactive 2D video diffusion/flow world-model framework for 3D games and open-world navigation that adapts a pretrained bidirectional video foundation model via unified discrete-action hybrid data curation, three-stage causal adaptation with long-horizon/eviction-aware Self-Forcing DMD distillation, and bounded pre-RoPE sink+FIFO KV-cached streaming inference.",
+    "findings": [
+     "Unifies synthetic game-engine control logs and VLM-captioned real-world videos annotated via SfM/SLAM by quantizing continuous 3D camera trajectories into discrete movement/rotation primitives (e.g., WASD/turn bins), spatially broadcasting their vectors/embeddings across HxW and concatenating or adding them to the video latent/patchified DiT inputs.",
+     "Adapts the bidirectional video backbone through three stages: bidirectional action-conditioned fine-tuning, causal autoregressive SFT/ODE warm-up, and a modified Self-Forcing Distribution Matching Distillation (DMD) stage into a few-step causal student.",
+     "Identifies that standard short-clip Self-Forcing DMD suffers from long-horizon visual drift and over-saturation because training rollouts never expose the student to deep self-generated histories or rolling KV-cache eviction/sink transitions, and resolves this mismatch during Stage 3 distillation.",
+     "Sustains real-time minute-scale interactive generation without visual degradation by combining streaming causal 3D VAE decoding with a bounded visual KV cache that permanently pins anchor/sink tokens alongside a rolling FIFO window of recent pre-RoPE keys so relative temporal RoPE offsets remain bounded and continuous."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "In Stage 3 DMD, how is the student exposed to deep self-generated states and/or rolling KV-cache eviction/sink transitions to resolve the horizon/cache-state discrepancy (Q70), setting aside how the teacher scores them?",
+     "options": [
+      {
+       "text": "In-step long/multi-window autoregressive unrolling: within a training step, the student unrolls beyond a single clip or cache capacity (e.g., with earlier chunks in no-grad) so rolling KV-cache eviction + sink transitions actively occur during the rollout",
+       "p": 0.42
+      },
+      {
+       "text": "Cross-step stateful continuation / replay buffer: self-generated latent frames or KV-cache states from prior training steps are stored and reused to initialize subsequent training rollouts at deep horizons",
+       "p": 0.22
+      },
+      {
+       "text": "Shortened-window / simulated cache eviction on standard-length clips: training shrinks the active FIFO cache capacity or drops middle chunks so sink + FIFO eviction transitions are exercised within short rollouts",
+       "p": 0.16
+      },
+      {
+       "text": "KV-cache refresh / re-encoding (recaching): periodically recomputing clean KV caches from generated latents or resetting cache states when shifting/evicting windows during training and inference",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, how do the bidirectional teacher and fake-score critic evaluate the student's rollout to compute the distribution-matching gradient?",
+     "options": [
+      {
+       "text": "Contiguous local window scoring: teacher and critic score a contiguous trailing (or sampled) clip of student-generated frames fitting within the teacher's native clip length",
+       "p": 0.42
+      },
+      {
+       "text": "Anchor + trailing window scoring: teacher and critic score a composite clip concatenating the pinned initial/anchor frame(s) with the recent generated window (matching the student's non-contiguous cache)",
+       "p": 0.22
+      },
+      {
+       "text": "Multi-window / sliding-window scoring: teacher and critic evaluate multiple sequential or overlapping windows along the student's rollout to supervise across horizon transitions",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "In the bounded streaming visual KV cache (Q56), what strictly are the permanently retained pinned anchor/sink tokens (setting aside how RoPE is applied)?",
+     "options": [
+      {
+       "text": "The full spatial latent tokens of the very first conditioning/generated video frame or first latent chunk(s) of the session",
+       "p": 0.48
+      },
+      {
+       "text": "Dedicated learnable sink / register / BOS tokens (or non-frame prompt tokens) prepended to the sequence rather than encoded video frames",
+       "p": 0.16
+      },
+      {
+       "text": "Spatially subsampled, pooled, or compressed tokens extracted from the initial frame and/or evicted historical frames",
+       "p": 0.14
+      },
+      {
+       "text": "Dynamically updated keyframes or scene-anchor frames refreshed over time rather than strictly fixed to the session start",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Given pre-RoPE key caching and rolling FIFO eviction (Q32, Q56), how are temporal RoPE positions assigned across [pinned_tokens, rolling_FIFO_window, current_chunk] at each generation step?",
+     "options": [
+      {
+       "text": "Contiguous re-indexed positions [0, 1, ..., W-1]: pinned tokens always receive temporal indices 0..S-1 and the rolling FIFO window + current chunk are rotated with contiguous indices S..W-1 with no index gap",
+       "p": 0.48
+      },
+      {
+       "text": "Unrotated / zero-temporal-RoPE sink: pinned tokens receive no temporal RoPE (or identical zero phase), while [rolling_FIFO_window, current_chunk] receive contiguous local temporal indices",
+       "p": 0.18
+      },
+      {
+       "text": "Gapped / clamped offset positions: pinned tokens keep indices 0..S-1 while [rolling_FIFO_window, current_chunk] are assigned contiguous indices starting after a fixed offset gap > S",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q70 confirmed that Stage 3 directly targets the horizon/cache-state discrepancy: short single-clip Self-Forcing rollouts never expose the student to deep self-generated states or rolling KV-cache eviction/sink transitions. Prior questions failed likely due to bundling rollout construction with teacher scoring, and bundling pinned-token identity with RoPE indexing. I will ask four clean, unbundled questions separating: (1) how Stage 3 reaches deep/evicted rollout states, (2) how the bidirectional teacher/critic scores those states, (3) what tokens are pinned in the KV cache, and (4) how temporal RoPE indices are assigned across pinned and FIFO tokens.",
+   "guide_reason": "All concrete options in Q1-Q4 misstate the target's mechanisms: LongForcing supervises long student self-rollouts with an extended-horizon teacher rather than eviction-triggered or short-window scoring, the prepended visual memory tokens are VAE-encoded reference-character crops/portraits rather than initial video frames or learned sinks, and they use negative temporal RoPE alongside Fast-RoPE local-window re-anchoring. The candidate also still misses the extended-horizon teacher, reference-character control/memory, and the low-bit/LightVAE/module-swapping inference co-design, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    4,
+    5,
+    4
+   ],
+   "cost": 11.712012800157261,
+   "K": 222.0937115306357,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 27,
+   "candidate": {
+    "setting_and_object": "A full-stack training and inference recipe that adapts and distills a pretrained bidirectional video diffusion/flow Transformer (DiT) into a real-time, minute-scale interactive action-conditioned 2D latent world model for 3D games and open-world navigation, co-designing unified game-and-real discrete-action data curation, cache/horizon-aware multi-stage Self-Forcing Distribution Matching Distillation (DMD), and bounded rolling-cache streaming inference.",
+    "findings": [
+     "Unifies synthetic game-engine action logs with in-the-wild real-world videos annotated via SfM/SLAM 3D camera trajectories and VLM captions by quantizing continuous camera motion into discrete movement and rotation primitives (e.g., WASD/turn bins) that are spatially broadcast across HxW and concatenated or added to the video latent channels / patchified DiT input tokens.",
+     "Adapts the bidirectional video backbone through a three-stage pipeline: bidirectional action-conditioned fine-tuning, causal attention SFT/ODE warm-up, and a modified Self-Forcing causal DMD stage that explicitly bridges the horizon and KV-cache-state discrepancy between short single-clip training and deep self-generated streaming states with rolling cache eviction.",
+     "Eliminates long-horizon visual drift, error compounding, and over-saturation in few-step causal chunk/frame generation while preserving faithful real-time action responsiveness across diverse synthetic and real-world scenes.",
+     "Sustains minute-scale real-time streaming via cached causal 3D VAE decoding and a bounded causal KV cache combining permanently retained visual anchor/sink tokens with a rolling FIFO window of recent chunks, using pre-RoPE key caching so relative temporal RoPE offsets remain strictly bounded and continuous at every step."
+    ]
+   },
+   "p_submit": 0.38,
+   "questions": [
+    {
+     "question": "In Stage 3 DMD, considering all frames/chunks generated or carried by the causal student for a training step (including any no-grad rollout steps or cross-step state), how does the student's effective generation horizon compare to the bidirectional teacher's maximum clip length L_teacher?",
+     "options": [
+      {
+       "text": "Within a single training step, the student unrolls (with or without stop-grad on earlier chunks) for strictly more total frames than L_teacher",
+       "p": 0.36
+      },
+      {
+       "text": "Each training step generates at most L_teacher new frames, but continues from self-generated latents or KV-cache states persisted across prior training steps (stateful/replay rollout) or bootstrapped from corrupted/evicted states",
+       "p": 0.28
+      },
+      {
+       "text": "Each training step starts fresh and generates at most L_teacher total frames (e.g., KV-cache eviction/sink transitions or horizon robustness are induced within <= L_teacher frames using a compressed/masked cache window or modified rollout schedule/loss without exceeding L_teacher in total length or carrying state across steps",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, what sequence of video latent frames is fed into the bidirectional teacher (and fake-score critic) when computing the distribution-matching gradient?",
+     "options": [
+      {
+       "text": "A single contiguous temporal window of consecutive student-generated frames (up to L_teacher frames, such as the final/latest window or a sampled contiguous sub-window of the rollout",
+       "p": 0.42
+      },
+      {
+       "text": "A non-contiguous stitched sequence concatenating anchor/sink/early frames directly with recent student-generated frames (skipping evicted intermediate frames to match the student's KV-cache view",
+       "p": 0.22
+      },
+      {
+       "text": "A hybrid sequence concatenating clean/ground-truth (or ODE/teacher) context prefix frames with a suffix of student-generated frames, or multiple window evaluations aggregated across the rollout",
+       "p": 0.26
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "In the bounded streaming visual KV cache combining pinned anchor/sink tokens with a rolling FIFO window (Q56), what best characterizes the pinned tokens (setting aside how RoPE is applied)?",
+     "options": [
+      {
+       "text": "Unmodified full-resolution KV tokens from the initial conditioning/generated frame(s) or first chunk(s) of the episode, kept fixed throughout streaming",
+       "p": 0.3
+      },
+      {
+       "text": "Spatially compressed, downsampled, pooled, or token-merged KV representations summarizing initial and/or evicted historical frames",
+       "p": 0.26
+      },
+      {
+       "text": "Anchor/keyframe KV tokens that are periodically refreshed, re-encoded, replaced, or dynamically selected during streaming as the scene/view changes",
+       "p": 0.26
+      },
+      {
+       "text": "Dedicated learnable sink/register tokens (not encoded video frames) or separate reference/semantic visual tokens",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "By Q46 and Q70, the paper is a full-stack interactive world-model recipe adapting a bidirectional video DiT via (1) hybrid game logs + SfM-annotated real videos unified via quantized discrete movement/rotation primitives spatially broadcast to DiT/latent inputs, (2) 3-stage adaptation ending in modified Self-Forcing DMD resolving the short-clip vs long-horizon/evicted-cache discrepancy, and (3) streaming causal 3D VAE + bounded pre-RoPE KV cache with pinned anchor/sink tokens and FIFO eviction. Prior narrow options missed the exact Stage 3 horizon/teacher mechanism and sink structure; we use three clean mathematical partitions while setting p_submit=0.38.",
+   "guide_reason": "The candidate still misses LongForcing's extended-horizon bidirectional teacher (assuming a fixed short-clip teacher in Q1), third-person + first-person raw keyboard control with prepended reference-character visual memory tokens (Q3=4), and the full single-GPU inference stack. Q1=4 rejects the fixed-teacher-horizon options, Q2=1 confirms contiguous student self-rollout frames are scored by the teacher, and Q3=4 identifies the separate reference visual memory tokens.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    4
+   ],
+   "cost": 8.906982931045901,
+   "K": 231.00069446168158,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 28,
+   "candidate": {
+    "setting_and_object": "A full-stack system and training recipe that adapts a pretrained bidirectional video diffusion/flow foundation model (DiT) into a real-time, minute-scale interactive action-conditioned 2D latent world model for 3D games, navigation, and open-world environments.",
+    "findings": [
+     "Curates a hybrid synthetic-and-real dataset by annotating real-world videos with SfM/SLAM 3D camera trajectories and VLM captions, quantizing continuous camera motion into discrete movement/rotation primitives unified with game controls, and spatially broadcasting action vectors/embeddings across HxW into the DiT input channels/tokens.",
+     "Uses a three-stage adaptation pipeline: (1) bidirectional action-conditioned fine-tuning, (2) causal attention / ODE warm-up, and (3) a long-horizon-aligned Self-Forcing DMD distillation stage.",
+     "Eliminates the train-inference horizon and KV-cache discrepancy of short-clip Self-Forcing DMD (which causes visual drift and over-saturation) by exposing the causal student during DMD training to deep self-generated states and rolling KV-cache eviction/sink transitions, while supervising a contiguous window of up to L_teacher consecutive student-generated frames with the bidirectional teacher and fake-score critic.",
+     "Supports real-time minute-scale streaming via causal chunk/frame generation, streaming causal 3D VAE decoding, and a bounded visual KV cache combining pinned learnable sink or reference visual tokens with pre-RoPE key caching and rolling FIFO eviction for continuous bounded local temporal RoPE."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "In the bounded streaming visual KV cache (Q32, Q56, Q78), what precisely are the pinned tokens and how does temporal RoPE treat them relative to the rolling FIFO window of video tokens?",
+     "options": [
+      {
+       "text": "Dedicated learnable sink/register tokens (learned parameters, not encoded from input frames) that bypass temporal RoPE (unrotated or non-temporal encoding), while rolling video FIFO + current tokens receive bounded local temporal RoPE",
+       "p": 0.36
+      },
+      {
+       "text": "Dedicated learnable sink/register tokens (learned parameters, not encoded from input frames) that receive a fixed temporal RoPE position (e.g., index 0) adjacent to the dynamically re-rotated rolling video FIFO window",
+       "p": 0.24
+      },
+      {
+       "text": "Separate reference/semantic visual tokens encoded from the initial/prompt image (e.g., CLIP/SigLIP/DINO or separate reference-branch tokens) that bypass temporal RoPE, while rolling video FIFO + current tokens receive bounded local temporal RoPE",
+       "p": 0.18
+      },
+      {
+       "text": "Separate reference/semantic visual tokens encoded from the initial/prompt image that receive a fixed temporal RoPE position (e.g., index 0) adjacent to the dynamically re-rotated rolling video FIFO window",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, how is the student's autoregressive rollout initialized and sized at each training iteration to expose it to deep self-generated states and/or rolling KV-cache eviction (Q70) before scoring a contiguous <= L_teacher window (Q77)?",
+     "options": [
+      {
+       "text": "Cross-step replay buffer / persistent state: self-generated latent frames or KV caches from earlier training iterations are stored and sampled/continued in later iterations so short per-step rollouts reach deep horizons and evicted cache states",
+       "p": 0.28
+      },
+      {
+       "text": "Per-step fresh rollout (no cross-step buffer) with variable, randomly sampled, or curriculum-scheduled rollout horizon (e.g., random rollout length / random truncation depth or progressive horizon extension across training)",
+       "p": 0.26
+      },
+      {
+       "text": "Per-step fresh rollout (no cross-step buffer) with a fixed rollout length L_rollout <= L_teacher, where the student's rolling KV-cache window is smaller than L_rollout so eviction/sink transitions already occur within L_teacher",
+       "p": 0.18
+      },
+      {
+       "text": "Per-step fresh rollout (no cross-step buffer) with a fixed rollout length L_rollout > L_teacher (unrolling multiple chunks/segments past L_teacher within one iteration and scoring a <= L_teacher sub-window)",
+       "p": 0.12
+      },
+      {
+       "text": "Within-step prefix initialization where the KV cache is first prefilled using dataset/teacher/ODE latent frames (or simulated/corrupted cache states) before unrolling student-generated chunks",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "Beyond exposing the student to deep/evicted-cache states and scoring a contiguous <= L_teacher window of student frames (Q70, Q77), what else\u2014if anything\u2014is a primary part of Stage 3's modification over vanilla Self-Forcing DMD?",
+     "options": [
+      {
+       "text": "No extra loss or critic redesign: the core Stage 3 change is aligning causal DMD rollouts with the streaming sink + rolling pre-RoPE KV-cache mechanism over deep horizons (using stop-grad/no-grad on earlier history/steps and contiguous-window DMD scoring)",
+       "p": 0.36
+      },
+      {
+       "text": "KV-cache recaching, re-encoding, or periodic cache refresh/compression during multi-segment or action-switching training rollouts",
+       "p": 0.18
+      },
+      {
+       "text": "An auxiliary training loss combined with the DMD score gradient (e.g., ODE/regression anchor, pixel/VAE perceptual loss, adversarial GAN loss, or action-consistency loss)",
+       "p": 0.18
+      },
+      {
+       "text": "Modified teacher vs fake-critic context conditioning, timestep/noise sampling schedule, or classifier-free/action guidance scaling during DMD scoring",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q77 and Q78 gave major breakthroughs: in Stage 3 DMD, the bidirectional teacher and fake critic score a single contiguous temporal window of consecutive student-generated frames (up to L_teacher), and the pinned streaming KV-cache tokens are either dedicated learnable sink/register tokens or separate reference/semantic visual tokens (explaining why frame-0 video-latent RoPE options failed). Next we cleanly partition: (1) learnable sink tokens vs reference visual tokens and whether they bypass temporal RoPE, (2) the exact Stage 3 rollout horizon/initialization regime (fixed <= L_teacher, fixed > L_teacher, variable/curriculum, cross-step replay buffer, or prefix-initialized), and (3) whether Stage 3 adds anything beyond deep/rolling-cache rollout alignment + contiguous-window DMD.",
+   "guide_reason": "All concrete options in Q1-Q3 miss the target's actual mechanisms: reference-character VAE memory tokens with negative temporal RoPE and asymmetric attention (Q1), and LongForcing's extended-horizon teacher supervising long student self-rollouts (Q2, Q3); the candidate also omits single-GPU full-stack co-design (LightVAE, low-bit DiT quantization, module swapping).",
+   "submit_flag": false,
+   "answers": [
+    5,
+    6,
+    5
+   ],
+   "cost": 11.098678555159433,
+   "K": 242.099373016841,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 29,
+   "candidate": {
+    "setting_and_object": "A full-stack system and training recipe that adapts and distills a pretrained bidirectional video diffusion/flow foundation model (DiT) into a real-time, minute-scale interactive action-conditioned 2D visual world model for 3D games, navigation, and open-world scenes.",
+    "findings": [
+     "Unifies hybrid synthetic game-engine logs and real-world videos (annotated via SfM/SLAM 3D camera trajectories and VLM captions) by quantizing continuous camera motion into discrete movement and rotation primitives (e.g., WASD/turn bins), whose one-hot/multi-hot vectors or learned embeddings are spatially broadcast across HxW and concatenated or added at the video latent / patchified DiT input.",
+     "Adapts the pretrained bidirectional video model via a three-stage pipeline: (1) bidirectional action-conditioned fine-tuning, (2) causal attention / ODE or SFT warm-up, and (3) modified Self-Forcing causal Distribution Matching Distillation (DMD) that resolves the short-clip horizon and KV-cache-state discrepancy by exposing the causal student to deep self-generated states and rolling cache eviction transitions while supervising a contiguous <= L_teacher window of student-generated frames with the bidirectional teacher.",
+     "Achieves real-time minute-scale streaming stability without visual drift or over-saturation via chunk/frame-wise causal generation, streaming causal 3D VAE decoding, and a bounded KV cache combining permanently pinned learnable sink/register or reference visual tokens with a rolling FIFO window of clean past latents using pre-RoPE key caching so relative temporal RoPE offsets stay strictly bounded and continuous."
+    ]
+   },
+   "p_submit": 0.28,
+   "questions": [
+    {
+     "question": "In Stage 3 DMD, ignoring teacher scoring, which mathematical case describes the causal student's rollout state and horizon at each training step relative to the teacher's max clip length L_teacher?",
+     "options": [
+      {
+       "text": "Stateless across optimizer steps, with single-step student rollout length reaching > L_teacher (fixed, random, or curriculum length > L_teacher, from any start state).",
+       "p": 0.4
+      },
+      {
+       "text": "Stateful across optimizer steps: student resumes from cached latents or KV states carried over or sampled from a replay buffer of prior training steps.",
+       "p": 0.25
+      },
+      {
+       "text": "Stateless across optimizer steps, with single-step student rollout length always <= L_teacher starting from the initial frame/prompt (e.g., exercising a smaller rolling KV cache < L_teacher).",
+       "p": 0.2
+      },
+      {
+       "text": "Stateless across optimizer steps, with single-step student rollout length always <= L_teacher initialized mid-video from ground-truth or perturbed dataset context frames.",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, aside from how the student rollout/cache is run and feeding a contiguous <= L_teacher student window to DMD (Q77), what\u2014if anything\u2014is also a primary algorithmic modification?",
+     "options": [
+      {
+       "text": "No extra loss or teacher/critic redesign is primary: running the long or cache-evicting causal student rollout (with full or truncated/detached rollout gradients) under standard DMD on a contiguous <= L_teacher window is the core Stage 3 mechanism.",
+       "p": 0.36
+      },
+      {
+       "text": "Modified rollout noise/denoising or cache perturbation (e.g., progressive/stochastic cross-frame noise levels, perturbing/normalizing cached latents, or mixing clean and self-generated context).",
+       "p": 0.24
+      },
+      {
+       "text": "Additional auxiliary loss alongside DMD (e.g., adversarial/GAN loss, ODE/regression anchor loss, pixel/VAE perceptual loss, or explicit action-consistency/contrastive loss).",
+       "p": 0.2
+      },
+      {
+       "text": "Modified teacher or fake-score critic conditioning/architecture (e.g., causal/windowed fake critic, asymmetric action/CFG guidance, or conditioning teacher on clean prefix frames).",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "In the bounded streaming KV cache (Q56, Q78), what specifically are the permanently retained pinned tokens alongside the rolling FIFO window of video frames?",
+     "options": [
+      {
+       "text": "Dedicated learnable attention-sink / register parameter embeddings (input-independent learned tokens pinned in the cache).",
+       "p": 0.45
+      },
+      {
+       "text": "Separate reference-image / semantic visual tokens extracted from an initial or conditioning image (e.g., CLIP/SigLIP/DINO features or a separate reference-image token stream).",
+       "p": 0.35
+      },
+      {
+       "text": "Learned memory / summary tokens dynamically pooled or compressed from evicted historical video frames.",
+       "p": 0.1
+      },
+      {
+       "text": "Text-prompt or global scene/action conditioning tokens serving as pinned attention sinks.",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q77 confirmed the bidirectional teacher scores a single contiguous <= L_teacher window of consecutive student-generated frames in Stage 3 DMD, and Q78 confirmed the pinned cache tokens are dedicated learnable sink/register tokens or separate reference/semantic visual tokens rather than encoded video stream frames. Q76/Q80/Q81 returned None of the above likely due to bundled assumptions. We now use strict mathematical partitions without restrictive sub-conditions to pinpoint: (1) whether Stage 3's student rollout is stateful across steps (replay buffer), stateless > L_teacher, or stateless <= L_teacher; (2) whether Stage 3 includes an auxiliary loss/critic/noise change or relies directly on evicting/long rollout + contiguous-window DMD; and (3) learnable sink tokens vs reference-image visual tokens.",
+   "guide_reason": "The candidate still misses the extended-horizon teacher in LongForcing, third-person reference-character memory tokens, and the full-stack single-GPU inference co-design (LightVAE, low-bit DiT quantization, module swapping). Q1 and Q2 assume a fixed short-clip teacher rather than an extended-horizon teacher so both are None of the above, while Q3 option 2 accurately identifies the separate reference-image visual memory tokens.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    2
+   ],
+   "cost": 10.3693261451031,
+   "K": 252.4686991619441,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 30,
+   "candidate": {
+    "setting_and_object": "A full-stack system and training recipe that adapts a pretrained bidirectional image-to-video diffusion/flow Transformer (DiT) foundation model into a real-time, minute-scale streaming interactive 3D world model across synthetic game environments and posed real-world videos.",
+    "findings": [
+     "Unifies synthetic game-engine action logs with SfM-annotated real-world videos by quantizing continuous 3D camera trajectories into discrete movement/rotation primitives (e.g., WASD/turn bins), spatially broadcasting their vectors/embeddings across HxW, and concatenating/adding them at the latent/patchified DiT input.",
+     "Trains via a three-stage pipeline: (1) bidirectional action-conditioned fine-tuning, (2) causal attention SFT/ODE warm-up, and (3) a long-horizon modified Self-Forcing Distribution Matching Distillation (DMD) stage that exposes the causal student to deep self-generated and KV-evicted cache states while scoring a contiguous <= L_teacher student window with the bidirectional teacher to eliminate visual drift and over-saturation.",
+     "Enables bounded-memory, real-time minute-scale streaming via causal chunk/frame generation with streaming 3D VAE decoding, permanently retaining initial-image semantic/reference visual tokens (e.g., CLIP/SigLIP/DINO) alongside a rolling FIFO window of pre-RoPE video latent keys dynamically rotated to bounded local relative temporal offsets."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "In Stage 3 DMD, how are student rollouts structured across training iterations to expose the student to deep self-generated / evicted-cache states (Q70) before scoring a contiguous <= L_teacher window (Q77)?",
+     "options": [
+      {
+       "text": "Variable / randomly sampled rollout horizon: each step starts fresh and unrolls to a randomly sampled target step/horizon spanning short clips and deep post-eviction (> L_teacher or > W_cache) horizons",
+       "p": 0.28
+      },
+      {
+       "text": "Progressive / curriculum horizon schedule: student rollout length starts short (<= L_teacher) and is progressively extended across training steps/sub-stages beyond L_teacher into KV-cache eviction",
+       "p": 0.18
+      },
+      {
+       "text": "Replay buffer / state pool: training maintains a pool of self-generated latent clips or KV-cache states from varying depths, sampling a state each step to unroll further with FIFO eviction",
+       "p": 0.16
+      },
+      {
+       "text": "Persistent cross-iteration streaming / sequential TBPTT: a long self-generated trajectory spans multiple consecutive training updates by carrying detached KV-cache and terminal latents to the next step",
+       "p": 0.14
+      },
+      {
+       "text": "Fixed long rollout (> L_teacher) from the initial state on every Stage 3 step (using no-grad on earlier chunks and DMD gradients on a <= L_teacher contiguous window",
+       "p": 0.1
+      },
+      {
+       "text": "Short rollout (<= L_teacher) on every step with a smaller KV-cache window (W_cache < rollout length) and/or pre-filled non-student history so FIFO eviction occurs within <= L_teacher frames",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, aside from how the student rollout/cache reaches deep states (Q1) and scoring a contiguous <= L_teacher student window (Q77), which module contains the other primary algorithmic modification (indicated by Q81/Q83)?",
+     "options": [
+      {
+       "text": "Teacher / critic conditioning on shifted sub-windows (e.g., re-anchoring I2V first-frame/CLIP reference on the sub-window's start frame, masking initial-image lock, or distilling from a T2V teacher",
+       "p": 0.3
+      },
+      {
+       "text": "Teacher vs. fake-score critic architectural or update asymmetry (e.g., making the fake-score critic causal with KV-caching while the real-score teacher remains bidirectional",
+       "p": 0.18
+      },
+      {
+       "text": "Objective / guidance / schedule formulation (an explicit auxiliary loss alongside DMD KL, modified action/text CFG weighting in the score difference, or altered timestep/SNR sampling",
+       "p": 0.16
+      },
+      {
+       "text": "Action / prompt / initial-state sampling during Stage 3 (e.g., synthetic/procedural discrete-action trajectory generation, data-free first-frame-only rollouts, or dynamic sub-window recaptioning",
+       "p": 0.15
+      },
+      {
+       "text": "Latent or KV-cache post-processing / regularization during student rollout (e.g., latent norm/range clamping/rescaling, cache noise/dropout injection, or VAE decode-reencode",
+       "p": 0.1
+      },
+      {
+       "text": "No other primary algorithmic modification exists beyond the rollout/cache exposure scheme and contiguous <= L_teacher window DMD scoring",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "In minute-scale streaming inference (Q32, Q56, Q84), how do the permanently retained initial-image semantic/reference tokens interact with the rolling pre-RoPE FIFO video KV cache?",
+     "options": [
+      {
+       "text": "Decoupled cross-attention / reference-attention cache: initial-image semantic tokens (e.g., CLIP/SigLIP/DINO) stay cached in cross-attention without temporal RoPE, while self-attention holds only the rolling FIFO window of pre-RoPE video keys rotated to local indices",
+       "p": 0.48
+      },
+      {
+       "text": "Unified self-attention cache: separate reference-image / semantic visual tokens stay pinned inside self-attention (without temporal RoPE or at a fixed anchor index) alongside the rolling FIFO window of pre-RoPE video keys rotated to local indices",
+       "p": 0.34
+      },
+      {
+       "text": "Dynamically refreshed / multi-keyframe semantic reference tokens maintained alongside the rolling FIFO window of pre-RoPE video keys",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q84 revealed that the permanently pinned tokens alongside the rolling pre-RoPE FIFO video KV cache are separate reference-image/semantic visual tokens from the initial conditioning image (e.g., CLIP/SigLIP/DINO features in an I2V DiT), explaining why all frame-0-RoPE hypotheses failed. Meanwhile, Q62/Q76/Q81/Q82/Q83 indicate both a non-fixed/stateful/curriculum rollout regime and an additional Stage 3 DMD ingredient (likely re-anchoring I2V teacher/critic conditioning on shifted sub-windows or causal-critic asymmetry). Three clean partition questions isolate Q1 rollout structure, Q2 the extra Stage 3 ingredient, and Q3 cross- vs self-attention reference caching.",
+   "guide_reason": "In LongForcing, long student self-rollouts are supervised by an extended-horizon bidirectional teacher rather than unrolling beyond a short teacher horizon, so Q1 and Q2 are None of the above. For Q3, reference-character memory tokens are VAE-encoded multi-view character crops plus a canonical portrait using negative temporal RoPE and asymmetric attention for character identity rather than initial-image semantic tokens without RoPE or at a single anchor index, so Q3 is also None of the above; the candidate still misses the extended-horizon teacher, dual 1st/3rd-person control with character memory, and low-bit/LightVAE/module-swapping deployment co-design.",
+   "submit_flag": false,
+   "answers": [
+    7,
+    7,
+    4
+   ],
+   "cost": 11.835644149325638,
+   "K": 264.30434331126975,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 31,
+   "candidate": {
+    "setting_and_object": "A full-stack real-time interactive world-model framework that adapts and distills a pretrained bidirectional image-to-video diffusion/flow Transformer (with a causal 3D VAE) into a causal, action-conditioned streaming simulator capable of minute-scale 3D game and open-world navigation play without visual drift.",
+    "findings": [
+     "Unifies synthetic game-engine action logs with in-the-wild real-world videos annotated via SfM/SLAM 3D camera trajectories by quantizing continuous camera motion into discrete movement and rotation primitives matching game controls, spatially broadcasting action embeddings/vectors across HxW at the latent/patchified DiT input.",
+     "Trains via a three-stage pipeline\u2014bidirectional action-conditioned fine-tuning, causal attention/ODE warm-up, and a modified Self-Forcing Distribution Matching Distillation (DMD) stage that bridges the short-clip training vs. long-horizon streaming cache-state discrepancy while supervising contiguous windows of student-generated frames with the bidirectional teacher and fake-score critic.",
+     "Sustains real-time minute-scale streaming without visual drift or over-saturation by combining cached causal 3D VAE decoding with a bounded KV cache that permanently retains initial-image semantic/reference visual tokens alongside a rolling FIFO window of clean past video latents using pre-RoPE key caching for dynamically bounded local temporal RoPE offsets."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "In Stage 3 DMD, let N be the number of latent video frames generated by the causal student in a single training step, W be the rolling video KV-cache window capacity during training, and L be the contiguous frame-window length scored by the bidirectional teacher (Q77). Which pure relation holds (with no extra mechanism assumptions)?",
+     "options": [
+      {
+       "text": "Every Stage 3 step generates N > L student frames.",
+       "p": 0.22
+      },
+      {
+       "text": "N varies across steps/batches/curriculum and reaches N > L on at least some steps.",
+       "p": 0.22
+      },
+      {
+       "text": "Always N <= L per step, with N > W so rolling cache eviction occurs within the step's N student frames.",
+       "p": 0.18
+      },
+      {
+       "text": "Always N <= L and N <= W per step, with student-generated frames or KV-cache state carried/replayed across training steps.",
+       "p": 0.14
+      },
+      {
+       "text": "Always N <= L and N <= W per step, with no cross-step student state persistence (each step starts from dataset frame(s)/prefix only).",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, beyond the student's rollout/cache horizon (Q1) and scoring a contiguous <= L window of student frames (Q77), which subset of these four broad components ALSO contains a core modification over vanilla Self-Forcing DMD: (1) student history/input/action preparation or corruption, (2) bidirectional teacher or fake-critic conditioning/guidance/schedule, (3) an auxiliary loss or regularization term, (4) gradient detachment / truncated backprop across chunks or denoising steps?",
+     "options": [
+      {
+       "text": "Only (1): student history/context/input or action preparation/corruption",
+       "p": 0.16
+      },
+      {
+       "text": "Only (2): teacher or fake-score critic conditioning, guidance, or noise schedule",
+       "p": 0.16
+      },
+      {
+       "text": "Only (3): an auxiliary loss, regularizer, or EMA/weight constraint",
+       "p": 0.14
+      },
+      {
+       "text": "Only (4): gradient detachment / selective backprop across rollout chunks or denoising steps",
+       "p": 0.16
+      },
+      {
+       "text": "Two or more of (1), (2), (3), and (4) combine as core parts of Stage 3",
+       "p": 0.22
+      },
+      {
+       "text": "None of (1)\u2013(4): rollout/cache horizon alignment and contiguous-window DMD scoring alone form Stage 3",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "During streaming inference, through what architectural mechanism do the permanently retained initial-image semantic/reference visual tokens (Q84) enter the DiT relative to the rolling pre-RoPE FIFO video KV cache (Q32)?",
+     "options": [
+      {
+       "text": "Decoupled cross-attention only (cached K/V without temporal RoPE, separate from the self-attention rolling video KV cache)",
+       "p": 0.32
+      },
+      {
+       "text": "Self-attention KV cache alongside rolling video tokens, with NO temporal RoPE applied to the semantic/reference tokens",
+       "p": 0.2
+      },
+      {
+       "text": "Self-attention KV cache alongside rolling video tokens, WITH temporal RoPE applied to the semantic/reference tokens",
+       "p": 0.16
+      },
+      {
+       "text": "Both decoupled cross-attention semantic features AND self-attention/reference-branch tokens from the initial image",
+       "p": 0.18
+      },
+      {
+       "text": "Global/framewise modulation or token addition (e.g., AdaLN/MLP/channel injection) rather than attention KV tokens",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Previous Stage 3 and KV-cache questions hit None-of-the-above likely due to bundling multiple sub-assumptions per option. We already know the full-stack architecture: hybrid synthetic-game + SfM real-video data unified via quantized discrete movement/rotation primitives spatially broadcast at the DiT/latent input; 3-stage pipeline (bidirectional action FT -> causal SFT/ODE warm-up -> modified Self-Forcing DMD targeting the horizon/cache-state discrepancy with contiguous-window teacher scoring); and streaming 3D-VAE inference with pre-RoPE rolling FIFO video KV caching plus permanently retained initial-image semantic/reference tokens. We ask three pure, unbundled mathematical partitions on (N, W, L), Stage 3 components, and reference-token attention.",
+   "guide_reason": "Stage 3 (LongForcing) specifically extends the bidirectional teacher's horizon to supervise long student self-rollouts without training-time rolling KV-cache assumptions, so Q1 and Q2 are None of the above. Reference-character memory tokens are VAE-encoded and prepended into self-attention alongside rolling video tokens with negative temporal RoPE (Q3 option 3).",
+   "submit_flag": false,
+   "answers": [
+    6,
+    7,
+    3
+   ],
+   "cost": 10.420606650046794,
+   "K": 274.72494996131655,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 32,
+   "candidate": {
+    "setting_and_object": "A full-stack real-time interactive 2D video world model for 3D games and open-world navigation built by adapting and distilling a pretrained bidirectional image/text-to-video diffusion/flow foundation model into a few-step causal streaming generator. It unifies synthetic game-engine action logs with real-world videos annotated via SfM/SLAM 3D camera trajectories by quantizing continuous camera motion into discrete movement and rotation primitives (e.g., WASD/turn bins), spatially broadcasting action embeddings/one-hot vectors across HxW at the patchified DiT/latent input. Training follows a three-stage pipeline: (1) bidirectional action-conditioned fine-tuning, (2) causal SFT / ODE warm-up, and (3) a long-horizon causal Self-Forcing Distribution Matching Distillation (DMD) stage that exposes the causal student to deep self-generated rollouts and rolling KV-cache eviction transitions while supervising contiguous frame windows with the bidirectional teacher. At inference, minute-scale real-time streaming is sustained via a streaming 3D VAE and a bounded pre-RoPE self-attention KV cache combining permanently pinned initial-image reference/semantic tokens (with temporal RoPE) and a rolling FIFO window of recent clean latent chunks.",
+    "findings": [
+     "Unifying synthetic game controls and quantized SfM camera trajectories from real-world videos into spatially broadcast discrete movement/rotation primitives enables controllable world modeling across virtual and real scenes.",
+     "Standard short-clip Self-Forcing DMD suffers from visual drift and over-saturation during minute-scale play because short training rollouts never expose the student to deep self-generated states or rolling KV-cache eviction transitions.",
+     "Training the causal student across deep rollouts with streaming KV-cache eviction while scoring contiguous frame windows with the bidirectional DMD teacher eliminates long-horizon drift and over-saturation.",
+     "Pre-RoPE key caching with permanently pinned initial-image reference tokens and rolling FIFO eviction of video chunks preserves bounded relative temporal RoPE offsets and stable real-time streaming over minute-scale horizons."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "Purely mathematically, how is the causal student's rollout executed in Stage 3 DMD to reach deep self-generated / evicted-cache states?",
+     "options": [
+      {
+       "text": "Cross-iteration state persistence / replay buffer: self-generated latent trajectories or KV-cache states are saved in a buffer/pool (or carried across iterations) and resumed in subsequent training steps so each step only unrolls a short continuation",
+       "p": 0.42
+      },
+      {
+       "text": "Fresh single-iteration rollout from an initial frame/prompt at every training step with a variable (randomly sampled or curriculum-scheduled) total rollout length N",
+       "p": 0.25
+      },
+      {
+       "text": "Fresh single-iteration rollout from an initial frame/prompt at every training step with a fixed total rollout length N > L_teacher (exceeding the bidirectional teacher's clip length)",
+       "p": 0.16
+      },
+      {
+       "text": "Fresh single-iteration rollout from an initial frame/prompt at every training step with a fixed total rollout length N <= L_teacher (while using a smaller rolling KV-cache window W < N so eviction still occurs)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, once the student produces a rollout and a contiguous <= L_teacher window of student frames is scored by the bidirectional teacher (Q77), is there ANY other core modification over vanilla Self-Forcing DMD?",
+     "options": [
+      {
+       "text": "No other core modification: exposing the causal student to deep/evicted-cache rollout states (including pinned reference + rolling pre-RoPE FIFO cache matching inference) and applying DMD on a contiguous <= L_teacher window IS the core Stage 3 modification",
+       "p": 0.46
+      },
+      {
+       "text": "Multiple contiguous <= L_teacher windows (sliding, tiled, or multi-sample windows) from the long rollout are scored by the DMD teacher/critic to supervise earlier and later parts of the rollout",
+       "p": 0.17
+      },
+      {
+       "text": "The fake-score critic (generator-distribution score network) itself is modified in architecture, causal/streaming attention, or training schedule relative to the bidirectional real-score teacher",
+       "p": 0.15
+      },
+      {
+       "text": "Rollout frames outside the differentiated target chunk(s) are generated under torch.no_grad() (stop-gradient prefix / last-chunk or sampled-chunk backprop only) to bound training memory",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "In the self-attention KV cache (Q32, Q84, Q90), what precisely are the pinned initial-image reference/semantic tokens and what temporal RoPE index do they take as the pre-RoPE FIFO video window rolls?",
+     "options": [
+      {
+       "text": "Tokens from a separate semantic/reference encoder (e.g., CLIP/SigLIP/DINO or dedicated ref-image branch, distinct from video latent frames) kept at fixed temporal RoPE index 0 (or fixed negative/anchor index) while rolling FIFO video chunks occupy bounded local indices right after them",
+       "p": 0.45
+      },
+      {
+       "text": "Separate reference-image VAE/patch tokens (e.g., I2V conditioning-frame stream or ref-image tokens) kept at fixed temporal RoPE index 0 while rolling FIFO video chunks dynamically re-rotate to consecutive local indices 1..W",
+       "p": 0.3
+      },
+      {
+       "text": "Pinned initial-image reference/semantic tokens whose temporal RoPE index shifts forward alongside the rolling FIFO window (always placed at a fixed relative offset just before the active FIFO window, rather than staying at absolute index 0)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q90 confirmed initial-image reference/semantic visual tokens sit in the self-attention KV cache alongside the rolling pre-RoPE FIFO video tokens, WITH temporal RoPE applied to them. Meanwhile, Stage 3 rollout questions failed likely because either (1) rollout states/KV-caches persist across training steps via a replay buffer / state pool, or (2) rollout length is randomly sampled / curriculum-scheduled per step, and/or (3) Stage 3 has NO extra mechanism beyond long/streaming rollout + contiguous-window DMD (or scores multiple windows / uses a causal fake-score critic). We test pure, mutually exclusive mathematical partitions on these three exact points.",
+   "guide_reason": "None of the concrete options in Q1 or Q2 capture LongForcing's defining mechanism of supervising long student self-rollouts with an extended-horizon teacher, and Q3's options misstate either the VAE encoding or the negative temporal RoPE / asymmetric attention of the reference-character memory tokens. The candidate also lacks the extended-horizon teacher, third-person character control with reference-character memory tokens, and the full single-GPU inference co-design stack, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    4
+   ],
+   "cost": 10.986710123516634,
+   "K": 285.71166008483317,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 33,
+   "candidate": {
+    "setting_and_object": "A full-stack real-time interactive world-model system and training/inference recipe that adapts a pretrained bidirectional video diffusion/flow Transformer (DiT) into an action-conditioned, causal streaming simulator capable of minute-scale controllable play across 3D virtual/game environments and real-world scenes without visual drift.",
+    "findings": [
+     "Unifies synthetic game-engine control logs with in-the-wild real-world videos (annotated with SfM/SLAM 3D camera trajectories and VLM captions) by quantizing continuous camera motion into shared discrete movement and rotation primitives (e.g., WASD/turn bins) that are spatially broadcast across HxW and concatenated/added to the video latent channels or patchified DiT input.",
+     "Adapts the bidirectional video foundation model via a three-stage pipeline: (1) bidirectional action-conditioned fine-tuning, (2) causal-attention SFT / ODE trajectory warm-up, and (3) long-horizon cache-aware Self-Forcing Distribution Matching Distillation (DMD) that eliminates the training-inference horizon and KV-cache eviction discrepancy while supervising contiguous windows of student-generated frames with the bidirectional teacher.",
+     "Sustains real-time minute-scale streaming without positional out-of-distribution drift or color over-saturation via streaming cached causal 3D VAE decoding and a bounded self-attention KV cache that pairs permanently retained initial-image reference/semantic tokens with a rolling FIFO window of clean past video latents cached pre-RoPE so relative temporal RoPE offsets remain strictly bounded and continuous as old chunks are evicted.",
+     "Demonstrates fast interactive frame rates, accurate discrete-action responsiveness, and stable long-horizon visual fidelity across diverse synthetic and real-world navigation scenes compared to prior diffusion world models and vanilla short-clip Self-Forcing distillation."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "In Stage 3 DMD, which mutually exclusive case describes how the causal student reaches deep long-horizon / evicted-cache states during training?",
+     "options": [
+      {
+       "text": "Within a single training step (starting from an initial conditioning frame/clip and empty rollout history), the student unrolls multiple sequential autoregressive steps/chunks until reaching deep or cache-evicted states",
+       "p": 0.45
+      },
+      {
+       "text": "Across training steps (persistent rollout state, replay buffer, or state pool), self-generated frames or KV-cache states from earlier training iterations are stored and resumed as starting histories in later iterations",
+       "p": 0.32
+      },
+      {
+       "text": "Simulated/jump-started within a single step without unrolling the full prefix with the student (e.g., populating/evicting the cache using dataset or teacher latents, or jumping directly to shifted RoPE/cache states)",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, beyond how the student reaches deep/evicted-cache states and feeding a contiguous <= L_teacher student window to DMD, where does any additional core algorithmic modification over vanilla Self-Forcing reside?",
+     "options": [
+      {
+       "text": "In the fake-score critic or real-score teacher design/conditioning/guidance (e.g., causal vs bidirectional fake critic, action/reference conditioning differences, timestep/CFG schedule, or critic adaptation)",
+       "p": 0.34
+      },
+      {
+       "text": "In gradient flow, optimization, or auxiliary objectives (e.g., truncated backprop / stop-gradient on prefix chunks or denoising steps, curriculum schedule, or an added reconstruction/adversarial/consistency/action loss)",
+       "p": 0.34
+      },
+      {
+       "text": "In rollout input/action/latent processing during student generation (e.g., synthetic/random action trajectory sampling, prompt/action switching, or latent rescaling/anchoring/perturbation)",
+       "p": 0.18
+      },
+      {
+       "text": "There is NO other core modification\u2014standard DMD scoring and backprop are applied once the long/cache-evicted student window is produced",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What encoder produces the permanently pinned initial-image reference/semantic visual tokens placed in the DiT self-attention KV cache (Q84, Q90)?",
+     "options": [
+      {
+       "text": "An external semantic/vision backbone (e.g., CLIP, SigLIP, DINOv2, or a VLM vision encoder) projected into the DiT token space",
+       "p": 0.48
+      },
+      {
+       "text": "The video model's own VAE encoder + patchifier (encoding the initial/conditioning image as a separate reference-token stream distinct from the rolling generated video frames)",
+       "p": 0.34
+      },
+      {
+       "text": "A dedicated lightweight reference encoder, Q-Former, or spatial adapter/resampler network trained on the initial image",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have pinned down almost the entire full-stack recipe: (1) hybrid game logs + SfM-posed real videos unified into spatially broadcast discrete movement/rotation primitives at the latent/patch input, (2) 3-stage training (bidirectional action FT -> causal SFT/ODE warm-up -> horizon/cache-aligned Self-Forcing DMD scoring contiguous <=L_teacher student windows), and (3) streaming causal 3D VAE + bounded self-attention KV cache with pre-RoPE rolling FIFO video tokens and RoPE-positioned initial-image reference/semantic tokens. Previous Stage-3 questions hit None-of-the-above due to bundled assumptions, so we use strict MECE partitions on rollout execution, additional DMD changes, and reference-token encoding, with p_submit=0.5.",
+   "guide_reason": "The candidate still misses LongForcing's extended-horizon teacher supervision, third-person character control with reference-character memory tokens, and the low-bit/LightVAE single-GPU inference stack. In Stage 3 DMD, the student unrolls long multi-chunk self-rollouts within a step (Q1=1) supervised by an extended-horizon real-score teacher design (Q2=1), while the memory tokens VAE-encode 4 directional person crops plus a synthesized frontal portrait rather than simply encoding the initial scene image (Q3=4).",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    4
+   ],
+   "cost": 7.767290131023003,
+   "K": 293.4789502158562,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 34,
+   "candidate": {
+    "setting_and_object": "A full-stack framework and multi-stage recipe that adapts a pretrained bidirectional video diffusion/flow Transformer (DiT) into a real-time, action-conditioned interactive world model capable of minute-scale streaming without visual drift or over-saturation.",
+    "findings": [
+     "Unifies synthetic game-engine logs and posed in-the-wild real videos (annotated via SfM/SLAM camera trajectories and VLM captions) by quantizing continuous 3D camera motion into discrete movement/rotation primitives matching keyboard/turn controls, spatially broadcasting them across HxW, and concatenating/adding them at the DiT/latent input.",
+     "Adapts the bidirectional video backbone via a three-stage pipeline: (1) bidirectional action-conditioned fine-tuning, (2) causal attention / ODE-SFT warm-up, and (3) long-horizon cache-aware Self-Forcing Distribution Matching Distillation (DMD).",
+     "Maintains minute-scale streaming stability via causal chunk/frame generation with streaming 3D VAE decoding and a bounded self-attention KV cache that pairs permanently retained initial-image reference/semantic tokens with a rolling pre-RoPE FIFO window of clean video latents so relative temporal RoPE offsets stay strictly bounded and continuous.",
+     "Eliminates the horizon and cache-state discrepancy of short-clip Self-Forcing DMD by unrolling the causal student across multiple sequential chunks within each training step into deep/cache-evicted states and supervising a contiguous teacher-length window of student frames with an adapted real-teacher / fake-critic DMD setup."
+    ]
+   },
+   "p_submit": 0.15,
+   "questions": [
+    {
+     "question": "What specifically are the separate permanently retained initial-image reference/semantic tokens placed in the DiT self-attention KV cache (Q84, Q90)?",
+     "options": [
+      {
+       "text": "Separate reference-image latents encoded by the same 2D/3D video VAE (as an isolated single-image conditioning token stream distinct from the rolling video latent sequence, optionally with mask/type channels)",
+       "p": 0.36
+      },
+      {
+       "text": "Visual tokens from a multimodal VLM / MLLM vision encoder (e.g., Qwen-VL / InternVL / LLaVA vision tower) or joint text-vision conditioner projected into self-attention KV",
+       "p": 0.22
+      },
+      {
+       "text": "Tokens produced by a dedicated lightweight spatial/ConvNet/ViT reference adapter or compressed/downsampled initial-frame tokenizer trained with the DiT",
+       "p": 0.2
+      },
+      {
+       "text": "3D geometry, depth, pointmap, or camera-frustum/scene-layout tokens extracted from the initial conditioning image",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "In the self-attention KV cache with pre-RoPE key caching and rolling FIFO eviction (Q32, Q90), how are temporal RoPE positions assigned to [pinned_reference_tokens, rolling_FIFO_video, current_chunk] once eviction occurs?",
+     "options": [
+      {
+       "text": "Contiguous local re-indexing from 0: pinned reference tokens stay at fixed local position 0 (or 0..K-1), rolling FIFO frames are dynamically assigned 1..W (or K..K+W-1), and the current chunk gets W+1.. via pre-RoPE keys",
+       "p": 0.44
+      },
+      {
+       "text": "Negative or zero offset for pinned reference tokens (-1 or shared 0), while rolling FIFO video frames occupy 0..W-1 (or a fixed non-unit offset gap after the reference index) and the current chunk gets W..",
+       "p": 0.2
+      },
+      {
+       "text": "Moving window-adjacent index: pinned reference tokens are dynamically assigned the temporal position immediately preceding the oldest retained FIFO frame (e.g., t_oldest - 1) so relative offsets stay contiguous",
+       "p": 0.16
+      },
+      {
+       "text": "Current-query-relative / neutral temporal offset: pinned reference tokens take the same temporal index as the current chunk (zero temporal offset) or identity temporal rotation while video frames use local 0..W",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, when the causal student unrolls multiple sequential chunks within a single training step into deep/evicted-cache states (Q94) and a contiguous <= L_teacher window is scored (Q77), how are rollout length and gradients structured?",
+     "options": [
+      {
+       "text": "Rollout length N exceeds L_teacher (and/or cache size W, fixed or randomly sampled) with truncated backprop: earlier chunks unroll without gradients (no_grad/stop_grad) to fill/evict the KV cache, and gradients flow only through the final 1..k chunk(s) in the scored window",
+       "p": 0.48
+      },
+      {
+       "text": "Rollout length N exceeds L_teacher (and/or W, fixed or sampled) with gradients flowing across all chunks inside the scored <= L_teacher window (while chunks prior to the scored window are detached)",
+       "p": 0.22
+      },
+      {
+       "text": "Rollout length N stays <= L_teacher while using a deliberately shortened rolling KV cache (W < N) during training so cache eviction is exercised within teacher-length rollouts",
+       "p": 0.12
+      },
+      {
+       "text": "Progressive/curriculum horizon schedule where rollout length N starts short (<= L_teacher) and increases across training steps into multi-window cache-evicted rollouts",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, what is the core modification in the real-score teacher or fake-score critic design/conditioning/guidance (Q95) when scoring the contiguous <= L_teacher student window?",
+     "options": [
+      {
+       "text": "Local window re-anchoring: the bidirectional teacher and fake critic treat the start of the sampled/latest student sub-window as a local clip (conditioning on its initial frame and local actions, or text/action-only without distant episode start)",
+       "p": 0.28
+      },
+      {
+       "text": "Global initial-reference conditioning on late windows: the bidirectional teacher and/or fake critic condition on BOTH the original episode's initial reference-image tokens and the late <= L_teacher student sub-window + local actions",
+       "p": 0.24
+      },
+      {
+       "text": "Causal vs bidirectional asymmetry: the fake-score critic is causal (matching the student's causal/rolling-cache architecture or seeing rollout history) whereas the real-score teacher is bidirectional on the <= L_teacher window",
+       "p": 0.18
+      },
+      {
+       "text": "Guidance, action-conditioning, or timestep schedule modification: e.g., action-unconditional (visual-quality-only) teacher/critic, decoupled/rescaled action vs visual CFG, or shifted/restricted DMD noise timesteps",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q94 confirmed within-step multi-chunk student unrolling from initial conditioning into deep/cache-evicted states, and Q95 localized the remaining Stage 3 DMD modification to the real-score teacher / fake-score critic design, conditioning, or guidance (explaining why singletons in Q89 failed if paired with truncated rollout backprop). Q90 confirmed separate initial-image reference/semantic tokens sit in the self-attention KV cache with temporal RoPE, while Q96 ruled out the previous encoder guesses. We ask four strictly single-axis questions isolating: (1) the exact source of the pinned reference tokens, (2) the exact temporal RoPE indexing across pinned + FIFO tokens, (3) rollout length/gradient truncation in Stage 3, and (4) the teacher/critic modification.",
+   "guide_reason": "Q1=1 and Q2=2 confirm VAE-encoded reference-image memory latents with negative temporal RoPE and local-window 0..W-1 RoPE re-anchoring. Q3=5 and Q4=5 reject unstated truncated-backprop/curriculum claims and miss LongForcing's defining extended-horizon teacher, so submit remains false.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    2,
+    5,
+    5
+   ],
+   "cost": 10.411146320797728,
+   "K": 303.8900965366539,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 35,
+   "candidate": {
+    "setting_and_object": "A full-stack framework that adapts and distills a pretrained bidirectional video diffusion/flow Transformer (DiT) into a real-time, minute-scale interactive action-conditioned world model for 3D games and navigation. It co-designs: (1) hybrid data curation unifying synthetic game logs with real-world videos whose SfM/SLAM camera trajectories are quantized into shared discrete movement/rotation primitives (WASD/turn bins), spatially broadcast across HxW and concatenated/added to the latent/patchified DiT input channels; (2) a three-stage training pipeline (bidirectional action-conditioned fine-tuning -> causal SFT/ODE warm-up -> long-horizon modified Self-Forcing DMD); and (3) bounded streaming inference with causal 3D VAE caching, permanently pinned separate initial-image VAE reference latents (at temporal RoPE index -1 or 0), and a rolling FIFO window of pre-RoPE video keys dynamically rotated to bounded local RoPE positions 0..W-1.",
+    "findings": [
+     "Quantizing continuous SfM camera trajectories from real-world videos into discrete movement and rotation primitives aligned with game controls\u2014injected via spatially broadcast input-channel maps\u2014enables joint training across synthetic interactive environments and diverse real-world scenes.",
+     "Maintaining permanently pinned separate VAE reference-image latents at RoPE offset -1/0 alongside a rolling FIFO window of pre-RoPE video keys with bounded local RoPE re-rotation prevents positional out-of-distribution drift and visual forgetting during minute-scale streaming.",
+     "Exposing the causal student during Stage 3 Self-Forcing DMD to multi-chunk rollouts that reach deep self-generated and KV-evicted states\u2014while scoring contiguous <= L_teacher student windows with adapted teacher/critic conditioning/guidance\u2014eliminates long-horizon error compounding and color over-saturation at real-time frame rates."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "In Stage 3 DMD, when the student unrolls multiple sequential chunks within a single training step (Q94), how does the rollout horizon N (in latent frames) relate to the bidirectional teacher's clip capacity L_teacher and training cache window W?",
+     "options": [
+      {
+       "text": "Every training step unrolls a fixed long horizon N > L_teacher (exceeding teacher clip length and/or cache window W) before scoring a <= L_teacher contiguous sub-window",
+       "p": 0.3
+      },
+      {
+       "text": "Rollout horizon N varies across training steps via random sampling (spanning shorter and longer horizons) or a progressive curriculum that grows N over training",
+       "p": 0.35
+      },
+      {
+       "text": "Every training step unrolls N <= L_teacher frames, but uses a shortened training KV-cache window W < N so rolling cache eviction occurs within <= L_teacher frames",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, across the multi-chunk student rollout within a single training step (Q94), which chunks are generated WITH gradients enabled (on their active/final denoising step)?",
+     "options": [
+      {
+       "text": "Exactly one chunk (e.g., the final chunk after a no-grad multi-chunk rollout prefix) is generated with gradients and concatenated with detached prior student frames to form the <= L_teacher DMD window",
+       "p": 0.32
+      },
+      {
+       "text": "Multiple consecutive chunks forming the scored <= L_teacher suffix window are generated with gradients following an earlier no-grad rollout prefix",
+       "p": 0.32
+      },
+      {
+       "text": "All chunks from the beginning of the multi-chunk rollout are generated with gradients (with or without cross-chunk KV-cache gradient detachment), even if N > L_teacher",
+       "p": 0.21
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Within the Stage 3 real-score teacher or fake-score critic design/conditioning/guidance modification (Q95), which specific aspect contains the core change over vanilla Self-Forcing DMD?",
+     "options": [
+      {
+       "text": "Initial/reference-frame conditioning on scored rollout windows (e.g., re-anchoring I2V conditioning to a preceding student frame, dropping/masking first-frame conditioning on late windows, or conditioning on the pinned reference stream vs window start",
+       "p": 0.32
+      },
+      {
+       "text": "Action conditioning or multi-teacher supervision (e.g., combining/replacing with an action-free pretrained video teacher to preserve visual priors, or asymmetric action conditioning between real teacher and fake critic",
+       "p": 0.25
+      },
+      {
+       "text": "Fake-score critic architecture, state, or training dynamics (e.g., causal/streaming fake critic, shared KV state, critic regularization/GAN head, or modified critic update schedule",
+       "p": 0.16
+      },
+      {
+       "text": "Guidance formula, noise/timestep sampling, or score scaling in DMD (e.g., rescaled/projected/scheduled CFG, shifted noise-level distribution, or score/latent normalization to prevent over-saturation",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q97-Q98 resolved the streaming KV-cache mechanism: separate initial reference-image latents encoded by the same video VAE are permanently pinned at temporal RoPE offset -1/0 alongside a rolling pre-RoPE FIFO video window at 0..W-1. Q99-Q100 returned None of the above likely because Q99 bundled rollout length with gradient flow and Q100 missed the exact teacher/critic conditioning/guidance change from Q95. We cleanly split rollout horizon (Q101), gradient flow across chunks (Q102), and the Q95 teacher/critic sub-category (Q103) into mutually exclusive, unbundled partitions.",
+   "guide_reason": "The core change in LongForcing is supervising long student self-rollouts with an extended-horizon teacher rather than any of the rollout/window relations in Q1, gradient-prefix schemes in Q2, or conditioning/critic/CFG tweaks in Q3, and the candidate also omits the extended-horizon teacher and single-GPU inference stack co-design.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    5
+   ],
+   "cost": 8.916153516937486,
+   "K": 312.8062500535914,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 36,
+   "candidate": {
+    "setting_and_object": "A full-stack real-time, minute-scale interactive 2D video world-model framework that adapts and distills a pretrained bidirectional video diffusion/flow DiT (with a causal 3D VAE) into a low-latency streaming simulator trained on a hybrid corpus of synthetic 3D game-engine logs and real-world videos.",
+    "findings": [
+     "Unifies synthetic game controls and real-world videos by annotating real clips with 3D SfM/SLAM camera trajectories (and VLM captions), quantizing continuous camera motion into discrete movement and rotation primitives (e.g., WASD/turn bins), and spatially broadcasting their vectors/embeddings across HxW to concatenate/add at the video latent channels or patchified DiT input.",
+     "Uses a three-stage adaptation pipeline\u2014bidirectional action-conditioned fine-tuning, causal SFT/ODE warm-up, and long-horizon Self-Forcing Distribution Matching Distillation (DMD)\u2014to eliminate the horizon and KV-cache-state discrepancy of short-clip Self-Forcing that causes visual drift and over-saturation.",
+     "Maintains minute-scale streaming stability and bounded memory via causal chunk/frame generation with streaming 3D VAE decoding, pre-RoPE key caching with rolling FIFO eviction (assigning recent video frames continuous RoPE indices 0..W-1 and the current chunk W..), and permanently pinned single-image reference latents from the same video VAE in the self-attention KV cache at RoPE offset -1 or 0.",
+     "In Stage 3 DMD, unrolls the causal student across multiple sequential autoregressive chunks within each training step into deep/cache-evicted states and scores a contiguous <= L_teacher window of student-generated frames with a modified real-score teacher / fake-score critic supervision scheme."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "In Stage 3 DMD, let N(step) be the total latent video frames unrolled by the causal student in a training step, L_teacher the bidirectional teacher's max clip length, and W the student's rolling video KV-cache window during training. Which strictly mutually exclusive mathematical case holds?",
+     "options": [
+      {
+       "text": "Fixed long horizon exceeding teacher length: N is fixed across steps and N > L_teacher",
+       "p": 0.22
+      },
+      {
+       "text": "Variable / curriculum / randomly sampled horizon reaching beyond teacher length: N varies across steps with max(N) > L_teacher",
+       "p": 0.34
+      },
+      {
+       "text": "Bounded within teacher length with smaller cache window: max(N) <= L_teacher, while N > W on some or all steps so rolling KV-cache eviction still occurs",
+       "p": 0.24
+      },
+      {
+       "text": "Bounded within cache capacity during training: max(N) <= W (rolling KV-cache eviction does not occur during the Stage 3 training rollout itself)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, how do gradients w.r.t. the causal student parameters flow into the contiguous student frame window X_win scored by DMD?",
+     "options": [
+      {
+       "text": "Online grad across all chunks in X_win with connected KV-cache gradients inside X_win (after any no-grad prefix before X_win)",
+       "p": 0.18
+      },
+      {
+       "text": "Online grad across all chunks in X_win with KV-cache detached (stop-grad) between chunks inside X_win (after any no-grad prefix)",
+       "p": 0.24
+      },
+      {
+       "text": "Online grad on only a proper subset of chunk(s) inside X_win (e.g., only the final chunk or a randomly selected chunk, while other chunks in X_win are no-grad)",
+       "p": 0.22
+      },
+      {
+       "text": "Two-phase rollout-then-grad: the entire multi-chunk rollout is first executed under no-grad, followed by a separate gradient-enabled student denoising/generation pass on sampled rollout state(s)/window",
+       "p": 0.2
+      },
+      {
+       "text": "Full-rollout online grad: prefix chunks before X_win are also generated with gradients enabled (via backprop or activation checkpointing from chunk 1)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, which network side(s) contain the core modification over standard Self-Forcing DMD indicated in Q95?",
+     "options": [
+      {
+       "text": "Real-score teacher side only (e.g., teacher model choice, reference/action/text conditioning, or teacher CFG/weighting), while the fake-score critic is a standard bidirectional critic",
+       "p": 0.18
+      },
+      {
+       "text": "Fake-score critic side only (e.g., causal/cache-aware critic architecture, critic conditioning, initialization/LoRA, or update rule), while the real-score teacher uses standard Stage-1 bidirectional scoring",
+       "p": 0.26
+      },
+      {
+       "text": "Both real-score teacher and fake-score critic symmetrically as bidirectional models (sharing the same modified window conditioning, reference-image handling, CFG, or timestep/loss scheme)",
+       "p": 0.26
+      },
+      {
+       "text": "Both real-score teacher and fake-score critic asymmetrically (distinct modifications or conditioning/architectures on both sides, or a multi-teacher setup)",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which mechanism is MOST central to the Stage-3 real-score teacher / fake-score critic modification (Q95) that prevents long-horizon drift and over-saturation?",
+     "options": [
+      {
+       "text": "Reference-image / initial-frame conditioning adaptation when scoring deep windows (e.g., dropping/replacing the stale initial reference image z_ref or re-anchoring on a rollout frame)",
+       "p": 0.25
+      },
+      {
+       "text": "Causal or cache-matched fake-score critic design/adaptation (e.g., causal/rolling-cache fake critic matching the student rather than bidirectional, or specialized critic LoRA/update schedule)",
+       "p": 0.18
+      },
+      {
+       "text": "Pretrained / dual-teacher prior (using the Stage-0 action-free general bidirectional video model\u2014alone or alongside the Stage-1 action teacher\u2014to anchor visual fidelity and prevent drift)",
+       "p": 0.17
+      },
+      {
+       "text": "Action / text Classifier-Free Guidance (CFG) or conditioning-dropout redesign (e.g., decoupled/rescaled/annealed CFG, or unconditional/action-dropped scoring to curb over-saturation)",
+       "p": 0.16
+      },
+      {
+       "text": "Noise-timestep sampling, velocity/score normalization or clipping, or SNR/loss reweighting when evaluating the noised student window",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q97-Q98 nailed the streaming KV cache: pinned single-image reference latents from the same video VAE at RoPE offset -1/0 alongside pre-RoPE rolling FIFO video latents at 0..W-1. Only Stage 3's exact rollout/gradient structure (Q101-Q102) and the real-teacher/fake-critic modification (Q95/Q103) remain. Prior NOTAs came from narrow or bundled assumptions, so Q104-Q106 use strict mathematical partitions of (N, L_teacher, W), gradient flow into the scored window, and which network (real teacher vs fake critic) is modified, while Q107 identifies the primary teacher/critic mechanism.",
+   "guide_reason": "Q1 and Q2 specify unverified rollout-vs-cache relations (rolling KV eviction belongs to the streaming inference stack) and chunk-level gradient mechanics not part of the central contribution, so both are None of the above. For Stage 3 (LongForcing), the modification over Causal-Forcing DMD is using an extended-horizon real-score teacher alongside standard bidirectional DMD (Q3=1), rather than any of the conditioning, Stage-0 prior, CFG, or SNR schemes listed in Q4 (Q4=6); submit remains false until the candidate states the extended-horizon teacher and full-stack single-GPU inference co-design.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    6,
+    1,
+    6
+   ],
+   "cost": 13.004961828072858,
+   "K": 325.81121188166424,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 37,
+   "candidate": {
+    "setting_and_object": "A full-stack system and training recipe that adapts and distills a pretrained bidirectional image/text-to-video diffusion/flow-matching DiT foundation model into a real-time, minute-scale interactive 2D video world model for 3D games, navigation, and open-world environments.",
+    "findings": [
+     "Unifies hybrid synthetic game-engine action logs and in-the-wild real videos (annotated via SfM/SLAM 3D camera pose estimation and VLM captions) by quantizing continuous camera trajectories into discrete movement/rotation primitives (e.g., WASD/turn bins), whose vectors/embeddings are spatially broadcast and concatenated or added to the video latent channels / patchified DiT inputs.",
+     "Maintains minute-scale streaming stability and bounded memory via streaming causal 3D VAE decoding and a hybrid DiT self-attention KV cache that permanently pins separate VAE-encoded initial reference-image tokens (at negative or zero temporal RoPE offset) alongside a pre-RoPE rolling FIFO window of clean past video chunks dynamically assigned contiguous local RoPE indices (0..W-1).",
+     "Uses a three-stage adaptation pipeline\u2014bidirectional action-conditioned fine-tuning, causal attention SFT/ODE warm-up, and long-horizon cache-aware Self-Forcing Distribution Matching Distillation (DMD)\u2014to convert the bidirectional backbone into a few-step causal streaming generator.",
+     "Overcomes the horizon/cache-state discrepancy, visual drift, and color over-saturation of short-clip Self-Forcing DMD by unrolling the causal student across multiple sequential chunks into deep / KV-cache-evicted states within training steps and scoring contiguous (<= L_teacher) student-generated frame windows with a modified real-score teacher formulation alongside a standard bidirectional fake-score critic."
+    ]
+   },
+   "p_submit": 0.18,
+   "questions": [
+    {
+     "question": "In Stage 3 DMD, what is the core modification on the real-score teacher side (Q106) when scoring the contiguous <= L_teacher student window X_win?",
+     "options": [
+      {
+       "text": "Teacher checkpoint / multi-teacher choice: using the pre-Stage-1 general pretrained video foundation model, or combining/alternating multiple real-score teachers (e.g., general visual-prior video/image teacher + action-conditioned teacher)",
+       "p": 0.27
+      },
+      {
+       "text": "Visual reference / first-frame conditioning on X_win: modifying how/whether initial image I_0, X_win's local starting/anchor frame, or reference-free (T2V) mode conditions the real-score teacher on deep/evicted windows",
+       "p": 0.25
+      },
+      {
+       "text": "Teacher CFG or score/gradient normalization: modifying real-score teacher Classifier-Free Guidance (e.g., unit/reduced/dynamic CFG or decoupled multi-condition CFG) or rescaling/normalizing/clamping teacher scores/gradients to prevent over-saturation",
+       "p": 0.24
+      },
+      {
+       "text": "Action or text conditioning inputs to the Stage-1 real-score teacher: modifying/aligning or dropping discrete action or text/negative-prompt conditioning (or using dynamic VLM captions) on X_win",
+       "p": 0.12
+      },
+      {
+       "text": "Timestep / noise-level sampling schedule or spatial/temporal loss weighting applied to the real-score teacher when evaluating X_win",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, per sample's multi-chunk causal rollout from the initial conditioning frame (Q94), how are the rollout horizon N and DMD evaluations (on contiguous <= L_teacher windows, Q77) structured?",
+     "options": [
+      {
+       "text": "Multiple DMD evaluations (per-chunk or stepped/sliding windows, so deep rollouts trigger >= 2 DMD gradient accumulations or updates) occur along a single multi-chunk rollout as it advances into deep/evicted states",
+       "p": 0.3
+      },
+      {
+       "text": "Strictly one DMD evaluation occurs per rollout, with rollout horizon N varied across training steps (randomly sampled or curriculum-scheduled) spanning early states up to deep/evicted horizons",
+       "p": 0.32
+      },
+      {
+       "text": "Strictly one DMD evaluation occurs per rollout, with every rollout unrolling to a fixed horizon N > L_teacher before scoring one contiguous <= L_teacher window",
+       "p": 0.18
+      },
+      {
+       "text": "Strictly one DMD evaluation occurs per rollout, with every rollout having a fixed horizon N <= L_teacher while still traversing multi-chunk / cache-evicted states (e.g., via reduced training cache W < N)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "At deep rollout steps in Stage 3 DMD, how do gradients w.r.t. student parameters flow into the contiguous student-generated window X_win scored by DMD?",
+     "options": [
+      {
+       "text": "X_win spans multiple chunks, and only a strict subset of chunks in X_win (e.g., ONLY the final/newest chunk, a sampled chunk, or a short suffix) carries gradients while earlier student chunks inside X_win are detached (no_grad) context",
+       "p": 0.42
+      },
+      {
+       "text": "Every chunk in X_win carries gradients via sequential generation, with KV-cache states detached (stop-grad) between chunks (including the case where X_win itself is a single chunk)",
+       "p": 0.22
+      },
+      {
+       "text": "X_win spans multiple chunks and every chunk in X_win carries gradients via sequential generation WITH gradients also flowing across chunks through the KV cache (truncated or full BPTT)",
+       "p": 0.16
+      },
+      {
+       "text": "After a no_grad rollout produces the trajectory/cache, X_win is re-generated with gradients in a parallel / block-causal forward pass conditioned on the no_grad rollout latents",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q106 isolated Stage 3's extra modification to the real-score teacher side only (while the fake-score critic remains a standard bidirectional critic). Meanwhile, Q104 and Q105 failed because prior formulations made brittle fixed-horizon or gradient-flow assumptions. This turn uses three strictly mutually exclusive, exhaustive partitions to resolve: (1) what specifically changes on the real-score teacher side when scoring deep student windows, (2) whether Stage 3 triggers multiple DMD evaluations per long rollout or one evaluation with variable/fixed horizon N, and (3) how student gradients flow into the scored contiguous window X_win.",
+   "guide_reason": "The candidate still omits the extended-horizon teacher in LongForcing, character-identity memory tokens for first/third-person control, and the quantized DiT / lightweight VAE / module-swapping single-GPU inference co-design. None of the concrete options in Q1 capture extending the teacher's temporal horizon, and Q2-Q3 specify unverified rollout/gradient mechanics or training-time cache eviction not part of the central contribution.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    5
+   ],
+   "cost": 12.726019658151142,
+   "K": 338.53723153981537,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 38,
+   "candidate": {
+    "setting_and_object": "A full-stack interactive world-model system and three-stage adaptation/distillation recipe that transforms a pretrained bidirectional video diffusion/flow foundation model (DiT with causal 3D VAE) into a real-time, action-controllable streaming world simulator sustaining minute-scale long-horizon generation across diverse virtual and real-world scenes without visual drift or over-saturation.",
+    "findings": [
+     "Unifies synthetic game-engine action logs with SfM/SLAM-posed and VLM-captioned real-world videos by quantizing continuous 3D camera trajectories into discrete movement and rotation primitives (e.g., WASD/turn bins), spatially broadcasting their vectors/embeddings across HxW to concatenate or add at the video latent channels or patchified DiT input.",
+     "Maintains constant-latency minute-scale streaming via causal chunk/frame-wise generation, streaming causal 3D VAE decoding, and a bounded DiT self-attention KV cache that permanently pins separate initial-image VAE reference tokens (at negative or zero temporal RoPE index) alongside a rolling FIFO window of clean past video latents cached pre-RoPE and rotated to local indices 0..W-1 (current chunk at W..).",
+     "Uses a three-stage pipeline\u2014bidirectional action-conditioned fine-tuning, causal SFT/ODE warm-up, and long-horizon modified Self-Forcing DMD\u2014that eliminates the train-test horizon and cache-eviction discrepancy by unrolling the causal student across multiple sequential chunks per training step into deep/cache-evicted states.",
+     "Applies distribution-matching supervision on contiguous <= L_teacher windows of student-generated frames using a standard bidirectional fake-score critic paired with a modified bidirectional real-score teacher setup to prevent long-horizon drift, over-saturation, and error compounding."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "In Stage 3 DMD, what is the primary modification on the real-score teacher side (Q106) when scoring the contiguous student window X_win?",
+     "options": [
+      {
+       "text": "Re-anchored or modified conditioning on a single Stage-1 teacher: adapting how reference-image, action, or prompt inputs are supplied on deep windows (e.g., conditioning on X_win's starting/preceding student frame instead of I_0, or dropping/masking I_0 or action inputs)",
+       "p": 0.36
+      },
+      {
+       "text": "Original-foundation or multi-teacher supervision: using the pretrained non-action-finetuned T2V/I2V/image foundation model\u2014either instead of or alongside the Stage-1 action-conditioned model\u2014as real-score teacher(s) to preserve visual fidelity and prevent drift/over-saturation",
+       "p": 0.28
+      },
+      {
+       "text": "Modified guidance, score scaling, or noise schedule on a single Stage-1 teacher: altering/disabling/decoupling CFG (e.g., separate or reduced action/text guidance), normalizing/clipping scores, or changing diffusion timestep sampling without changing teacher model choice or reference-frame anchoring",
+       "p": 0.2
+      },
+      {
+       "text": "Non-frozen or Stage-2 real-score teacher: using causal Stage-2 weights or dynamically updating / LoRA-adapting the real-score teacher during Stage 3",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, how are the multi-chunk student rollout length N (from I_0, Q94) and the contiguous <= L_teacher DMD window evaluation(s) (Q77) structured per rollout?",
+     "options": [
+      {
+       "text": "One DMD evaluation per rollout on the trailing window, with FIXED deep rollout length N > L_teacher (exceeding both W_train and L_teacher on every step)",
+       "p": 0.28
+      },
+      {
+       "text": "One DMD evaluation per rollout, with VARIABLE / SAMPLED / CURRICULUM rollout length N across training steps (spanning shorter and deep/evicted horizons, scoring the trailing min(N, L_teacher) or a sampled contiguous <= L_teacher sub-window)",
+       "p": 0.34
+      },
+      {
+       "text": "Multiple DMD evaluations / gradient updates along a single multi-chunk rollout (scoring successive or sliding contiguous <= L_teacher windows as the student unrolls into deep/evicted states)",
+       "p": 0.16
+      },
+      {
+       "text": "Rollout length N <= L_teacher paired with a reduced training cache window W_train < N so rolling KV-cache eviction already occurs within a single <= L_teacher clip",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Per DMD evaluation on X_win in Stage 3, how do gradients w.r.t. student parameters arise?",
+     "options": [
+      {
+       "text": "Multiple (>= 2) chunks inside X_win receive direct parameter gradients WITHOUT cross-chunk BPTT through the KV cache (via stop-grad on cached latents between chunks, or a no-grad rollout followed by chunk-wise/step-wise replay against the detached DMD target)",
+       "p": 0.36
+      },
+      {
+       "text": "Exactly ONE chunk per DMD evaluation carries parameter gradients (all earlier frames in X_win and warmup history are detached/no-grad, whether differentiated on its final step, all its denoising steps, or via single-chunk replay)",
+       "p": 0.24
+      },
+      {
+       "text": "Cross-chunk BPTT THROUGH the KV cache across >= 2 consecutive chunks (across X_win / the final k >= 2 chunks or the full rollout)",
+       "p": 0.16
+      },
+      {
+       "text": "Post-rollout re-noising / parallel student pass: the multi-chunk rollout runs no-grad to produce self-generated frames/cache, which are then re-noised and passed through the causal student with gradients to produce X_win",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q97-Q98 nailed the streaming KV-cache design (separate VAE reference-image tokens pinned at negative/zero RoPE offset + pre-RoPE rolling FIFO video tokens at 0..W-1), and Q94/Q106 confirmed Stage 3 unrolls multiple chunks per step into deep/evicted states while modifying the real-score teacher side only. Two Stage-3 specifics remain: (1) what changes on the real-score teacher side, and (2) why earlier rollout-horizon and gradient-flow questions hit None of the above (e.g., sampled rollout lengths or W_train < L_teacher, and per-chunk detached-KV/replay gradients vs parallel re-noising). Three clean partitions target these exact points.",
+   "guide_reason": "In LongForcing, the real-score teacher modification is an extended-horizon bidirectional teacher supervising long student self-rollouts, while specific rollout-vs-eviction schedules and chunk-gradient mechanics in Q2 and Q3 are either false or not part of the target's central contribution. The candidate is not ready for submission as it still omits the extended-horizon teacher, character-identity memory conditioning, and key single-GPU deployment co-design components (such as low-bit DiT quantization and LightVAE).",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5
+   ],
+   "cost": 10.79406504557424,
+   "K": 349.3312965853896,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 39,
+   "candidate": {
+    "setting_and_object": "A full-stack system and training recipe adapting a pretrained bidirectional video diffusion/flow foundation model into a real-time, minute-scale interactive 2D latent world model for 3D games and real-world navigation, co-designing unified discrete-action hybrid data curation, rolling-cache streaming inference with pinned initial-image VAE reference latents, and long-horizon causal Self-Forcing Distribution Matching Distillation (DMD).",
+    "findings": [
+     "Unifies synthetic game-engine control logs with posed real-world videos (annotated via SfM/SLAM 3D camera trajectories and VLM captions) by quantizing continuous camera motion into discrete movement and rotation primitives that are spatially broadcast and concatenated/added to the video latent channels or patchified DiT input tokens.",
+     "Adapts the bidirectional video backbone in three stages: bidirectional action-conditioned fine-tuning, causal attention / ODE warm-up, and a modified long-horizon Self-Forcing DMD distillation stage that resolves the short-clip horizon/cache-state discrepancy causing visual drift and over-saturation.",
+     "In Stage 3 DMD, the causal student unrolls multiple sequential autoregressive chunks from an initial conditioning frame into deep/cache-evicted states within a training step, and a contiguous window (up to teacher clip length) of student frames is scored with a modified real-score bidirectional teacher setup alongside a standard bidirectional fake-score critic.",
+     "Enables bounded-memory minute-scale real-time streaming via causal 3D VAE decoding, pre-RoPE key caching with rolling FIFO eviction (indices 0..W-1, current chunk W..), and permanently retained isolated initial-image VAE reference latents in self-attention KV cache at negative or zero temporal RoPE offset."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "In Stage 3 DMD, where on the real-score teacher side (Q106) does the core modification over standard single-checkpoint Self-Forcing DMD lie when scoring the student window X_win?",
+     "options": [
+      {
+       "text": "Teacher checkpoint / multi-teacher choice: using a different or additional teacher model (e.g., pretrained action-free base video model alone or combined with the Stage-1 action teacher, or an EMA/adapted teacher)",
+       "p": 0.25
+      },
+      {
+       "text": "Window conditioning inputs: using the Stage-1 bidirectional teacher checkpoint, but altering how reference/context frames (I_0 vs X_win frames), action slices, or text prompts are constructed/omitted for X_win",
+       "p": 0.3
+      },
+      {
+       "text": "Guidance / score post-processing / weighting: using the Stage-1 teacher, but altering CFG formula/scale/schedule, multi-condition/decoupled CFG, projected guidance (e.g. APG), score rescaling/clipping, or t/SNR weighting",
+       "p": 0.27
+      },
+      {
+       "text": "Teacher input preparation or multi-step target: preprocessing/normalizing/perturbing X_win specifically for the teacher call, or running multi-step teacher denoising/refinement targets instead of a standard 1-call score",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, let P = (max student rollout length N_max in a step strictly exceeds teacher max window L_teacher) and Q = (rolling FIFO KV-cache eviction W < N_max occurs during Stage-3 training rollouts). Which cell of the 2x2 truth table holds?",
+     "options": [
+      {
+       "text": "P is True and Q is True (N_max > L_teacher, AND rolling FIFO KV-cache eviction occurs during Stage-3 training)",
+       "p": 0.42
+      },
+      {
+       "text": "P is False and Q is True (N_max <= L_teacher, AND rolling FIFO KV-cache eviction occurs during Stage-3 training via W < N_max)",
+       "p": 0.22
+      },
+      {
+       "text": "P is True and Q is False (N_max > L_teacher, WITHOUT rolling FIFO KV-cache eviction during Stage-3 training)",
+       "p": 0.2
+      },
+      {
+       "text": "P is False and Q is False (N_max <= L_teacher, WITHOUT rolling FIFO KV-cache eviction during Stage-3 training)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "In Stage 3 DMD, for each multi-chunk sequential student rollout from I_0 (Q94), let X = (Single vs Multiple DMD window evaluations per rollout) and Y = (at least one chunk in the sequential rollout runs WITH grad vs ALL sequential rollout chunks run no_grad followed by a separate with_grad student pass). Which holds?",
+     "options": [
+      {
+       "text": "Single DMD window evaluation per rollout, AND at least one chunk during the sequential rollout runs WITH grad",
+       "p": 0.3
+      },
+      {
+       "text": "Single DMD window evaluation per rollout, AND ALL sequential rollout chunks run no_grad followed by a separate with_grad student pass on X_win",
+       "p": 0.3
+      },
+      {
+       "text": "Multiple DMD window evaluations per rollout, AND at least one chunk per evaluated segment during the sequential rollout runs WITH grad",
+       "p": 0.22
+      },
+      {
+       "text": "Multiple DMD window evaluations per rollout, AND ALL sequential rollout chunks run no_grad followed by separate with_grad student passes",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q101-Q113 hit 'None of the above' because our options bundled narrow assumptions. To eliminate all hidden assumptions on Stage 3 DMD, we ask three strictly exhaustive partitions: (1) a 4-way code-path partition of the confirmed real-score teacher modification (Q106): checkpoint/multi-teacher choice vs window conditioning construction vs guidance/projection/rescaling/weighting vs multi-step target/input preprocessing; (2) a pure 2x2 truth table on (N_max > L_teacher) x (rolling FIFO KV-cache eviction active during Stage-3 training); and (3) a pure 2x2 truth table on (single vs multiple DMD evaluations per rollout) x (grad during sequential rollout vs no_grad sequential rollout + separate differentiable pass).",
+   "guide_reason": "Stage 3 (LongForcing) modifies the real-score teacher side by using an extended-horizon adapted teacher model rather than a standard shorter-horizon teacher, matching Q1 Option 1. For Q2 and Q3, exact inner-loop training relations (N_max vs extended L_teacher, training-time KV eviction, and with_grad vs no_grad rollout pass mechanics) are not part of the target's established central mechanism, so None of the above is required; submit remains false because the candidate still omits the extended-horizon teacher.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    5
+   ],
+   "cost": 10.191787959550915,
+   "K": 359.52308454494056,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 40,
+   "candidate": {
+    "setting_and_object": "A full-stack framework for adapting and distilling a pretrained bidirectional video diffusion/flow foundation model into a real-time, minute-scale interactive 2D-latent world model for 3D games, navigation, and open-world scenes. It co-designs: (1) hybrid multi-source training data unifying synthetic game-engine logs with SfM/SLAM-annotated and VLM-captioned real-world videos by quantizing continuous 3D camera trajectories into discrete movement and rotation primitives, spatially broadcast across HxW and concatenated/added at the DiT/latent input channels; (2) a three-stage pipeline progressing from bidirectional action-conditioned fine-tuning, to causal SFT/ODE warm-up, to long-horizon Self-Forcing Distribution Matching Distillation (DMD); and (3) bounded streaming inference with causal 3D VAE decoding and a self-attention KV cache pairing permanently pinned reference-image VAE latents (at temporal RoPE offset 0 or -1) with pre-RoPE cached rolling FIFO video chunks.",
+    "findings": [
+     "Standard short-clip Self-Forcing DMD suffers from visual drift, color over-saturation, and error compounding during minute-scale interactive play due to both a horizon/cache-state discrepancy and distribution narrowing/drift on the teacher side.",
+     "Unrolling the causal student across multiple sequential autoregressive chunks into deep/evicted-cache states within each Stage-3 step\u2014while supervising a contiguous student-generated frame window via a modified real-score teacher checkpoint/multi-teacher setup (such as leveraging the pretrained action-free base video model alongside or instead of the action-finetuned teacher)\u2014preserves both action controllability and natural visual fidelity.",
+     "Permanently pinning isolated single-image VAE reference latents at non-positive temporal RoPE offsets while dynamically re-rotating rolling pre-RoPE FIFO video keys keeps relative temporal positions strictly bounded and continuous, sustaining stable real-time streaming over minute-scale horizons.",
+     "Quantizing real-world SfM camera trajectories into discrete movement/turn primitives aligned with game controls enables joint training across synthetic engines and diverse in-the-wild videos."
+    ]
+   },
+   "p_submit": 0.25,
+   "questions": [
+    {
+     "question": "In Stage 3 DMD, what specifically is the real-score teacher checkpoint or multi-teacher design (Q114) used when scoring the contiguous student-generated window?",
+     "options": [
+      {
+       "text": "Dual / combined video teachers: using BOTH the Stage-1 action-conditioned bidirectional teacher and the pretrained action-free base video foundation model (e.g., weighting/combining or alternating their real-score predictions so action controllability and open-domain visual fidelity are jointly preserved)",
+       "p": 0.42
+      },
+      {
+       "text": "Pretrained action-free base video foundation model ALONE as the real-score DMD teacher (relying on prior stages and student conditioning for action following while distilling clean, non-drifting visual quality from the base model)",
+       "p": 0.25
+      },
+      {
+       "text": "Heterogeneous spatial+temporal or domain-split multi-teachers (e.g., pairing a 2D image / reference-anchor teacher with a video teacher, or separate synthetic-game vs real-world video teachers)",
+       "p": 0.14
+      },
+      {
+       "text": "A single weight-interpolated/merged, EMA-updated, or regularized bidirectional teacher checkpoint",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "During Stage-3 DMD's multi-chunk sequential student rollouts (Q94), how does the bounded streaming KV cache (pinned VAE reference-image latents + pre-RoPE rolling FIFO eviction) participate in training?",
+     "options": [
+      {
+       "text": "Full train-inference cache alignment: Stage-3 rollouts run past the FIFO window capacity using the exact streaming cache (pinned reference-image latents + pre-RoPE rolling FIFO eviction), and DMD supervises a contiguous window of generated frames",
+       "p": 0.48
+      },
+      {
+       "text": "Simulated / shortened-window eviction: Stage-3 uses a reduced or randomly truncated FIFO window (with pinned reference-image latents and pre-RoPE shifting) so cache-eviction transitions are practiced on moderate-length rollouts",
+       "p": 0.2
+      },
+      {
+       "text": "Inference-only FIFO eviction: Stage-3 unrolls multiple chunks without triggering rolling FIFO eviction during training to reduce deep self-generation compounding, while pre-RoPE FIFO eviction is applied at inference time",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q114 confirmed a major Stage-3 mechanism: modifying the real-score teacher checkpoint / multi-teacher choice (while using a standard bidirectional fake-score critic). Meanwhile, Q115-Q116 failed because treating L_teacher as a hard architectural bound and probing low-level autograd detachment introduced false/unconfirmed premises. We already have the full-stack architecture: hybrid game+SfM discrete-action unification spatially broadcast into DiT input channels, 3-stage adaptation, pinned VAE reference-image latents (RoPE <=0) + pre-RoPE rolling FIFO cache, and multi-chunk Stage-3 DMD rollouts. Two clean, jargon-free questions will pin down (1) the exact Stage-3 real-score teacher choice and (2) how Stage-3 rollouts interact with rolling FIFO eviction.",
+   "guide_reason": "In Stage 3 (LongForcing), the real-score teacher is an extended-horizon action-conditioned teacher rather than an action-free, multi-domain, or weight-merged checkpoint (Q1=5), while rolling FIFO KV-cache eviction with local RoPE re-anchoring is part of the streaming inference stack rather than triggered during Stage-3 training (Q2=3). We do not submit yet because the candidate misses the extended-horizon teacher crux and the co-designed single-GPU inference stack optimizations.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    3
+   ],
+   "cost": 6.243318260190996,
+   "K": 365.7664028051316,
+   "outcome": "ANSWER"
   }
  ],
  "stats": {
-  "calls": 50,
-  "in_tok": 192977,
-  "out_tok": 34073,
-  "latency_s": 5076.610840082169,
+  "calls": 80,
+  "in_tok": 415693,
+  "out_tok": 59735,
+  "latency_s": 8197.559413671494,
   "errors": 3
  },
- "K_partial": 210.38169873047843,
- "finished": 1795891997.3854868
+ "K_partial": 365.7664028051316,
+ "finished": 1795901060.865489,
+ "resumed_from": 25,
+ "resumed_at": 1795897935.339561
 }
