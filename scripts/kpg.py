@@ -24,6 +24,9 @@ import papers  # noqa: E402
 from tech_tree_arena.evaluation.research import _ESSENCE_DEV, VERDICT_SCHEMA, _fmt_groups, _fmt_idea  # noqa: E402
 
 URL = os.environ.get("KYD_API_URL", "")  # an OpenAI-compatible chat completions endpoint
+# A request may wait in the endpoint's priority queue for a long time; a short client timeout would drop it and
+# restart its wait, so keep the connection open for hours.
+CALL_TIMEOUT_S = float(os.environ.get("KYD_CALL_TIMEOUT_S", "14400"))
 TOKEN = os.environ.get("KYD_API_KEY", "")
 MODEL = os.environ.get("KYD_MODEL", "")  # the Gemini 4 Carbon model id of your endpoint
 MIN_P = 0.005
@@ -47,7 +50,7 @@ def carbon(system: str, user: str, schema: dict, name: str, effort: str = "high"
         try:
             req = urllib.request.Request(URL, data=data, method="POST",
                                          headers={"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=900) as r:
+            with urllib.request.urlopen(req, timeout=CALL_TIMEOUT_S) as r:
                 resp = json.loads(r.read())
             txt = resp["choices"][0]["message"]["content"]
             out = json.loads(txt[txt.find("{"): txt.rfind("}") + 1])

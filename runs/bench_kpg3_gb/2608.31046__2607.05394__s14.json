@@ -1,0 +1,1918 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2608.31046",
+ "context": "2607.05394",
+ "seed": 14,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1795924714.7293987,
+ "status": "passed",
+ "K": 146.6722154656609,
+ "relation": 3,
+ "context_dropped": false,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "To avoid expensive RLVR rollouts on large models and prevent weak teachers' capacity limits from hurting stronger students during distillation, Direct On-Policy Distillation transfers a weak model's RL-induced policy shift\u2014the token-level log-probability ratio between its post-RL and pre-RL checkpoints\u2014as a dense implicit reward optimized on the student's own on-policy rollouts with KL regularization to the student's initialization.",
+    "findings": [
+     "Transferring a weak teacher's RL policy shift improves student models that already outperform the post-RL teacher, whereas standard on-policy distillation degrades them.",
+     "Small-model RL followed by policy-shift transfer outperforms or matches direct RL on larger models at much lower compute cost.",
+     "Independently learned policy shifts from different teacher pairs can be composed sequentially in one student for cumulative gains.",
+     "Accuracy improves without the student imitating the teacher's top tokens or suffering entropy collapse."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.05
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.12
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.13
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.2
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.5
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and application domain of the target paper?",
+     "options": [
+      {
+       "text": "Text-only language models / LLM reasoning, coding, alignment, or agents",
+       "p": 0.45
+      },
+      {
+       "text": "Multimodal models (vision-language, audio-language, omni-modal)",
+       "p": 0.18
+      },
+      {
+       "text": "Visual generation or perception (image/video diffusion, 3D, vision backbones)",
+       "p": 0.17
+      },
+      {
+       "text": "Embodied AI, robotics, world models, or pure decision-making RL",
+       "p": 0.08
+      },
+      {
+       "text": "Speech/audio generation, scientific ML (bio/chem/physics), or tabular/time-series/graphs",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above (e.g., purely domain-agnostic optimization or theory)",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What is the primary type of contribution of the target paper?",
+     "options": [
+      {
+       "text": "A new training, fine-tuning, alignment, RL, or distillation algorithm/objective",
+       "p": 0.34
+      },
+      {
+       "text": "A new model architecture, attention/sequence mechanism, or representation design",
+       "p": 0.2
+      },
+      {
+       "text": "An inference-time method, decoding/search strategy, agentic workflow, or systems/compression method",
+       "p": 0.2
+      },
+      {
+       "text": "An empirical study, mechanistic/theoretical analysis, scaling law, or diagnostic phenomenon",
+       "p": 0.16
+      },
+      {
+       "text": "A new benchmark, dataset, synthetic data pipeline, or evaluation protocol",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    },
+    {
+     "question": "Which stage of the model lifecycle is the main focus of the target paper?",
+     "options": [
+      {
+       "text": "Post-training (RL, RLVR, preference optimization, SFT, or distillation)",
+       "p": 0.34
+      },
+      {
+       "text": "Pre-training or continual pre-training (architecture, optimizer, scaling, or data curation)",
+       "p": 0.22
+      },
+      {
+       "text": "Test-time / inference / deployment (reasoning search, KV-cache, quantization, speculative decoding, routing, agents)",
+       "p": 0.24
+      },
+      {
+       "text": "Evaluation, interpretability, safety/auditing, or probing frozen models without modifying training/inference",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 1: Set candidate to Paper A so that if B is A, the guide can immediately accept at low total cost (p_submit=0.05 costs only 0.074 bits if rejected). Assign balanced prior to relation_p favoring unrelated/broadly related while keeping 1-3 reasonably priced. Ask three orthogonal, high-entropy questions covering modality/domain, primary contribution type, and part of the ML pipeline.",
+   "guide_reason": "Both papers study the on-policy distillation setting for LLM reasoning post-training, though the target diagnoses teacher noise in OPD and proposes teacher-free token-level self-adaptation (OPSA).",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "cost": 7.28220684357123,
+   "K": 7.28220684357123,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "An LLM post-training algorithm for reasoning (RLVR or distillation) that transfers supervision or rollouts from a smaller/weaker model to improve a larger/stronger target model without running full on-policy RL rollouts on the large model, using an alternative mechanism to log-ratio policy-shift distillation.",
+    "findings": [
+     "Improves a stronger target LLM's reasoning performance using supervision or rollouts derived from a smaller or weaker model.",
+     "Substantially reduces post-training compute compared to running standard on-policy RLVR directly on the large target model.",
+     "Avoids the performance ceiling or degradation seen in naive distillation from a weaker teacher."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which aspect of Paper A's problem/setting does the target paper primarily address?",
+     "options": [
+      {
+       "text": "Weak-to-strong generalization / transferring post-training or RL gains from a smaller/weaker model to a larger/stronger student",
+       "p": 0.42
+      },
+      {
+       "text": "Accelerating or reducing rollout cost in RLVR / RL post-training for reasoning LLMs without relying on a weak-to-strong teacher-student transfer setup",
+       "p": 0.25
+      },
+      {
+       "text": "On-policy distillation (or general knowledge/reasoning distillation) from a stronger or peer teacher into a student LLM",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.13
+      }
+     ]
+    },
+    {
+     "question": "What type of core mechanism drives the proposed training algorithm?",
+     "options": [
+      {
+       "text": "RL policy gradient (e.g. GRPO/PPO) on the target model using off-policy, speculative, or draft-generated rollouts with importance/rejection correction",
+       "p": 0.24
+      },
+      {
+       "text": "Token-level or sequence-level logit/distribution distillation with selective masking, gating, advantage weighting, or reverse/skewed divergence",
+       "p": 0.24
+      },
+      {
+       "text": "Data-level trajectory generation, filtering, rewriting, or preference/DPO pair construction from rollouts",
+       "p": 0.18
+      },
+      {
+       "text": "Parameter/weight-space or representation-space transfer (e.g., task vectors, LoRA/adapter transfer, activation steering)",
+       "p": 0.12
+      },
+      {
+       "text": "Learned explicit reward model, value/critic model, or process reward model (PRM) guiding training",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "During the main training stage of the target model, which model generates the token sequences (trajectories/rollouts) trained on?",
+     "options": [
+      {
+       "text": "Only the target (student) model itself (strictly on-policy generation)",
+       "p": 0.3
+      },
+      {
+       "text": "Only a separate helper/teacher/weak model or fixed offline dataset (strictly off-policy for the target model)",
+       "p": 0.26
+      },
+      {
+       "text": "Both models jointly or interleaved (e.g., mixed rollouts, prefix/suffix handoff, speculative/draft-verify, or replay + on-policy)",
+       "p": 0.32
+      },
+      {
+       "text": "None of the above (e.g., training requires no sequence generation at all)",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Does the target method require access to verifiable outcome rewards (ground-truth math/code verifiers) during training of the target model?",
+     "options": [
+      {
+       "text": "Yes, verifiable rewards (or outcome correctness) are evaluated and used during the target model's training",
+       "p": 0.5
+      },
+      {
+       "text": "No, the target model's training stage uses only model probabilities/logits/parameters or unlabeled prompts without querying a verifier",
+       "p": 0.38
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B addresses the same problem/setting as A (LLM post-training / RLVR / weak-to-strong or efficient reasoning transfer) using a different core mechanism. We need to distinguish which aspect of A's problem is shared (weak-to-strong RL transfer, avoiding costly large-model RL rollouts, or on-policy distillation) and identify the core mechanism family (off-policy/importance-weighted RL from small/draft rollouts, weight-space task arithmetic, selective/gated distillation, or speculative/hybrid rollout generation).",
+   "guide_reason": "The candidate still assumes weak-to-strong transfer; we redirect it toward the on-policy distillation setting and clarify that training is strictly on-policy, verifier-free, and uses an intrinsic RL mechanism outside the listed distillation/off-policy options.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    6,
+    1,
+    2
+   ],
+   "cost": 8.542862400097793,
+   "K": 15.825069243669024,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "Strictly on-policy knowledge/reasoning distillation for LLM post-training from a stronger or peer teacher LLM into a student LLM without outcome verifiers: the student generates its own rollouts on prompts and updates its policy using a modified divergence or policy-gradient objective over teacher probabilities/logits to overcome distribution mismatch or optimization instability in standard on-policy distillation.",
+    "findings": [
+     "The proposed strictly on-policy distillation objective outperforms standard SFT (off-policy distillation) and vanilla on-policy distillation baselines on reasoning/math/coding benchmarks.",
+     "Training strictly on student-generated rollouts avoids exposure bias while preserving student exploration or diversity without needing ground-truth outcome verifiers."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What primary limitation or failure mode of standard on-policy distillation (such as token-level reverse/forward KL on student rollouts) motivates the target paper?",
+     "options": [
+      {
+       "text": "Myopic / greedy token-level matching that ignores future trajectory consequences (missing credit assignment or multi-step value propagation along the student's rollout)",
+       "p": 0.25
+      },
+      {
+       "text": "Entropy collapse, mode collapse, or over-penalization on out-of-distribution / low-teacher-probability student tokens",
+       "p": 0.22
+      },
+      {
+       "text": "Biased gradient estimation (e.g., dropping the score-function / trajectory-distribution gradient term when differentiating through on-policy sampling)",
+       "p": 0.2
+      },
+      {
+       "text": "Systems / compute / memory bottleneck of querying a large teacher on long reasoning rollouts (e.g., communication, top-k / sparse logits, or KV-cache overhead)",
+       "p": 0.13
+      },
+      {
+       "text": "Tokenizer / vocabulary mismatch between heterogeneous teacher and student models",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How is the student policy update mathematically formulated in the proposed algorithm?",
+     "options": [
+      {
+       "text": "Reinforcement learning / policy gradient (e.g., PPO, GRPO, REINFORCE, or advantage-weighted update) where teacher log-probabilities or divergences define token-level or sequence-level rewards/advantages",
+       "p": 0.35
+      },
+      {
+       "text": "Direct token-level divergence minimization (differentiating directly through token logits without trajectory-level score-function / RL policy gradients), with a new divergence, weighting, or masking scheme",
+       "p": 0.28
+      },
+      {
+       "text": "Preference / pairwise / contrastive optimization (e.g., DPO-like or ranking loss) over multiple student-generated rollouts scored by the teacher",
+       "p": 0.14
+      },
+      {
+       "text": "Hidden-state, feature, or representation alignment in addition to or instead of output token probabilities",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What is the relationship between the teacher and student models in the primary setup?",
+     "options": [
+      {
+       "text": "Standard cross-size distillation: a fixed stronger/larger teacher model distills into a smaller student model sharing the same tokenizer",
+       "p": 0.55
+      },
+      {
+       "text": "Self-distillation / context distillation: the SAME model acts as teacher by conditioning on privileged context (e.g., reference solution, hints, system prompt, or few-shot examples) while the student sees only the prompt",
+       "p": 0.2
+      },
+      {
+       "text": "Cross-family / cross-tokenizer distillation between models with different vocabularies",
+       "p": 0.1
+      },
+      {
+       "text": "Multi-teacher distillation combining multiple specialized or peer teachers into one student",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B studies strictly on-policy distillation from a stronger or peer teacher LLM into a student LLM without outcome verifiers, using only model probabilities/logits/parameters on student-generated rollouts. To pinpoint the exact core mechanism, I should ask: (1) what failure mode or bottleneck of standard on-policy distillation (e.g., GKD / reverse-KL / forward-KL) motivates the method, (2) the mathematical form of the training objective / gradient estimator, and (3) what specific teacher supervision signal is queried.",
+   "guide_reason": "The target paper shows OPD teacher advantages are noisy and unnecessary, proposing OPSA, a teacher-free token-level on-policy RL method, so options assuming teacher-based distillation in the main method or standard OPD failure modes do not apply.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    5
+   ],
+   "cost": 9.483658820582097,
+   "K": 25.30872806425112,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "An on-policy distillation post-training algorithm for LLMs in which the student model generates its own rollouts on unlabeled prompts without querying external outcome verifiers, learning purely from model probabilities, logits, or representations provided by a teacher policy.",
+    "findings": [
+     "Training strictly on student-generated rollouts without external verifiers significantly improves reasoning or general post-training performance over standard SFT and vanilla on-policy distillation baselines.",
+     "The proposed objective stabilizes on-policy student updates and transfers capabilities more effectively than token-level KL matching."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Who or what serves as the teacher policy providing supervision to the student during on-policy distillation?",
+     "options": [
+      {
+       "text": "A fixed, separately trained stronger LLM from the same tokenizer/vocabulary family (standard single stronger teacher -> smaller student)",
+       "p": 0.28
+      },
+      {
+       "text": "The student model itself (or its base/EMA/checkpoint) conditioned on extra context\u2014such as reference solutions, hints, system instructions, or in-context examples (on-policy context / self-distillation)",
+       "p": 0.25
+      },
+      {
+       "text": "A stronger LLM with a DIFFERENT tokenizer/vocabulary from the student (cross-tokenizer / heterogeneous on-policy distillation)",
+       "p": 0.14
+      },
+      {
+       "text": "Multiple teachers (an ensemble, specialist teachers, or router) or a co-evolving / online-updated teacher",
+       "p": 0.13
+      },
+      {
+       "text": "A smaller / weaker teacher (or pair of weak checkpoints) transferring into a larger / stronger student",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are gradients computed to update the student model parameters from its on-policy rollouts?",
+     "options": [
+      {
+       "text": "Direct differentiation through the student's per-token categorical distribution / logits at each step (like standard token-level KL / f-divergence / logit distillation, with stop-gradient on the sampled trajectory)",
+       "p": 0.32
+      },
+      {
+       "text": "Policy gradient / RL-style estimator (e.g., REINFORCE, PPO, GRPO, RLOO, advantage-weighted log-prob) where teacher log-probs or log-ratios act as token-level or sequence-level rewards/advantages",
+       "p": 0.32
+      },
+      {
+       "text": "Contrastive / preference / DPO-style objective comparing multiple student rollouts (or rollout prefixes/tokens) ranked or weighted by the teacher",
+       "p": 0.16
+      },
+      {
+       "text": "Hidden-state, feature, or attention representation matching (optionally combined with logit loss)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "At what granularity is the teacher's supervision signal defined or applied on the student's rollout?",
+     "options": [
+      {
+       "text": "Uniformly across all tokens, using a modified divergence / loss function or probability transformation at each token position",
+       "p": 0.26
+      },
+      {
+       "text": "Selectively or non-uniformly across tokens/positions (e.g., selective token masking/weighting, high-entropy/forking/pivotal tokens, confidence/disagreement gating, or curriculum over prefix length)",
+       "p": 0.28
+      },
+      {
+       "text": "At the sequence, trajectory, step, or chunk level (aggregating teacher probabilities over spans or full responses rather than independent single-token matching)",
+       "p": 0.22
+      },
+      {
+       "text": "Through multi-step lookahead, value/Q estimation, or credit assignment propagating future teacher discrepancy backward to earlier tokens",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the main conceptual motivation or problem setting of the target paper?",
+     "options": [
+      {
+       "text": "Improving reasoning/post-training distillation from a large reasoning teacher (e.g., DeepSeek-R1 / Qwen3) into smaller models by fixing optimization/distribution-mismatch issues in standard OPD",
+       "p": 0.32
+      },
+      {
+       "text": "Distilling privileged context, ground-truth answers/explanations, or tool/rubric feedback into a model without needing a larger external teacher (on-policy self/context distillation)",
+       "p": 0.22
+      },
+      {
+       "text": "Preventing catastrophic forgetting, capability loss, or entropy/diversity collapse during post-training / continual learning",
+       "p": 0.18
+      },
+      {
+       "text": "Systems efficiency, rollout/inference acceleration, speculative decoding, or compression/quantization recovery via on-policy distillation",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know B is an LLM post-training distillation algorithm in an on-policy distillation setting where only the student generates rollouts and no external outcome verifier is queried during student training (using only model probabilities/logits/parameters on prompts). Since previous questions hit 'None of the above' and we cannot see prior rejected options, I will use clean, broad, nearly exhaustive partitions on: (1) who the teacher is (including context-distillation / self-teacher / multi-teacher / cross-tokenizer / standard stronger LLM), (2) what information is extracted from the teacher, and (3) whether gradients flow directly through token logits vs policy-gradient/preference updates.",
+   "guide_reason": "The target method (OPSA) diagnoses on-policy distillation as noisy and completely removes the teacher, updating using purely intrinsic negative token-level advantages on low-probability tokens.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    5,
+    5
+   ],
+   "cost": 12.042328680537345,
+   "K": 37.351056744788465,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "An on-policy distillation algorithm for LLM post-training where the student generates strictly on-policy rollouts on unlabeled prompts without an external outcome verifier, and learns from a teacher model's probabilities, logits, or representations via a modified distillation objective.",
+    "findings": [
+     "Improves student reasoning and post-training performance over standard on-policy KL distillation baselines.",
+     "Operates purely on student-generated trajectories without requiring ground-truth outcome verifiers during student training."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "In the primary setup, what is the main difference between the teacher and the student at training time?",
+     "options": [
+      {
+       "text": "Scale or capability: the teacher is a larger or stronger pretrained/post-trained model given the same prompt as the student",
+       "p": 0.35
+      },
+      {
+       "text": "Context or conditioning: the teacher is conditioned on privileged information (e.g., reference solution, hint, rubric, demonstrations, or system instructions) that the student does not see",
+       "p": 0.28
+      },
+      {
+       "text": "Tokenizer or architecture: the teacher and student come from different model families with different vocabularies/tokenizers or architectures (e.g., AR vs diffusion/SSM)",
+       "p": 0.17
+      },
+      {
+       "text": "Reasoning mode or length: the teacher uses long chain-of-thought / thinking tokens while the student is trained to be concise / non-thinking (or vice versa)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What exact quantity is extracted from the teacher when evaluating a student-generated rollout?",
+     "options": [
+      {
+       "text": "Full or top-k next-token probability distributions / logits at each token position",
+       "p": 0.38
+      },
+      {
+       "text": "Only the scalar log-probabilities of the actually sampled tokens (or sequence-level log-likelihood) without full vocabulary distributions",
+       "p": 0.25
+      },
+      {
+       "text": "Internal hidden states, embeddings, or attention representations",
+       "p": 0.12
+      },
+      {
+       "text": "Log-probability ratios comparing two teacher forward passes (e.g., teacher vs reference, or conditioned vs unconditioned teacher)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which mathematical family best describes the objective used to update the student parameters?",
+     "options": [
+      {
+       "text": "Differentiable divergence or cross-entropy loss directly through the student's next-token output distribution (f-divergence, forward/reverse/skew KL, JSD, Wasserstein/OT, Renyi, TV, etc.)",
+       "p": 0.35
+      },
+      {
+       "text": "Reinforcement learning / policy gradient / advantage-weighted objective (e.g., GRPO, PPO, REINFORCE, Q-learning, GFlowNet / trajectory balance) treating teacher signals as rewards, Q-values, or advantages",
+       "p": 0.35
+      },
+      {
+       "text": "Contrastive or preference optimization objective (e.g., DPO, IPO, pairwise/listwise ranking) over multiple student rollouts or prefixes",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Which key aspect of the distillation pipeline contains the paper's central algorithmic novelty?",
+     "options": [
+      {
+       "text": "Reweighting, filtering, masking, or truncating tokens/prefixes/rollouts (e.g., entropy/confidence gating, rollout selection, importance sampling, length or prefix scheduling)",
+       "p": 0.3
+      },
+      {
+       "text": "Redesigning the divergence metric or credit-assignment / advantage / reward formulation between teacher and student policies",
+       "p": 0.35
+      },
+      {
+       "text": "Co-evolving, interpolating, or dynamically updating the teacher / reference / intermediate bridge policy during training",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: LLM post-training algorithm addressing Paper A's setting (on-policy distillation from a stronger or peer teacher into a student LLM), strictly on-policy student rollouts, using only model probabilities/logits/parameters on unlabeled prompts (no outcome verifier). Previous turns hit 'None of the above', likely due to overly narrow options. I will ask broad, near-exhaustive questions partitioning: (1) teacher-student structural difference, (2) exact form of teacher signal queried, (3) optimization loss family, and (4) core limitation of standard on-policy distillation addressed.",
+   "guide_reason": "The generator still assumes a teacher-based distillation pipeline, whereas the target's core method (OPSA) eliminates the teacher completely after diagnosing on-policy distillation as noisy. Selecting None of the above across these teacher-specific questions signals that no teacher signal is used in the proposed objective.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    4,
+    4
+   ],
+   "cost": 12.132286947802251,
+   "K": 49.483343692590715,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "An on-policy distillation algorithm for LLM post-training in which the student generates strictly on-policy rollouts on prompts without outcome verifiers and updates its policy using probabilities or logits from a stronger or peer teacher via a modified divergence or advantage formulation.",
+    "findings": [
+     "The proposed on-policy distillation objective outperforms standard reverse-KL and forward-KL on-policy distillation baselines on LLM reasoning or alignment benchmarks.",
+     "Training strictly on student-generated rollouts without external verifiers transfers reasoning capabilities effectively while avoiding distribution mismatch or mode collapse."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "What serves as the teacher providing target signals during the student's on-policy training?",
+     "options": [
+      {
+       "text": "A separate, fixed stronger or larger pre-/post-trained LLM evaluated on the same prompt and student rollout",
+       "p": 0.35
+      },
+      {
+       "text": "The same base/student model (or an EMA/checkpoint of it) conditioned on different context\u2014such as privileged hints, reference answers, critiques, or system prompts (self-/context-distillation)",
+       "p": 0.25
+      },
+      {
+       "text": "A separate teacher LLM with a different tokenizer/vocabulary or architecture family than the student",
+       "p": 0.12
+      },
+      {
+       "text": "Multiple teacher models, an ensemble, or mutually learning peer models updated during training",
+       "p": 0.1
+      },
+      {
+       "text": "The same or peer model run in a different reasoning mode (e.g., long-CoT/thinking teacher distilling into a short-CoT/non-thinking student, or test-time-scaled teacher)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How do gradients flow to update the student parameters on a student-generated rollout?",
+     "options": [
+      {
+       "text": "Direct backpropagation through the student's next-token probability distribution/logits at each token position (analytic token-level divergence/loss, with stop-gradient on the rollout sampling itself)",
+       "p": 0.38
+      },
+      {
+       "text": "Policy-gradient / REINFORCE / PPO / GRPO style log-probability gradients weighted by scalar, token-level, or trajectory-level rewards/advantages (without differentiating through full vocabulary expectations)",
+       "p": 0.28
+      },
+      {
+       "text": "Pairwise or groupwise preference/contrastive/DPO-style loss comparing likelihoods across multiple student rollouts or segments",
+       "p": 0.14
+      },
+      {
+       "text": "Backpropagation through hidden states, embeddings, attention maps, or continuous latent representations",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which primary aspect of the on-policy distillation algorithm is modified relative to standard token-level reverse-KL on-policy distillation (GKD / MiniLLM)?",
+     "options": [
+      {
+       "text": "The choice or parameterization of the probability divergence / loss function itself (e.g., skewed/alpha/f-divergence, Wasserstein/optimal transport, tail/top-k truncation, temperature/entropy regularization)",
+       "p": 0.24
+      },
+      {
+       "text": "Selective weighting, masking, filtering, or curriculum over specific tokens, steps, prefixes, or rollouts (e.g., focusing on high-uncertainty, pivotal, or advantage-positive tokens/trajectories)",
+       "p": 0.24
+      },
+      {
+       "text": "Rollout generation or prefix construction (e.g., rollout branching, tree/partial rollouts, off-policy/on-policy mixing, speculative or guided decoding, multi-turn self-correction)",
+       "p": 0.18
+      },
+      {
+       "text": "Casting distillation as an RL / game-theoretic / adversarial / occupancy-matching / multi-step value-estimation problem (e.g., training a critic/value/discriminator or solving a minimax/nash objective)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "How many rollouts per prompt are sampled from the student per training step, and how are they used?",
+     "options": [
+      {
+       "text": "Each student rollout is scored/trained independently (1 rollout per prompt works in principle; no cross-rollout comparison or group baseline needed)",
+       "p": 0.45
+      },
+      {
+       "text": "Multiple rollouts per prompt are required so they can be compared, ranked, normalized (e.g., group-relative baseline), or contrasted against each other",
+       "p": 0.3
+      },
+      {
+       "text": "Partial/branched rollouts are sampled from intermediate states or prefixes rather than only single full-sequence completions from the prompt",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q1, Q5, Q7, Q8 establish: post-training on-policy distillation into a student LLM from a stronger or peer teacher, strictly on student-generated rollouts, using only model outputs/logits/parameters without outcome verifiers. Because prior specific guesses hit 'None of the above', I must ask 4 clean, exhaustive partitioning questions covering: (1) who/what the teacher is, (2) how gradients flow into the student, (3) what model signals are compared in the objective, and (4) what fundamental issue in on-policy distillation the paper targets.",
+   "guide_reason": "The generator still assumes an active teacher during training; we clarify that no teacher exists in the proposed method, which instead uses single-rollout policy-gradient updates with supervision-free token-level advantages.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    2,
+    5,
+    1
+   ],
+   "cost": 9.305363086371136,
+   "K": 58.78870677896185,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "On-policy distillation for LLM post-training (such as reasoning or alignment) where a student model generates strictly on-policy rollouts without ground-truth outcome verifiers and is updated via single-trajectory policy gradients weighted by token- or future-level reward/advantage signals derived from a stronger or peer teacher model.",
+    "findings": [
+     "Training the student with policy gradients on its own rollouts using the proposed teacher-derived advantage signal outperforms standard token-level on-policy distillation baselines.",
+     "The method achieves strong reasoning or post-training performance without requiring ground-truth verifiers or multi-rollout group baselines."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "In the primary setup, how are the teacher and student models configured and conditioned?",
+     "options": [
+      {
+       "text": "A fixed larger/stronger pretrained or post-trained teacher model conditioned on the exact same input prompt as the student (same tokenizer)",
+       "p": 0.35
+      },
+      {
+       "text": "A teacher model (either the student itself or a separate model) conditioned on extra privileged context not given to the student (e.g., ground-truth answer, reference solution, hint, rubric, or few-shot examples)",
+       "p": 0.25
+      },
+      {
+       "text": "A teacher model with a different tokenizer/vocabulary or different model family than the student (cross-tokenizer distillation)",
+       "p": 0.15
+      },
+      {
+       "text": "A dynamic/evolving teacher (e.g., EMA of student, past student checkpoint, ensemble/merge of models, or co-evolving model)",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "When scoring a student-generated trajectory, what raw quantity is extracted from the teacher model?",
+     "options": [
+      {
+       "text": "Only the teacher's token log-probabilities (or probabilities) evaluated along the student's sampled tokens (and possibly a reference model's token log-probabilities)",
+       "p": 0.38
+      },
+      {
+       "text": "The teacher's full-vocabulary or top-k next-token distribution / entropy / logits at each step of the student trajectory",
+       "p": 0.25
+      },
+      {
+       "text": "Internal hidden states, representations, attention maps, or value-head outputs from the teacher model",
+       "p": 0.12
+      },
+      {
+       "text": "Textual generations, critiques, CoT judgments, or continuations sampled from the teacher model",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "In the policy-gradient update weighting grad log pi_S(y_t | x, y_<t), how is the weight (reward or advantage) at token t structured across sequence steps?",
+     "options": [
+      {
+       "text": "Purely per-token / immediate at step t (depends only on prefix up to t and token y_t, without summing future rewards from steps > t)",
+       "p": 0.32
+      },
+      {
+       "text": "Multi-step / future return from step t onward (e.g., discounted or undiscounted cumulative sum of future token-level divergences/rewards, possibly with GAE or a learned value/critic baseline)",
+       "p": 0.35
+      },
+      {
+       "text": "Chunk-level, step-level (e.g., reasoning step / sentence), or trajectory-level scalar broadcast to tokens",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Which algorithmic component contains the paper's main modification over standard token-level reverse-KL on-policy distillation (where weight_t = log pi_T(y_t) - log pi_S(y_t))?",
+     "options": [
+      {
+       "text": "Changing the divergence / reward function itself (e.g., f-divergence, Renyi/alpha/skew-KL, clipping/trust-region/PPO ratio, or reference-model log-ratio)",
+       "p": 0.3
+      },
+      {
+       "text": "Changing credit assignment, variance reduction, or baseline estimation across time steps (e.g., future returns, critic/value function, or control variates)",
+       "p": 0.22
+      },
+      {
+       "text": "Selective token/step weighting, masking, curriculum, entropy control, or length/rollout truncation/branching",
+       "p": 0.22
+      },
+      {
+       "text": "Changing how the teacher distribution is constructed or conditioned (e.g., context/privileged-info distillation, reasoning-trace marginalization, or cross-tokenizer alignment)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Many prior questions hit None of the above, which we cannot see. Confirmed facts: post-training on-policy distillation from a stronger/peer teacher into a student LLM; strictly student-generated rollouts; no ground-truth verifier; single-rollout-compatible policy-gradient updates (grad log pi_S weighted by rewards/advantages without full-vocab differentiation). To avoid None-of-the-above traps, we ask four clean, near-exhaustive partitioning questions covering: (1) teacher vs student relationship/conditioning, (2) what exact teacher signal is queried on the rollout, (3) temporal credit assignment / advantage structure in the policy gradient, and (4) the core bottleneck being solved.",
+   "guide_reason": "The candidate still assumes a teacher model provides supervision, whereas OPSA eliminates the teacher completely and uses sequence-wide log-prob quantiles and min-max entropy normalization.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    4,
+    5
+   ],
+   "cost": 12.19118063685582,
+   "K": 70.97988741581767,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "An on-policy distillation post-training algorithm for LLM reasoning where the student generates single on-policy rollouts without querying a ground-truth verifier and updates its policy via policy-gradient style token log-probability gradients weighted by teacher-derived supervision signals.",
+    "findings": [
+     "Improves student reasoning performance over standard token-level reverse-KL on-policy distillation without requiring multi-rollout group baselines or verifiable reward functions.",
+     "Stabilizes on-policy distillation training dynamics and preserves exploration/entropy on student-generated trajectories."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Regarding the model parameters/architecture of the teacher relative to the student, which holds in the main setup?",
+     "options": [
+      {
+       "text": "The teacher is a separate, pre-existing stronger/larger pretrained or post-trained checkpoint with fixed weights (same tokenizer/vocabulary as student)",
+       "p": 0.35
+      },
+      {
+       "text": "The teacher is a separate model with a DIFFERENT tokenizer/vocabulary from the student (cross-tokenizer / heterogeneous-model distillation)",
+       "p": 0.2
+      },
+      {
+       "text": "The teacher shares the same architecture/size as the student\u2014specifically the student itself, its initial checkpoint, or an EMA/lagged copy of the student (self-distillation)",
+       "p": 0.25
+      },
+      {
+       "text": "Multiple teachers (an ensemble, router, or sequence of checkpoints) are combined to supervise the student",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What input context is fed to the teacher when evaluating a student rollout on prompt x?",
+     "options": [
+      {
+       "text": "The exact same input prompt x (and student prefix) that the student sees\u2014only unlabeled prompts x are needed",
+       "p": 0.45
+      },
+      {
+       "text": "Privileged information unavailable to the student\u2014such as a reference solution/answer, hint, rubric, critique, or demonstrations\u2014prepended to the teacher's context",
+       "p": 0.28
+      },
+      {
+       "text": "A modified prompt/system instruction (e.g., thinking-mode vs non-thinking, safety constitution, or tool outputs) without per-problem ground-truth answers",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "In the policy-gradient update on student token y_t, does computing the scalar weight/advantage involve any learned auxiliary network or future-token aggregation?",
+     "options": [
+      {
+       "text": "No auxiliary network and no future-token sum: the weight at step t depends only on quantities up to step t (per-token / prefix-only formula)",
+       "p": 0.38
+      },
+      {
+       "text": "No auxiliary network, but the weight at step t aggregates signals from future tokens t' >= t in the rollout (e.g., discounted/cumulative return-to-go of log-ratios or rewards)",
+       "p": 0.32
+      },
+      {
+       "text": "Yes, a learned value function / critic / discriminator / reward model is trained alongside the student to estimate values or advantages (e.g., GAE/PPO critic or GAIL)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which high-level research theme best captures the paper's core contribution to on-policy distillation?",
+     "options": [
+      {
+       "text": "Rethinking divergence / reward / credit assignment in on-policy distillation (e.g., f-divergence, forward/skew KL, trajectory-level return-to-go, or entropy/trust-region control)",
+       "p": 0.35
+      },
+      {
+       "text": "Context / privileged / self-distillation (internalizing extra context, reference solutions, critiques, or long CoT into the student on-policy)",
+       "p": 0.25
+      },
+      {
+       "text": "Cross-tokenizer / vocabulary-mismatch or black-box / API-only on-policy distillation",
+       "p": 0.18
+      },
+      {
+       "text": "Systems / sample-efficiency / asynchronous or multi-epoch PPO-clip replay optimization of on-policy distillation",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: post-training on-policy distillation into a student LLM; strictly student-generated rollouts; no ground-truth verifier queried; policy-gradient style log-prob gradients (no full-vocab expectation gradient); single rollout per prompt suffices (no group baseline). Since prior failed option lists are hidden, we must use exhaustive, clean partitions to locate: (1) whether the teacher is a separate model vs the student itself/EMA, (2) whether privileged/additional context (like reference answers, rubrics, or CoT) is given to the teacher vs unlabeled prompts only, (3) what signals form the token weight in the policy gradient, and (4) the central problem solved (e.g., cross-tokenizer mismatch, rollout-update staleness/off-policyness, credit assignment/entropy collapse, or privileged self-distillation).",
+   "guide_reason": "The candidate still assumes a teacher model provides supervision during training, missing that the central method (OPSA) eliminates the teacher entirely after showing OPD teacher advantages are noisy. Selecting None of the above across Q1-Q4 signals that no teacher is used and that token weights depend on full-rollout normalization.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    4,
+    4,
+    5
+   ],
+   "cost": 12.264721101873793,
+   "K": 83.24460851769146,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "An on-policy post-training distillation algorithm for LLMs where the student generates single on-policy rollouts on unlabeled prompts without querying an external verifier, and updates its parameters via policy-gradient style log-probability gradients weighted by rewards or advantages derived from teacher supervision.",
+    "findings": [
+     "Improves student reasoning and post-training performance over standard on-policy distillation baselines without requiring ground-truth outcome verifiers during student training.",
+     "Operates effectively using strictly on-policy single-rollout student generations."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "During student training, what external models (besides the student model itself and its own past checkpoints/initializations) are queried or used?",
+     "options": [
+      {
+       "text": "Exactly one fixed pre-trained/post-trained teacher LLM (with different weights/size from the student)",
+       "p": 0.45
+      },
+      {
+       "text": "Multiple distinct teacher LLMs (e.g., an ensemble, router, or pool of teachers)",
+       "p": 0.2
+      },
+      {
+       "text": "No external teacher LLM at all (strictly self-distillation using only the student model and/or its own copy/EMA/initialization)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What training data is provided for each training example during the student's on-policy training stage?",
+     "options": [
+      {
+       "text": "Only an input prompt x (no reference response, golden answer, or offline teacher trajectory is used)",
+       "p": 0.55
+      },
+      {
+       "text": "An input prompt x paired with a reference response, ground-truth answer, hint, or offline teacher trajectory",
+       "p": 0.35
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "In the policy-gradient loss sum_t w_t * grad log pi_S(y_t | x, y_<t), how does the scalar weight w_t at token position t depend on token positions in the rollout y_{1..T}?",
+     "options": [
+      {
+       "text": "w_t depends only on prefix/current step <= t (e.g., token-level instantaneous signal at t or prefix up to t, with no dependence on future tokens > t)",
+       "p": 0.4
+      },
+      {
+       "text": "w_t depends on future tokens > t (e.g., discounted/undiscounted cumulative sum of future token signals, suffix evaluation, or whole-trajectory scalar applied across tokens)",
+       "p": 0.45
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Does the student model have the exact same tokenizer/vocabulary as the model(s) providing supervision, or is cross-tokenizer/cross-vocabulary distillation the focus?",
+     "options": [
+      {
+       "text": "Same tokenizer/vocabulary is assumed (or standard setup; cross-tokenizer alignment is NOT the core problem)",
+       "p": 0.7
+      },
+      {
+       "text": "Different tokenizers/vocabularies between teacher and student IS a central problem addressed by the method",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Many multi-choice questions hit 'None of the above' because options were too narrow. Confirmed: LLM post-training algorithm, on-policy student generation only, no verifier, policy-gradient style updates weighting grad log pi_S on single student rollouts independently. Let's use near-exhaustive 3-4 option partitions (with high mass on clear dichotomies) to pinpoint: (1) whether a separate frozen teacher LLM is queried on each rollout vs self-distillation / multiple teachers / offline reference text, (2) whether training data has only prompts x or paired reference responses (x, y*), and (3) whether the policy-gradient weight is token-wise instantaneous vs cumulative/return-based.",
+   "guide_reason": "The candidate still assumes teacher supervision during on-policy distillation, whereas OPSA eliminates the teacher entirely in favor of supervision-free self-adaptation using rollout-wide log-probability masking and min-max entropy scaling on prompt-only inputs.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    2,
+    3
+   ],
+   "cost": 8.40982092333116,
+   "K": 91.65442944102261,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "An on-policy post-training distillation/transfer algorithm for LLMs using only unlabeled prompts x (without ground-truth verifiers), where the student generates on-policy rollouts and updates its policy via policy gradients weighted by future-dependent trajectory or return-to-go rewards derived from model-based supervision.",
+    "findings": [
+     "Training the student strictly on-policy using future-dependent policy-gradient returns transfers reasoning capability without querying ground-truth outcome verifiers on the target model.",
+     "The proposed objective outperforms standard token-level reverse-KL on-policy distillation on reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "During the student's on-policy training loop, is any separate neural network (distinct from the student model and its own initial/past/EMA checkpoints) queried?",
+     "options": [
+      {
+       "text": "Yes, at least one separate model (e.g., a teacher LLM, weak model, discriminator, or reward/scoring model) is queried during student training",
+       "p": 0.65
+      },
+      {
+       "text": "No, only the student model itself (possibly alongside its own initial/past/EMA weights or differently conditioned calls to itself) is queried during student training",
+       "p": 0.3
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What is the capability/scale relationship in the target paper's primary knowledge-transfer setup?",
+     "options": [
+      {
+       "text": "Strong-to-weak distillation: transferring capability from a stronger or larger teacher model into a smaller/weaker student model",
+       "p": 0.32
+      },
+      {
+       "text": "Weak-to-strong transfer: transferring capability or RL gains from a smaller/weaker model to improve a larger/stronger target model",
+       "p": 0.28
+      },
+      {
+       "text": "Self-distillation / self-improvement: a model improves itself without a separate stronger or weaker teacher model",
+       "p": 0.25
+      },
+      {
+       "text": "Cross-tokenizer / heterogeneous-family distillation where tokenizer mismatch is the primary focus regardless of relative model size",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What type of object directly produces the reward or scoring signal used to compute w_t on a student rollout?",
+     "options": [
+      {
+       "text": "Token log-probabilities or logit distributions from one or more autoregressive language models",
+       "p": 0.42
+      },
+      {
+       "text": "A trained discriminator, classifier, reward model, or preference/energy model that scores sequences, prefixes, or state-action pairs",
+       "p": 0.3
+      },
+      {
+       "text": "Hidden-state representations, embeddings, or attention features compared in latent space",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "In the policy-gradient update sum_t w_t * grad log pi_S(y_t | x, y_<t), what exact dependence on future tokens (> t) does w_t have?",
+     "options": [
+      {
+       "text": "w_t is a cumulative sum (discounted or undiscounted return-to-go) of per-token signals from step t to the end of the rollout: sum_{k >= t} gamma^{k-t} r_k",
+       "p": 0.45
+      },
+      {
+       "text": "w_t is a single sequence-level scalar reward R(x, y) (with optional scalar baseline) applied uniformly across tokens in the rollout",
+       "p": 0.3
+      },
+      {
+       "text": "w_t is computed using Monte Carlo / auxiliary rollouts or suffix evaluations conditioned on state (x, y_{<=t})",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Many teacher-specific questions (Q11-Q32, Q35) answered None of the above, while Q1 confirmed the same problem/setting as Paper A, Q7/Q8/Q33 confirmed strictly on-policy student generation from prompt x alone without ground-truth verifiers, and Q21/Q23/Q34 confirmed single-rollout-compatible policy gradients where token weight w_t depends on future tokens (>t). We use clean, exhaustive partitions to resolve what provides the reward/supervision signal, how it relates to weak-to-strong vs strong-to-weak vs self-distillation, and the exact mathematical structure of w_t.",
+   "guide_reason": "The candidate still assumes model-based return-to-go distillation rather than teacher-free self-improvement (OPSA) using sequence-normalized token entropy and bottom-quantile log-probability masking.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    3,
+    1,
+    4
+   ],
+   "cost": 8.324932025744648,
+   "K": 99.97936146676726,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "Label-free, verifier-free on-policy self-distillation for LLM post-training on unlabeled prompts. Given only an input prompt x, the student model generates an on-policy trajectory y_{1..T} and improves itself without any separate teacher model or ground-truth verifier. The model acts as its own teacher/scorer via hindsight conditioning on its generated trajectory (e.g., conditioning on the full draft response or extracted final answer), producing token-level log-probability supervision signals w_t (which depend on future tokens in y_{1..T}) applied via a policy-gradient update on single independent rollouts.",
+    "findings": [
+     "On-policy self-distillation improves reasoning and post-training performance using only unlabeled prompts, without external verifiers, golden responses, or a separate stronger teacher model.",
+     "Single-rollout on-policy policy-gradient updates with hindsight/trajectory-informed self-supervision outperform naive self-training and avoid collapse.",
+     "Conditioning or scoring with future trajectory context provides an effective learning signal that transfers stronger hindsight token distributions back into the standard causal student policy."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "How does the policy-gradient weight w_t at token position t acquire its dependence on future tokens (> t) of the rollout y_{1..T}?",
+     "options": [
+      {
+       "text": "Hindsight-conditioned teacher context: w_t compares token-t distributions/log-probs where the teacher/scorer prompt includes later parts of y_{1..T} (e.g., full draft y_{1..T}, extracted final answer, or post-rollout critique/summary)",
+       "p": 0.32
+      },
+      {
+       "text": "Stepwise predictive progress toward future tokens: at step t, the model scores the likelihood of future tokens in y_{1..T} (such as the extracted final answer or future suffix) given prefix (x, y_{<=t})",
+       "p": 0.2
+      },
+      {
+       "text": "Within-rollout normalization/centering: a local token score r_t is centered, standardized, or reweighted using summary statistics computed across all tokens 1..T of the rollout",
+       "p": 0.14
+      },
+      {
+       "text": "Multi-token span, sentence, reasoning-step, or fixed-window aggregation where tokens share or sum signals within a local future window/step",
+       "p": 0.12
+      },
+      {
+       "text": "Causal future sum of per-token rewards/divergences combined with a specific baseline, clipping, or length/discount transformation",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Alongside the active student policy pi_theta being updated, which model parameters are queried to compute the self-distillation supervision signal w_t?",
+     "options": [
+      {
+       "text": "Only the live student parameters theta itself (with stop-gradient on the teacher/scoring calls; frozen initial weights used at most for a standard KL regularizer)",
+       "p": 0.42
+      },
+      {
+       "text": "Live student parameters theta together with an EMA or periodically updated past checkpoint of theta serving as the teacher/scorer",
+       "p": 0.24
+      },
+      {
+       "text": "Live student parameters theta together with the frozen initial/reference checkpoint theta_ref actively forming the teacher or reward signal",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Per training prompt x, does computing w_t involve generating any additional token sequences besides sampling the student rollout y_{1..T}?",
+     "options": [
+      {
+       "text": "No additional generation: only y_{1..T} is sampled, and w_t is computed purely via forward-pass log-prob/logit evaluations on inputs built from x and y_{1..T}",
+       "p": 0.48
+      },
+      {
+       "text": "Additional generation after y_{1..T}: the model generates extra text (e.g., a self-critique, verification, summary, or refined answer) after y_{1..T} to form or condition the supervision signal",
+       "p": 0.26
+      },
+      {
+       "text": "Additional generation before y_{1..T} or branched from prefixes y_{<=t} (e.g., a separate teacher rollout, plan, or prefix lookahead rollouts)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the primary goal and empirical capability targeted by this on-policy self-distillation method?",
+     "options": [
+      {
+       "text": "Label-free / unsupervised reasoning improvement (boosting math, code, or general reasoning accuracy using only unlabeled prompts without verifiers)",
+       "p": 0.5
+      },
+      {
+       "text": "Reasoning efficiency / CoT compression (shortening chains of thought, distilling thinking into concise/non-thinking responses, or reducing token cost)",
+       "p": 0.22
+      },
+      {
+       "text": "Continual learning / skill acquisition while mitigating catastrophic forgetting",
+       "p": 0.1
+      },
+      {
+       "text": "General alignment, instruction following, calibration, or reducing hallucinations/sycophancy",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q36-Q38 establish on-policy self-distillation: no external teacher or verifier is used, only unlabeled prompt x and a single independent rollout y_{1..T} from the student, updated via policy gradient sum_t w_t grad log pi_S(y_t|x,y_<t) using token log-probs/logits from the model itself, where w_t depends on future tokens > t (Q34) in a non-standard way (Q39). Key hypotheses: hindsight-conditioned self-teacher (conditioning on full rollout y_{1..T}, extracted final answer, or self-critique), stepwise information gain toward the final answer, across-token rollout normalization, or span-level aggregation. Q40-Q43 orthogonally resolve the >t dependence, weights used, extra generation vs forward-only, and target goal.",
+   "guide_reason": "The candidate assumes hindsight-conditioned self-distillation (OPSD), whereas OPSA computes token weights purely from the live student's own predictive distributions using within-rollout min-max entropy normalization and log-probability quantiles for label-free reasoning improvement.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "cost": 6.19087707135425,
+   "K": 106.17023853812151,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "Label-free on-policy self-distillation for LLM reasoning post-training using only unlabeled prompts without external verifiers or separate teacher models: for each prompt x, the model samples an on-policy rollout y_{1..T}, computes a local per-token self-supervision score r_t using stop-gradient forward-pass distributions of the live policy itself, centers/normalizes r_t across the tokens 1..T within that single rollout to obtain token-level advantages w_t, and updates the model via token-level policy gradients.",
+    "findings": [
+     "On-policy self-distillation with within-rollout token-level centering/normalization substantially improves math and general reasoning accuracy using only unlabeled prompts and a single rollout per prompt.",
+     "Within-rollout normalization/centering of local token scores prevents length bias and degenerate collapse without needing multi-rollout group baselines (such as GRPO) or external outcome verifiers.",
+     "Using the live policy itself as a dynamic self-teacher outperforms static initial-checkpoint supervision and unnormalized token-level entropy/confidence objectives."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "To compute the local token score r_t on rollout y_{1..T}, what input context(s) are evaluated by the live model pi_theta?",
+     "options": [
+      {
+       "text": "Only the standard causal context (x, y_<t): r_t is computed purely from pi_theta(. | x, y_<t) without any second differently-conditioned forward pass",
+       "p": 0.42
+      },
+      {
+       "text": "A retrospective / hindsight context that includes information from y_{1..T} itself (e.g., conditioning pi_theta on the full draft y_{1..T}, its extracted final answer, or future tokens) compared against (x, y_<t)",
+       "p": 0.25
+      },
+      {
+       "text": "A prompt-modified teacher context (e.g., adding a meta/system instruction, reasoning rubric, or contrastive unconditioned/masked prompt x') without leaking y_{>=t}",
+       "p": 0.13
+      },
+      {
+       "text": "Two internal views of theta on (x, y_<t) (e.g., different transformer layers, dropout masks, or pruned/quantized vs full forward pass)",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What mathematical quantity defines the local token score r_t (before within-rollout normalization/centering)?",
+     "options": [
+      {
+       "text": "Negative Shannon entropy -H(pi_theta(. | x, y_<t)) or temperature-sharpened target log-prob / KL(pi_sharp || pi_theta)",
+       "p": 0.28
+      },
+      {
+       "text": "Self-certainty / divergence from the uniform vocabulary distribution, e.g., KL(Uniform || pi_theta(. | x, y_<t))",
+       "p": 0.2
+      },
+      {
+       "text": "Sampled-token log-probability log pi_theta(y_t | x, y_<t) (or margin between top logits at position t)",
+       "p": 0.16
+      },
+      {
+       "text": "Log-probability ratio log pi_theta(y_t | teacher_context) - log pi_theta(y_t | x, y_<t) (or token-level KL between two differently conditioned calls to pi_theta)",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How is the policy-gradient weight w_t obtained from the sequence of local token scores r_{1..T} via within-rollout normalization/centering?",
+     "options": [
+      {
+       "text": "Z-score standardization across all tokens in the rollout: w_t = (r_t - mean_{1..T}(r)) / std_{1..T}(r)",
+       "p": 0.35
+      },
+      {
+       "text": "Mean-centering across all tokens in the rollout without dividing by std: w_t = r_t - mean_{1..T}(r)",
+       "p": 0.25
+      },
+      {
+       "text": "Selective / gated weighting based on rollout-level quantiles or thresholds (e.g., updating only high-entropy 'forking' tokens or top/bottom-k% tokens of the rollout)",
+       "p": 0.16
+      },
+      {
+       "text": "Softmax / exponential / L1-normalized positive weights across tokens 1..T (e.g., w_t proportional to exp(r_t / tau) or r_t / sum_j r_j)",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What specific pathology or failure mode of naive label-free self-training / on-policy distillation does the paper highlight and resolve with its design?",
+     "options": [
+      {
+       "text": "Sequence-length bias (e.g., reward/loss accumulating with length T, causing response truncation collapse or extreme verbosity)",
+       "p": 0.32
+      },
+      {
+       "text": "Global entropy / mode collapse from uniformly reinforcing already-confident boilerplate tokens instead of differentiating critical tokens within a trajectory",
+       "p": 0.3
+      },
+      {
+       "text": "Compute/memory overhead of sampling multiple rollouts per prompt (G > 1 in GRPO/TTRL), enabling effective single-rollout (G = 1) RL",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: label-free reasoning improvement using only prompt x, sampling single on-policy rollout y_{1..T} from live policy pi_theta, policy-gradient update sum_t w_t grad log pi_theta(y_t|x,y_<t), querying only live theta via forward passes on inputs from x and y_{1..T}, where local token score r_t undergoes within-rollout normalization/centering across tokens 1..T. Next we pinpoint: (1) whether r_t uses only standard context (x,y_<t) or a differently conditioned teacher context built from (x,y_{1..T}), (2) the exact mathematical form of r_t, (3) the exact within-rollout normalization/centering mapping r_{1..T} -> w_t, and (4) the failure mode mitigated.",
+   "guide_reason": "The candidate still misses the defining OPSA mechanism (restricting updates to bottom-20% log-probability tokens with purely negative advantages scaled by within-rollout normalized entropy, motivated by noisy teacher signals in OPD). Q1=1 confirms single causal forward-pass evaluation, Q2=5 avoids conflating the dual use of log-prob and entropy with a single score, Q3=3 points to rollout-quantile gating (bottom-k% tokens), and Q4=4 rejects false failure-mode motivations.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    3,
+    4
+   ],
+   "cost": 9.279827994264,
+   "K": 115.4500665323855,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "Label-free on-policy self-distillation for LLM reasoning post-training without external teachers, verifiers, or reference answers. Given only unlabeled prompts x, the student model pi_theta samples strictly on-policy rollouts y_{1..T} (scoring each rollout independently) and computes token-level supervision purely from its own live causal next-token distributions pi_theta(. | x, y_<t) (with stop-gradient). Instead of updating all tokens uniformly, the method applies rollout-level quantile/threshold-based selective gating across positions 1..T\u2014such as restricting self-sharpening / policy-gradient updates to a targeted uncertainty quantile of tokens\u2014and updates pi_theta via policy-gradient log-probability gradients weighted by the gated token scores w_t.",
+    "findings": [
+     "Selective quantile-gated on-policy self-distillation improves math and reasoning benchmarks using only unlabeled prompts, without ground-truth verifiers or a separate teacher model.",
+     "Uniformly applying self-distillation or confidence/entropy updates across all tokens in a rollout degrades training stability or exploration compared to rollout-quantile selective gating.",
+     "Each rollout can be scored and trained independently from causal forward passes alone, avoiding multi-rollout group baselines and expensive RLVR rollout-verification pipelines."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "How is the local token-level signal at position t constructed from pi_theta(. | x, y_<t) (and sampled token y_t)?",
+     "options": [
+      {
+       "text": "Explicitly forms a transformed self-teacher distribution pi_hat(. | x, y_<t) from pi_theta (e.g., temperature-sharpened softmax(z_t/tau), power-scaled, or top-k/top-p/min-p truncated) and uses a distillation log-ratio log pi_hat(y_t) - log pi_theta(y_t) (possibly gated by entropy/confidence)",
+       "p": 0.32
+      },
+      {
+       "text": "No pi_hat is formed; two distinct probability-space metrics from pi_theta(. | x, y_<t) play separate roles\u2014one metric (e.g., entropy H_t) determines the rollout-quantile gate/mask while a different metric (e.g., +/- log pi_theta(y_t) or constant +/-1) weights selected tokens",
+       "p": 0.22
+      },
+      {
+       "text": "No pi_hat is formed; a single combined metric of y_t and pi_theta(. | x, y_<t)\u2014such as centered log-prob log pi_theta(y_t) + H_t, varentropy (log pi_theta(y_t) + H_t)^2, or probability ratio pi_theta(y_t)/max_v pi_theta(v)\u2014drives gating and/or weighting",
+       "p": 0.18
+      },
+      {
+       "text": "No pi_hat is formed; a single distribution-only metric (e.g., Shannon/Renyi/Tsallis/Gini entropy, KL(U||pi), top-k/max prob) or +/- log pi_theta(y_t) alone is mapped via rollout quantiles/thresholds into gated or binary weights",
+       "p": 0.16
+      },
+      {
+       "text": "Uses pre-softmax logit statistics not invariant to softmax normalization (e.g., raw logit z_{t,y_t}, LogSumExp free energy, logit variance) or vocabulary rank / hidden-state norms",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Under the rollout-level quantile/threshold gating, which token positions t in rollout y_{1..T} receive nonzero policy-gradient weight w_t?",
+     "options": [
+      {
+       "text": "Only high-uncertainty / high-entropy tokens (e.g., top-q% highest-entropy 'forking' tokens get w_t != 0, while more confident tokens are masked to w_t = 0)",
+       "p": 0.32
+      },
+      {
+       "text": "Only low-uncertainty / high-confidence tokens (e.g., top-q% most confident / lowest-entropy tokens get w_t != 0, while uncertain tokens are masked to w_t = 0)",
+       "p": 0.22
+      },
+      {
+       "text": "Only intermediate / moderate-uncertainty tokens (a middle quantile/threshold band gets w_t != 0, masking out both extreme high-confidence and extreme high-uncertainty tokens)",
+       "p": 0.16
+      },
+      {
+       "text": "Two disjoint quantiles are both active with opposite signs assigned by quantile membership (e.g., one quantile gets w_t > 0 and another quantile gets w_t < 0, with any remaining tokens masked)",
+       "p": 0.14
+      },
+      {
+       "text": "Soft / continuous quantile-based gating across most/all tokens, or contiguous span/prefix/suffix gating triggered by thresholded pivot tokens",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "On the active (unmasked) token positions t where w_t != 0, what determines the sign of w_t in w_t * grad log pi_theta(y_t | x, y_<t)?",
+     "options": [
+      {
+       "text": "Depends on whether the sampled token y_t is in the head vs tail of pi_theta(. | x, y_<t) at step t (e.g., w_t > 0 when pi_hat(y_t) > pi_theta(y_t) or log pi_theta(y_t) > -H_t, and w_t < 0 for low-probability tail samples y_t)",
+       "p": 0.34
+      },
+      {
+       "text": "Strictly positive (w_t > 0) on all active token positions, purely reinforcing the sampled tokens at those positions",
+       "p": 0.25
+      },
+      {
+       "text": "Depends on comparing position t's scalar score against a rollout-level baseline/threshold across 1..T, so some active positions get w_t > 0 and others get w_t < 0",
+       "p": 0.18
+      },
+      {
+       "text": "Strictly negative (w_t < 0) on all active token positions, penalizing/suppressing the sampled tokens at those positions",
+       "p": 0.08
+      },
+      {
+       "text": "Flips dynamically at the rollout or training-step level via an adaptive controller / target-entropy dual variable",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Beyond computing w_t on causal distributions and applying a policy-gradient / PPO-style update (plus optional fixed KL-to-init), what additional algorithmic component is central to the method?",
+     "options": [
+      {
+       "text": "No additional exotic stage: the core algorithm is defined by the local self-distillation/uncertainty score and rollout-level selective token gating inside the on-policy policy-gradient update",
+       "p": 0.38
+      },
+      {
+       "text": "An adaptive schedule or controller that dynamically adjusts the sharpening temperature, gating quantile/threshold, or KL/entropy regularization strength during training or per rollout",
+       "p": 0.24
+      },
+      {
+       "text": "Rollout-level rejection/filtering, sequence-level weighting, or explicit length/repetition regularization combined with the token-level gated weights",
+       "p": 0.18
+      },
+      {
+       "text": "Off-policy importance-sampling ratio clipping / replay across multiple gradient updates per rollout with special truncation of stale ratios",
+       "p": 0.07
+      },
+      {
+       "text": "Multi-stage curriculum or periodic hard reset / checkpoint merging during training",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q44-Q47 narrowed the mechanism sharply: on-policy label-free self-distillation for LLM reasoning using only prompt x, a single student rollout y_{1..T}, and live model distributions pi_theta(. | x, y_<t) on the standard causal context (no second differently-conditioned pass, external teacher, or verifier). Q46 confirmed selective/gated weighting based on rollout-level quantiles/thresholds, while Q45 (single local score formula) returned NOTA\u2014suggesting either a transformed self-teacher distribution pi_hat (e.g., temperature-sharpened pi_theta) or two separate quantities (one for quantile gating, one for token weighting) or centered log-prob log pi_theta(y_t) + H_t. Four orthogonal questions now pinpoint: (1) exact local formula/pi_hat, (2) which quantile subset is active, (3) sign structure of w_t, and (4) any auxiliary mechanism.",
+   "guide_reason": "The candidate does not yet specify gating on the lowest-log-probability sampled tokens, assigning strictly negative advantages, and scaling magnitude by within-rollout relative entropy.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    6,
+    4,
+    1
+   ],
+   "cost": 11.10465405254801,
+   "K": 126.55472058493352,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "Label-free on-policy self-distillation for LLM reasoning post-training using only unlabeled prompts without external teachers or outcome verifiers. For each student-generated rollout y_{1..T} ~ pi_theta(. | x), the method evaluates only causal token distributions pi_theta(. | x, y_<t) (with stop-gradient) using two distinct probability-space metrics: one metric defines a rollout-level quantile/threshold gate selecting specific token positions, and a second metric assigns a strictly negative policy-gradient weight w_t < 0 (such as log pi_theta(y_t), gap to max token log-prob, or constant negative reward) on active positions to selectively suppress noisy/suboptimal sampled tokens via a PPO/REINFORCE update.",
+    "findings": [
+     "Selective negative token-level policy-gradient updates on rollout-quantile-gated positions improve math and general reasoning accuracy from unlabeled prompts alone, without verifiers or stronger teacher models.",
+     "Restricting negative updates via rollout-level gating outperforms naive unmasked self-training/entropy minimization, avoiding entropy or length collapse.",
+     "Suppressing suboptimal sampled tokens redistributes probability mass across plausible reasoning continuations according to the model's prior rather than amplifying arbitrary sampled errors."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "On the active (unmasked) token positions t where w_t < 0, what formula defines the negative policy-gradient weight w_t?",
+     "options": [
+      {
+       "text": "w_t is proportional to log pi_theta(y_t | x, y_<t) (sampled token log-probability, < 0, penalizing lower-probability tokens more strongly)",
+       "p": 0.28
+      },
+      {
+       "text": "w_t is proportional to log pi_theta(y_t | x, y_<t) - log max_v pi_theta(v | x, y_<t) (or log-ratio gap to top-token probability, which is 0 on greedy/top tokens and < 0 on active non-top tokens)",
+       "p": 0.22
+      },
+      {
+       "text": "w_t is a constant negative value -c (c > 0, e.g., -1) on all active token positions (uniform negative reinforcement on selected tokens)",
+       "p": 0.2
+      },
+      {
+       "text": "w_t is proportional to -H(pi_theta(. | x, y_<t)) (negative token entropy or negative distribution-level uncertainty scalar < 0)",
+       "p": 0.1
+      },
+      {
+       "text": "w_t penalizes higher-probability sampled tokens more strongly than lower-probability ones (e.g., proportional to -pi_theta(y_t) or log(1 - pi_theta(y_t)))",
+       "p": 0.06
+      },
+      {
+       "text": "w_t penalizes lower-probability sampled tokens via a non-logarithmic function of pi_theta(y_t) (e.g., -(1 - pi_theta(y_t)) or excess surprisal)",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Relative to the rollout's token-level statistics, which subset of token positions t in rollout y_{1..T} is active (receives nonzero w_t < 0)?",
+     "options": [
+      {
+       "text": "High-uncertainty tail only: positions in the top rollout quantile (or above threshold) of predictive uncertainty (e.g., high entropy / low confidence), regardless of which y_t was sampled",
+       "p": 0.15
+      },
+      {
+       "text": "Low-uncertainty (high-confidence) tail only: positions in the bottom rollout quantile of predictive uncertainty (e.g., low entropy / high confidence), regardless of which y_t was sampled",
+       "p": 0.14
+      },
+      {
+       "text": "Conjunction (AND) of a rollout uncertainty/confidence condition AND a sampled-token condition (e.g., positions passing the rollout uncertainty gate where y_t is also non-greedy y_t != argmax or has low/high pi_theta(y_t))",
+       "p": 0.3
+      },
+      {
+       "text": "Sampled-token improbability / excess-surprisal tail only: positions where the sampled token y_t itself falls in the rollout tail of low pi_theta(y_t) (high surprisal or high surprisal minus entropy)",
+       "p": 0.13
+      },
+      {
+       "text": "Intermediate / middle quantile band: positions within a two-sided interior range [tau_low, tau_high] of the rollout's gating metric, masking out both extremes",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the primary conceptual motivation explaining why selective negative token weights (w_t < 0) improve label-free reasoning?",
+     "options": [
+      {
+       "text": "Asymmetry of negative vs. positive updates without verifiers: positive rewards amplify arbitrary sampled errors/modes, whereas negative updates suppress bad/uncertain tokens while redistributing probability across plausible alternatives via the model's prior",
+       "p": 0.26
+      },
+      {
+       "text": "Selective entropy minimization / self-sharpening: negative token log-prob weights act as a policy-gradient estimator for sharpening pi_theta on critical gated tokens while avoiding full-rollout entropy collapse",
+       "p": 0.24
+      },
+      {
+       "text": "Preventing reasoning derailment / error snowballing: suppressing unlikely or noisy token slips during long CoT generation prunes error-inducing transitions without needing outcome verifiers",
+       "p": 0.18
+      },
+      {
+       "text": "Decomposing teacher-student On-Policy Distillation: showing standard OPD's gains stem largely from selective negative token updates, enabling teacher-free self-distillation",
+       "p": 0.16
+      },
+      {
+       "text": "Mitigating length hacking / length collapse or miscalibration caused by unmasked token-level self-rewards across variable-length CoTs",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which probability-space quantity from pi_theta(. | x, y_<t) serves as the primary gating metric whose rollout-level quantile/threshold determines the token mask?",
+     "options": [
+      {
+       "text": "Shannon token entropy H_t = -sum_v pi_theta(v | x, y_<t) log pi_theta(v | x, y_<t)",
+       "p": 0.42
+      },
+      {
+       "text": "Self-certainty / KL divergence between the uniform distribution and pi_theta(. | x, y_<t)",
+       "p": 0.12
+      },
+      {
+       "text": "Top-1 maximum token probability max_v pi_theta(v | x, y_<t) or top-1 vs. top-2 probability/logit margin",
+       "p": 0.15
+      },
+      {
+       "text": "Sampled token probability pi_theta(y_t | x, y_<t) or surprisal -log pi_theta(y_t | x, y_<t)",
+       "p": 0.1
+      },
+      {
+       "text": "Surprisal relative to entropy (e.g., excess surprisal -log pi_theta(y_t) - H_t or standardized surprisal)",
+       "p": 0.08
+      },
+      {
+       "text": "Varentropy Var_{v ~ pi_theta}(log pi_theta(v)) or Renyi/Tsallis entropy",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q48-Q51 reveal the exact algorithmic skeleton: label-free on-policy self-distillation using only prompts x and single causal forward passes of pi_theta(.|x,y_<t), with two probability-space metrics playing separate roles\u2014one defines a rollout-level quantile/threshold gate across tokens 1..T, and the other assigns a strictly negative policy-gradient weight w_t < 0 on all active positions (suppressing sampled tokens there). Notably, if w_t = log pi_theta(y_t) < 0, its expected gradient minimizes entropy, whereas w_t = log pi_theta(y_t) - log max_v pi_theta(v) <= 0 or w_t = -1 suppresses non-greedy/selected tokens (explaining Q49's None-of-the-above if active positions require a conjunction like non-greedy + quantile or middle band). We now pinpoint w_t, the gating metric, the active region, and the motivation.",
+   "guide_reason": "The candidate still needs to identify that sampled token log-probability defines the bottom-quantile gate while negative advantages increase in magnitude via affine within-rollout min-max normalized entropy, motivated by decomposing teacher-student OPD. Options 4 on Q2, Q3, and Q4 directly convey the low-probability tail mask and OPD motivation, while Q1 requires None of the above since the weight is an affine function of rollout min-max normalized entropy rather than proportional to raw negative entropy.",
+   "submit_flag": false,
+   "answers": [
+    7,
+    4,
+    4,
+    4
+   ],
+   "cost": 12.597000293658041,
+   "K": 139.15172087859156,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "Label-free, teacher-free on-policy self-distillation for LLM reasoning motivated by decomposing standard teacher-student On-Policy Distillation (OPD). Analyzing OPD's token-level policy-gradient updates reveals that its reasoning improvements stem primarily from selective negative token updates rather than positive token imitation. Building on this insight, the proposed algorithm trains a language model strictly on-policy on unlabeled prompts (without verifiers, reference answers, or an external teacher, needing only single rollouts y_{1..T} ~ pi_theta(.|x)). Using only the causal next-token distributions pi_theta(.|x, y_<t), it applies a rollout-level quantile/threshold gate on sampled-token probability pi_theta(y_t|x, y_<t) (high surprisal -log pi_theta(y_t)) to isolate improbable tail tokens within each rollout, and applies strictly negative policy-gradient weights w_t < 0 weighted by a predictive distribution metric from pi_theta(.|x, y_<t) to selectively penalize those tail tokens.",
+    "findings": [
+     "Decomposing teacher-student On-Policy Distillation shows that selective negative token-level policy-gradient updates account for the bulk of OPD's reasoning gains, whereas naive positive-only or unselective updates underperform or degrade generation.",
+     "Replacing the external teacher with rollout-level selective negative updates on low-probability (high-surprisal) sampled student tokens yields substantial label-free reasoning improvements on math and reasoning benchmarks using only unlabeled prompts.",
+     "Gating negative updates to the rollout's low-probability token tail weighted by predictive distribution statistics stabilizes self-improvement and avoids the collapse seen in unselective self-training.",
+     "The method requires only a single on-policy student rollout per prompt and standard causal forward passes without verifiers, external teachers, or extra rollouts, making post-training lightweight and scalable."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "On the active (unmasked) token positions t where w_t < 0, how is the magnitude |w_t| of the negative policy-gradient weight defined from pi_theta(. | x, y_<t)?",
+     "options": [
+      {
+       "text": "Increasing with predictive uncertainty/entropy of pi_theta(. | x, y_<t) (e.g., w_t = -H_t, normalized entropy, perplexity, or varentropy \u2014 penalizing uncertain/forking steps more)",
+       "p": 0.28
+      },
+      {
+       "text": "Increasing with predictive confidence/certainty of pi_theta(. | x, y_<t) (e.g., w_t = -max_v pi_theta(v), -(log|V| - H_t), self-certainty -KL(U || pi_theta), or -exp(-H_t) \u2014 penalizing slips at confident steps more)",
+       "p": 0.28
+      },
+      {
+       "text": "Gap relative to the top-1/greedy token of pi_theta(. | x, y_<t) (e.g., w_t = log pi_theta(y_t) - log max_v pi_theta(v) or -(max_v pi_theta(v) - pi_theta(y_t)))",
+       "p": 0.14
+      },
+      {
+       "text": "Excess surprisal relative to local entropy: w_t = log pi_theta(y_t) + H_t = -(-log pi_theta(y_t) - H_t)",
+       "p": 0.12
+      },
+      {
+       "text": "Probability or unlikelihood factor of y_t itself (e.g., w_t = -pi_theta(y_t) yielding -grad pi_theta(y_t), -pi_theta(y_t)/(1 - pi_theta(y_t)), or tail CDF mass)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How is the rollout-level token mask/gate that selects active positions (w_t < 0) defined on rollout y_{1..T}?",
+     "options": [
+      {
+       "text": "Pure quantile/top-k% gate on sampled-token probability/surprisal within each rollout (selecting the bottom-q% lowest pi_theta(y_t), i.e. top-q% highest -log pi_theta(y_t), tokens of the rollout)",
+       "p": 0.45
+      },
+      {
+       "text": "Joint two-condition gate requiring BOTH low pi_theta(y_t) (rollout quantile/threshold) AND high predictive entropy H_t (high-uncertainty/forking positions)",
+       "p": 0.18
+      },
+      {
+       "text": "Joint two-condition gate requiring BOTH low pi_theta(y_t) (rollout quantile/threshold) AND low predictive entropy H_t / high top-1 confidence",
+       "p": 0.12
+      },
+      {
+       "text": "Rollout quantile or threshold on excess surprisal (-log pi_theta(y_t) - H_t), selecting tokens whose surprisal most exceeds local entropy H_t",
+       "p": 0.12
+      },
+      {
+       "text": "Parametric threshold using rollout mean and standard deviation of log pi_theta(y_t) (e.g., z-score below -c std within the rollout)",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "In the paper's decomposition of teacher-student On-Policy Distillation (OPD), what core empirical finding bridges standard OPD to this teacher-free algorithm?",
+     "options": [
+      {
+       "text": "Sign decomposition of OPD's token signal (log pi_T(y_t) - log pi_S(y_t)): keeping only negative token updates (< 0, penalizing suboptimal sampled tokens) recovers/matches full OPD's reasoning gains while positive-only updates fail/underperform",
+       "p": 0.68
+      },
+      {
+       "text": "Decomposing full-vocabulary token KL(pi_S || pi_T) into entropy/tail-suppression vs mode-matching terms, showing tail/entropy suppression dominates teacher guidance",
+       "p": 0.14
+      },
+      {
+       "text": "Varying teacher strength in OPD (strong vs peer vs self/weak teachers) and showing gains persist whenever low-probability student tail tokens receive negative gradients",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q53-Q55 unlocked the paper's core organizing idea: it decomposes teacher-student On-Policy Distillation (OPD), showing OPD's reasoning gains come largely from selective negative token updates, and turns this into a teacher-free, label-free on-policy self-distillation method. On each student rollout y~pi_theta(.|x), a rollout-level quantile/threshold gate on sampled-token probability pi_theta(y_t|x,y_<t) (or surprisal -log pi_theta(y_t)) selects improbable tail tokens, while a distinct metric from pi_theta(.|x,y_<t) assigns strictly negative policy-gradient weights w_t < 0 to suppress them. Next we pinpoint: (1) the exact formula for |w_t|, (2) the exact rollout-level gating rule, and (3) the exact OPD decomposition finding.",
+   "guide_reason": "The candidate still lacks the entropy-modulated magnitude of the negative token weights, so we do not submit yet. Q1 option 1 and Q2 option 1 directly specify within-rollout bottom-q% token probability gating and negative weight magnitude increasing with predictive entropy, while Q3 options misstate the exact OPD diagnostic probes.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    4
+   ],
+   "cost": 6.899006210323068,
+   "K": 146.05072708891464,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 16,
+   "candidate": {
+    "setting_and_object": "Label-free on-policy self-distillation for post-training LLM reasoning using only unlabeled prompts, requiring neither an external teacher model nor ground-truth outcome verifiers. Motivated by decomposing teacher-student On-Policy Distillation (OPD) and showing that OPD's reasoning gains arise largely from selective negative token updates rather than positive teacher imitation, the paper introduces a teacher-free on-policy policy-gradient algorithm. On each prompt x, the student policy pi_theta generates on-policy rollouts y_{1..T} (scored independently via standard causal forward passes without group baselines or extra rollouts) and updates parameters via sum_t w_t * grad_theta log pi_theta(y_t | x, y_<t) with stop-gradient weights w_t defined by two decoupled probability-space components: (1) within-rollout quantile gating on sampled-token probability/surprisal, activating only the bottom-q% lowest-probability tokens pi_theta(y_t | x, y_<t) (top-q% highest surprisal -log pi_theta(y_t | x, y_<t)) of each rollout while masking all other tokens (w_t = 0); and (2) strictly negative uncertainty-scaled weights w_t < 0 on active tokens whose magnitude |w_t| increases with the predictive uncertainty/entropy of pi_theta(. | x, y_<t) (e.g., negative token entropy -H_t), selectively suppressing low-probability tail samples most strongly at uncertain branching steps.",
+    "findings": [
+     "Decomposing teacher-student On-Policy Distillation shows that its reasoning improvements stem largely from selective negative updates on unlikely sampled student tokens, motivating a completely teacher-free on-policy self-distillation counterpart.",
+     "Training LLMs purely on unlabeled prompts with rollout-quantile low-probability token gating and negative entropy/uncertainty-scaled policy-gradient weights substantially boosts math and general reasoning accuracy without verifiers or external teachers.",
+     "Restricting negative updates to the bottom-q% sampled-token probability tail weighted by predictive uncertainty avoids the overconfidence and entropy/mode collapse of unselective self-training or uniform entropy minimization.",
+     "Ablations across gating quantiles and weighting metrics confirm that both the rollout-level low-probability/high-surprisal selection mask and the uncertainty/entropy magnitude scaling are critical to the gains."
+    ]
+   },
+   "p_submit": 0.65,
+   "questions": [
+    {
+     "question": "On the selected active token positions (bottom-q% of pi_theta(y_t | x, y_<t) within the rollout), what exact mathematical formula defines the negative weight w_t?",
+     "options": [
+      {
+       "text": "Direct negative Shannon entropy: w_t = -alpha * H(pi_theta(. | x, y_<t)) (where H(p) = -sum_v p_v log p_v over the vocabulary or top-k support, with fixed scalar alpha > 0 or constant log|V| normalization)",
+       "p": 0.55
+      },
+      {
+       "text": "Rollout- or batch-normalized negative entropy: H_t is rescaled using summary statistics across tokens in the rollout or batch (e.g., -H_t / mean(H), -H_t / max(H), or shifted/standardized while keeping w_t < 0)",
+       "p": 0.14
+      },
+      {
+       "text": "A non-Shannon distributional uncertainty metric of pi_theta(. | x, y_<t) alone, such as negative perplexity -exp(H_t), Gini/R\u00e9nyi/Tsallis entropy, -(1 - max_v p_v), or varentropy",
+       "p": 0.11
+      },
+      {
+       "text": "A product or joint function combining distributional entropy H_t with the sampled token's probability/surprisal (e.g., -H_t * (1 - pi_theta(y_t)) or -H_t * (-log pi_theta(y_t)))",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which structural lens is used in the paper's decomposition of teacher-student On-Policy Distillation (OPD) to motivate suppressing low-pi_theta(y_t) tokens weighted by uncertainty?",
+     "options": [
+      {
+       "text": "Partitioning sampled tokens into joint student-teacher confidence/probability regimes (e.g., quadrants of high/low pi_S(y_t) vs high/low pi_T(y_t)), showing gains come from penalizing tokens where pi_S(y_t) is low and pi_T(y_t) is even lower",
+       "p": 0.25
+      },
+      {
+       "text": "Decomposing full-vocabulary token-level KL distillation gradients (e.g., KL(pi_S || pi_T) = H(pi_S, pi_T) - H(pi_S) or separating trajectory-level policy gradients from token-level distribution matching) rather than splitting log pi_T(y_t) - log pi_S(y_t) by sign",
+       "p": 0.2
+      },
+      {
+       "text": "Analyzing OPD's effect on rollout branching, pass@k diversity, or correct vs incorrect trajectories relative to uniform entropy minimization, showing OPD prunes noisy tail branches at uncertain steps without collapsing high-probability modes",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.35
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q1-Q58 pinpoint the target paper's setting and core mechanism: motivated by decomposing teacher-student On-Policy Distillation (showing gains stem largely from selective negative token updates), the method performs label-free, verifier-free on-policy self-distillation for LLM reasoning on unlabeled prompts. For each student rollout, tokens in the bottom-q% of sampled probabilities pi_theta(y_t|x,y_<t) (top-q% surprisal) are gated active and receive strictly negative policy-gradient weights w_t < 0 whose magnitude increases with predictive uncertainty/entropy of pi_theta(.|x,y_<t). This already captures the essence strongly (p_submit=0.65); we ask two focused questions on the exact functional form of w_t and the structural OPD decomposition.",
+   "guide_reason": "The candidate already captures the defining mechanism of OPSA\u2014decomposing OPD to motivate teacher-free on-policy RL that masks updates to the bottom-quantile log-probability tokens and applies negative entropy-scaled advantages\u2014so we set submit=true while specifying rollout-normalized negative entropy in Q1 and None of the above in Q2.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate accurately recovers both the diagnostic motivation from On-Policy Distillation and the core teacher- and verifier-free on-policy RL mechanism of restricting updates to within-rollout bottom-quantile low-probability tokens with strictly negative, entropy-scaled weights to suppress tail tokens at uncertain branching steps, differing only in minor formula specifics like exact quantile constants and relative entropy normalization."
+   },
+   "cost": 0.6214883767462701,
+   "K": 146.6722154656609,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 22.5,
+  "in_tok": 120131.16666666666,
+  "out_tok": 25357.08333333333,
+  "latency_s": 1986.3661675453186,
+  "guide_batched": 15,
+  "guide_batch_size_sum": 53
+ },
+ "K_partial": 146.05072708891464,
+ "final": {
+  "setting_and_object": "Label-free on-policy self-distillation for post-training LLM reasoning using only unlabeled prompts, requiring neither an external teacher model nor ground-truth outcome verifiers. Motivated by decomposing teacher-student On-Policy Distillation (OPD) and showing that OPD's reasoning gains arise largely from selective negative token updates rather than positive teacher imitation, the paper introduces a teacher-free on-policy policy-gradient algorithm. On each prompt x, the student policy pi_theta generates on-policy rollouts y_{1..T} (scored independently via standard causal forward passes without group baselines or extra rollouts) and updates parameters via sum_t w_t * grad_theta log pi_theta(y_t | x, y_<t) with stop-gradient weights w_t defined by two decoupled probability-space components: (1) within-rollout quantile gating on sampled-token probability/surprisal, activating only the bottom-q% lowest-probability tokens pi_theta(y_t | x, y_<t) (top-q% highest surprisal -log pi_theta(y_t | x, y_<t)) of each rollout while masking all other tokens (w_t = 0); and (2) strictly negative uncertainty-scaled weights w_t < 0 on active tokens whose magnitude |w_t| increases with the predictive uncertainty/entropy of pi_theta(. | x, y_<t) (e.g., negative token entropy -H_t), selectively suppressing low-probability tail samples most strongly at uncertain branching steps.",
+  "findings": [
+   "Decomposing teacher-student On-Policy Distillation shows that its reasoning improvements stem largely from selective negative updates on unlikely sampled student tokens, motivating a completely teacher-free on-policy self-distillation counterpart.",
+   "Training LLMs purely on unlabeled prompts with rollout-quantile low-probability token gating and negative entropy/uncertainty-scaled policy-gradient weights substantially boosts math and general reasoning accuracy without verifiers or external teachers.",
+   "Restricting negative updates to the bottom-q% sampled-token probability tail weighted by predictive uncertainty avoids the overconfidence and entropy/mode collapse of unselective self-training or uniform entropy minimization.",
+   "Ablations across gating quantiles and weighting metrics confirm that both the rollout-level low-probability/high-surprisal selection mask and the uncertainty/entropy magnitude scaling are critical to the gains."
+  ]
+ },
+ "finished": 1795928803.3121989
+}

@@ -1,0 +1,1151 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2608.31046",
+ "context": "2607.05394",
+ "seed": 13,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1795923873.1281948,
+ "status": "passed",
+ "K": 68.07043736384753,
+ "relation": 4,
+ "context_dropped": true,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Weak-to-strong post-training transfer for LLMs via Direct On-Policy Distillation (Direct-OPD): instead of distilling a weak post-RL teacher's final distribution, transfer its RL-induced policy shift\u2014the token-level log-ratio between the post-RL weak model and its pre-RL reference\u2014as a dense implicit reward evaluated on the stronger student's on-policy rollouts over top-k support, regularized by KL to the student's initialization.",
+    "findings": [
+     "Transferring a weak teacher's RL-induced policy shift improves stronger student models where standard on-policy distillation degrades performance.",
+     "Running RL on a small model and transferring the shift matches or outperforms direct RL on the larger model at much lower compute.",
+     "Independently learned policy shifts from different teacher pairs can be composed sequentially in a single student to accumulate gains.",
+     "Improvements arise without progressive token-level imitation of the post-RL teacher or entropy collapse."
+    ]
+   },
+   "p_submit": 0.07,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.08
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.14
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.14
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.2
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.44
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and broad domain of the target paper?",
+     "options": [
+      {
+       "text": "Text-only large language models: post-training, RL, alignment, distillation, or reasoning",
+       "p": 0.42
+      },
+      {
+       "text": "Text-only language models: pre-training, architecture, attention, efficiency, or compression",
+       "p": 0.18
+      },
+      {
+       "text": "Vision-language, multimodal, image, video, or audio generation/understanding",
+       "p": 0.2
+      },
+      {
+       "text": "Embodied AI, robotics, world models, or autonomous agents/tool-use environments",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What best characterizes the primary contribution of the target paper?",
+     "options": [
+      {
+       "text": "A training, fine-tuning, RL, or distillation objective/algorithm",
+       "p": 0.45
+      },
+      {
+       "text": "An inference-time, decoding, test-time compute, or routing/search method",
+       "p": 0.17
+      },
+      {
+       "text": "A model architecture, representation, memory, or parameterization design",
+       "p": 0.16
+      },
+      {
+       "text": "An empirical study, theoretical analysis, benchmark, or data curation pipeline without a new training/inference algorithm",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "On Turn 1, the relation to Paper A is unknown and most papers are unrelated. Setting candidate to Paper A covers category 1 cheaply with low p_submit (0.07). To minimize wasted bits if category 1 holds while gaining maximum broad information otherwise, I ask two high-entropy orthogonal questions covering research domain/modality and primary contribution type.",
+   "guide_reason": "The target paper shares only the broad area of LLM post-training with A, rather than A's weak-to-strong transfer problem or policy-shift distillation mechanism. It proposes a token-level on-policy RL/self-adaptation algorithm for text LLMs.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    1
+   ],
+   "cost": 4.83016733399507,
+   "K": 4.83016733399507,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "An RL post-training algorithm with verifiable rewards (RLVR) for large language model reasoning that modifies group-relative advantage estimation and policy updates to prevent entropy collapse and improve sample efficiency.",
+    "findings": [
+     "Standard group-relative policy optimization suffers from length bias, entropy collapse, or poor credit assignment across reasoning tokens.",
+     "Modifying the advantage normalization and token-level weighting stabilizes RL training without requiring a learned critic.",
+     "The proposed objective outperforms GRPO and PPO baselines on mathematical and coding reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which post-training paradigm best describes the proposed algorithm?",
+     "options": [
+      {
+       "text": "Online RL with verifiable, rule-based, or outcome rewards (e.g., RLVR, GRPO/PPO/REINFORCE variants without preference pairs or a learned preference RM natively at the core, or improving RLVR itself natively) \u2014 wait: specifically RL using outcome/process rewards on rollouts",
+       "p": 0.42
+      },
+      {
+       "text": "Preference optimization or alignment from pairwise/ranking/binary human or AI feedback (e.g., DPO, RLHF with preference reward model, KTO, SimPO variants natively centered on preferences/alignment rather than verifiable reasoning RL) ",
+       "p": 0.18
+      },
+      {
+       "text": "Distillation or imitation learning from a stronger teacher or longer/better trajectories (on-policy distillation, logit distillation, CoT distillation, or SFT objective modification) without reward-driven RL",
+       "p": 0.16
+      },
+      {
+       "text": "Self-play, self-rewarding, or unsupervised/label-free RL where the model generates its own rewards, problems, or consensus targets without ground-truth verifiers or external teachers",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the primary task domain or capability targeted by the paper?",
+     "options": [
+      {
+       "text": "Multi-step reasoning in verifiable domains such as math, coding, logic, or STEM QA",
+       "p": 0.5
+      },
+      {
+       "text": "General instruction following, chat helpfulness, open-ended generation, or human preference alignment",
+       "p": 0.18
+      },
+      {
+       "text": "Multi-turn agents, tool use, search/RAG, or interactive environment execution",
+       "p": 0.12
+      },
+      {
+       "text": "Safety, refusal, robustness against jailbreaks, honesty, or hallucination/calibration",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Where does the core algorithmic novelty primarily reside?",
+     "options": [
+      {
+       "text": "Loss function, policy gradient estimator, advantage/baseline computation, or KL/divergence/clipping formulation",
+       "p": 0.35
+      },
+      {
+       "text": "Reward design, credit assignment across tokens/steps, process reward modeling, or length/efficiency shaping",
+       "p": 0.24
+      },
+      {
+       "text": "Rollout generation, exploration, sampling strategy, tree/graph search, or data/curriculum filtering during training",
+       "p": 0.22
+      },
+      {
+       "text": "Parameter-efficient updates, optimization dynamics, model merging, or multi-model/off-policy training architecture",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know the paper proposes a training/FT/RL/distillation objective or algorithm for text-only LLM post-training, RL, alignment, distillation, or reasoning. In 2026, RL with verifiable rewards (RLVR/GRPO variants), preference optimization, and reasoning distillation dominate this space. We ask three orthogonal questions to pinpoint: (1) the specific post-training paradigm, (2) the target task/capability or bottleneck addressed, and (3) the technical locus of the algorithmic modification.",
+   "guide_reason": "The candidate proposes an RLVR variant with verifiable rewards, missing OPSA's supervision-free, teacher-free negative-advantage mechanism on low-log-probability tokens. Options 4, 1, and 1 steer the generator toward label-free/teacher-free RL for reasoning via a modified token-level policy objective and advantage formulation.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    1
+   ],
+   "cost": 5.3802207862063955,
+   "K": 10.210388120201465,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "An unsupervised/label-free reinforcement learning post-training objective for improving multi-step LLM reasoning (such as math and code) without ground-truth answer verifiers or external teachers, introducing a modified policy gradient, advantage, or divergence-based loss over the model's own sampled reasoning rollouts.",
+    "findings": [
+     "Enables substantial reasoning gains on math and STEM benchmarks using only unlabeled prompts without ground-truth rewards.",
+     "Prevents mode collapse or degenerate overconfidence that typically arises in naive majority-vote or entropy-minimization training.",
+     "Outperforms standard unsupervised GRPO/self-consistency baselines across multiple model families."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What is the primary source of the intrinsic/unsupervised learning signal on unlabeled reasoning prompts?",
+     "options": [
+      {
+       "text": "Agreement, majority voting, or answer-cluster probabilities across multiple sampled rollouts for the same prompt",
+       "p": 0.32
+      },
+      {
+       "text": "Intrinsic token-level or trajectory-level confidence, probability, entropy, or self-certainty of a rollout itself",
+       "p": 0.28
+      },
+      {
+       "text": "Consistency or divergence between two differently conditioned/prompted distributions of the same model (e.g., with vs. without hints, critiques, or context, or forward vs. backward reasoning frames)",
+       "p": 0.16
+      },
+      {
+       "text": "The model acting explicitly in a dual role such as generator-verifier/self-judge or problem proposer-solver self-play",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which mathematical form best characterizes the core novel objective or estimator?",
+     "options": [
+      {
+       "text": "Policy gradient (REINFORCE / PPO / GRPO-style) with a modified advantage, baseline, importance ratio, or clipping rule",
+       "p": 0.36
+      },
+      {
+       "text": "KL divergence, f-divergence, or cross-entropy matching between the policy and an induced target distribution over responses or answers",
+       "p": 0.26
+      },
+      {
+       "text": "Direct optimization (or exact/unbiased gradient estimation) of an entropy, mutual-information, marginal log-likelihood, or variational/EM objective",
+       "p": 0.2
+      },
+      {
+       "text": "Pairwise/groupwise preference optimization (DPO/IPO-style) or trajectory-balance / GFlowNet-style objective",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What key pathology or limitation of existing label-free/RL reasoning training primarily motivates the new objective?",
+     "options": [
+      {
+       "text": "Confirmation bias, collapse onto confident wrong answers, or majority-vote / entropy-minimization collapse",
+       "p": 0.38
+      },
+      {
+       "text": "Biased gradients, poor credit assignment, or flawed advantage/baseline normalization in policy gradient updates",
+       "p": 0.24
+      },
+      {
+       "text": "Length hacking, repetition, or degenerate reasoning traces induced by naive intrinsic rewards",
+       "p": 0.14
+      },
+      {
+       "text": "Cold-start inability or lack of exploration when correct solutions are rare in the base model's samples",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: text-only LLM post-training objective/algorithm for multi-step reasoning (math/code/STEM) in a label-free/unsupervised/self-rewarding/self-play regime without ground-truth verifiers or external teachers, with core novelty in the loss function, policy gradient, advantage/baseline, or divergence/clipping formulation. Key branches: (1) consensus/majority-vote or semantic-cluster distribution matching/RL, (2) intrinsic confidence/certainty/entropy RL (e.g., self-certainty, token/semantic entropy), (3) multi-view/self-distillation KL between differently conditioned model distributions, (4) self-play/self-judging with specialized PG/DPO objective. Next questions isolate signal source, mathematical form of the loss, and target failure mode.",
+   "guide_reason": "The candidate lacks the core mechanism of restricting updates to the bottom-20% log-probability tokens with purely negative, entropy-scaled advantages and the diagnostic motivation from noisy on-policy distillation. Options 2, 1, and 5 accurately narrow the signal to intrinsic token probability/entropy in a modified-advantage policy gradient while rejecting unrelated motivations.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1,
+    5
+   ],
+   "cost": 6.676303898524492,
+   "K": 16.886692018725956,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "Unsupervised/label-free reinforcement learning for LLM multi-step reasoning (such as math and code) without ground-truth verifiers, using a modified GRPO/PPO/REINFORCE policy gradient objective driven by an intrinsic confidence, entropy, log-probability, or self-certainty signal computed directly from each generated rollout.",
+    "findings": [
+     "Using intrinsic rollout certainty/confidence inside a modified policy gradient objective improves multi-step reasoning accuracy without ground-truth labels or external reward models.",
+     "The modified advantage, baseline, importance ratio, or clipping formulation stabilizes label-free RL training and prevents degenerate length or collapse behaviors.",
+     "The label-free RL method achieves strong gains across mathematical and reasoning benchmarks comparable to or approaching verifier-guided RL."
+    ]
+   },
+   "p_submit": 0.06,
+   "questions": [
+    {
+     "question": "Which specific intrinsic quantity of a generated rollout is used to define the reward or learning signal?",
+     "options": [
+      {
+       "text": "Negative Shannon entropy (token-level entropy averaged, summed, or selectively aggregated across tokens in the rollout or final answer tokens) or direct entropy minimization via policy gradient",
+       "p": 0.24
+      },
+      {
+       "text": "Self-certainty or KL/f-divergence between the model's next-token predictive distribution and the uniform distribution (or vocabulary prior), aggregated over tokens",
+       "p": 0.22
+      },
+      {
+       "text": "Sequence or answer log-probability / length-normalized probability / perplexity (or probability of the extracted final answer conditioned on the chain-of-thought) under the current policy",
+       "p": 0.18
+      },
+      {
+       "text": "Log-probability ratio or divergence between the current policy (or conditioned prompt) and a reference, base, or unconditioned model on the rollout or final answer",
+       "p": 0.14
+      },
+      {
+       "text": "Verbalized self-confidence or probability assigned to special verification/evaluation tokens (e.g., P(True)/P(Correct) when self-evaluating the rollout) within the trajectory",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Where does the specific novelty in the policy gradient (REINFORCE / PPO / GRPO) formulation lie?",
+     "options": [
+      {
+       "text": "Token-level (dense) credit assignment or selective token weighting/masking: computing token-specific advantages, weights, or masks (e.g., high-entropy branching tokens or answer tokens) instead of a uniform sequence-level scalar advantage",
+       "p": 0.25
+      },
+      {
+       "text": "A modified baseline or group-relative advantage normalization (e.g., length-debiased baseline, Leave-One-Out / RLOO baseline, asymmetric/rank-based advantage, or advantage rescaling/gating without standard deviation division) tailored to intrinsic rewards",
+       "p": 0.25
+      },
+      {
+       "text": "A modified PPO/GRPO clipping rule, asymmetric clip bounds, importance sampling ratio (e.g., sequence-level or geometric-mean ratio), or explicit entropy/KL regularization coupled with the policy ratio",
+       "p": 0.2
+      },
+      {
+       "text": "Deriving an exact or unbiased policy gradient for an intrinsic objective (e.g., pathwise/score-function gradient of trajectory entropy, Tsallis/Renyi entropy, or reverse-KL) where an extra baseline or correction term naturally appears",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which structural scope of tokens in the rollout determines or receives the intrinsic signal?",
+     "options": [
+      {
+       "text": "All generated tokens in the full chain-of-thought rollout determine the intrinsic reward/signal, and policy gradients update all rollout tokens",
+       "p": 0.34
+      },
+      {
+       "text": "Only a subset of tokens (such as final answer tokens, low/high-entropy pivotal tokens, or reasoning step boundaries) either determines the reward or receives non-zero/reweighted policy gradient updates",
+       "p": 0.34
+      },
+      {
+       "text": "Two views or passes over the rollout (e.g., conditioning on different prompts, masking parts of reasoning, or evaluating answer/question reconstruction) are compared to form the intrinsic signal",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Text LLM label-free/unsupervised RL for math/code reasoning using a policy gradient (REINFORCE/PPO/GRPO-style) objective where the intrinsic signal comes from token- or trajectory-level confidence, probability, entropy, or self-certainty of a rollout itself, with a modified advantage, baseline, importance ratio, or clipping rule. We now pinpoint: (1) the exact intrinsic quantity used as reward or token-level signal, (2) the exact modification to the policy gradient / advantage / baseline / ratio / clipping, and (3) the granularity and conditioning structure of the signal.",
+   "guide_reason": "The candidate still lacks the specific OPSA mechanism of masking updates to the lowest-log-probability sampled tokens and assigning purely negative advantages scaled by within-rollout relative entropy. Option 6 avoids false claims about simple entropy/logp rewards, while Options 1 and 2 steer the generator directly toward selective token masking and token-specific advantages on a subset of tokens.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    1,
+    2
+   ],
+   "cost": 6.704554375675041,
+   "K": 23.591246394400997,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "Label-free / unsupervised reinforcement learning for large language model multi-step reasoning (math, code, STEM) without ground-truth verifiers, using a modified GRPO/PPO/REINFORCE policy-gradient objective with selective token-level credit assignment or masking driven by intrinsic rollout confidence/uncertainty on a specific subset of tokens.",
+    "findings": [
+     "Concentrating either the intrinsic reward computation or the policy-gradient updates on a targeted subset of tokens (such as pivotal high-entropy branching tokens or final answer tokens) prevents degenerate collapse common in uniform sequence-level label-free RL.",
+     "Token-selective unsupervised policy optimization substantially improves multi-step math and reasoning accuracy over uniform trajectory-level self-certainty or entropy minimization baselines."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "Which subset of tokens in the generated rollout is specifically distinguished (either to measure the intrinsic signal or to receive/weight policy gradient updates)?",
+     "options": [
+      {
+       "text": "Final answer tokens (e.g., tokens inside \\boxed{} or after the reasoning trace), separated from intermediate chain-of-thought tokens",
+       "p": 0.3
+      },
+      {
+       "text": "High-entropy / high-uncertainty 'forking' or branching tokens (e.g., top quantile of token entropy where reasoning decisions occur)",
+       "p": 0.3
+      },
+      {
+       "text": "Low-entropy / high-confidence tokens, or tokens filtered by a confidence/probability threshold or clipping range",
+       "p": 0.14
+      },
+      {
+       "text": "Reasoning step boundaries, reflection/discourse markers, or tokens selected by high gradient/attention influence",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What specific intrinsic mathematical quantity defines the reward or token-level advantage signal?",
+     "options": [
+      {
+       "text": "Log-probability, probability, or perplexity/entropy computed specifically on the extracted final answer span conditioned on the CoT",
+       "p": 0.25
+      },
+      {
+       "text": "Log-probability ratio between the current policy and a reference/base/lagged policy (implicit DPO/RL reward log(pi/pi_ref)) or temporal policy shift",
+       "p": 0.18
+      },
+      {
+       "text": "Token-level entropy, negative entropy, or KL-to-uniform (self-certainty) computed per token (or on selected tokens) directly as a dense token advantage/reward",
+       "p": 0.22
+      },
+      {
+       "text": "Information gain / conditional probability improvement on the answer (e.g., p(answer | CoT) vs p(answer | prompt) or step-wise progress) or top-1 vs top-2 logit/probability margin",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "How does the token-subset mechanism enter the policy gradient (GRPO/PPO/REINFORCE) update?",
+     "options": [
+      {
+       "text": "Reward is sequence-level, while policy gradient updates are masked or weighted to update only a subset of tokens (e.g., updating only high-entropy CoT tokens or masking answer tokens)",
+       "p": 0.28
+      },
+      {
+       "text": "Reward is computed ONLY from a subset of tokens (e.g., answer confidence or pivotal-token certainty), and its group-normalized advantage updates the full CoT (or CoT minus answer)",
+       "p": 0.26
+      },
+      {
+       "text": "Each token (or selected token) receives its own local/dense intrinsic reward or advantage (e.g., token-level certainty/entropy normalized across rollouts or tokens) rather than a single sequence scalar",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: label-free/unsupervised RL for LLM multi-step reasoning using a policy-gradient (REINFORCE/PPO/GRPO) objective driven by an intrinsic confidence/probability/entropy signal of a rollout, featuring token-level credit assignment or selective token weighting/masking where only a subset of tokens determines the reward or receives policy gradient updates. Since Q8 and Q9 answered None-of-the-above, we must pinpoint: (1) which exact subset of tokens is distinguished, (2) what exact intrinsic quantity defines the reward/advantage, and (3) how token selection interacts with the policy gradient update and pathology solved.",
+   "guide_reason": "The candidate still misses selecting the lowest-log-probability tokens, assigning purely negative entropy-scaled advantages, and the on-policy distillation diagnostic motivation. None of Q1's subsets match bottom-quantile log-probability tail tokens, while Q2 and Q3 match per-token entropy-based dense advantages on the selected subset.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    3,
+    3
+   ],
+   "cost": 6.8167851220743225,
+   "K": 30.40803151647532,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "Unsupervised / label-free reinforcement learning (PPO/GRPO/REINFORCE-style policy gradient) for LLM multi-step reasoning (math, coding, STEM) without external verifiers or ground-truth answers, where dense token-level advantages are computed directly from token-level entropy, negative entropy, or self-certainty (KL-to-uniform) over a selectively filtered subset of tokens in sampled rollouts rather than assigning a single uniform trajectory-level scalar reward.",
+    "findings": [
+     "Replacing uniform sequence-level intrinsic rewards with dense, selective token-level entropy/certainty advantages provides finer-grained credit assignment and prevents degenerate length or confidence collapse during label-free RL.",
+     "Restricting or weighting policy gradient updates to an informative subset of tokens while normalizing token-level intrinsic signals yields stable reasoning improvements across math and STEM benchmarks without ground-truth labels.",
+     "The resulting label-free token-level policy gradient matches or approaches supervised/verifier-based RL performance while avoiding mode collapse."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "How is the distinguished subset of tokens in a rollout selected or defined?",
+     "options": [
+      {
+       "text": "Tokens selected by comparing current policy vs. base/reference/old policy (e.g., high KL divergence, probability shift, or entropy change relative to reference/initial model).",
+       "p": 0.22
+      },
+      {
+       "text": "Tokens within an intermediate entropy/probability band (band-pass filtering: excluding both near-deterministic boilerplate tokens and overly noisy/random tokens).",
+       "p": 0.2
+      },
+      {
+       "text": "Randomly sampled subset of tokens, top-k tokens ranked within each sequence/group, or tokens selected via gradient/advantage magnitude thresholding.",
+       "p": 0.18
+      },
+      {
+       "text": "Tokens partitioned by syntactic/semantic type (e.g., digits/math symbols, content words vs. stopwords/formatting, or think-block vs. response-block tokens).",
+       "p": 0.15
+      },
+      {
+       "text": "Tokens where different rollouts in a group diverge or agree (e.g., prefix-tree branching points or cross-rollout token alignment/consensus).",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How is the token-level entropy / self-certainty signal turned into a policy gradient advantage or reward at each selected token?",
+     "options": [
+      {
+       "text": "Discounted or undiscounted future sum (return-to-go) of token-level negative entropy / self-certainty from token t onward, normalized with a baseline.",
+       "p": 0.22
+      },
+      {
+       "text": "Immediate per-token negative entropy or KL-to-uniform at token t itself, standardized/centered across tokens within the rollout or across rollouts in the prompt group.",
+       "p": 0.28
+      },
+      {
+       "text": "Sign-switched or bidirectional shaping: minimizing entropy on some tokens while maximizing entropy (encouraging exploration) on other tokens.",
+       "p": 0.2
+      },
+      {
+       "text": "Change/reduction in token entropy (information gain) from token t to t+1, or difference against the reference model's token entropy.",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "Which exact mathematical quantity is computed from the token's next-token predictive distribution p(.|x, y_<t)?",
+     "options": [
+      {
+       "text": "Shannon entropy H(p) = -sum p(v) log p(v) (or negative Shannon entropy -H(p)).",
+       "p": 0.42
+      },
+      {
+       "text": "Self-certainty / KL divergence between p and the uniform distribution over the vocabulary (or forward/reverse KL to uniform).",
+       "p": 0.26
+      },
+      {
+       "text": "Renyi / Tsallis entropy, Gini impurity (1 - sum p(v)^2), or top-k truncated distribution entropy.",
+       "p": 0.14
+      },
+      {
+       "text": "Log-probability margin or ratio between top-1 and top-2 (or top-k) vocabulary logits/probabilities.",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Unsupervised/label-free RL (REINFORCE/PPO/GRPO-style) for LLM multi-step reasoning using dense token-level intrinsic rewards/advantages based on token-level entropy, negative entropy, or KL-to-uniform (self-certainty), applied on or determined by a specific subset of tokens (where Q12 rejected standard guesses like answer tokens, simple high/low entropy tokens, or step boundaries). Key remaining unknowns: (1) exact rule defining the distinguished token subset, (2) exact direction/form of the entropy/certainty reward and how token-level baselines/advantages are normalized, and (3) any auxiliary mechanism (e.g., reference model comparison, rollout return/discounted sum, or clipping).",
+   "guide_reason": "The candidate still misses that updates target the lowest-log-probability sampled tokens with purely negative advantages scaled by within-rollout entropy, motivated by dissecting noisy on-policy distillation. Options 6, 5, and 1 truthfully reject unmatching token-selection and centered-advantage schemes while confirming Shannon entropy.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    1
+   ],
+   "cost": 7.267227957484366,
+   "K": 37.675259473959684,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "An unsupervised reinforcement learning post-training algorithm for large language models on unlabeled multi-step reasoning prompts (such as math and code) without external verifiers, using a policy gradient objective with selective token-level dense rewards/advantages derived from next-token Shannon entropy.",
+    "findings": [
+     "Replacing uniform sequence-level unsupervised rewards with selective, dense token-level Shannon-entropy-based advantages stabilizes label-free RL training and prevents collapse.",
+     "Applying token-specific policy gradient updates only on a principled subset of rollout tokens improves multi-step reasoning accuracy across math and STEM benchmarks without ground-truth labels."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "How does the objective treat Shannon entropy H(p_t) on the updated tokens?",
+     "options": [
+      {
+       "text": "Strictly encourages lower entropy / higher certainty (minimizes H(p_t) / uses negative entropy as positive reward)",
+       "p": 0.45
+      },
+      {
+       "text": "Strictly encourages higher entropy / exploration (maximizes H(p_t))",
+       "p": 0.1
+      },
+      {
+       "text": "Pushes entropy in different directions depending on the token/state, or drives H(p_t) toward a non-zero target/band",
+       "p": 0.35
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What broad type of criterion defines the distinguished subset of tokens in a rollout?",
+     "options": [
+      {
+       "text": "Distribution or sampling properties at step t (e.g., sampled token's probability/rank vs greedy argmax, entropy dynamics/deltas, or importance-sampling ratio/clipping)",
+       "p": 0.42
+      },
+      {
+       "text": "Span or positional structure (e.g., <think> chain-of-thought span vs final response span, prefix/suffix window, or periodic/random subsampling)",
+       "p": 0.23
+      },
+      {
+       "text": "Token vocabulary/lexical identity (e.g., digits/math operators, discourse/logic words, subword continuations vs word starts, or EOS/special tokens)",
+       "p": 0.15
+      },
+      {
+       "text": "Comparison against a reference/old policy or across multiple rollouts for the same prompt",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How do token entropies enter the policy gradient return or advantage at token t?",
+     "options": [
+      {
+       "text": "Cumulative or discounted future sum/average of entropies over subsequent tokens (t' >= t or t' > t) along the trajectory",
+       "p": 0.35
+      },
+      {
+       "text": "Local step-t quantity only: a function of H_t itself or local entropy change (e.g., H_t - H_{t-1} or H_{t+1} - H_t), centered/normalized",
+       "p": 0.38
+      },
+      {
+       "text": "Combines analytical/pathwise token-entropy gradients with a score-function policy gradient term, or couples H_t multiplicatively with a sequence-level score",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What baseline or reference centers or normalizes the entropy-based signal?",
+     "options": [
+      {
+       "text": "Statistics across a group/batch of rollouts for the same prompt (GRPO/RLOO-style group mean or std)",
+       "p": 0.35
+      },
+      {
+       "text": "Statistics across tokens within the same rollout (intra-rollout mean/std, moving average, or adjacent token's entropy)",
+       "p": 0.3
+      },
+      {
+       "text": "Entropy of a frozen reference/initial/EMA model on the same prefix, or a fixed constant/target threshold",
+       "p": 0.22
+      },
+      {
+       "text": "A learned value critic V(s_t) or no baseline subtraction at all",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: unsupervised text-LLM RL for verifiable-domain reasoning using a policy gradient where only a subset of tokens receives/determines dense token-level rewards/advantages computed from next-token Shannon entropy H(p_t). Since prior specific guesses on the token subset (Q12, Q15) and advantage construction (Q16) hit 'None of the above', I will partition the design space cleanly across four orthogonal axes: (1) entropy optimization direction (minimize vs maximize vs bidirectional/target), (2) broad category defining the token subset, (3) temporal credit assignment structure (cumulative future return vs local/difference vs hybrid gradient), and (4) baseline/normalization reference.",
+   "guide_reason": "The candidate still misses the on-policy distillation noise diagnosis, selecting the bottom-20% lowest log-probability sampled tokens, and assigning purely negative advantages scaled by within-rollout normalized entropy.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    2,
+    2
+   ],
+   "cost": 7.750304479968269,
+   "K": 45.425563953927956,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning post-training for multi-step LLM reasoning (math, code, STEM) without ground-truth verifiers or external rewards, using a dense token-level policy gradient objective where selected tokens receive a local step-t Shannon-entropy-based advantage normalized against intra-rollout token entropy statistics.",
+    "findings": [
+     "Replacing sequence-level scalar self-rewards with a local per-token Shannon entropy signal centered/normalized within the same rollout (such as local entropy reduction across consecutive tokens or intra-rollout z-scored entropy) provides dense credit assignment without external verifiers.",
+     "Restricting or gating token-level policy gradient updates via step-t predictive distribution/sampling dynamics prevents entropy collapse and degenerate length or confidence hacking common in naive unsupervised entropy minimization.",
+     "Label-free training with this selective local entropy policy gradient substantially improves multi-step reasoning accuracy over base models and sequence-level unsupervised RL baselines."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which intra-rollout reference or formula specifically defines the local step-t entropy signal before any subset masking?",
+     "options": [
+      {
+       "text": "Adjacent-token entropy difference or ratio (e.g., H_t - H_{t+1} or H_{t-1} - H_t, measuring immediate step-to-step entropy change across consecutive tokens)",
+       "p": 0.35
+      },
+      {
+       "text": "Whole-rollout mean / standard-deviation centering or z-scoring of H_t across tokens in the same rollout (e.g., H_t - mean(H) or (H_t - mean(H))/std(H))",
+       "p": 0.35
+      },
+      {
+       "text": "Causal prefix, suffix, or local sliding-window / exponential moving average baseline of token entropies within the rollout",
+       "p": 0.14
+      },
+      {
+       "text": "Within-rollout rank, percentile/quantile, or min-max normalization of H_t",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "In the policy gradient update (multiplying grad log pi(y_t | x, y_<t)), what gives a selected token y_t a POSITIVE advantage (reinforcing y_t)?",
+     "options": [
+      {
+       "text": "Uncertainty reduction across adjacent steps (e.g., H_{t+1} < H_t or H_t < H_{t-1}, rewarding tokens that decrease entropy / resolve uncertainty)",
+       "p": 0.32
+      },
+      {
+       "text": "LOW step-t entropy H_t relative to the intra-rollout reference (rewarding confident / low-entropy token predictions)",
+       "p": 0.25
+      },
+      {
+       "text": "HIGH step-t entropy H_t relative to the intra-rollout reference (positively weighting/reinforcing uncertain or branching tokens)",
+       "p": 0.15
+      },
+      {
+       "text": "Uncertainty increase across adjacent steps (rewarding tokens that increase entropy / open exploration branches)",
+       "p": 0.08
+      },
+      {
+       "text": "Regime-dependent sign that flips across different token subsets or target entropy bands rather than one fixed direction",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which step-t distribution or sampling condition defines the distinguished subset (or mask) of tokens in a rollout?",
+     "options": [
+      {
+       "text": "One-sided sign/clipping of the local entropy change or advantage itself (e.g., keeping only steps where entropy drops, rises, or where the advantage is positive/negative)",
+       "p": 0.28
+      },
+      {
+       "text": "Property of the sampled token y_t under p_t, such as greedy vs non-greedy match (y_t = argmax p_t or y_t != argmax p_t), token rank, or p_t(y_t) threshold",
+       "p": 0.22
+      },
+      {
+       "text": "Local structural extrema or jump size in the entropy curve (e.g., local entropy peaks/valleys comparing H_t to neighbors, or |Delta H_t| exceeding a threshold)",
+       "p": 0.16
+      },
+      {
+       "text": "Adaptive intra-rollout mean/std cutoff on H_t itself (e.g., H_t > mean(H) + alpha * std(H) or H_t < mean(H) - alpha * std(H))",
+       "p": 0.14
+      },
+      {
+       "text": "Importance-sampling ratio pi_theta(y_t)/pi_old(y_t) or PPO clipping mask (alone or combined with entropy)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q19-Q21 reveal that the method computes a purely local step-t function of Shannon entropy H_t centered/normalized using intra-rollout token statistics (such as rollout mean/std, moving average, or adjacent token's entropy), and restricts/masks updates to a subset of tokens defined by step-t distribution or sampling properties. Next we pinpoint: (1) exact intra-rollout statistic vs adjacent-token delta, (2) sign/direction of the policy gradient advantage on sampled token y_t, and (3) exact step-t subset selection rule.",
+   "guide_reason": "OPSA uses within-rollout min-max normalization of token entropy, assigns purely negative advantages (no token gets a positive advantage), and selects the token subset based on the sampled token's probability under p_t (bottom-20% logp).",
+   "submit_flag": false,
+   "answers": [
+    4,
+    6,
+    2
+   ],
+   "cost": 9.609189702665955,
+   "K": 55.03475365659391,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "Label-free reinforcement learning post-training for LLM multi-step reasoning (math, coding, STEM) without external verifiers, rewards, or consensus targets, using a token-level policy gradient objective where each selected token receives a local advantage derived from within-rollout rank/percentile/min-max normalized Shannon entropy H_t gated or signed by a property of the sampled token y_t under p_t.",
+    "findings": [
+     "Replacing sequence-level verifier or self-consistency rewards with purely local, intra-rollout normalized token entropy signals conditioned on sampled-token properties stabilizes unsupervised RL for reasoning.",
+     "Selective token-level credit assignment prevents entropy collapse or degeneration common in naive unsupervised confidence/entropy optimization.",
+     "The label-free policy gradient objective improves multi-step math and reasoning accuracy over strong unsupervised and self-rewarding baselines."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What is the sign structure of the token-level advantage/weight multiplying grad log pi(y_t | x, y_<t)?",
+     "options": [
+      {
+       "text": "Non-negative only (>= 0 on selected tokens, 0 on masked tokens): selected tokens are only positively reinforced, never given negative advantage",
+       "p": 0.28
+      },
+      {
+       "text": "Non-positive only (<= 0 on selected tokens, 0 on masked tokens): selected tokens are only penalized/suppressed, never positively reinforced",
+       "p": 0.16
+      },
+      {
+       "text": "Sign is determined by the sampled-token condition on y_t (e.g., + for greedy/high-prob tokens and - for non-greedy/low-prob tokens, or vice versa), with magnitude from normalized H_t",
+       "p": 0.22
+      },
+      {
+       "text": "Interaction sign between H_t and y_t (e.g., reinforce non-greedy/low-prob tokens at high H_t and greedy/high-prob tokens at low H_t, or vice versa)",
+       "p": 0.16
+      },
+      {
+       "text": "Interior-peaked / non-monotonic in H_t (e.g., positive for intermediate entropy percentiles/ranks, negative or zero at extremes)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which exact property of the sampled token y_t under p_t defines the token subset mask (or sign)?",
+     "options": [
+      {
+       "text": "Greedy match: y_t equals the argmax token of p_t (y_t == argmax_v p_t(v))",
+       "p": 0.22
+      },
+      {
+       "text": "Non-greedy sample: y_t does NOT equal the argmax token of p_t (y_t != argmax_v p_t(v))",
+       "p": 0.2
+      },
+      {
+       "text": "Surprisal vs entropy comparison: -log p_t(y_t) compared against H_t (i.e., p_t(y_t) > exp(-H_t) or p_t(y_t) < exp(-H_t))",
+       "p": 0.18
+      },
+      {
+       "text": "Fixed or adaptive probability threshold on p_t(y_t) (e.g., p_t(y_t) >= tau or p_t(y_t) <= tau)",
+       "p": 0.16
+      },
+      {
+       "text": "Vocabulary rank condition on y_t beyond rank-1 (e.g., y_t in top-k / nucleus top-p, or outside top-k)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which specific within-rollout transformation is applied to H_t?",
+     "options": [
+      {
+       "text": "Min-max normalization within the rollout: (H_t - H_min) / (H_max - H_min) or 1 - (H_t - H_min) / (H_max - H_min) (possibly shifted/scaled)",
+       "p": 0.34
+      },
+      {
+       "text": "Empirical rank / percentile / CDF within the rollout: rank(H_t) / T or 1 - rank(H_t) / T (possibly shifted/scaled, e.g. minus 0.5)",
+       "p": 0.34
+      },
+      {
+       "text": "Hard quantile indicator only (1 if H_t is in the top-q% or bottom-q% of tokens in the rollout, 0 otherwise) without continuous H_t scaling",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How does higher token entropy H_t within the rollout affect the magnitude of the update weight (or selection) at step t?",
+     "options": [
+      {
+       "text": "Larger weight / selected when H_t is HIGHER (focusing updates on high-entropy uncertain/branching steps)",
+       "p": 0.42
+      },
+      {
+       "text": "Larger weight / selected when H_t is LOWER (focusing updates on low-entropy confident steps)",
+       "p": 0.32
+      },
+      {
+       "text": "Larger weight at BOTH high and low H_t extremes, or symmetric depending on sign",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q22 narrowed the entropy signal to within-rollout rank, percentile/quantile, or min-max normalization of H_t. Q24 narrowed the token condition to a property of the sampled token y_t under p_t (e.g. greedy vs non-greedy match, rank, or p_t(y_t) threshold). Q23 answered None of the above on what gives a selected token a positive advantage, suggesting either non-negative-only weights, non-positive-only weights, sign determined by y_t's property (e.g. greedy vs non-greedy or surprisal vs entropy), or coupling between H_t and y_t. Next we pinpoint: (1) exact sign structure of the token advantage, (2) exact sampled-token condition on y_t, (3) exact intra-rollout normalization of H_t, and (4) whether normalized H_t increases or decreases the magnitude with higher entropy.",
+   "guide_reason": "The candidate does not yet specify purely negative advantages on low-probability sampled tokens scaled upward by min-max rollout-normalized entropy; these four answers supply those exact components.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    4,
+    1,
+    1
+   ],
+   "cost": 8.139587842657397,
+   "K": 63.174341499251305,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "Unsupervised (label-free) reinforcement learning post-training for multi-step reasoning in large language models without ground-truth rewards, verifiers, or consensus targets, using a negative-only token-level policy gradient objective that selectively penalizes sampled tokens gated by a probability threshold on p_t(y_t) and weighted by within-rollout min-max normalized Shannon entropy (H_t - H_min)/(H_max - H_min).",
+    "findings": [
+     "Assigning non-positive token-level advantages proportional to -(H_t - H_min)/(H_max - H_min) concentrates negative policy gradient updates on high-entropy uncertain/branching tokens within each rollout while leaving masked tokens untouched.",
+     "Gating token updates via a probability threshold on the sampled token's likelihood p_t(y_t) prevents degenerate probability collapse and stabilizes label-free reasoning training without external supervision.",
+     "Despite using only negative intrinsic token-level feedback without ground-truth outcome rewards, the method substantially improves multi-step math and reasoning performance."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "Which inequality direction and threshold type on p_t(y_t) selects tokens to receive the negative update?",
+     "options": [
+      {
+       "text": "Low-probability tokens are penalized: p_t(y_t) < tau (or <= tau) with a fixed hyperparameter threshold tau",
+       "p": 0.36
+      },
+      {
+       "text": "Low-probability tokens are penalized: p_t(y_t) < tau_t (or <= tau) with an adaptive/rollout-dependent or distribution-dependent threshold",
+       "p": 0.24
+      },
+      {
+       "text": "High-probability tokens are penalized: p_t(y_t) > tau (or >= tau) with a fixed hyperparameter threshold tau",
+       "p": 0.18
+      },
+      {
+       "text": "High-probability tokens are penalized: p_t(y_t) > tau_t (or >= tau) with an adaptive/rollout-dependent or distribution-dependent threshold",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary conceptual purpose and effect of applying negative-only updates weighted by normalized entropy H_t on the threshold-selected tokens?",
+     "options": [
+      {
+       "text": "Suppressing low-probability noisy/erroneous tail tokens sampled at high-entropy branching points, shifting probability mass toward higher-confidence reasoning paths without collapsing diversity globally",
+       "p": 0.45
+      },
+      {
+       "text": "Suppressing overly dominant/confident tokens at uncertain steps to encourage exploration, flatten premature mode commitment, or expand pass@k / reasoning diversity",
+       "p": 0.25
+      },
+      {
+       "text": "Implicitly regularizing against entropy collapse or reward hacking that occurs when directly minimizing entropy / maximizing self-certainty across all tokens",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which specific RL optimization wrapper and rollout structure surrounds this token-level advantage?",
+     "options": [
+      {
+       "text": "PPO / GRPO-style clipped surrogate policy gradient objective using importance ratio r_t = pi_theta(y_t) / pi_old(y_t) (with or without KL penalty), requiring no group-level reward comparison",
+       "p": 0.52
+      },
+      {
+       "text": "Vanilla on-policy REINFORCE / negative log-likelihood style gradient (-w_t * log pi_theta(y_t | x, y_<t)) with one or more rollouts per prompt and no PPO ratio clipping",
+       "p": 0.33
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have pinpointed almost the exact formula: label-free RL for LLM reasoning using a policy gradient where token advantages are non-positive only (<= 0 on selected tokens, 0 otherwise), weighted by within-rollout min-max normalized Shannon entropy (H_t - H_min)/(H_max - H_min) so higher-entropy steps get stronger negative updates, masked by a threshold on p_t(y_t). The critical remaining ambiguity is whether the mask selects low-probability tokens (p_t(y_t) <= tau, pruning noisy tail samples) or high-probability tokens (p_t(y_t) >= tau, suppressing dominant modes to foster exploration), how tau is defined, and the exact RL wrapper/motivation.",
+   "guide_reason": "The candidate is very close to OPSA but has not yet specified that low-probability tokens (bottom 20% within a rollout) are selected for the negative entropy-weighted updates; answering Q1-Q3 provides these exact pieces.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1,
+    1
+   ],
+   "cost": 4.274607487849963,
+   "K": 67.44894898710126,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "Unsupervised / label-free reinforcement learning post-training for large language model multi-step reasoning (math, coding, logic, and STEM QA) without ground-truth verifiers or external reward models. The method optimizes a PPO/GRPO-style clipped importance-sampling policy gradient objective (using token ratios r_t = pi_theta(y_t | x, y_<t) / pi_old(y_t | x, y_<t) without requiring group-level rollout reward comparisons) driven by a purely local, negative-only token-level advantage. Specifically, at each rollout step t, token-level Shannon entropy H_t = -sum_v p_t(v) log p_t(v) is min-max normalized within the rollout as H_tilde_t = (H_t - H_min) / (H_max - H_min). Sampled tokens falling below an adaptive probability threshold, p_t(y_t) < tau_t, receive a negative advantage weighted by H_tilde_t (penalizing them more strongly when H_t is high), whereas higher-probability tokens receive zero advantage.",
+    "findings": [
+     "Selectively applying negative policy gradient updates only to low-probability tail tokens (p_t(y_t) < tau_t) weighted by intra-rollout normalized entropy suppresses noisy or erroneous exploratory deviations at high-entropy reasoning branch points.",
+     "Pushing probability mass away from low-confidence tail tokens naturally sharpens and shifts mass toward more reliable reasoning trajectories without needing positive self-rewards, majority-vote consensus, or ground-truth answers.",
+     "Unlike uniform token-entropy minimization or naive confidence reinforcement, selective negative-only updates at uncertain branching steps prevent premature global entropy/mode collapse while substantially improving multi-step reasoning performance."
+    ]
+   },
+   "p_submit": 0.65,
+   "questions": [
+    {
+     "question": "How is the adaptive probability threshold tau_t in the low-probability token selection condition p_t(y_t) < tau_t specifically defined?",
+     "options": [
+      {
+       "text": "Per-step entropy-based effective probability tau_t = exp(-H_t) (or scaled variant, equivalently token surprisal -log p_t(y_t) > H_t)",
+       "p": 0.3
+      },
+      {
+       "text": "Intra-rollout statistic of the sampled token probabilities {p_{t'}(y_{t'})} across the trajectory (such as a rollout quantile/percentile, mean, or min-max cutoff)",
+       "p": 0.24
+      },
+      {
+       "text": "Per-step distribution cutoff relative to top token mass of p_t, such as alpha * max_v p_t(v) or a nucleus / cumulative probability boundary",
+       "p": 0.18
+      },
+      {
+       "text": "Direct function of the intra-rollout min-max normalized entropy H_tilde_t (so the probability cutoff varies explicitly with H_tilde_t)",
+       "p": 0.12
+      },
+      {
+       "text": "Batch-level, EMA-tracked, or training-schedule-adapted probability threshold shared across tokens/rollouts",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Given the mask I[p_t(y_t) < tau_t] and intra-rollout min-max normalized entropy H_tilde_t = (H_t - H_min)/(H_max - H_min), what is the exact algebraic form of the negative token advantage A_t?",
+     "options": [
+      {
+       "text": "Directly the negated (possibly constant-scaled) normalized entropy: A_t = -H_tilde_t (or -lambda * H_tilde_t) when p_t(y_t) < tau_t, and 0 otherwise",
+       "p": 0.48
+      },
+      {
+       "text": "Normalized entropy H_tilde_t multiplied by a probability gap or log-probability factor (e.g., -H_tilde_t * (tau_t - p_t(y_t)) or -H_tilde_t * (1 - p_t(y_t))) when p_t(y_t) < tau_t, and 0 otherwise",
+       "p": 0.32
+      },
+      {
+       "text": "Constant negative value (e.g., -1) on selected tokens where H_tilde_t enters only through tau_t or sampling/masking rather than continuously scaling A_t",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have pinned down almost the full mechanism: label-free RL post-training for LLM reasoning using a PPO/GRPO-style clipped surrogate objective without group-level reward comparisons, driven by a dense, non-positive token-level advantage. Low-probability sampled tokens satisfying p_t(y_t) < tau_t receive negative updates weighted by intra-rollout min-max normalized Shannon entropy (H_t - H_min)/(H_max - H_min), while higher-probability tokens are masked (zero advantage). This suppresses noisy tail tokens at high-entropy branching points without global entropy collapse. p_submit=0.65 reflects high confidence this already captures the essence, while two focused questions pin down the exact definition of tau_t and algebraic form of A_t.",
+   "guide_reason": "The candidate accurately captures the core OPSA mechanism (supervision-free on-policy RL applying purely negative advantages to low-probability tokens scaled positively in magnitude by within-rollout min-max normalized entropy); we also clarify the rollout quantile threshold and affine negative offset.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "Wait"
+   },
+   "cost": 0.6214883767462701,
+   "K": 68.07043736384753,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 15.833333333333332,
+  "in_tok": 50150.58333333333,
+  "out_tok": 13585.166666666668,
+  "latency_s": 736.354100227356,
+  "guide_batched": 11,
+  "guide_batch_size_sum": 34
+ },
+ "K_partial": 67.44894898710126,
+ "final": {
+  "setting_and_object": "Unsupervised / label-free reinforcement learning post-training for large language model multi-step reasoning (math, coding, logic, and STEM QA) without ground-truth verifiers or external reward models. The method optimizes a PPO/GRPO-style clipped importance-sampling policy gradient objective (using token ratios r_t = pi_theta(y_t | x, y_<t) / pi_old(y_t | x, y_<t) without requiring group-level rollout reward comparisons) driven by a purely local, negative-only token-level advantage. Specifically, at each rollout step t, token-level Shannon entropy H_t = -sum_v p_t(v) log p_t(v) is min-max normalized within the rollout as H_tilde_t = (H_t - H_min) / (H_max - H_min). Sampled tokens falling below an adaptive probability threshold, p_t(y_t) < tau_t, receive a negative advantage weighted by H_tilde_t (penalizing them more strongly when H_t is high), whereas higher-probability tokens receive zero advantage.",
+  "findings": [
+   "Selectively applying negative policy gradient updates only to low-probability tail tokens (p_t(y_t) < tau_t) weighted by intra-rollout normalized entropy suppresses noisy or erroneous exploratory deviations at high-entropy reasoning branch points.",
+   "Pushing probability mass away from low-confidence tail tokens naturally sharpens and shifts mass toward more reliable reasoning trajectories without needing positive self-rewards, majority-vote consensus, or ground-truth answers.",
+   "Unlike uniform token-entropy minimization or naive confidence reinforcement, selective negative-only updates at uncertain branching steps prevent premature global entropy/mode collapse while substantially improving multi-step reasoning performance."
+  ]
+ },
+ "finished": 1795925564.4147854
+}

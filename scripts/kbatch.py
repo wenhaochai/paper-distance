@@ -9,7 +9,7 @@ ROOT = __import__("os").path.dirname(__import__("os").path.dirname(__import__("o
 import json, os, shutil, sys, threading, traceback
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, ROOT + "/scripts")
-import kpg, kpg2, kpg3, kpg4  # noqa: E402
+import kpg, kpg2, kpg3, kpg4, guide_batch  # noqa: E402
 
 spec, outdir = sys.argv[1], sys.argv[2]
 proto = sys.argv[sys.argv.index("--protocol") + 1] if "--protocol" in sys.argv else "kpg"
@@ -36,6 +36,7 @@ def one(j):
         shutil.copy(p, f"{p[:-5]}.t{len(old['turns'])}")
     elif st in ("passed", "failed"):
         return
+    guide_batch.enter(j["target"])
     try:
         r = RUN(j["target"], j["context"], j["seed"], p, max_turns, resume=old) if resume and old is not None else RUN(j["target"], j["context"], j["seed"], p, max_turns)
         with lock:
@@ -43,6 +44,8 @@ def one(j):
     except Exception:  # noqa: BLE001
         with lock:
             print("ERROR", j, traceback.format_exc()[-800:], flush=True)
+    finally:
+        guide_batch.leave(j["target"])
 
 
 with ThreadPoolExecutor(workers) as ex:

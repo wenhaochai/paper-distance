@@ -183,7 +183,7 @@ for lab, sp, sets in ((T('Bench, 16 directions', '基准集，16 个方向'), 'b
         vals.append((kcalib.total(R, kcalib.ID), kcalib.total(R, MAP)))
     cats = [T('Generator writes relation options', '生成器自己写关系选项'), T('Fixed relation question', '固定的关系问题'),
             T('Plus calibration hints', '再加校准提示')][:len(sets)]
-    fin.append({'xlim': [-0.6, 2.6], 'ylim': [0, 3800], 'yticks': ticks([0, 1000, 2000, 3000]), 'label': lab, 'cats': cats,
+    fin.append({'xlim': [-0.6, 2.6], 'ylim': [0, 4500], 'yticks': ticks([0, 1000, 2000, 3000, 4000]), 'label': lab, 'cats': cats,
                 'marks': [{'type': 'bars', 'vals': [round(v[0]) for v in vals], 'color': BLUE, 'dx': -0.18, 'w': 0.34,
                            'labels': [f'{v[0]:,.0f}' for v in vals], 'name': T('Stated', '原价')},
                           {'type': 'bars', 'vals': [round(v[1]) for v in vals], 'color': RED, 'dx': 0.18, 'w': 0.34,
@@ -194,13 +194,103 @@ F['fig-final'] = {'title': T('Total bits on the bench and on the held-out papers
                   'legend': [[T('Stated probabilities', '按给出的概率计价'), BLUE, 'box'], [T('Fixed price map', '固定价格映射'), RED, 'box']],
                   'panels': fin}
 
+# 8. seed noise: per-game spread from bench seeds 1-12, and the K(B|A)/K(B) range for directions where A was dropped
+def _load(d, spec=None):
+    o = {}
+    for f in glob.glob(f'{ROOT}/runs/{d}/*.json'):
+        x = json.load(open(f))
+        if x['status'] == 'running' or (spec and (x['target'], x['context']) not in spec): continue
+        o.setdefault((x['target'], x['context']), {})[x['seed']] = x
+    return o
+
+
+BSPEC = {(j['target'], j['context']) for j in json.load(open(f'{ROOT}/specs/bench.json'))}
+BN = _load('bench_kpg3', BSPEC)
+spread = {}
+for nm, m in (('stated', kcalib.ID), ('mapped', MAP)):
+    num = den = 0
+    for v in BN.values():
+        l = [math.log(kcalib.rescore(x, m)) for x in v.values()]
+        if len(l) > 1: num += st.variance(l) * (len(l) - 1); den += len(l) - 1
+    spread[nm] = math.sqrt(num / den)
+rng = __import__('random').Random(0)
+drop = [k for k, v in BN.items() if k[1] and all(x.get('context_dropped') for x in v.values())]
+emp = {}
+for nm, m in (('stated', kcalib.ID), ('mapped', MAP)):
+    for n in (1, 2, 3, 4, 6):
+        r = []
+        for k in drop:
+            a = [kcalib.rescore(x, m) for x in BN[k].values()]; b = [kcalib.rescore(x, m) for x in BN[(k[0], None)].values()]
+            if min(len(a), len(b)) >= n:
+                r += [math.log(st.mean(rng.sample(a, n)) / st.mean(rng.sample(b, n))) for _ in range(400)]
+        r.sort(); emp.setdefault(nm, []).append([n, round(math.exp(r[int(0.975 * len(r))]), 3)])
+theory = lambda s_, n: math.exp(1.96 * s_ * math.sqrt(2 / n))  # noqa: E731
+F['fig-noise'] = {'title': T('Ratio still read as noise against seeds per side', '仍会被当作噪声的比值与每边种子数'),
+                  'quantity': T('Upper end of the 95% range of K(B | A) / K(B)', 'K(B | A) / K(B) 的 95% 范围上端'),
+                  'xlabel': T('Seeds per side', '每边种子数'), 'height': 230,
+                  'legend': [[T('Stated probabilities', '按给出的概率计价'), BLUE, 'line'], [T('Fixed price map', '固定价格映射'), RED, 'line'],
+                             [T('Measured on dropped-A directions', '在删掉 A 的方向上实测'), GREY, 'dot']],
+                  'panels': [{'xlim': [0.5, 12.5], 'ylim': [1, 3.2], 'xticks': ticks([1, 2, 4, 6, 8, 10, 12]), 'yticks': ticks([1, 1.5, 2, 2.5, 3]),
+                              'marks': [{'type': 'line', 'color': BLUE, 'width': 1.6, 'alpha': 1.0, 'pts': [[n, round(theory(spread['stated'], n), 3)] for n in range(1, 13)]},
+                                        {'type': 'line', 'color': RED, 'width': 1.6, 'alpha': 1.0, 'pts': [[n, round(theory(spread['mapped'], n), 3)] for n in range(1, 13)]},
+                                        {'type': 'dots', 'color': BLUE, 'r': 4, 'pts': emp['stated']},
+                                        {'type': 'dots', 'color': RED, 'r': 4, 'pts': emp['mapped']}]}]}
+print('noise', {k: round(v, 3) for k, v in spread.items()}, emp)
+
+# 9. guide calls batched across games with the same target
+G = _load('bench_kpg3_gb')
+cg = st.mean(x['stats'].get('calls', 0) for v in G.values() for x in v.values())
+cu = st.mean(x['stats'].get('calls', 0) for v in BN.values() for sd, x in v.items() if sd >= 3)
+F['fig-batch'] = {'title': T('Carbon calls per game', '每局的 Carbon 调用次数'), 'quantity': T('Calls per game', '每局调用次数'), 'height': 200,
+                  'panels': [{'xlim': [-0.6, 1.6], 'ylim': [0, 35], 'yticks': ticks([0, 10, 20, 30]),
+                              'cats': [T('One guide call per game', '每局一次 guide 调用'), T('Guide calls shared by same-target games', '同目标的几局共用 guide 调用')],
+                              'marks': [{'type': 'bars', 'vals': [round(cu, 1), round(cg, 1)], 'color': BLUE, 'w': 0.5,
+                                         'labels': [f'{cu:.1f}', f'{cg:.1f}'], 'name': T('Calls per game', '每局调用次数')}]}]}
+print('batch', round(cu, 1), round(cg, 1), len(G))
+
+# 10. novelty: K(B|A)/K(B) for each candidate A of the papers that have results
+NV = _load('novelty'); GRP = json.load(open(f'{ROOT}/specs/novelty_groups.json'))
+TT = {p['id']: p['title'] for p in __import__('papers').load()}
+short = lambda t: t.split(':')[0][:22]  # noqa: E731
+cats, other, cited = [], [], []
+for b, g in GRP.items():
+    kb = [kcalib.rescore(x, MAP) for x in NV.get((b, None), {}).values()]
+    rs = {a: st.mean(kcalib.rescore(x, MAP) for x in NV[(b, a)].values()) / st.mean(kb) for a in g['candidates'] if (b, a) in NV and kb}
+    if len(rs) < len(g['candidates']): continue
+    j = len(cats); cats.append(T(short(TT[b]), short(TT[b])))
+    for a, r in rs.items():
+        (cited if a == g['cited'] else other).append([j, round(r, 3)])
+F['fig-novelty'] = {'title': T('Cost of each follow-up paper given each candidate earlier paper', '每篇后续论文在各候选旧论文下的代价'),
+                    'quantity': T('K(B | A) / K(B), price map', 'K(B | A) / K(B)，价格映射'), 'height': 220,
+                    'legend': [[T('Paper B cites and builds on', 'B 引用并沿用的论文'), BLUE, 'dot'], [T('Other nearest papers by embedding', 'embedding 下的其他近邻'), GREY, 'dot'],
+                               [T('No gain, no loss', '不增不减'), INK, 'line']],
+                    'panels': [{'xlim': [-0.6, len(cats) - 0.4], 'ylim': [0.5, 2.5], 'ylog': True, 'yticks': ticks([0.5, 0.75, 1, 1.5, 2]), 'cats': cats,
+                                'marks': [{'type': 'line', 'color': INK, 'width': 1.0, 'alpha': 1.0, 'pts': [[-0.6, 1], [len(cats) - 0.4, 1]]},
+                                          {'type': 'dots', 'color': GREY, 'r': 4.5, 'pts': other},
+                                          {'type': 'dots', 'color': BLUE, 'r': 4.5, 'pts': cited}]}]}
+print('novelty', cats, cited)
+
+# 11. the original Priced Guidance scaffold on Carbon, one paper, against our protocol on the same paper
+ORIG = [json.load(open(f)) for f in glob.glob(f'{ROOT}/runs/orig_carbon/*/score.json')
+        if json.load(open(f.replace('score.json', 'manifest.json'))).get('target_id') == '2604.20796']
+ORIG = [o for o in ORIG if o.get('status') == 'pass']
+ours = sorted(kv(x) for x in BN[('2604.20796', None)].values())
+F['fig-orig'] = {'title': T('LLaDA2.0-Uni under our protocol and under the original scaffold', 'LLaDA2.0-Uni 在本文协议与原文脚手架下的代价'),
+                 'quantity': T('Bits', 'bits'), 'height': 200,
+                 'panels': [{'xlim': [-0.6, 1.6], 'ylim': [0, 120], 'yticks': ticks([0, 40, 80, 120]),
+                             'cats': [T(f'Our protocol, {len(ours)} seeds', f'本文协议，{len(ours)} 个种子'), T('Original scaffold, 1 seed', '原文脚手架，1 个种子')],
+                             'marks': [{'type': 'dots', 'color': GREY, 'r': 4.5, 'pts': [[0, round(k, 1)] for k in ours]},
+                                       {'type': 'dots', 'color': BLUE, 'r': 5, 'pts': [[1, round(o['K'], 1)] for o in ORIG]}]}]}
+print('orig', [round(o['K'], 1) for o in ORIG], [round(k) for k in ours])
+
 # record
-def rowset(d, spec=None):
+def rowset(d, spec=None, seeds=None):
     xs = []
     for f in glob.glob(f'{ROOT}/runs/{d}/*.json'):
         if os.path.islink(f): continue
         x = json.load(open(f))
         if spec and (x['target'], x['context']) not in spec: continue
+        if seeds and x['seed'] not in seeds: continue
         xs.append(x)
     return xs
 
@@ -227,21 +317,33 @@ REC = [
     dict(name=T('Fixed relation question, 9 directions', '固定关系问题，9 个方向'), proto=T('Fixed relation question', '固定的关系问题'),
          **summ(rowset('val3'), 18), figs=['fig-ratio', 'fig-bits'], state='Done'),
     dict(name=T('Fixed relation question, 3 more bench directions', '固定关系问题，补 3 个基准方向'), proto=T('Fixed relation question', '固定的关系问题'),
-         **summ(rowset('bench_kpg3', extra), 6), figs=['fig-ratio', 'fig-final'], state='Running'),
+         **summ(rowset('bench_kpg3', extra, {1, 2}), 6), figs=['fig-ratio', 'fig-final'], state='Running'),
     dict(name=T('Calibration hints in the prompt, bench', '提示中加入校准信息，基准集'), proto=T('Relation question, calibration hints, None priced at least 0.2', '关系问题、校准提示、"以上都不是"至少 0.2'),
          **summ(rowset('bench_kpg4'), 32), figs=['fig-final'], state='Running'),
     dict(name=T('Baseline on the held-out set', '留出集上的基线'), proto=T('Up to 4 questions per turn', '每轮最多 4 个问题'),
          **summ(rowset('heldout_kpg2'), 32), figs=['fig-final'], state='Running'),
     dict(name=T('Final protocol on the held-out set', '留出集上的最终协议'), proto=T('Fixed relation question, then the fixed price map', '固定的关系问题，再用固定价格映射'),
          **summ(rowset('heldout_kpg3'), 32), figs=['fig-final'], state='Running'),
+    dict(name=T('Seed-noise test, bench seeds 3 to 12', '种子噪声检验，基准集种子 3 到 12'), proto=T('Fixed relation question', '固定的关系问题'),
+         **{**summ(rowset('bench_kpg3', BSPEC, set(range(3, 13))), 160), 'end': summ(rowset('bench_kpg3', BSPEC, set(range(3, 13))), 160)['last']},
+         figs=['fig-noise'], state='Stopped'),
+    dict(name=T('Guide calls shared across games', '多局共用 guide 调用'), proto=T('Fixed relation question, batched guide', '固定的关系问题，合并 guide 调用'),
+         **{**summ(rowset('bench_kpg3_gb'), 32), 'end': summ(rowset('bench_kpg3_gb'), 32)['last'],
+            'calls': round(sum(x['stats'].get('calls', 0) for x in rowset('bench_kpg3_gb')))}, figs=['fig-batch'], state='Stopped'),
+    dict(name=T('Novelty test, 12 papers', 'novelty 检验，12 篇论文'), proto=T('Fixed relation question, price map', '固定的关系问题，价格映射'),
+         **{**summ(rowset('novelty'), 100), 'end': summ(rowset('novelty'), 100)['last']}, figs=['fig-novelty'], state='Stopped'),
+    dict(name=T('Original scaffold on Carbon, 1 paper', '原文脚手架上的 Carbon，1 篇论文'), proto=T('Original reference pair, all roles Carbon', '原文参考组合，所有角色都是 Carbon'),
+         games='1 of 1', passed=1, calls=79, start='2026-11-28T21:15', end='2026-11-28T23:28', figs=['fig-orig'], state='Done'),
 ]
-EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/0d6afa2/{}'   # the public export commit (scripts/export_public.py)
+EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/cd50d78/{}'   # the public export commit (scripts/export_public.py)
 CODE = [('scripts/memo_batch.py', 'data/memo/scores.csv'), ('scripts/kpg.py', 'runs/val1'), ('scripts/kpg2.py', 'runs/val2'),
         ('scripts/kpg3.py', 'runs/val3'), ('scripts/kpg3.py', 'runs/bench_kpg3'), ('scripts/kpg4.py', 'runs/bench_kpg4'),
-        ('scripts/kpg2.py', 'runs/heldout_kpg2'), ('scripts/kpg3.py', 'runs/heldout_kpg3')]
+        ('scripts/kpg2.py', 'runs/heldout_kpg2'), ('scripts/kpg3.py', 'runs/heldout_kpg3'), ('scripts/knoise.py', 'runs/bench_kpg3'),
+        ('scripts/guide_batch.py', 'runs/bench_kpg3_gb'), ('scripts/kpg3.py', 'runs/novelty'), (None, None)]
 for r, (code, data) in zip(REC, CODE if os.environ.get('KYD_CODE_LINKS') else []):   # set once the repo is public
-    r['code'] = [[T('Code', '代码'), EXPORT.format('blob', code)],
-                 [T('Data', '数据'), EXPORT.format('blob' if '.' in data.split('/')[-1] else 'tree', data)]]
+    r['code'] = ([[T('Code', '代码'), EXPORT.format('blob', code)],
+                  [T('Data', '数据'), EXPORT.format('blob' if '.' in data.split('/')[-1] else 'tree', data)]] if code else
+                 [[T('Code', '代码'), 'https://github.com/WhenWen/priced-guidance']])
 for r in REC:
     r['wandb'] = 'none'   # API games, no W&B run; exp-org.js and the release checker read 'none' as no link
     if r['state'] == 'Running' and r.get('end'):

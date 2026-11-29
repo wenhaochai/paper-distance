@@ -18,6 +18,7 @@ import json, math, os, sys, time
 sys.path.insert(0, ROOT + "/scripts")
 import papers  # noqa: E402
 from kpg import carbon, GEN_EFFORT, GUIDE_EFFORT, JUDGE_EFFORT, MIN_P, CTX_BLOCK  # noqa: E402
+import guide_batch  # noqa: E402  (KYD_GUIDE_BATCH=1: guide turns of same-target games share one call)
 from tech_tree_arena.evaluation.research import _ESSENCE_DEV, VERDICT_SCHEMA, _fmt_groups, _fmt_idea  # noqa: E402
 
 MAX_Q = 4
@@ -189,7 +190,7 @@ def run(target_id: str, context_id: str | None, seed: int, out_path: str, max_tu
         def ok(o, n=len(qs)):
             a = o.get("answers") or []
             return len(a) >= n and all(1 <= int(a[j]) <= len(qs[j]["options"]) for j in range(n))
-        gd = carbon(guide_sys, gu_user, GUIDE_SCHEMA, "guide_answers", effort=GUIDE_EFFORT, stats=stats, check=ok)
+        gd = guide_batch.call(target_id, guide_sys, gu_user, GUIDE_SCHEMA, ok, GUIDE_EFFORT, stats)
         turn = {"t": t + 1, "candidate": cand, "p_submit": ps_sub, "questions": qs, "gen_analysis": g.get("analysis", ""),
                 "guide_reason": gd["reason"], "submit_flag": bool(gd["submit"])}
         if gd["submit"]:
