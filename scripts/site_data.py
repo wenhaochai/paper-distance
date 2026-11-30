@@ -270,18 +270,22 @@ F['fig-novelty'] = {'title': T('Cost of each follow-up paper given each candidat
                                           {'type': 'dots', 'color': BLUE, 'r': 4.5, 'pts': cited}]}]}
 print('novelty', cats, cited)
 
-# 11. the original Priced Guidance scaffold on Carbon, one paper, against our protocol on the same paper
-ORIG = [json.load(open(f)) for f in glob.glob(f'{ROOT}/runs/orig_carbon/*/score.json')
-        if json.load(open(f.replace('score.json', 'manifest.json'))).get('target_id') == '2604.20796']
-ORIG = [o for o in ORIG if o.get('status') == 'pass']
-ours = sorted(kv(x) for x in BN[('2604.20796', None)].values())
-F['fig-orig'] = {'title': T('LLaDA2.0-Uni under our protocol and under the original scaffold', 'LLaDA2.0-Uni 在本文协议与原文脚手架下的代价'),
-                 'quantity': T('Bits', 'bits'), 'height': 200,
-                 'panels': [{'xlim': [-0.6, 1.6], 'ylim': [0, 120], 'yticks': ticks([0, 40, 80, 120]),
-                             'cats': [T(f'Our protocol, {len(ours)} seeds', f'本文协议，{len(ours)} 个种子'), T('Original scaffold, 1 seed', '原文脚手架，1 个种子')],
-                             'marks': [{'type': 'dots', 'color': GREY, 'r': 4.5, 'pts': [[0, round(k, 1)] for k in ours]},
-                                       {'type': 'dots', 'color': BLUE, 'r': 5, 'pts': [[1, round(o['K'], 1)] for o in ORIG]}]}]}
-print('orig', [round(o['K'], 1) for o in ORIG], [round(k) for k in ours])
+# 11. the original Priced Guidance scaffold on Carbon (all roles), test87, against the paper's five models (data/test87_eval.json)
+T87 = json.load(open(f'{ROOT}/data/test87_eval.json'))
+MODELS = [('carbon', 'Carbon'), ('opus', 'Opus 5'), ('fable', 'Fable 5.1'), ('astra', 'Astra'), ('glm', 'GLM 5.3'), ('sol', 'Sol')]
+marks = []
+for i, (m, _) in enumerate(MODELS):
+    v = [r['carbon'] if m == 'carbon' else r['paper'].get(m) for r in T87['per_target']]
+    v = sorted(k for k in v if k is not None and k != float('inf'))   # passes only
+    pts = [[round(i + ((j * 0.618) % 1 - 0.5) * 0.5, 3), round(k, 1)] for j, k in enumerate(v)]
+    med = T87['table'][m]['directional']['median_all87']   # the paper's statistic: failures count as infinite
+    marks += [{'type': 'dots', 'color': BLUE if m == 'carbon' else GREY, 'r': 3, 'pts': pts},
+              {'type': 'line', 'color': INK, 'width': 2.0, 'alpha': 1.0, 'pts': [[i - 0.3, round(med, 1)], [i + 0.3, round(med, 1)]]}]
+F['fig-orig'] = {'title': T('Directional cost per paper on test87, original scaffold', 'test87 上每篇论文的 directional 代价（原文脚手架）'),
+                 'quantity': T('Bits', 'bits'), 'height': 240,
+                 'panels': [{'xlim': [-0.6, len(MODELS) - 0.4], 'ylim': [0, 180], 'yticks': ticks([0, 60, 120, 180]),
+                             'cats': [T(n, n) for _, n in MODELS], 'marks': marks}]}
+print('orig', {m: round(T87['table'][m]['directional']['median_all87'], 1) for m, _ in MODELS})
 
 # record
 def rowset(d, spec=None, seeds=None):
@@ -307,9 +311,10 @@ def summ(xs, planned):
 
 
 def orig_row(pack='test87', planned=87):
-    """test87 under the original scaffold: the latest directional record per target in orig_batch.py's index."""
+    """test87 under the original scaffold: the latest directional record per target in orig_batch.py's index
+    (first pass, kept aside when the rerun started, then the rerun)."""
     last = {}
-    for f in (f'{ROOT}/runs/orig_carbon/index_{pack}_s1.jsonl',):
+    for f in (f'{ROOT}/runs/orig_carbon/index_{pack}_s1.pass1.jsonl', f'{ROOT}/runs/orig_carbon/index_{pack}_s1.jsonl'):
         for l in open(f) if os.path.exists(f) else []:
             r = json.loads(l)
             if r['stage'] == 'directional': last[r['target']] = r
@@ -347,9 +352,9 @@ REC = [
     dict(name=T('Original scaffold on Carbon, 1 paper', '原文脚手架上的 Carbon，1 篇论文'), proto=T('Original reference pair, all roles Carbon', '原文参考组合，所有角色都是 Carbon'),
          games='1 of 1', passed=1, calls=79, start='2026-11-28T21:15', end='2026-11-28T23:28', figs=['fig-orig'], state='Done'),
     dict(name=T('Original scaffold on Carbon, test87', '原文脚手架上的 Carbon，test87'), proto=T('Original reference pair, all roles Carbon, medium effort', '原文参考组合，所有角色都是 Carbon，medium 推理强度'),
-         **orig_row(), figs=['fig-orig'], state='Running'),
+         **{**orig_row(), 'end': '2026-11-30T12:25'}, figs=['fig-orig'], state='Done'),
 ]
-EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/adf5f4d/{}'   # the public export commit (scripts/export_public.py)
+EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/c058aa5/{}'   # the public export commit (scripts/export_public.py)
 CODE = [('scripts/memo_batch.py', 'data/memo/scores.csv'), ('scripts/kpg.py', 'runs/val1'), ('scripts/kpg2.py', 'runs/val2'),
         ('scripts/kpg3.py', 'runs/val3'), ('scripts/kpg3.py', 'runs/bench_kpg3'), ('scripts/kpg4.py', 'runs/bench_kpg4'),
         ('scripts/kpg2.py', 'runs/heldout_kpg2'), ('scripts/kpg3.py', 'runs/heldout_kpg3'), ('scripts/knoise.py', 'runs/bench_kpg3'),

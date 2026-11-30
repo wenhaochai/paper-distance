@@ -1,0 +1,1238 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2609.04199",
+ "context": "2607.02512",
+ "seed": 3,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796049116.7270567,
+ "status": "passed",
+ "K": 88.29428771918552,
+ "relation": 3,
+ "context_dropped": false,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Program-as-Weights (PAW): a compiler-interpreter paradigm for fuzzy functions where a natural-language task specification is compiled once into a hybrid neural program\u2014a discrete natural-language pseudo-program (paraphrase + examples) plus a continuous LoRA adapter generated in a single forward pass by a hypernetwork-style compiler mixing shared learnable bases\u2014which a small frozen local LM executes per input.",
+    "findings": [
+     "A 0.6B frozen interpreter executing compiled PAW programs outperforms direct prompting of a 32B LM on fuzzy-function tasks at ~50x lower memory.",
+     "Gains come specifically from per-specification compiler-generated adapters rather than fixed LoRA capacity or full fine-tuning on the same data.",
+     "The discrete pseudo-program denoises noisy or typo-heavy specifications, while LoRA outperforms prefix-tuning on text tasks.",
+     "Swapping only the compiler to a VLM extends PAW to image-conditioned tasks, and quantized PAW modules deploy efficiently on consumer hardware."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.12
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.16
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.16
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.16
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.4
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and application domain of the target paper?",
+     "options": [
+      {
+       "text": "Text / language models (including code, reasoning, agents, or NLP tasks, possibly with minor multimodal extension)",
+       "p": 0.52
+      },
+      {
+       "text": "Vision or vision-language / multimodal generation or understanding (images, 3D, or video)",
+       "p": 0.25
+      },
+      {
+       "text": "Robotics, embodied AI, control, or reinforcement learning in interactive environments",
+       "p": 0.08
+      },
+      {
+       "text": "Speech, audio, time-series, tabular data, or AI for science (biology, chemistry, physics, PDEs)",
+       "p": 0.08
+      },
+      {
+       "text": "General deep learning / optimization / representation learning not tied to a single modality",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    },
+    {
+     "question": "Which stage of the model lifecycle or system pipeline is the primary focus of the target paper's main mechanism?",
+     "options": [
+      {
+       "text": "Model architecture, pretraining objective, tokenization, or optimizer design",
+       "p": 0.22
+      },
+      {
+       "text": "Post-training, fine-tuning, RLHF/RLVR, alignment, parameter-efficient adaptation, or weight/hypernetwork generation",
+       "p": 0.3
+      },
+      {
+       "text": "Inference-time decoding, test-time compute/search, KV-cache/compression/quantization, or serving efficiency",
+       "p": 0.22
+      },
+      {
+       "text": "Prompting, in-context learning, RAG/memory, tool use, or multi-step agentic workflows",
+       "p": 0.14
+      },
+      {
+       "text": "Benchmarking, dataset creation, evaluation methodology, interpretability, or theoretical analysis without a new training/inference method",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    },
+    {
+     "question": "What is the primary nature of the contribution in the target paper?",
+     "options": [
+      {
+       "text": "A new training algorithm, loss function, or adaptation/compilation paradigm that modifies or generates model parameters",
+       "p": 0.34
+      },
+      {
+       "text": "A new neural architecture, attention/state-space mechanism, or representation parameterization",
+       "p": 0.2
+      },
+      {
+       "text": "A new inference-time algorithm, system, compression scheme, or agent/control framework operating on mostly frozen models",
+       "p": 0.24
+      },
+      {
+       "text": "An empirical, mechanistic, or theoretical study uncovering a phenomenon, scaling law, or failure mode",
+       "p": 0.13
+      },
+      {
+       "text": "A new benchmark, dataset, or evaluation protocol as the central contribution",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 1: Paper A is the single highest-probability specific paper, so I use it as the initial candidate with low p_submit (0.08). For relation_p, I spread mass sensibly across the five relation levels with the largest share on unrelated. I ask three orthogonal, broad questions covering primary modality/domain, pipeline stage, and contribution type to maximize information gain per bit regardless of relation to A.",
+   "guide_reason": "The target paper addresses the same PAW problem of compiling natural-language specifications into local neural functions on a small frozen LM, but replaces one-pass hypernetwork compilation with a compile-by-training pipeline (teacher data synthesis plus LoRA fine-tuning). Thus Q1=3, Q2=1, Q3=2, and Q4=1 accurately and cheaply steer the generator toward compile-time LoRA training.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    2,
+    1
+   ],
+   "cost": 7.000925837816661,
+   "K": 7.000925837816661,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "A method for specializing or adapting a compact language model to execute a user-specified natural-language task or system prompt locally and efficiently by transforming the task specification into task-specific model parameters without relying on a hypernetwork LoRA compiler.",
+    "findings": [
+     "Task-adapted compact models match or outperform much larger prompted LLMs on the target task while drastically reducing inference cost and latency.",
+     "Internalizing or distilling task specifications into model parameters outperforms direct prompting and generic multi-task fine-tuning."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "How is the specific problem or setting framed in the target paper?",
+     "options": [
+      {
+       "text": "On-demand distillation / specialization of a small student LM from a natural-language task spec (using teacher-generated synthetic data or supervision)",
+       "p": 0.3
+      },
+      {
+       "text": "Prompt / instruction / context internalization ('prompt-to-weights' or context distillation) to remove long/repeated system prompts or specs at inference",
+       "p": 0.28
+      },
+      {
+       "text": "Zero-shot or few-shot task adaptation from a task description / examples by constructing, routing, or merging task-specific adapters",
+       "p": 0.22
+      },
+      {
+       "text": "Neuro-symbolic or program-synthesis hybrid where small LMs and code/verifiers implement fuzzy or structured functions",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the core mechanism produce or update model parameters for a given task or specification?",
+     "options": [
+      {
+       "text": "Per-task gradient-based optimization (e.g., SFT, logit/KL distillation, RL, or test-time gradient steps) tailored to that task/prompt",
+       "p": 0.35
+      },
+      {
+       "text": "Retrieving, routing, interpolating, or algebraically composing adapters from a pre-built library/bank of LoRAs or experts",
+       "p": 0.22
+      },
+      {
+       "text": "Direct conversion of activations, attention/KV states, or closed-form/analytic solves into weight updates without iterative SGD or a LoRA hypernetwork",
+       "p": 0.2
+      },
+      {
+       "text": "Generative weight modeling (e.g., diffusion, flow matching, or autoregressive generation in weight space)",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the primary supervision or training signal driving the parameter adaptation or training?",
+     "options": [
+      {
+       "text": "Self-distillation: a model conditioned on the prompt/spec supervises the same model (without or with reduced prompt) via logits/KL or rollouts",
+       "p": 0.28
+      },
+      {
+       "text": "Teacher-to-student distillation: a stronger frontier/teacher LLM generates synthetic inputs/outputs or soft labels for a smaller student LM",
+       "p": 0.3
+      },
+      {
+       "text": "Reinforcement learning (e.g., GRPO/PPO with verifiable rewards, LLM-as-judge rubrics, or execution feedback)",
+       "p": 0.18
+      },
+      {
+       "text": "Supervised meta-learning / multi-task training across a corpus of diverse tasks or datasets",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which parameters of the target/execution model are created or modified?",
+     "options": [
+      {
+       "text": "LoRA or other low-rank matrix adapters injected into a frozen base LM",
+       "p": 0.45
+      },
+      {
+       "text": "Full weights (or a subset of layers) of a small/compact language model",
+       "p": 0.22
+      },
+      {
+       "text": "Compressed KV-cache, prefix tokens, soft prompts, or memory states",
+       "p": 0.13
+      },
+      {
+       "text": "Rank-1 edits, steering vectors, scaling vectors (IA3), or fast-weight / linear-attention states",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Target B shares Paper A's problem/setting\u2014adapting or specializing language models to natural-language task specifications, system prompts, or bespoke functions for efficient execution\u2014using a different core mechanism than A's hypernetwork+pseudo-program compiler. Key axes to resolve: exact problem framing (prompt internalization vs. task-specific student distillation vs. zero-shot adapter composition), how parameters are obtained per task (gradient optimization, closed-form/activation-to-weight conversion, adapter routing/merging, or diffusion/generative weights), training signal (self-distillation, frontier teacher distillation on synthetic inputs, RL, or meta-learning), and parameter form (LoRA, full small-LM weights, KV/prefix, or fast weights).",
+   "guide_reason": "The candidate does not yet state the core compile-by-training mechanism (teacher-synthesized I/O data and per-task gradient training of a LoRA adapter on a frozen small LM). Each selected option directly and truthfully specifies one pillar of this mechanism at low bit cost.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    2,
+    1
+   ],
+   "cost": 6.155007024302336,
+   "K": 13.155932862118997,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "On-demand task specialization / prompt-to-weights distillation: given only a natural-language task specification or system prompt, an automated pipeline uses a frontier teacher LLM to synthesize task-specific input-output training examples and optimizes a lightweight LoRA adapter on a small frozen student LM via gradient-based distillation so the small local model executes the specified task accurately at low cost.",
+    "findings": [
+     "Distilling a natural-language task specification into a task-specific LoRA adapter on a small student LM via teacher-generated synthetic data approaches or matches large frontier teacher performance at a fraction of inference cost and latency.",
+     "Automated synthetic data curation and targeted per-task LoRA optimization substantially outperform zero-shot/few-shot prompting of the small base model and naive synthetic SFT.",
+     "Task-specialized LoRA adapters enable compact, modular local deployment without relying on long prompts or remote frontier LLM APIs at inference time."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "How does the pipeline generate and curate the synthetic training data from the task specification?",
+     "options": [
+      {
+       "text": "Iterative / closed-loop / active synthesis where student errors, uncertainty, or performance feedback guide the teacher to generate harder or targeted examples",
+       "p": 0.3
+      },
+      {
+       "text": "Structured multi-stage synthesis (e.g., inferring task schema/rubrics/personas/sub-skills first, then generating diverse inputs and verified/filtered outputs)",
+       "p": 0.3
+      },
+      {
+       "text": "Single-pass / upfront batch generation of synthetic inputs by the teacher followed by teacher labeling, without iterative feedback or rubric stages",
+       "p": 0.18
+      },
+      {
+       "text": "Online / test-time distillation triggered during deployment as real or simulated queries arrive, gradually replacing teacher calls with the student LoRA",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What training objective(s) optimize the student LoRA adapter?",
+     "options": [
+      {
+       "text": "Standard supervised next-token cross-entropy (SFT) on teacher-generated text outputs (direct answers and/or reasoning traces)",
+       "p": 0.34
+      },
+      {
+       "text": "SFT combined with a preference / RL / contrastive stage (e.g., DPO, GRPO, rejection sampling, or reward/rubric-based optimization)",
+       "p": 0.28
+      },
+      {
+       "text": "Logit-level / token-probability distillation (e.g., forward/reverse KL divergence or on-policy generalized knowledge distillation using teacher logprobs)",
+       "p": 0.2
+      },
+      {
+       "text": "Context / prompt distillation loss specifically matching teacher conditional distributions with the prompt to student distributions without the prompt",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "At inference time on the student LM, how is the original task specification / system prompt handled?",
+     "options": [
+      {
+       "text": "Internalized / baked into the LoRA weights so the long system prompt or few-shot examples are omitted (or replaced by a minimal/empty prompt) at inference",
+       "p": 0.36
+      },
+      {
+       "text": "Retained (either the original prompt or a refined/compressed prompt) alongside the task-specific LoRA adapter during student inference",
+       "p": 0.44
+      },
+      {
+       "text": "Dynamically routed or composed across a library of specialized LoRA adapters depending on the input query",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which best describes the central conceptual focus or main novelty of the paper?",
+     "options": [
+      {
+       "text": "An automated agentic / self-improving prompt-to-model compiler or distillation system (data synthesis + verification/filtering + LoRA training recipe)",
+       "p": 0.32
+      },
+      {
+       "text": "Internalizing long system prompts / instructions / contexts into LoRA weights ('prompt-to-LoRA' / 'context distillation') to save inference tokens and improve adherence",
+       "p": 0.24
+      },
+      {
+       "text": "Specializing LoRA parameterization or initialization (e.g., ultra-low-rank/rank-1, shared bases, meta-learned init, or activation/subspace intervention)",
+       "p": 0.16
+      },
+      {
+       "text": "Distilling teacher reasoning (Chain-of-Thought) or tool-use capabilities into a small task-specific student LoRA",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know the setting and basic pipeline: given a natural-language task specification/system prompt, a frontier teacher LLM generates synthetic data/supervision to train a task-specific LoRA adapter on a frozen small student LM via per-task gradient optimization. Now we must pinpoint the exact defining mechanism: how synthetic data is generated/curated, the distillation objective (SFT vs KL vs RL/DPO, CoT vs direct, prompt internalization/removal), and the key algorithmic novelty.",
+   "guide_reason": "The compiler prompts a mixture of teacher LLMs directly for strict-JSON input-output pairs and overlaps synthesis with standard SFT training of both a LoRA adapter and a gradient-trained prompt scaffold warm-started from an amortized weight predictor, without agentic loops or prompt-compression framing. The candidate still lacks the warm-started prompt-scaffold + LoRA compilation mechanism, streaming compile service, and comparison to one-pass amortized compilation, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    1,
+    4,
+    5
+   ],
+   "cost": 11.701365555957754,
+   "K": 24.857298418076752,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "To replace repeated, costly frontier LLM API calls for specific natural-language task specifications with fast local execution, the paper proposes an on-demand teacher-to-student specialization framework that trains task-specific LoRA adapters on a frozen small language model via supervised next-token cross-entropy on synthetic text outputs generated by a frontier teacher LLM.",
+    "findings": [
+     "Specializing a small frozen base LM with a per-task LoRA adapter via SFT on teacher-generated outputs matches or approaches frontier teacher accuracy on narrow tasks at a fraction of inference cost and latency.",
+     "The proposed data generation and adaptation pipeline substantially outperforms zero-shot/few-shot prompting of the small base model and naive synthetic SFT baselines.",
+     "Task-specialized LoRA adapters remain lightweight and practical to train and deploy per task specification."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "How are the task inputs (queries/prompts) obtained for generating the teacher-supervised SFT data?",
+     "options": [
+      {
+       "text": "Online / streaming from real incoming user/application queries: the frontier teacher serves early traffic (or uncertain queries) while logging (input, output) pairs to train the local LoRA student",
+       "p": 0.25
+      },
+      {
+       "text": "Iterative / student-in-the-loop synthesis: the teacher generates new or harder synthetic examples conditioned on the student's current failure modes, errors, or uncertainty",
+       "p": 0.25
+      },
+      {
+       "text": "Programmatic / structured synthesis: the teacher first writes code, grammars, schemas, or taxonomic dimensions/personas to systematically synthesize diverse inputs, then labels them",
+       "p": 0.2
+      },
+      {
+       "text": "Unlabeled corpus / seed-example expansion: the method starts from user-provided unlabeled inputs or a few seed I/O examples alongside the spec and augments/labels them",
+       "p": 0.14
+      },
+      {
+       "text": "Purely offline LLM prompting from the natural-language spec alone (without code generators, seed data, real traffic, or student-error feedback)",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How does inference operate once a task LoRA adapter is trained (or during deployment)?",
+     "options": [
+      {
+       "text": "Hybrid student-teacher cascade / routing / deferral: a confidence, verifier, or uncertainty check decides whether to accept the local LoRA student's output or fall back to the teacher",
+       "p": 0.26
+      },
+      {
+       "text": "Standalone local student execution, where the input includes a compressed, rewritten, or schema/rubric-formatted prompt (or in-context examples) paired with the LoRA",
+       "p": 0.22
+      },
+      {
+       "text": "Standalone local student execution directly on the raw task input (or standard user prompt), possibly generating reasoning traces before the final output",
+       "p": 0.22
+      },
+      {
+       "text": "Speculative decoding or token-level collaboration where the LoRA-adapted small LM drafts tokens verified by a larger model",
+       "p": 0.08
+      },
+      {
+       "text": "Dynamic composition, routing, or retrieval across a library/pool of multiple trained LoRA adapters at inference time",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Where does the primary technical novelty or defining mechanism of the paper reside?",
+     "options": [
+      {
+       "text": "An automated end-to-end system/loop for continuous or closed-loop migration from frontier LLM API calls to local LoRA-adapted SLMs (with quality monitoring, routing, or active updates)",
+       "p": 0.24
+      },
+      {
+       "text": "A specific parameterization, initialization, subspace/basis structure, or optimization trick for the LoRA adapter itself (making per-task SFT faster, smaller, or better-generalizing)",
+       "p": 0.22
+      },
+      {
+       "text": "Reasoning / chain-of-thought distillation or progressive compression (e.g., distilling teacher CoT rationales and/or internalizing them into direct answers via LoRA SFT)",
+       "p": 0.18
+      },
+      {
+       "text": "Joint optimization of both discrete prompt/code artifacts AND continuous LoRA weights (e.g., combining prompt optimization or symbolic code with LoRA fine-tuning)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: same problem as PAW (replacing costly frontier LLM calls on narrow/fuzzy tasks with a small local model), solved via per-task gradient-based SFT of a LoRA adapter on a frozen small student LM using teacher-generated text outputs. Q9, Q11, Q12 hit 'None of the above', meaning the pipeline differs from simple offline prompt-to-dataset context distillation. Key unknowns: (1) how training inputs/supervision are sourced (e.g., live traffic shadowing, student-in-the-loop active generation, code-driven synthesis, or iterative refinement), (2) how inference operates (e.g., cascade/routing with confidence fallback, speculative decoding, or modified prompt), and (3) where the core algorithmic novelty lies.",
+   "guide_reason": "Teacher synthesis prompts a mixture of teacher LLMs directly from the natural-language spec alone without traffic or seed data, inference runs standalone locally on the task input, and the core novelty lies in the compile-by-training system/pipeline (warm-started from amortized PAW, teacher mixture, and streaming compilation) rather than any of Q3's specific options.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    3,
+    5
+   ],
+   "cost": 8.746395794182924,
+   "K": 33.603694212259676,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "On-demand task specialization / prompt compilation for small local language models: given only a natural-language task specification, a frontier teacher LLM offline synthesizes task inputs and target outputs (potentially including reasoning traces), and per-task supervised cross-entropy fine-tuning trains a LoRA adapter on a frozen small student LM so the student executes the specialized task locally on raw inputs without remote teacher API calls.",
+    "findings": [
+     "A small frozen base LM equipped with a per-task SFT-trained LoRA distilled from offline teacher-generated synthetic examples matches or outperforms much larger prompted models on task-specific benchmarks at a fraction of inference cost.",
+     "Internalizing task specifications and teacher supervision into per-task LoRA weights substantially outperforms direct prompting of the same small student model.",
+     "Structured synthetic data generation and/or reasoning-trace supervision from the specification alone enables strong generalization to unseen real test inputs without requiring seed examples."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Where does the paper's core novelty or organizing idea primarily sit?",
+     "options": [
+      {
+       "text": "How synthetic training data and/or reasoning traces are structured, diversified, or verified from the spec by the teacher LLM",
+       "p": 0.25
+      },
+      {
+       "text": "How the task prompt, demonstrations, or reasoning traces are internalized/compressed into the student LoRA during SFT (e.g., prompt baking/stripping, curriculum annealing, CoT internalization)",
+       "p": 0.25
+      },
+      {
+       "text": "How the LoRA adapter is parameterized, initialized, or adapted (e.g., meta-learned/shared basis warm-start, subspace constraint, specialized regularizer or weighting)",
+       "p": 0.18
+      },
+      {
+       "text": "An end-to-end automated compilation / declarative programming system or abstraction turning NL specs/functions into local LoRA modules (e.g., auto-configuring data, training, or validation)",
+       "p": 0.18
+      },
+      {
+       "text": "Decomposing a specification into sub-tasks, stages, or composable skill adapters",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are the task specification (system prompt) and reasoning traces (CoT) formatted during student SFT and inference?",
+     "options": [
+      {
+       "text": "Prompt distillation/baking (no CoT focus): teacher uses full spec, while student is SFT'd and run WITHOUT the full spec (raw input -> direct output)",
+       "p": 0.28
+      },
+      {
+       "text": "Spec-free CoT distillation: teacher uses the spec to produce reasoning + answer, and student is SFT'd WITHOUT the full spec to generate reasoning + answer from raw input",
+       "p": 0.22
+      },
+      {
+       "text": "Progressive/curriculum internalization: SFT gradually drops/compresses the prompt or gradually shortens/removes CoT traces across training",
+       "p": 0.16
+      },
+      {
+       "text": "Prompt retained: student still receives the task instructions/spec (or a concise version) in its context during both SFT and inference, outputting direct answer or CoT + answer",
+       "p": 0.26
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Does per-task LoRA SFT start from a standard off-the-shelf base LM or leverage cross-task priors / continual accumulation?",
+     "options": [
+      {
+       "text": "Purely per-task from an off-the-shelf pretrained/instruct base LM with fresh LoRA initialization (no cross-task meta-training or adapter library)",
+       "p": 0.58
+      },
+      {
+       "text": "Meta-learned initialization or shared basis/subspace trained across many tasks before per-task gradient SFT",
+       "p": 0.18
+      },
+      {
+       "text": "Retrieval, merging, or routing over a library of existing LoRA adapters to warm-start or regularize per-task SFT",
+       "p": 0.1
+      },
+      {
+       "text": "Sequential / continual absorption of multiple prompts or tasks into persistent weights without forgetting",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "How does the offline teacher-LLM pipeline generate and curate synthetic training examples from the task specification?",
+     "options": [
+      {
+       "text": "Structured coverage expansion only: generating a taxonomy, sub-topics, personas, constraints, or edge-case categories from the spec before sampling inputs and teacher outputs",
+       "p": 0.24
+      },
+      {
+       "text": "Generate-then-filter/refine only: sampling (input, output/CoT) candidates from the spec and filtering/refining via teacher critique, rubric check, or self-consistency",
+       "p": 0.16
+      },
+      {
+       "text": "Both structured coverage/diversity expansion AND teacher-based filtering, critique, or consistency verification",
+       "p": 0.28
+      },
+      {
+       "text": "Direct/simple synthesis from the spec without an elaborate taxonomy or verification pipeline (the main novelty lies outside data generation)",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know B tackles the same setting as PAW (compiling/specializing a small local LM with LoRA from a natural-language task spec), using offline teacher-LLM synthetic data generation from the spec alone, per-task gradient-based cross-entropy SFT of a LoRA adapter, and standalone local student execution on raw inputs (possibly with reasoning traces). However, Q9, Q11, Q12, and Q15 hit None of the above, so the exact defining twist remains uncertain. This turn we systematically partition: (1) where the core novelty sits, (2) how the task prompt and reasoning traces are handled between teacher and student SFT/inference, (3) fresh per-task SFT vs. cross-task priors/continual baking, and (4) the offline synthetic data pipeline.",
+   "guide_reason": "The candidate still frames the work as generic offline CoT/prompt distillation from scratch rather than an interactive 'compile by training' system that packages local neural function artifacts warm-started from PAW's amortized hypernetwork with a trained prompt scaffold. Answering Q1=4, Q2=5, Q3=5, and Q4=4 steers the generator toward the compiler-system framing, direct spec synthesis, and non-standard (PAW hypernetwork + prompt scaffold) initialization/formatting.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5,
+    5,
+    4
+   ],
+   "cost": 12.057125682465424,
+   "K": 45.6608198947251,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "To replace costly, high-latency remote LLM API calls on everyday natural-language-specified ('fuzzy') functions with fast, reproducible local execution, the paper introduces an end-to-end declarative programming and compilation framework that compiles a natural-language function specification into a lightweight LoRA adapter for a small frozen local language model. Given only the specification, the compiler automatically prompts a frontier teacher LLM offline to synthesize task input-output examples, configures and runs supervised fine-tuning (next-token cross-entropy) of a per-task LoRA module, and validates/packages the resulting module so the small student LM executes raw task inputs locally without requiring ML expertise.",
+    "findings": [
+     "Compiling natural-language specifications into per-task LoRA adapters via offline teacher distillation enables small local LMs to match or approach frontier LLM accuracy on fuzzy functions at a fraction of the memory, latency, and cost.",
+     "Task-specific LoRA compilation dramatically outperforms direct prompting of the same small base LM and zero-shot smaller models while eliminating verbose prompt overhead at inference.",
+     "The automated compilation pipeline reliably handles diverse specification-driven tasks (such as parsing, extraction, classification, and transformation) and deploys efficiently on local consumer hardware."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "What is the core technical mechanism or defining design focus of this specification-to-LoRA compilation system?",
+     "options": [
+      {
+       "text": "Automated model/configuration selection & validation: searching or choosing base LM size, LoRA hyperparameters, quantization, or data budget to meet quality/latency/cost targets on synthetic validation data",
+       "p": 0.25
+      },
+      {
+       "text": "Declarative programming language / typed function abstraction: typed signatures/schemas (e.g., decorators, JSON/Pydantic types, or constrained decoding) compiling NL-specified functions into callable LoRA modules",
+       "p": 0.25
+      },
+      {
+       "text": "Multi-module / compound program compilation: decomposing workflows or applications into multiple specialized functions, each compiled to a LoRA adapter hot-swapped or routed on a shared local base LM",
+       "p": 0.14
+      },
+      {
+       "text": "Hybrid symbolic-neural compilation: combining synthesized deterministic code/verifiers/parsers with LoRA-adapted small LMs for the fuzzy sub-operations",
+       "p": 0.1
+      },
+      {
+       "text": "Edge/hardware-targeted deployment compilation: joint distillation, quantization, and runtime packaging tailored for ultra-fast local/browser/on-device inference",
+       "p": 0.1
+      },
+      {
+       "text": "Prompt/context internalization training recipe: specialized SFT scheduling (e.g., progressive spec/CoT dropout or dual-stage distillation) to bake complex instructions into LoRA weights",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How is the student base model selected or initialized during compilation (clarifying Q18)?",
+     "options": [
+      {
+       "text": "The compiler automatically selects or searches across a pool of candidate base LMs (different sizes, families, or quantizations) per task based on synthetic validation performance and resource constraints",
+       "p": 0.32
+      },
+      {
+       "text": "A single standard pretrained/instruct base LM is used per experiment (evaluated across multiple model sizes as an empirical sweep) with standard fresh per-task LoRA initialization",
+       "p": 0.28
+      },
+      {
+       "text": "Multiple task LoRAs share a frozen base LM and are dynamically routed, composed, or batched together by a multi-LoRA runtime",
+       "p": 0.16
+      },
+      {
+       "text": "A single base LM is used with a specialized weight/subspace initialization or custom low-rank adapter parameterization (e.g., SVD/PiSSA/VeRA-style)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "During student LoRA SFT and inference, how are inputs, the task specification, and outputs formatted (clarifying Q11 & Q17)?",
+     "options": [
+      {
+       "text": "Structured typed I/O interface: inputs and outputs are serialized with explicit schemas/types (e.g., JSON or typed fields, optionally with constrained decoding), omitting the verbose spec at inference",
+       "p": 0.28
+      },
+      {
+       "text": "Zero-prompt / internalized-spec mapping: the student is trained directly on (raw input -> direct output) pairs without the task specification prompt or CoT traces at either SFT or inference",
+       "p": 0.25
+      },
+      {
+       "text": "Concise instruction/chat template + raw input -> direct output (no CoT reasoning traces, keeping a short task header or function name)",
+       "p": 0.17
+      },
+      {
+       "text": "Curriculum / scheduled annealing that removes the task specification and/or teacher CoT reasoning traces over the course of training so inference maps raw input directly to output",
+       "p": 0.12
+      },
+      {
+       "text": "Auxiliary / split supervision where teacher rationales are used via separate loss terms, special tokens, or two-stage training rather than standard CoT-prefixed outputs",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which signature capability or empirical insight is centrally highlighted in the paper's evaluation?",
+     "options": [
+      {
+       "text": "Automated quality/cost Pareto optimization or verification: using held-out synthetic validation to predict compilability or pick the smallest model/budget meeting an accuracy target",
+       "p": 0.24
+      },
+      {
+       "text": "Zero-prompt token/latency savings: baking long specifications/instructions into LoRA weights eliminates prompt prefill overhead while outperforming prompted larger models",
+       "p": 0.22
+      },
+      {
+       "text": "Multi-function software composition: building end-to-end pipelines/agents out of many compiled LoRA functions running on a single small local base model",
+       "p": 0.16
+      },
+      {
+       "text": "Type-safe / schema-compliant reliability: achieving near-perfect structural validity and consistent behavior on fuzzy data transformations",
+       "p": 0.16
+      },
+      {
+       "text": "Zero-configuration auto-tuning of training recipes (learning rate, epochs, rank, data size) across diverse tasks without human intervention",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: same problem/setting as PAW (compiling natural-language specs for fuzzy/everyday functions into compact local LM artifacts), but instead of a hypernetwork, it presents an end-to-end automated compilation / declarative programming system that synthesizes offline I/O examples from a frontier teacher LLM (simple spec-driven synthesis) and runs per-task gradient-based SFT to produce a LoRA adapter on a frozen small student LM for standalone local execution. Q11, Q17, and Q18 returned None, pointing toward typed/structured interfaces, zero-prompt internalization, automated base-model/config selection, or multi-module composition. We probe these four orthogonal axes now.",
+   "guide_reason": "The candidate still misses warm-starting from PAW's amortized weight predictor, training a prompt scaffold alongside LoRA, and streaming minute-scale compilation to overcome one-pass compilation failures on hard specs, so submit=false. Q1-Q3 concrete options are all false (selecting None of the above), while Q4 option 3 accurately captures the paper's highlighted evaluation of composing many compiled functions on a shared small local base model.",
+   "submit_flag": false,
+   "answers": [
+    7,
+    5,
+    6,
+    3
+   ],
+   "cost": 12.5257939913743,
+   "K": 58.1866138860994,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "A declarative programming and compilation paradigm for fuzzy/semantic functions that compiles natural-language function specifications into lightweight per-function LoRA adapters executed on a single shared frozen small local language model. For each function specification, an offline frontier teacher LLM directly synthesizes input-output training examples, and a dedicated LoRA adapter is trained via standard supervised cross-entropy (SFT). Complex applications and agents are built by composing many specialized compiled LoRA functions together on one small local base model without calling remote frontier APIs at runtime.",
+    "findings": [
+     "Compiling narrow natural-language function specifications into dedicated LoRA adapters via offline teacher SFT enables a small local base LM to match or approach frontier LLMs on individual fuzzy functions where direct prompting of the small model fails.",
+     "Composing many specialized compiled LoRA functions on a single shared small local base model enables reliable end-to-end multi-step pipelines and agents with minimal memory overhead.",
+     "Decomposing complex workflows into modular per-function LoRA adapters mitigates error compounding and outperforms prompting a monolithic small model on the end-to-end task.",
+     "Once compiled offline, local execution requires only swapping lightweight LoRA adapters on one frozen small LM, eliminating runtime API cost and external dependencies."
+    ]
+   },
+   "p_submit": 0.06,
+   "questions": [
+    {
+     "question": "How are multi-function pipelines or agents constructed in the target paper's paradigm?",
+     "options": [
+      {
+       "text": "Automated neuro-symbolic decomposition: given a high-level task/spec, a compiler LLM generates symbolic host code (control flow/logic) plus sub-function specs compiled into LoRAs",
+       "p": 0.3
+      },
+      {
+       "text": "Automated workflow/DAG decomposition: a compiler LLM decomposes a complex task into a graph/pipeline of specialized LM modules/roles (without arbitrary code synthesis), compiling each to a LoRA",
+       "p": 0.14
+      },
+      {
+       "text": "Developer-authored modular programming: programmers define individual function specs/signatures and compose them in code/workflows, while the compiler independently compiles each function to a LoRA",
+       "p": 0.32
+      },
+      {
+       "text": "Retrofitting/distilling existing multi-prompt LLM pipelines or agents: extracting module prompts/tools from an existing multi-step LLM system and compiling each into a local LoRA",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Beyond direct teacher data synthesis and per-function LoRA SFT, what is the primary technical centerpiece emphasized in the paper?",
+     "options": [
+      {
+       "text": "Typed structured function interfaces and schema/grammar enforcement (e.g., JSON/Pydantic types) ensuring reliable composition across chained LoRA calls",
+       "p": 0.22
+      },
+      {
+       "text": "Closed-loop compilation with automated unit-testing/validation and iterative refinement of data, rank, or decomposition until specs pass",
+       "p": 0.16
+      },
+      {
+       "text": "Pipeline-aware / end-to-end optimization or calibration across composed LoRA modules to fix inter-function distribution shifts and cascading errors",
+       "p": 0.12
+      },
+      {
+       "text": "A local multi-LoRA execution runtime (e.g., fast adapter hot-swapping, batched multi-LoRA serving, KV-cache reuse, or quantized edge serving on one base LM_",
+       "p": 0.16
+      },
+      {
+       "text": "Atomic modular specialization itself ('functions as weights'): keeping specs narrow/single-purpose so simple teacher SFT + sequential LoRA swapping suffices for complex software",
+       "p": 0.2
+      },
+      {
+       "text": "Weight-space LoRA composition, merging, or dynamic routing across multiple compiled function adapters",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are the function specification, inputs, CoT, and outputs formatted during student LoRA SFT and inference (clarifying Q11, Q17, Q22)?",
+     "options": [
+      {
+       "text": "Spec stripped at runtime + structured/typed I/O: student receives structured input (plus at most a short function name/tag, no NL spec) and outputs structured data directly",
+       "p": 0.22
+      },
+      {
+       "text": "Spec stripped at runtime + plain-text direct I/O: student receives raw input (or minimal tag, no NL spec) and predicts final output directly without CoT",
+       "p": 0.12
+      },
+      {
+       "text": "Spec stripped at runtime + distilled CoT: teacher uses full spec, while student receives raw/minimal input and generates reasoning trace + output",
+       "p": 0.14
+      },
+      {
+       "text": "Spec/docstring/schema prompt retained at runtime: both SFT and inference include the function's prompt/schema template alongside the input",
+       "p": 0.16
+      },
+      {
+       "text": "Adaptive or per-function formatting: CoT vs direct output and/or schema formatting vary across functions depending on spec or compiler configuration",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How is the shared student base model and LoRA parameterization set up (clarifying Q18 & Q21)?",
+     "options": [
+      {
+       "text": "Standard off-the-shelf small instruct LM(s) with standard fresh per-function LoRA (earlier questions only failed due to bundled/overly narrow wording details in options Globally/locally tested across sizes/families )",
+       "p": 0.28
+      },
+      {
+       "text": "Quantized frozen base model (e.g., 4-bit QLoRA / quantized local weights) serves as the core training and/or multi-adapter deployment substrate",
+       "p": 0.24
+      },
+      {
+       "text": "Raw pretrained (non-instruction-tuned) base LM is deliberately used instead of an instruction-tuned chat model",
+       "p": 0.12
+      },
+      {
+       "text": "Two-stage / hierarchical adaptation: base LM is first adapted once (e.g., shared protocol/domain adapter or base tune) before training per-function LoRAs on top",
+       "p": 0.12
+      },
+      {
+       "text": "Specialized low-rank parameterization or initialization (e.g., DoRA, VeRA, PiSSA/SVD init, shared bases, or ultra-low-rank adapters) per function",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q16, Q19, and Q23 reveal the big picture: addressing the same fuzzy-function local execution setting as PAW, the target paper is a declarative compilation/programming system that turns NL function specifications into per-function LoRA adapters via direct offline teacher synthesis and standard SFT, centrally highlighting multi-function software composition\u2014running end-to-end pipelines/agents of many compiled LoRA functions on one small local base LM. Q20/Q21/Q22 likely hit None-of-the-above due to missing the multi-function architecture or overly narrow formatting/base-model assumptions. Turn 7 pins down: (1) how multi-function programs arise (auto-decomposition vs developer modularity vs agent retrofitting), (2) the centerpiece compilation/runtime mechanism, (3) function I/O & prompt formatting, and (4) base-model/LoRA setup.",
+   "guide_reason": "The candidate still misses key aspects of the core compile-by-training mechanism (warm-starting LoRA plus a learned prompt scaffold from the amortized PAW weight predictor, teacher mixture, and the interactive streaming compile service) and includes unsupported claims about mitigating multi-step error compounding, so we do not submit. Functions are independently compiled and composed in ordinary code (Q1=3), the technical centerpiece and prompt-scaffold setup are not captured by Q2 or Q3 (Q2=7, Q3=6), and per-function LoRA training uses a specialized initialization via hypernetwork warm-start (Q4=5).",
+   "submit_flag": false,
+   "answers": [
+    3,
+    7,
+    6,
+    5
+   ],
+   "cost": 11.272374674417225,
+   "K": 69.45898856051663,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "A declarative modular programming and compilation framework that compiles developer-authored natural-language function specifications into lightweight specialized low-rank adapters (e.g., ultra-compact/shared-basis or SVD-initialized LoRA variants) on a single shared frozen small local language model. For each function specification, a frontier teacher LLM synthesizes training inputs and outputs offline, and gradient-based supervised next-token cross-entropy optimizes the specialized per-function low-rank parameters. Developers compose multiple compiled neural functions in standard code/workflows to build end-to-end multi-function pipelines and agents running locally on one shared base model.",
+    "findings": [
+     "Compiling individual natural-language function specifications via teacher-synthesized SFT into specialized ultra-compact low-rank adapters enables a small local base model to match or rival frontier LLM APIs on modular fuzzy/semantic functions.",
+     "The specialized low-rank parameterization drastically reduces per-function adapter memory and storage footprint while improving sample efficiency and preventing overfitting on small synthetic datasets.",
+     "End-to-end multi-function pipelines and agents composed from many independently compiled function adapters execute locally on a single shared base LM with minimal memory overhead and low adapter-switching/batching latency."
+    ]
+   },
+   "p_submit": 0.06,
+   "questions": [
+    {
+     "question": "Which specialized low-rank parameterization or initialization is used for the compiled per-function adapters (clarifying Q27)?",
+     "options": [
+      {
+       "text": "Shared random or learned frozen matrices/bases across functions, training only tiny per-function scaling vectors or mixing coefficients (e.g., VeRA, Flora, LoRA-XS, or shared-basis subspace adapters)",
+       "p": 0.28
+      },
+      {
+       "text": "SVD / spectral / principal-component initialization or decomposition of the base model weights (e.g., PiSSA, MiLoRA, OLoRA, or singular-value tuning)",
+       "p": 0.2
+      },
+      {
+       "text": "Ultra-low-rank (e.g., rank 1 to 4) or layer-selective LoRA specifically studied/tuned for extreme compactness and small-sample synthetic SFT",
+       "p": 0.18
+      },
+      {
+       "text": "Magnitude-direction decomposition (e.g., DoRA) or weight-normalized / orthogonalized low-rank updates",
+       "p": 0.12
+      },
+      {
+       "text": "Hypernetwork- or prompt/spec-initialized LoRA weights that serve as a warm start before per-function gradient SFT",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How are function specifications, typed signatures, inputs, and outputs formatted when training and running the student model (clarifying Q11, Q17, Q22, Q26)?",
+     "options": [
+      {
+       "text": "Typed structured schemas (e.g., JSON / Pydantic / key-value typed fields matching the function's input/output signature), without passing the full natural-language prose specification at inference",
+       "p": 0.28
+      },
+      {
+       "text": "A compact function identifier, signature, or short compiled/distilled prompt header is passed with the input, rather than either zero prompt or the full raw NL specification",
+       "p": 0.22
+      },
+      {
+       "text": "The full natural-language task specification IS kept in the system prompt at both SFT and inference time, alongside structured or plain I/O (and optional CoT)",
+       "p": 0.18
+      },
+      {
+       "text": "Raw causal token completion on a non-chat base LM using custom delimiters/tags (no chat template or system prompt)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "Besides the specialized adapter parameterization and teacher SFT, is there another key mechanism central to the compilation or runtime system?",
+     "options": [
+      {
+       "text": "Multi-adapter runtime / serving optimization: fast hot-swapping, batched multi-LoRA execution (e.g., S-LoRA/Punica-style), or KV-cache reuse across composed functions on the shared base LM",
+       "p": 0.25
+      },
+      {
+       "text": "Constrained / grammar-guided structured decoding or automatic type/schema validation & retry at function boundaries",
+       "p": 0.2
+      },
+      {
+       "text": "Automated compilation loop that iteratively evaluates on held-out synthetic validation cases and adjusts rank, hyperparameters, or synthetic data count until a target accuracy is met",
+       "p": 0.22
+      },
+      {
+       "text": "No additional complex runtime/compiler mechanism; the core contribution is the programming paradigm + specialized ultra-compact per-function adapter compilation + multi-function composition itself",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.13
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q27 revealed a key technical pillar: each compiled function uses a specialized low-rank parameterization or initialization (such as VeRA/shared random bases, SVD/PiSSA initialization, DoRA, rank-1/ultra-low-rank TinyLoRA, or subspace sharing). Meanwhile, Q23-Q24 confirmed developer-authored modular programming composing many compiled functions on one shared small local base model. Next we pinpoint (1) the exact specialized low-rank parameterization/initialization, (2) why I/O and spec formatting differed from standard options, and (3) how multi-function serving/execution works alongside this adapter design.",
+   "guide_reason": "Q1 option 5 accurately captures the warm-start initialization of LoRA weights from the amortized hypernetwork/weight predictor before per-function gradient SFT. Q2 and Q3 require None of the above because the compiler gradient-trains a LoRA (rank 64, not ultra-compact) plus a prompt scaffold, and features an interactive streaming build service overlapping teacher synthesis with training.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5
+   ],
+   "cost": 9.150471187837857,
+   "K": 78.60945974835448,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "A declarative programming and compilation paradigm that compiles developer-authored natural-language function specifications into lightweight per-function LoRA adapters executed locally on a single shared frozen small language model, enabling modular multi-function software pipelines without remote LLM APIs. For each function specification, compilation combines two stages: (1) generating warm-start LoRA adapter weights directly from the natural-language specification (via a hypernetwork or prompt/spec-to-LoRA initializer), and (2) refining the adapter via supervised next-token cross-entropy fine-tuning (SFT) on synthetic input-output examples generated offline from the specification by a stronger teacher LLM.",
+    "findings": [
+     "Warm-starting per-function LoRA SFT from specification-generated (hypernetwork/prompt-initialized) adapter weights substantially outperforms both zero-shot adapter generation alone and cold-start LoRA SFT on the same synthetic teacher data, achieving higher accuracy with fewer synthetic examples and gradient steps.",
+     "Compiled small-model LoRA functions match or outperform direct prompting of much larger LLMs on specialized fuzzy/modular tasks while drastically reducing inference memory, latency, and cost.",
+     "Developers can compose multiple independently compiled LoRA functions in code to build end-to-end multi-function pipelines and workflows running entirely on a single small local base model."
+    ]
+   },
+   "p_submit": 0.25,
+   "questions": [
+    {
+     "question": "How are the warm-start LoRA weights generated from the function specification before per-function gradient SFT?",
+     "options": [
+      {
+       "text": "A trained text-to-LoRA hypernetwork / encoder-mapper predicts LoRA weights (or basis mixing coefficients) in a forward pass from the natural-language specification",
+       "p": 0.45
+      },
+      {
+       "text": "Activation/KV-cache or gradient projection from running the base LM on the specification prompt (analytical or training-free prompt-to-LoRA conversion, without a separate trained hypernetwork)",
+       "p": 0.22
+      },
+      {
+       "text": "Retrieval and interpolation/merging from a library/bank of pre-trained task LoRAs based on specification embedding similarity",
+       "p": 0.14
+      },
+      {
+       "text": "Meta-learned (MAML/Reptile-style) shared LoRA initialization across tasks, independent of the specific function text until SFT",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "During the per-function gradient SFT stage after warm-starting, what parameters are optimized?",
+     "options": [
+      {
+       "text": "The full per-function LoRA low-rank matrices (A and B, or standard LoRA weights) initialized by the warm-start generator",
+       "p": 0.55
+      },
+      {
+       "text": "Only lightweight scaling/gating vectors or mixing coefficients over frozen/shared LoRA bases",
+       "p": 0.2
+      },
+      {
+       "text": "Both the LoRA matrices and continuous soft-prompt / prefix embeddings",
+       "p": 0.1
+      },
+      {
+       "text": "The hypernetwork/generator parameters themselves (backpropagating SFT loss into the generator per function)",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    },
+    {
+     "question": "What text context accompanies the raw runtime input when feeding the student base LM + LoRA during SFT and inference?",
+     "options": [
+      {
+       "text": "A rewritten, compressed, or compiler-synthesized prompt/pseudo-program (possibly with few-shot examples) rather than the raw developer spec alone",
+       "p": 0.28
+      },
+      {
+       "text": "Minimal/no task instructions\u2014only the raw input wrapped in a minimal template, function name/signature tag, or chat wrapper (the task behavior lives in the LoRA)",
+       "p": 0.3
+      },
+      {
+       "text": "The developer's specification/docstring (or system prompt) is kept during SFT and/or inference alongside the input",
+       "p": 0.22
+      },
+      {
+       "text": "Context distillation / progressive prompt removal: trained or annealed to match full-spec behavior while dropping or shortening the spec at inference",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q28 revealed the core mechanism: compiling developer-defined natural-language function specs into local LoRA modules on a shared small base LM by combining (1) hypernetwork- or spec/prompt-initialized LoRA weights as a warm start with (2) per-function gradient SFT on offline teacher-synthesized examples from the spec, enabling multi-function software composition. Q30 confirmed no other major hidden runtime/compiler mechanism exists. Now we pinpoint: (1) how the LoRA warm-start initializer works and is obtained, (2) what parameters are optimized during per-function SFT, and (3) how the student's prompt/input/output is structured.",
+   "guide_reason": "The candidate still hedges on the hypernetwork warm-start, omits the gradient-trained prompt scaffold, and misframes the empirical findings around cold-start SFT and large-LLM prompting comparisons. Answering Q1=1, Q2=3, and Q3=5 resolves the PAW hypernetwork warm-start and the joint optimization of LoRA matrices plus continuous prompt scaffold without making unsupported claims about text wrappers.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    3,
+    5
+   ],
+   "cost": 7.947862376664824,
+   "K": 86.55732212501931,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "A declarative programming and compilation paradigm for fuzzy/natural-language functions in which developers specify modular functions in natural language and compose them into multi-function pipelines/agents running locally on a single small frozen base LM. To compile each function specification into a compact neural artifact, the compiler uses a two-stage amortization-plus-specialization pipeline: first, a pre-trained specification-to-parameter hypernetwork (encoder-mapper) maps the natural-language specification in a single forward pass to warm-start parameter-efficient weights; second, a frontier teacher LLM synthesizes offline input-output training examples directly from the specification, and lightweight per-function supervised fine-tuning (cross-entropy SFT) jointly refines both the low-rank LoRA matrices and continuous soft-prompt/prefix embeddings injected into the frozen student LM.",
+    "findings": [
+     "Warm-starting per-function gradient SFT from hypernetwork-predicted weights dramatically improves sample efficiency, convergence speed, and final accuracy compared to either zero-shot hypernetwork weight generation alone or standard LoRA SFT initialized from scratch.",
+     "Jointly optimizing continuous soft-prompt/prefix embeddings alongside LoRA matrices captures complementary task conditioning, outperforming LoRA-only or prefix-only adaptation while eliminating discrete specification overhead at inference.",
+     "Compiled functions running on a small local frozen base LM match or outperform prompting much larger LLMs at orders-of-magnitude lower memory and latency cost.",
+     "Multiple independently compiled function modules (LoRA + soft-prompt pairs) can be composed in code on a single shared local base model to build reliable, low-latency multi-function pipelines and agents."
+    ]
+   },
+   "p_submit": 0.3,
+   "questions": [
+    {
+     "question": "How are the continuous soft-prompt / prefix parameters structured and initialized prior to per-function gradient SFT?",
+     "options": [
+      {
+       "text": "Also predicted in a forward pass by the hypernetwork / encoder-mapper from the NL specification (as input soft-prompt tokens or layer-wise KV prefixes), so both LoRA and soft-prompt are warm-started",
+       "p": 0.55
+      },
+      {
+       "text": "Initialized directly from the token embeddings (or hidden states) of the natural-language specification itself (prompt compression / soft-prompt distillation of the spec), while the hypernetwork initializes LoRA",
+       "p": 0.22
+      },
+      {
+       "text": "Initialized from a shared learned meta-prefix or random/zero init (not spec-conditioned by the hypernetwork) and optimized only during the per-function SFT stage",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How is the text-to-parameter hypernetwork / warm-start generator itself trained?",
+     "options": [
+      {
+       "text": "End-to-end meta-trained over a large corpus of diverse synthetic (spec, input, output) tasks by backpropagating the frozen student LM's next-token cross-entropy loss through the generated parameters",
+       "p": 0.58
+      },
+      {
+       "text": "Trained by supervised regression / diffusion / weight-matching on a bank of pre-trained task LoRA checkpoints paired with task descriptions",
+       "p": 0.2
+      },
+      {
+       "text": "Trained with a MAML / Reptile / bi-level meta-learning objective explicitly optimizing post-adaptation (inner-loop SFT) performance across tasks",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What exact input sequence does the frozen student LM receive during per-function SFT and local runtime execution (clarifying Q33)?",
+     "options": [
+      {
+       "text": "Only the continuous soft-prompt / KV-prefix followed by the runtime input (with no discrete natural-language task specification text in the student's context)",
+       "p": 0.55
+      },
+      {
+       "text": "The continuous soft-prompt / prefix plus a short function identifier/signature or schema token template and the runtime input (still omitting the prose NL spec)",
+       "p": 0.18
+      },
+      {
+       "text": "The continuous soft-prompt / prefix plus a rewritten/paraphrased pseudo-program or few-shot examples and the runtime input",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q31 and Q32 reveal the exact core mechanism! The compiler combines (1) a trained hypernetwork/encoder-mapper that predicts initial adapter weights from the natural-language function specification in one forward pass as a warm start, and (2) per-function gradient SFT on offline teacher-synthesized I/O pairs that jointly optimizes both the LoRA matrices and continuous soft-prompt/prefix embeddings on a frozen small student LM. Q11/Q17/Q22/Q26/Q29/Q33 all hit 'None of the above' likely because the discrete spec is replaced by the continuous soft-prompt/prefix (or KV prefix) prepended to the raw input! Let's verify how the soft-prompt/prefix is initialized/structured, how the hypernetwork is meta-trained, and the exact student input/output format.",
+   "guide_reason": "The candidate already captures the core 'compile by training' mechanism\u2014compiling natural-language function specs into composable local neural functions on a shared frozen base LM via teacher-synthesized I/O pairs and per-function gradient training of a LoRA adapter plus prompt scaffold warm-started from the amortized hypernetwork predictor\u2014so we set submit=true. For Q1\u2013Q3, the target paper takes the amortized PAW predictor as a given warm-start baseline rather than specifying hypernetwork training or those specific soft-prompt initialization/formatting claims as part of its contribution, requiring 'None of the above' for all three.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate captures both the exact setting and the defining compile-by-training mechanism\u2014compiling natural-language function specifications into composable local neural artifacts on a shared small frozen LM via teacher-synthesized input-output data and per-function LoRA gradient training warm-started from a one-pass amortized weight predictor\u2014while differing only on secondary details such as soft-prompt parameterization and omitting the streaming build-service deployment."
+   },
+   "cost": 1.7369655941662063,
+   "K": 88.29428771918552,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 21,
+  "in_tok": 79080,
+  "out_tok": 15579,
+  "latency_s": 2192.5056269168854
+ },
+ "K_partial": 86.55732212501931,
+ "final": {
+  "setting_and_object": "A declarative programming and compilation paradigm for fuzzy/natural-language functions in which developers specify modular functions in natural language and compose them into multi-function pipelines/agents running locally on a single small frozen base LM. To compile each function specification into a compact neural artifact, the compiler uses a two-stage amortization-plus-specialization pipeline: first, a pre-trained specification-to-parameter hypernetwork (encoder-mapper) maps the natural-language specification in a single forward pass to warm-start parameter-efficient weights; second, a frontier teacher LLM synthesizes offline input-output training examples directly from the specification, and lightweight per-function supervised fine-tuning (cross-entropy SFT) jointly refines both the low-rank LoRA matrices and continuous soft-prompt/prefix embeddings injected into the frozen student LM.",
+  "findings": [
+   "Warm-starting per-function gradient SFT from hypernetwork-predicted weights dramatically improves sample efficiency, convergence speed, and final accuracy compared to either zero-shot hypernetwork weight generation alone or standard LoRA SFT initialized from scratch.",
+   "Jointly optimizing continuous soft-prompt/prefix embeddings alongside LoRA matrices captures complementary task conditioning, outperforming LoRA-only or prefix-only adaptation while eliminating discrete specification overhead at inference.",
+   "Compiled functions running on a small local frozen base LM match or outperform prompting much larger LLMs at orders-of-magnitude lower memory and latency cost.",
+   "Multiple independently compiled function modules (LoRA + soft-prompt pairs) can be composed in code on a single shared local base model to build reliable, low-latency multi-function pipelines and agents."
+  ]
+ },
+ "finished": 1796051309.4115474
+}

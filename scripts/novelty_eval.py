@@ -4,6 +4,7 @@ Follow-ups cite and build on one earlier paper; controls (group "novel") have no
 Each B has 3-4 candidates A (its nearest papers by embedding, plus the cited one for follow-ups).
 Novelty(B) = min over A of mean K(B|A) / mean K(B), price map. The embedding baseline is 1 - max cos(A, B).
 AUC = P(novelty of a control > novelty of a follow-up); 2,000 bootstrap draws over seeds within each (B, A) cell.
+Also the guide's turn-1 relation category (kpg3) as a novelty score: min over candidates of the mean category.
 Writes data/novelty.json.
 """
 import glob, json, os, random, statistics as st, sys
@@ -67,6 +68,17 @@ for _ in range(2000):
     draws.append(auc([nov[b] for b in ctl if b in nov], [nov[b] for b in fol if b in nov]))
 draws.sort()
 out['novelty']['auc_lo'], out['novelty']['auc_hi'] = round(draws[50], 3), round(draws[1949], 3)
+# the guide's turn-1 relation answer (kpg3: 1 = A itself ... 5 = unrelated; at 4-5 A is dropped from the prompt)
+REL = {c: [x['relation'] for x in v.values() if x.get('relation')] for c, v in NV.items() if c[1] is not None}
+out['context_dropped'] = [sum(x.get('context_dropped', False) for c, v in NV.items() if c[1] is not None for x in v.values()),
+                          sum(1 for c, v in NV.items() if c[1] is not None for x in v.values())]
+for b in P:
+    r = {a: st.mean(REL[(b, a)]) for a in P[b]['ratios'] if REL.get((b, a))}
+    P[b]['relation'] = {a: round(v, 2) for a, v in r.items()}; P[b]['rel_novelty'] = round(min(r.values()), 2)
+out['rel_novelty'] = {'followup': [P[b]['rel_novelty'] for b in fol], 'control': [P[b]['rel_novelty'] for b in ctl],
+                      'auc': round(auc([P[b]['rel_novelty'] for b in ctl], [P[b]['rel_novelty'] for b in fol]), 3)}
+out['cited_is_rel_argmin'] = sum(min(P[b]['relation'].values()) == P[b]['relation'].get(P[b]['cited']) and
+                                 sum(v == min(P[b]['relation'].values()) for v in P[b]['relation'].values()) == 1 for b in fol)
 json.dump(out, open(f'{ROOT}/data/novelty.json', 'w'), indent=1)
 print(json.dumps({k: v for k, v in out.items() if k != 'papers'}, indent=1))
 for b in P: print(b, P[b]['group'][:3], P[b]['novelty'], P[b]['argmin'] == P[b]['cited'], P[b]['emb_novelty'], P[b]['ratios'], P[b]['seeds_alone'], P[b]['seeds_ctx'])
