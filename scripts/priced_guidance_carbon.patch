@@ -1,0 +1,26 @@
+Local changes to third_party/priced-guidance (commit f84f08d) so that the original scaffold runs on Gemini 4 Carbon, with Carbon in all three roles, through an
+OpenAI-compatible endpoint.
+
+1. src/tech_tree_arena/runtime/native_api_generator.py, MODELS: add
+       "together/MODEL_ID": "together"
+   so the common-memory API generator accepts the model name (OpenAI chat format via the Together route).
+
+2. src/tech_tree_arena/runtime/provider_client.py: add _kyd_carbon(body), active only with KYD_CARBON=1, and apply it
+   to the request body in _together_chat_complete and the two other chat-completion request functions.
+   It drops reasoning, chat_template_kwargs, provider, transforms, usage, plugins, top_k, repetition_penalty, min_p
+   (Google's OpenAI-compatible endpoint rejects them: 'Unknown name "reasoning"') and maps reasoning effort to
+   low/medium/high (xhigh and max become high). KYD_CARBON_EFFORT, when set, overrides the effort of every
+   request (test87 runs at medium, 2026-11-29).
+   When a request has no response_format and no tools and its system message asks for the payload_json envelope (the
+   common-memory generator's free-text thinking call), _kyd_carbon adds a response_format with a JSON schema for the envelope itself ({"payload_json": string}).
+   Without it, Carbon ended 83% of these calls (1,659 of 1,993 in the first test87 pass) with finish_reason
+   "function_call_filter: MALFORMED_FUNCTION_CALL" and empty content; three in a row stop the run (participant_failure,
+   74 of 87 targets). Replay of a first-turn failed request, 6 calls each: as sent 0/6 ok, tool_choice none 0/6, high
+   effort 4/6, json_object 6/6; of a later-turn request (4 messages): json_object 2/6, json_object at high 1/6, envelope
+   schema 6/6. The scaffold's local_payload unwraps the envelope unchanged.
+
+Environment: the chat-completions URL and key of the endpoint for the scaffold's API routes;
+IDEA_ARENA_GUIDE_MODEL, IDEA_ARENA_ORACLE_MODEL (cli.py:1013 reads the old name) and IDEA_ARENA_JUDGE_MODEL = the Carbon
+model id; IDEA_ARENA_BWRAP = conda-forge bubblewrap 0.13.1 (the system 0.6.3 lacks --disable-userns),
+IDEA_ARENA_ACTOR_TIMEOUT_S=14400 (the code's own knob; the 900 s default stops Carbon guide steps, whose eager judge checks
+can take 20+ min).
