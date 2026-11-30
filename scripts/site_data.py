@@ -343,13 +343,13 @@ REC = [
          **{**summ(rowset('bench_kpg3_gb'), 32), 'end': summ(rowset('bench_kpg3_gb'), 32)['last'],
             'calls': round(sum(x['stats'].get('calls', 0) for x in rowset('bench_kpg3_gb')))}, figs=['fig-batch'], state='Done'),
     dict(name=T('Novelty test, 12 papers', 'novelty 检验，12 篇论文'), proto=T('Fixed relation question, price map', '固定的关系问题，价格映射'),
-         **summ(rowset('novelty'), 100), figs=['fig-novelty'], state='Running'),
+         **{**summ(rowset('novelty'), 100), 'end': summ(rowset('novelty'), 100)['last']}, figs=['fig-novelty'], state='Done'),
     dict(name=T('Original scaffold on Carbon, 1 paper', '原文脚手架上的 Carbon，1 篇论文'), proto=T('Original reference pair, all roles Carbon', '原文参考组合，所有角色都是 Carbon'),
          games='1 of 1', passed=1, calls=79, start='2026-11-28T21:15', end='2026-11-28T23:28', figs=['fig-orig'], state='Done'),
     dict(name=T('Original scaffold on Carbon, test87', '原文脚手架上的 Carbon，test87'), proto=T('Original reference pair, all roles Carbon, medium effort', '原文参考组合，所有角色都是 Carbon，medium 推理强度'),
          **orig_row(), figs=['fig-orig'], state='Running'),
 ]
-EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/298d005/{}'   # the public export commit (scripts/export_public.py)
+EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/adf5f4d/{}'   # the public export commit (scripts/export_public.py)
 CODE = [('scripts/memo_batch.py', 'data/memo/scores.csv'), ('scripts/kpg.py', 'runs/val1'), ('scripts/kpg2.py', 'runs/val2'),
         ('scripts/kpg3.py', 'runs/val3'), ('scripts/kpg3.py', 'runs/bench_kpg3'), ('scripts/kpg4.py', 'runs/bench_kpg4'),
         ('scripts/kpg2.py', 'runs/heldout_kpg2'), ('scripts/kpg3.py', 'runs/heldout_kpg3'), ('scripts/knoise.py', 'runs/bench_kpg3'),
