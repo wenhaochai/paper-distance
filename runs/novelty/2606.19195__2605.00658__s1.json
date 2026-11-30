@@ -1,0 +1,3007 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2606.19195",
+ "context": "2605.00658",
+ "seed": 1,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1795991581.4152353,
+ "status": "passed",
+ "K": 240.8952143381814,
+ "relation": 4,
+ "context_dropped": true,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "A unified fine-tuning framework for pretrained text-to-video diffusion models that enables omni-directional conditional generation across multiple pixel-aligned visual modalities (such as intrinsics or RGBA matting layers) within one model. Modalities are concatenated along the batch dimension rather than channels, trained with stochastic condition masking (clean conditions vs noisy flow-matching targets), cross-modal self-attention sharing keys/values across modalities, and per-modality decoupled LoRA adapters gated on only for target modalities.",
+    "findings": [
+     "A single batch-concatenated, LoRA-adapted video diffusion model handles diverse forward, inverse, and text-conditioned multimodal video tasks with strong quality under fewer than 1,000 training videos.",
+     "Concatenating modalities along the batch dimension preserves pretrained diffusion priors and avoids the small-data collapse seen with channel concatenation.",
+     "Per-modality decoupled LoRAs prevent cross-layer confusion and enable clean separation even from a single shared text prompt.",
+     "Gating LoRAs off for clean conditioning modalities preserves native backbone encodings and significantly improves output fidelity."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.05
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.08
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.1
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.17
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.6
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and application domain of the target paper?",
+     "options": [
+      {
+       "text": "Text-only Large Language Models (reasoning, coding, alignment, language modeling, text agents)",
+       "p": 0.34
+      },
+      {
+       "text": "Visual generation, editing, reconstruction, or 3D/4D/video synthesis (images, video, 3D scenes, graphics)",
+       "p": 0.28
+      },
+      {
+       "text": "Multimodal understanding / Vision-Language / Audio-Language models (VLMs, omni-models, perception-QA)",
+       "p": 0.16
+      },
+      {
+       "text": "Embodied AI, robotics, world models for control, or decision-making RL",
+       "p": 0.09
+      },
+      {
+       "text": "General deep learning theory, optimization, architectures, or scientific/tabular/graph ML",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "Where does the target paper's main technical contribution primarily sit?",
+     "options": [
+      {
+       "text": "Model architecture, representation design, or pretraining objective/framework",
+       "p": 0.25
+      },
+      {
+       "text": "Post-training, fine-tuning, parameter-efficient adaptation, or RL/preference alignment",
+       "p": 0.28
+      },
+      {
+       "text": "Inference-time algorithm, sampling/decoding, test-time compute, or model compression/acceleration",
+       "p": 0.24
+      },
+      {
+       "text": "Data curation/synthesis pipeline, benchmark/evaluation suite, or empirical/mechanistic study",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Set initial candidate to Paper A so if B is A we can pass immediately at low non-submission penalty (p_submit=0.05). Give balanced prior on relation_p weighted toward unrelated/broadly related. Ask two broad, orthogonal questions covering primary research domain and main methodological focus to narrow down B efficiently.",
+   "guide_reason": "Target shares only the broad domain of visual diffusion generation/editing with A, focuses on image inpainting (visual generation/editing), and centers primarily on a lightweight diffusion backbone architecture paired with latent distillation.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    2,
+    1
+   ],
+   "cost": 6.466895197685282,
+   "K": 6.466895197685282,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "A visual generative or reconstruction model introducing a novel latent representation and transformer architecture for image, video, or 3D synthesis.",
+    "findings": [
+     "Improves generation quality and structural consistency across visual outputs.",
+     "Achieves better scaling or compute efficiency compared to standard diffusion or autoregressive baselines."
+    ]
+   },
+   "p_submit": 0.005,
+   "questions": [
+    {
+     "question": "What is the primary visual modality and task setting of the paper?",
+     "options": [
+      {
+       "text": "2D image generation or image editing (e.g., text-to-image, unified image understanding/generation, controllable image synthesis, or image tokenization primarily evaluated on images)",
+       "p": 0.3
+      },
+      {
+       "text": "Video generation, 4D synthesis, or interactive visual world modeling (e.g., text/image-to-video, long/streaming video, camera/action-controlled video)",
+       "p": 0.34
+      },
+      {
+       "text": "3D scene, geometry, or asset reconstruction and generation (e.g., multi-view 3D, Gaussian splatting, meshes, radiance fields, camera pose + 3D)",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modeling or generative paradigm used?",
+     "options": [
+      {
+       "text": "Diffusion or flow-matching / continuous transport (without autoregressive token generation as the main visual generator)",
+       "p": 0.38
+      },
+      {
+       "text": "Autoregressive or masked-token sequence modeling (discrete tokens or continuous next-token/next-scale prediction)",
+       "p": 0.2
+      },
+      {
+       "text": "Hybrid combining autoregressive/sequence modeling with diffusion or flow matching",
+       "p": 0.15
+      },
+      {
+       "text": "Direct feed-forward regression or optimization of 3D/spatial representations (without iterative diffusion or autoregressive token sampling)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Where does the paper's core technical innovation primarily reside?",
+     "options": [
+      {
+       "text": "Design of the visual tokenizer, autoencoder, latent space, or explicit 3D/spatial representation",
+       "p": 0.34
+      },
+      {
+       "text": "Design of the network/Transformer backbone, attention mechanism, conditioning, or state/memory architecture",
+       "p": 0.33
+      },
+      {
+       "text": "Formulation of the training objective, generative trajectory/process, or pretraining framework",
+       "p": 0.26
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed visual generation/editing/reconstruction/3D/video domain and architecture/representation/objective contribution. Next, narrow down the specific visual task/modality (image vs video/world model vs 3D/4D vs tokenizer), the underlying modeling paradigm (diffusion/flow vs autoregressive vs feed-forward 3D/neural fields vs hybrid), and the specific locus of innovation (latent representation/tokenizer vs backbone/attention vs training objective).",
+   "guide_reason": "The target paper focuses on 2D image inpainting (a form of image editing/generation) using a latent diffusion U-Net backbone whose core architectural novelty lies in replacing self- and cross-attention with lightweight lambda-based linear interaction modules (paired with latent distillation).",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    2
+   ],
+   "cost": 4.739587910144692,
+   "K": 11.206483107829975,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "A diffusion or flow-matching Transformer architecture for 2D image generation that redesigns the backbone attention and multi-scale token processing mechanism to improve generation quality and computational efficiency.",
+    "findings": [
+     "The proposed Transformer backbone achieves superior image synthesis quality (lower FID / better prompt alignment) compared to standard DiT baselines at lower or comparable FLOPs.",
+     "The architectural modification scales favorably with image resolution and model size."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "What is the primary task setting and conditioning regime studied in the paper?",
+     "options": [
+      {
+       "text": "Class-conditional and/or standard text-to-image generation from scratch (e.g., ImageNet DiT/SiT benchmark and/or T2I synthesis)",
+       "p": 0.48
+      },
+      {
+       "text": "Image editing, subject/style customization, in-context visual generation, or multi-image/spatial control conditioning",
+       "p": 0.24
+      },
+      {
+       "text": "Unified multimodal understanding and image generation within a shared or coupled backbone (e.g., VLM + diffusion/flow head or shared Transformer)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which part of the backbone or conditioning architecture contains the paper's defining mechanism?",
+     "options": [
+      {
+       "text": "Token patchification, dynamic token merging/pruning/routing, or multi-scale / hierarchical / pixel-space backbone structure",
+       "p": 0.26
+      },
+      {
+       "text": "Self-attention mechanism itself (e.g., sparse/local/global attention, linear attention/SSM/RNN state, positional encoding, or attention sink/register/head design)",
+       "p": 0.25
+      },
+      {
+       "text": "Conditioning, modulation, or cross-modal/reference fusion mechanism (e.g., replacing/improving adaLN, timestep/prompt/image injection, or layerwise guidance/state)",
+       "p": 0.22
+      },
+      {
+       "text": "Mixture-of-Experts (MoE), parameter sharing/reusing across depth or timesteps, or recurrent/looped depth architecture",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the primary motivation or bottleneck that the architectural design aims to solve?",
+     "options": [
+      {
+       "text": "Reducing quadratic compute/memory cost or redundant computation across tokens, scales, layers, or denoising steps",
+       "p": 0.34
+      },
+      {
+       "text": "Eliminating the pretrained VAE / operating directly on raw pixels or large patches without losing high-frequency detail",
+       "p": 0.16
+      },
+      {
+       "text": "Improving representation learning, feature alignment, or information flow across layers/modalities for better sample fidelity or convergence",
+       "p": 0.28
+      },
+      {
+       "text": "Enabling precise controllable, compositional, multi-reference, or consistent editing/generation",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: 2D image generation/editing using diffusion or flow-matching, with the core innovation in the network/Transformer backbone, attention, conditioning, or state/memory architecture. Now we split orthogonal axes: (1) exact task setting (class-conditional/T2I generation vs. image editing/in-context/reference conditioning vs. unified multimodal), (2) the exact architectural component modified (attention/routing vs. patchification/multi-scale/pixel-space vs. MoE/capacity vs. conditioning/modulation vs. SSM/linear), and (3) the main problem addressed.",
+   "guide_reason": "The target focuses on lightweight image inpainting (an image editing/spatial mask task), using a holistic Local-lambda/Interactive-lambda U-Net block plus adaptive multi-granularity latent distillation to overcome representation collapse under extreme model compression rather than an isolated self-attention or quadratic-token tweak.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    5,
+    5
+   ],
+   "cost": 8.79078991354138,
+   "K": 19.997273021371356,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A diffusion or flow-matching Transformer framework for controllable 2D image generation, image editing, or multi-image/in-context conditioning that introduces a specialized conditioning and backbone architecture to integrate reference images, spatial controls, or editing instructions.",
+    "findings": [
+     "Introduces a dedicated architectural mechanism in the diffusion/flow-matching backbone to inject and align reference or control signals without degrading base generative priors.",
+     "Improves consistency, controllability, and visual fidelity across controllable generation or image editing tasks compared to standard conditioning baselines."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which specific task within controllable/conditioned 2D image generation is the primary focus of the paper?",
+     "options": [
+      {
+       "text": "Instruction-based image editing or multi-turn / interactive image editing (modifying an input source image via text or multimodal instructions)",
+       "p": 0.25
+      },
+      {
+       "text": "Subject-driven, identity/character-preserving, or style customization from one or more reference images",
+       "p": 0.23
+      },
+      {
+       "text": "Spatial, layout, grounding, mask, pose, depth, or structural control (e.g., ControlNet-like or region/bounding-box controllable generation)",
+       "p": 0.22
+      },
+      {
+       "text": "General unified in-context / multi-image visual conditioning (handling diverse visual prompts, image-to-image tasks, or interleaved multi-image references in one framework)",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How does the proposed architecture relate to pretrained diffusion / flow-matching models?",
+     "options": [
+      {
+       "text": "Training-free / inference-time architectural manipulation (modifying attention, features, routing, or state of a frozen pretrained model with zero training)",
+       "p": 0.2
+      },
+      {
+       "text": "Lightweight adapter, LoRA, side-network, or conditioning module trained on top of a frozen pretrained DiT / MMDiT / UNet backbone",
+       "p": 0.35
+      },
+      {
+       "text": "Full or continual finetuning / architectural extension of a pretrained DiT / MMDiT / VLM-diffusion model (e.g., Flux, SD3, Qwen/ multimodal DiT)",
+       "p": 0.27
+      },
+      {
+       "text": "A new diffusion/flow-matching backbone architecture trained from scratch",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What is the main technical locus of the architectural mechanism?",
+     "options": [
+      {
+       "text": "Positional encodings / RoPE / coordinate or spatial-index remapping across reference, control, and target tokens",
+       "p": 0.16
+      },
+      {
+       "text": "Attention masking, attention routing, KV-cache / KV-sharing, or selective cross/joint-attention modulation",
+       "p": 0.26
+      },
+      {
+       "text": "Mixture-of-Experts (MoE), dynamic routing, or task/condition-specific parameter branching inside the backbone",
+       "p": 0.14
+      },
+      {
+       "text": "Conditioning encoder / feature extractor / token compression / VLM-to-diffusion connector or multi-level feature injection",
+       "p": 0.22
+      },
+      {
+       "text": "Explicit memory bank, recurrent/state-space module, or multi-step latent/feature state propagation",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: 2D image diffusion/flow-matching paper whose core contribution is in the network/Transformer backbone, attention, conditioning, or state/memory architecture (Q1-Q5), specifically targeting image editing, subject/style customization, in-context visual generation, or multi-image/spatial control conditioning (Q6). Since Q7 and Q8 hit None-of-the-above, we must cleanly partition: (1) which exact task in Q6 is the focus, (2) whether the method modifies/adapts a frozen pretrained DiT/diffusion backbone vs trains a new backbone architecture, and (3) what concrete architectural component is introduced or modified.",
+   "guide_reason": "The target paper focuses on lightweight image inpainting via a newly designed compact U-Net backbone with lambda-based linear operators trained via multi-granularity latent knowledge distillation from a pretrained teacher, which matches none of the listed task, training-relation, or architectural options.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    6
+   ],
+   "cost": 10.790789913541378,
+   "K": 30.788062934912734,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "A 2D image diffusion or flow-matching model with a novel conditioning, attention, or backbone architecture for controllable image generation, editing, or in-context synthesis.",
+    "findings": [
+     "Introduces an architectural mechanism for integrating reference, spatial, or editing conditions into a diffusion/flow-matching image generator.",
+     "Improves fidelity, controllability, or efficiency across conditioned 2D image synthesis or editing benchmarks."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which best describes the specific task or input-output regime of the target paper?",
+     "options": [
+      {
+       "text": "Instruction-guided or mask/region-based image editing, inpainting, outpainting, or image-to-image translation/restoration",
+       "p": 0.22
+      },
+      {
+       "text": "Subject-driven, identity/character, style, or concept personalization/customization from one or more reference images",
+       "p": 0.2
+      },
+      {
+       "text": "Spatial, structural, layout/bounding-box, pose/depth/edge, or camera/viewpoint-controlled image generation",
+       "p": 0.22
+      },
+      {
+       "text": "General in-context visual generation, multi-image/interleaved reasoning-and-editing, or visual prompting across multiple tasks",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "How is the proposed model or mechanism trained and deployed?",
+     "options": [
+      {
+       "text": "Training-free / inference-time modification of an existing pretrained diffusion or flow-matching model (no weight training required for the core method, or test-time optimization only per sample/concept/edit",
+       "p": 0.25
+      },
+      {
+       "text": "Trained lightweight module, adapter, LoRA, ControlNet-style branch, or condition encoder added to or fine-tuning a pretrained diffusion/flow-matching model",
+       "p": 0.35
+      },
+      {
+       "text": "Full diffusion/flow-matching backbone trained from scratch or jointly pretrained end-to-end as a new architecture",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "At what architectural component does the paper's primary technical innovation operate?",
+     "options": [
+      {
+       "text": "Attention mechanism, KV-cache / feature sharing, positional/RoPE encoding, or token routing/masking inside Transformer/UNet blocks",
+       "p": 0.32
+      },
+      {
+       "text": "External or parallel conditioning branch, encoder/projector, hypernetwork, modulation (e.g., AdaLN/FiLM/gating), or feature injection pathway",
+       "p": 0.28
+      },
+      {
+       "text": "State-space / linear-attention / recurrent / memory-bank / multi-scale or non-standard backbone macro-architecture",
+       "p": 0.18
+      },
+      {
+       "text": "Latent/noise space formulation, trajectory/timestep conditioning, or multi-stream denoising Coupling across reference and target",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q1-Q6 establish a 2D image diffusion or flow-matching paper whose core contribution is in backbone/attention/conditioning/memory design for image editing, customization, in-context visual generation, or spatial/multi-image control. Because Q7-Q11 hit 'None of the above' (likely due to overly narrow options), I must use broad, mutually exclusive, near-exhaustive partitions across three axes: (1) the exact task/input-output setup, (2) how training/inference relates to pretrained backbones (training-free, adapter/finetuned, or trained from scratch), and (3) the level of the architectural mechanism.",
+   "guide_reason": "Q1 is 1 because the task is mask-based image inpainting. Q2 is 4 because the compact backbone is trained via paired adaptive multi-granularity knowledge distillation from a pretrained diffusion teacher rather than from scratch, as an adapter, or training-free. Q3 is 3 because the core LlambdaMI block replaces quadratic/gated-linear self- and cross-attention with linear-complexity Local-lambda and Interactive-lambda operators alongside DWConv and Mix-FFN.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    4,
+    3
+   ],
+   "cost": 7.424467699295563,
+   "K": 38.2125306342083,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "A diffusion or flow-matching architecture for 2D image editing, restoration, or image-to-image translation featuring a non-standard backbone macro-architecture (such as state-space, linear-attention, multi-scale hierarchical, or memory-augmented design) tailored to preserve source structure and handle spatial conditioning efficiently.",
+    "findings": [
+     "The proposed backbone macro-architecture improves structural fidelity and conditioning alignment on image editing or restoration tasks.",
+     "It achieves better compute-quality scaling compared to standard uniform full-attention diffusion Transformers."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which specific task within Q12 is the primary focus of the target paper?",
+     "options": [
+      {
+       "text": "Image restoration, enhancement, super-resolution, inverse problems, or low-level image-to-image translation",
+       "p": 0.28
+      },
+      {
+       "text": "Text/instruction-guided semantic image editing (single-turn or general instruction-based editing without masks required Input-side, or general editing benchmarks like MagicBrush/ImgEdit/GEdit/OmniGen-style editing tasks focused on editing/translation paired data) \u2014 specifically single-step/multi-step single-turn instruction editing",
+       "p": 0.22
+      },
+      {
+       "text": "Multi-turn, sequential, interactive, or history-aware image editing",
+       "p": 0.16
+      },
+      {
+       "text": "Mask-based image inpainting, object removal/insertion, or outpainting / image extrapolation",
+       "p": 0.16
+      },
+      {
+       "text": "Unpaired or paired domain/style image-to-image translation (e.g., Schr\u00f6dinger bridge / direct image-to-image flow between source and target images, colorization, sketch-to-image, intrinsic decomposition / dense prediction as image translation) ",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "Which architectural family in Q14 best describes the paper's core backbone innovation?",
+     "options": [
+      {
+       "text": "State-space models (e.g., Mamba / SSM) or 2D scan / state-space diffusion/flow backbone",
+       "p": 0.22
+      },
+      {
+       "text": "Linear attention, gated linear attention, RWKV, or test-time training / fast-weight layers",
+       "p": 0.2
+      },
+      {
+       "text": "Explicit memory bank, recurrent hidden state, or episodic/KV-memory module across steps, turns, or patches",
+       "p": 0.2
+      },
+      {
+       "text": "Multi-scale, hierarchical, U-shaped, pyramid, frequency/wavelet, or variable-resolution token macro-architecture",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How does the diffusion or flow-matching process incorporate the input/source image?",
+     "options": [
+      {
+       "text": "Direct transport / bridge / flow matching starting from the source/degraded image distribution to the target image (rather than pure Gaussian noise to target), or residual diffusion",
+       "p": 0.24
+      },
+      {
+       "text": "Standard noise-to-image diffusion/flow conditioned on the source image tokens/features via the backbone's state, memory, or multi-scale pathway",
+       "p": 0.44
+      },
+      {
+       "text": "Inversion-based or training-free / test-time architectural state manipulation of a noisy latent trajectory",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: 2D image diffusion or flow-matching model; task is instruction-guided or mask/region-based image editing, inpainting, outpainting, or image-to-image translation/restoration; core contribution is in state-space, linear-attention, recurrent, memory-bank, multi-scale, or non-standard backbone macro-architecture. Next, we must pinpoint (1) the exact task within Q12, (2) which architectural family within Q14 holds the core innovation, and (3) how the source/input image interacts with the generative trajectory or backbone.",
+   "guide_reason": "The target paper focuses on mask-based image inpainting and object removal (Q1=4), replaces self- and cross-attention with linear-complexity lambda attention modules (Q2=2), and uses standard noise-to-image latent diffusion over a multi-scale U-Net backbone conditioned on the masked source image features (Q3=2). The candidate does not yet capture the lightweight lambda-block architecture or its paired multi-granularity latent distillation, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    2,
+    2
+   ],
+   "cost": 6.17935520145903,
+   "K": 44.39188583566733,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "A diffusion or flow-matching architecture for mask-based image inpainting or outpainting that uses linear-attention / gated recurrent / test-time-training fast-weight layers to encode known image context into a compact recurrent state or fast-weight memory and condition the generation of masked or extrapolated regions.",
+    "findings": [
+     "Compressing unmasked context tokens into a linear-attention or fast-weight state enables efficient global context propagation into masked or extrapolated regions without quadratic full-attention cost.",
+     "Tailoring state updates, gating, or scan order to distinguish known context tokens from noisy target tokens prevents corrupted/masked regions from polluting the context memory.",
+     "Achieves strong visual coherence and high-resolution generalization on image inpainting and outpainting benchmarks with favorable compute and memory scaling."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "Which specific task within Q15 is the primary focus of the paper?",
+     "options": [
+      {
+       "text": "Image outpainting, image extrapolation, or panorama / arbitrary-size boundary expansion",
+       "p": 0.32
+      },
+      {
+       "text": "General mask-based image inpainting / image completion (filling arbitrary missing or masked interior regions)",
+       "p": 0.35
+      },
+      {
+       "text": "Object removal, object insertion, or mask-guided local object/region editing",
+       "p": 0.23
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which specific mechanism within Q16 is used as the core building block?",
+     "options": [
+      {
+       "text": "Test-Time Training (TTT) / fast-weight layers updated via inner-loop gradient steps or delta-rule associative memory (e.g., Titans / DeltaNet style)",
+       "p": 0.28
+      },
+      {
+       "text": "RWKV or Gated Linear Attention (GLA) with data-dependent decay / forget gates",
+       "p": 0.3
+      },
+      {
+       "text": "Kernelized / ReLU / cosine linear attention (non-recurrent or un-gated matrix state accumulation, e.g., Sana-style linear DiT)",
+       "p": 0.27
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How does the linear-attention / RWKV / fast-weight mechanism specifically handle the known context vs. unknown/masked target regions?",
+     "options": [
+      {
+       "text": "Directional, boundary-to-interior, or context-first ordering/scanning so state flows from known unmasked pixels/tokens into the masked or extrapolated region",
+       "p": 0.3
+      },
+      {
+       "text": "Asymmetric / decoupled state write-and-read: known source tokens write to (or initialize/update) the linear/fast-weight memory state, which noisy target tokens read/query across denoising steps",
+       "p": 0.32
+      },
+      {
+       "text": "Mask-aware gating, decay modulation, or feature weighting inside the linear/recurrent layer to suppress masked-token interference and preserve known context",
+       "p": 0.23
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: 2D mask-based image inpainting, object removal/insertion, or outpainting/extrapolation (Q15) using noise-to-image diffusion/flow conditioned on source image features via the backbone's state/memory/pathway (Q17), whose core innovation uses linear attention, gated linear attention, RWKV, or test-time training / fast-weight layers (Q16). Next, we pinpoint: (1) exact task within Q15, (2) exact layer family within Q16, and (3) the defining state/scan/mask-conditioning mechanism connecting the known context to the masked/extrapolated region.",
+   "guide_reason": "The target focuses on general mask-based image inpainting using lightweight Local-lambda and Interactive-lambda modules (content softmax(K)^T V plus positional lambda mappings replacing self- and cross-attention) paired with adaptive multi-granularity latent distillation, rather than TTT, GLA, ReLU/cosine linear attention, or mask-specific state scanning/decoupling.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    4,
+    4
+   ],
+   "cost": 7.0473980502157385,
+   "K": 51.43928388588307,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "A diffusion or flow-matching architecture for general mask-based 2D image inpainting and completion built around linear-complexity associative memory / linear-attention layers, where known unmasked context features are aggregated into compact recurrent or associative state representations that condition the denoising of missing regions.",
+    "findings": [
+     "Replacing quadratic full self-attention with a mask-aware linear attention or associative fast-weight state enables efficient high-resolution image completion with global context propagation.",
+     "Separately or selectively encoding unmasked context tokens into the linear state prevents masked-region corruption from degrading global context summaries.",
+     "Combining global linear-state conditioning with local spatial inductive biases yields strong visual coherence and competitive inpainting quality at lower compute and memory cost."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "Which specific type of linear-complexity sequence/token mixing layer forms the core of the proposed inpainting backbone?",
+     "options": [
+      {
+       "text": "Non-recurrent kernel / feature-map linear attention (e.g., ReLU, ELU, cosine, softmax-kernel, focused, or PolaFormer/Sana-style global KV summary attention without sequential recurrence)",
+       "p": 0.28
+      },
+      {
+       "text": "Recurrent or gated linear attention / delta-rule state update (e.g., GLA, Gated DeltaNet, DeltaNet, RetNet, Lightning Attention, or data-dependent decay linear RNN)",
+       "p": 0.24
+      },
+      {
+       "text": "RWKV-style architecture (time-mixing / channel-mixing WKV blocks adapted to 2D vision/inpainting)",
+       "p": 0.16
+      },
+      {
+       "text": "Test-Time Training (TTT) / gradient-based fast-weight layers (updating inner-loop MLP or linear weights via a self-supervised reconstruction loss at test/inference time)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "What is the key mechanism by which the mask or known source image interacts with the linear-attention / fast-weight state?",
+     "options": [
+      {
+       "text": "Mask-guided token ordering, 2D spatial scanning, or valid-to-invalid causal propagation (e.g., scanning from unmasked boundary/context pixels inward into masked pixels)",
+       "p": 0.25
+      },
+      {
+       "text": "Mask-aware gating, weighting, or filtering of keys/values/states so masked or corrupted tokens do not pollute the global linear state / associative memory",
+       "p": 0.25
+      },
+      {
+       "text": "Encoding the unmasked context tokens to write/fit the associative memory or fast weights, and querying/applying those weights on the noisy/masked tokens (cross-conditioning via state)",
+       "p": 0.24
+      },
+      {
+       "text": "Multi-scale, window/local + global linear attention hybrid, or frequency-aware decomposition without special scan reordering of masked vs. unmasked tokens",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How is the proposed diffusion / flow-matching inpainting model trained and evaluated?",
+     "options": [
+      {
+       "text": "Trained from scratch (in latent or pixel space) primarily on standard image inpainting/completion benchmarks (e.g., Places2, CelebA-HQ, ImageNet, FFHQ) without relying on a large pretrained text-to-image model",
+       "p": 0.42
+      },
+      {
+       "text": "Built upon, distilled from, or fine-tuned from a pretrained text-to-image diffusion/flow model (e.g., SD, Flux, PixArt, Sana, or DiT) for high-resolution or text-guided inpainting",
+       "p": 0.34
+      },
+      {
+       "text": "Training-free or test-time optimization method applied on top of an existing diffusion/flow model",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: 2D general mask-based image inpainting / completion using noise-to-image diffusion or flow-matching conditioned on source image features via a backbone using linear attention, gated linear attention, RWKV, or test-time training / fast-weight layers. Since Q19 and Q20 hit 'None of the above' (options unseen), I will partition the exact sub-family of linear/fast-weight layer, how unmasked context conditions the noisy tokens via state/memory, and the training/model setting.",
+   "guide_reason": "The current candidate wrongly posits mask-selective recurrent/fast-weight state encoding and omits both the dual lambda-matrix self/cross-attention replacement and the paired adaptive multi-granularity latent distillation. For Q1 and Q2, options 1 and 4 steer toward a non-recurrent global KV-summary plus local/multi-scale hybrid without mask-reordering; for Q3, option 4 holds because the model is distilled from a pretrained LCG-based inpainting specialist rather than trained from scratch or distilled from a text-to-image model for text-guided inpainting.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    4,
+    4
+   ],
+   "cost": 7.790789913541378,
+   "K": 59.230073799424446,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "A diffusion or flow-matching architecture for general mask-based 2D image inpainting built around non-recurrent kernel/feature-map linear attention combined with local/multi-scale or frequency-aware processing to propagate global known-region context into masked regions with linear complexity.",
+    "findings": [
+     "Replaces quadratic self-attention in diffusion/flow-matching image inpainting with a hybrid of non-recurrent kernel linear attention for global context aggregation and local/multi-scale or frequency-aware modules for fine detail synthesis.",
+     "Propagates structural and semantic context from unmasked image regions into arbitrary missing regions efficiently without sequential scan ordering artifacts.",
+     "Achieves competitive or superior image completion quality compared to standard quadratic attention and CNN/UNet diffusion inpainters while significantly improving computational and memory efficiency."
+    ]
+   },
+   "p_submit": 0.06,
+   "questions": [
+    {
+     "question": "Which sub-option of Q22 best describes how the non-recurrent linear attention is combined or structured in the inpainting backbone?",
+     "options": [
+      {
+       "text": "Hybrid of local/window (or convolutional) operations and global kernel linear attention within or across Transformer/UNet blocks",
+       "p": 0.35
+      },
+      {
+       "text": "Frequency-aware / wavelet / Fourier decomposition coupled with linear attention (e.g., separating low-frequency global structure and high-frequency local textures)",
+       "p": 0.25
+      },
+      {
+       "text": "Multi-scale / hierarchical pyramid U-Net or multi-resolution token hierarchy using linear-attention blocks across scales",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Why were previous questions about how the model is trained and related to pretrained models answered 'None of the above'?",
+     "options": [
+      {
+       "text": "Trained from scratch as a dedicated unconditional / class- or mask-conditioned image inpainting diffusion/flow model on standard benchmarks (e.g., CelebA-HQ, Places2, ImageNet) without text prompts",
+       "p": 0.38
+      },
+      {
+       "text": "Built upon or adapted from a pretrained linear-attention text-to-image diffusion/flow model (such as Sana or a linear DiT)",
+       "p": 0.22
+      },
+      {
+       "text": "Trained with a self-supervised, mask-free, or unified generation-and-inpainting objective rather than standard paired random-mask inpainting supervision",
+       "p": 0.16
+      },
+      {
+       "text": "Distilled or converted from a pretrained quadratic-attention diffusion model into a linear-attention inpainting model",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What specific kernel or formulation of non-recurrent linear attention is introduced or modified as a core technical piece?",
+     "options": [
+      {
+       "text": "ReLU, ELU+1, or standard non-negative kernel linear attention augmented with depthwise convolutions, gating, or positional/structural modulation",
+       "p": 0.32
+      },
+      {
+       "text": "Focused, Taylor/polynomial, cosine, or softmax-approximating / polarized kernel linear attention designed to preserve sharp attention selectivity",
+       "p": 0.26
+      },
+      {
+       "text": "Mask-aware or validity-weighted normalization/projection inside the linear attention KV summary or QKV features (without changing token scan order)",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: 2D diffusion/flow-matching for general mask-based image inpainting using non-recurrent kernel/feature-map linear attention combined with multi-scale, local/window+global hybrid, or frequency-aware decomposition. Notice Q10, Q13, and Q23 on training/pretrained relation were NOTA\u2014suggesting either pixel-space diffusion, training from scratch on standard inpainting benchmarks (e.g., Places2/CelebA-HQ without text), self-supervised/mask-free training, or adapting a linear DiT (like Sana). Let's pinpoint the exact hybrid/frequency/multi-scale linear-attention design, the training/model regime, and the primary problem solved.",
+   "guide_reason": "The candidate still misses the paired multi-granularity latent knowledge distillation from a pretrained inpainting diffusion teacher and the specific Local-lambda / Interactive-lambda formulation replacing self- and cross-attention. Answering 1, 4, and 4 confirms the local/convolutional + global linear summary U-Net block structure, reveals distillation from a pretrained quadratic-attention model, and rules out standard ReLU/polynomial/mask-weighted kernels to steer toward lambda-style KV summary matrices.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    4,
+    4
+   ],
+   "cost": 7.136665388312827,
+   "K": 66.36673918773727,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "A diffusion/flow-matching framework for mask-based image inpainting that converts and distills a pretrained quadratic-attention diffusion backbone into an efficient hybrid architecture combining local window or convolutional operations with non-recurrent global kernel linear attention.",
+    "findings": [
+     "Replaces expensive quadratic self-attention in a pretrained diffusion inpainting model with a hybrid of local convolutional/window mixing and global non-recurrent linear attention.",
+     "Uses knowledge distillation / attention alignment from the pretrained teacher to preserve generative priors and cross-region coherence without training from scratch.",
+     "Achieves linear scaling with image resolution while maintaining boundary consistency and fine local texture in masked regions."
+    ]
+   },
+   "p_submit": 0.06,
+   "questions": [
+    {
+     "question": "What specific problem or failure mode of linearizing a pretrained diffusion model for image inpainting does the paper diagnose and solve?",
+     "options": [
+      {
+       "text": "High-resolution computational/memory bottleneck of full attention combined with loss of sharp local detail or boundary coherence when naively replacing softmax attention with linear attention",
+       "p": 0.35
+      },
+      {
+       "text": "Corruption, dilution, or imbalance of the global linear-attention KV summary caused by masked/noisy tokens mixing indiscriminately with known unmasked context tokens",
+       "p": 0.25
+      },
+      {
+       "text": "Mismatch between softmax attention distributions (spiky/peaked or mask-conditioned) and low-rank kernel linear attention during teacher-to-student attention distillation",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "How is the non-recurrent linear attention and local/window/conv hybrid specifically formulated inside the converted blocks?",
+     "options": [
+      {
+       "text": "Learnable feature-map / MLP / convolutional kernel projection on Q and K paired with depthwise convolution (or local conv branch) on V / attention outputs (e.g., LinFusion / Sana / LiteVAE-style linearized attention)",
+       "p": 0.28
+      },
+      {
+       "text": "Taylor-series, polynomial, or low-rank/anchor/agent-token approximation of softmax attention combined with local window or convolutional residual branch",
+       "p": 0.22
+      },
+      {
+       "text": "Mask-aware or region-aware linear attention (e.g., separate or gated Q/K/V projections, reweighting, or routing for masked vs. unmasked regions) combined with local window/conv mixing",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    },
+    {
+     "question": "How is the pretrained quadratic-attention model converted and distilled into the linear-attention inpainting model?",
+     "options": [
+      {
+       "text": "Layer-wise / block-wise attention-output alignment (or feature distillation) followed by end-to-end diffusion/flow distillation or fine-tuning on inpainting masks",
+       "p": 0.34
+      },
+      {
+       "text": "Converting a general pretrained text-to-image backbone (e.g., Flux/SD3/DiT/UNet) simultaneously into a linearized and mask-conditioned inpainting model via lightweight adapters/control/inpainting finetuning + teacher distillation",
+       "p": 0.26
+      },
+      {
+       "text": "Selective / partial linearization where some layers, heads, or cross-attentions remain softmax (or local window softmax) while global self-attention layers are linearized via distillation",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: mask-based image inpainting via diffusion/flow-matching, converting/distilling a pretrained quadratic-attention diffusion backbone into a hybrid of local/window/convolutional operations and non-recurrent global kernel linear attention. Next, identify: (1) the exact non-recurrent linear-attention formulation and local hybrid mechanism, (2) what inpainting-specific issue or bottleneck motivates the design, and (3) how the quadratic-to-linear conversion/distillation is structured.",
+   "guide_reason": "All concrete options mischaracterize the target: it designs a compact 0.22B U-Net using LambdaNetworks-style Local-lambda and Interactive-lambda modules (summarizing context and semantic priors via softmax(K)^T V plus positional lambda matrices) rather than high-res kernel/Taylor/mask-aware attention, and trains it via joint adaptive multi-granularity latent distillation (bottleneck, output, and latent perceptual losses weighted by gradient-norm ratios) rather than layer-wise conversion.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    4
+   ],
+   "cost": 7.221554285899339,
+   "K": 73.58829347363661,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "Converting and distilling a pretrained quadratic-attention diffusion or flow-matching model into an efficient mask-based image inpainting backbone that combines local/window or convolutional operations with global non-recurrent kernel linear attention.",
+    "findings": [
+     "Replacing quadratic self-attention in a pretrained diffusion backbone with a hybrid of local/convolutional operations and global kernel linear attention enables linear-complexity mask-based image inpainting.",
+     "Distilling representations or attention behavior from the pretrained quadratic teacher recovers high visual fidelity and coherent global structure completion in missing regions.",
+     "The resulting linearized diffusion inpainting model substantially reduces memory and latency at high image resolutions while preserving boundary consistency with known regions."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What type of pretrained diffusion/flow model serves as the starting point for conversion into the linear-attention inpainting model?",
+     "options": [
+      {
+       "text": "A pretrained Diffusion Transformer / MMDiT (e.g., Flux, SD3, PixArt, DiT) originally trained for text-to-image or inpainting",
+       "p": 0.42
+      },
+      {
+       "text": "A pretrained convolutional UNet diffusion model (e.g., SD1.5, SDXL, BrushNet/ControlNet-style UNet) whose self-attention layers are linearized",
+       "p": 0.25
+      },
+      {
+       "text": "A pretrained pixel-space or unconditional/class-conditional diffusion/flow model (e.g., ADM, EDM, SiT) evaluated on standard image completion benchmarks",
+       "p": 0.13
+      },
+      {
+       "text": "Both a teacher quadratic inpainting model and a student model jointly or progressively trained, or conversion combined with timestep/step distillation",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How is the hybrid of local/window/convolutional operations and global non-recurrent linear attention arranged?",
+     "options": [
+      {
+       "text": "Parallel branches inside each attention layer: global kernel linear attention summed/fused with depthwise convolution or local sliding-window attention on Q/K/V or outputs",
+       "p": 0.35
+      },
+      {
+       "text": "Across layers or blocks: retaining full/window quadratic attention in a subset of layers/blocks while replacing the remaining layers with kernel linear attention",
+       "p": 0.25
+      },
+      {
+       "text": "Sequential composition within a block: e.g., convolutional FFN / local conv mixer paired with a global linear-attention token mixer (Sana / LiteLA / LinFusion style)",
+       "p": 0.2
+      },
+      {
+       "text": "Spatial-scale or token-partition hybrid: coarse/downsampled tokens or unmasked/boundary tokens processed differently from global linear attention",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the core training / distillation procedure used to convert the pretrained quadratic model into the linear-attention inpainting model?",
+     "options": [
+      {
+       "text": "Layer-wise or block-wise knowledge distillation matching teacher attention outputs / hidden features, followed by end-to-end diffusion/flow inpainting fine-tuning",
+       "p": 0.34
+      },
+      {
+       "text": "Single-stage distillation combining output/velocity prediction matching (or adversarial/distribution matching) with standard diffusion/flow inpainting loss",
+       "p": 0.24
+      },
+      {
+       "text": "Parameter-efficient / lightweight conversion where only the newly introduced linear-attention modules (and/or LoRA/inpainting adapters) are trained while freezing most backbone weights",
+       "p": 0.22
+      },
+      {
+       "text": "Progressive or curriculum replacement of quadratic attention layers (or progressive resolution scaling) during inpainting fine-tuning",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Where does the paper's most distinctive novel contribution or insight sit (beyond simply applying an existing linear-attention recipe to inpainting)?",
+     "options": [
+      {
+       "text": "A mask-aware or region-aware modification to the linear attention, KV summary, normalization, or local-global gating tailored to masked vs. unmasked regions",
+       "p": 0.3
+      },
+      {
+       "text": "Addressing Ultra-High-Resolution / arbitrary-resolution (e.g., 2K-4K+) image inpainting where quadratic attention suffers severe memory/speed or structural degradation",
+       "p": 0.24
+      },
+      {
+       "text": "A new feature-map / kernel approximation (e.g., Taylor, polynomial, learned orthogonal/rank-augmented, or rotary-compatible kernel) to closely match softmax attention",
+       "p": 0.18
+      },
+      {
+       "text": "Architecture/condition design for injecting the masked image and mask into the linearized backbone (e.g., dedicated conditioning branch, control module, or dual-stream state)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know the target converts/distills a pretrained quadratic-attention diffusion/flow model into a hybrid local/window/conv + non-recurrent kernel linear-attention model for general mask-based image inpainting. Because Q27-Q29 hit 'None of the above', we must partition the remaining hypothesis space cleanly across four orthogonal axes: (1) what pretrained backbone family and resolution/setting is linearized, (2) how the quadratic-to-linear conversion/distillation objective and stages work, (3) how the hybrid local + global kernel linear attention is architected, and (4) what key insight or mechanism makes linearized diffusion work specifically for inpainting.",
+   "guide_reason": "Moebius is a compact 0.22B latent-diffusion U-Net trained from scratch via adaptive multi-granularity latent distillation from a pretrained inpainting U-Net teacher rather than surgical conversion of a pretrained backbone (Q1=5, Q3=5), sequentially composing DWConv and convolutional Mix-FFN with lambda-based linear attention modules (Q2=3), while its core novelty lies in holistic self/cross-lambda interaction plus gradient-balanced multi-granularity latent distillation rather than any listed option in Q4 (Q4=5).",
+   "submit_flag": false,
+   "answers": [
+    5,
+    3,
+    5,
+    5
+   ],
+   "cost": 11.320160088299218,
+   "K": 84.90845356193583,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "An efficient mask-based 2D image inpainting framework built by converting a pretrained quadratic-attention diffusion or flow-matching model into a hybrid linear-complexity architecture whose blocks sequentially combine global non-recurrent kernel linear attention with local convolutional operations, conditioned on the unmasked source image features through the backbone's multi-scale or state/memory pathway.",
+    "findings": [
+     "Replacing quadratic self-attention with sequential global kernel linear attention and local convolutional mixing reduces memory and compute complexity to linear scaling with image token count.",
+     "Conditioning the linearized diffusion backbone on source image features preserves both global semantic coherence across missing regions and fine local boundary details.",
+     "Converting from a pretrained quadratic diffusion backbone enables strong image completion quality at significantly lower computational cost than standard quadratic-attention diffusion inpainting models."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which best characterizes the pretrained quadratic-attention starting model and target evaluation setting?",
+     "options": [
+      {
+       "text": "Text-guided / open-domain latent diffusion UNet (e.g., Stable Diffusion 1.5 / SDXL / SD-Inpainting, optionally with BrushNet / ControlNet / PowerPaint)",
+       "p": 0.28
+      },
+      {
+       "text": "Diffusion Transformer or flow-matching Transformer (e.g., Flux, SD3, PixArt, DiT, SiT, Lumina) for open-domain or class/text-conditional inpainting",
+       "p": 0.28
+      },
+      {
+       "text": "Model-agnostic conversion framework demonstrated across multiple distinct pretrained diffusion backbones (e.g., both UNet and DiT, or multiple model families)",
+       "p": 0.16
+      },
+      {
+       "text": "Domain-specific or non-text-guided diffusion models on standard academic or specialized inpainting benchmarks (e.g., CelebA-HQ, Places2, FFHQ, medical, or remote sensing)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are the model parameters obtained when converting the pretrained quadratic-attention model into the linear-attention inpainting model?",
+     "options": [
+      {
+       "text": "Training-free / tuning-free conversion (analytical, kernel, or weight transformation of pretrained attention with zero gradient updates)",
+       "p": 0.18
+      },
+      {
+       "text": "Direct task fine-tuning using diffusion / flow-matching inpainting losses on training data, without any teacher-student distillation loss from the quadratic model",
+       "p": 0.24
+      },
+      {
+       "text": "Teacher-student knowledge distillation matching intermediate layer/block features or attention outputs of the quadratic model (alone or combined with task loss)",
+       "p": 0.24
+      },
+      {
+       "text": "Output-level, trajectory, step-count, or distribution/adversarial distillation from the teacher model without intermediate layer/attention matching",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "Beyond the sequential global-linear-attention + local-conv block structure, where does the paper's defining technical mechanism primarily sit?",
+     "options": [
+      {
+       "text": "Dual-branch / ControlNet / BrushNet / adapter-style conditioning pathway that encodes the masked source image and injects multi-scale or token features into the diffusion backbone",
+       "p": 0.25
+      },
+      {
+       "text": "Cross-attention, KV-memory / context-state injection, or token-routing mechanism that conditions noisy tokens on clean unmasked source image tokens/features",
+       "p": 0.22
+      },
+      {
+       "text": "Multi-scale, coarse-to-fine, patch-pyramid, or frequency/wavelet decomposition mechanism bridging global structure and high-resolution detail",
+       "p": 0.2
+      },
+      {
+       "text": "Selective hybrid placement or dynamic routing across layers, resolutions, or diffusion timesteps (e.g., retaining quadratic/window attention in certain blocks/steps or pruning blocks)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What primary challenge or application goal drives the paper's design?",
+     "options": [
+      {
+       "text": "Scaling image inpainting to high / ultra-high / arbitrary resolutions (e.g., 2K/4K+ or large masks) with linear complexity and coherent global structure",
+       "p": 0.28
+      },
+      {
+       "text": "Achieving fast, lightweight, mobile, or edge/on-device diffusion image inpainting by drastically cutting latency, FLOPs, or memory footprint",
+       "p": 0.26
+      },
+      {
+       "text": "Jointly adapting a pretrained general text-to-image model into an accurate inpainting model while linearizing its attention backbone",
+       "p": 0.2
+      },
+      {
+       "text": "Mitigating attention rank collapse, blurriness, or boundary/texture degradation when replacing softmax attention with linear attention in inpainting",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: 2D general mask-based image inpainting using continuous diffusion/flow-matching, converted/distilled from a pretrained quadratic-attention model into a backbone whose blocks sequentially pair a non-recurrent global kernel linear-attention token mixer with a local convolutional mixer/FFN (Sana/LiteLA/LinFusion style), conditioned on source image features via the backbone's state, memory, or multi-scale pathway without special masked-token scan reordering. Because narrow hypotheses in Q26-Q33 hit NOTA, we ask four broad, exhaustive partition questions covering: (1) starting pretrained model and benchmark regime, (2) conversion/training supervision (including training-free and non-distillation fine-tuning), (3) the core conditioning/architectural mechanism, and (4) the primary problem motivating the design.",
+   "guide_reason": "Q1=4 identifies the non-text-guided diffusion setting on Places2/CelebA-HQ/FFHQ, and Q4=2 identifies the lightweight low-FLOPs/latency goal. Q2=5 and Q3=5 are required because training uses adaptive multi-granularity latent KD (combining coarse bottleneck, fine output, latent perceptual, and task losses) into a compact student with Local-lambda and Interactive-lambda blocks rather than intermediate-only KD or image-token routing.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5,
+    5,
+    2
+   ],
+   "cost": 9.997240791008805,
+   "K": 94.90569435294464,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight mask-based 2D image inpainting on academic or domain-specific benchmarks by converting/distilling a pretrained quadratic-attention diffusion model into an efficient edge-friendly architecture whose blocks sequentially combine global non-recurrent kernel linear attention with local convolutional mixing.",
+    "findings": [
+     "Replacing quadratic self-attention in pretrained diffusion inpainting backbones with sequential global kernel linear attention and local depthwise/convolutional mixers drastically reduces latency, FLOPs, and memory footprint while preserving global context and local texture coherence.",
+     "Converting and adapting from a pretrained quadratic-attention diffusion model enables high-quality mask completion across arbitrary missing regions without training a heavyweight generator from scratch.",
+     "The resulting lightweight diffusion inpainting model achieves competitive visual fidelity on inpainting benchmarks at speeds and memory budgets suitable for mobile or edge deployment."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which pretrained diffusion backbone family and benchmark domain does the paper focus on?",
+     "options": [
+      {
+       "text": "UNet-based diffusion model (pixel-space or latent) on standard natural-image benchmarks (e.g., CelebA-HQ, Places2, FFHQ, ImageNet, Paris StreetView)",
+       "p": 0.42
+      },
+      {
+       "text": "Diffusion Transformer (DiT / SiT / U-ViT) backbone on standard natural-image benchmarks (e.g., CelebA-HQ, Places2, FFHQ, ImageNet)",
+       "p": 0.28
+      },
+      {
+       "text": "Specialized non-natural imaging domain (e.g., medical MRI/CT, remote sensing/satellite, microscopy, or document/heritage restoration)",
+       "p": 0.16
+      },
+      {
+       "text": "Wavelet-domain or multi-stage coarse-to-fine diffusion backbone on natural images",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the specific mathematical form of the global non-recurrent linear attention inside the converted block?",
+     "options": [
+      {
+       "text": "Elementwise non-negative kernel feature map (e.g., ReLU, ELU+1, SiLU/GELU, or polynomial activation) computing normalized Q'(K'^T V)",
+       "p": 0.38
+      },
+      {
+       "text": "Transposed / channel-wise attention or L2/cosine-normalized Q(K^T V) without per-token denominator sum normalization",
+       "p": 0.24
+      },
+      {
+       "text": "Pooled / agent / anchor / landmark token attention (compressing K, V into a small fixed set of spatial summary tokens)",
+       "p": 0.14
+      },
+      {
+       "text": "Explicit softmax-approximating kernel (e.g., Taylor expansion, random features, or learnable MLP feature map)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are parameters trained when converting the pretrained quadratic-attention model into the linear-attention inpainting model?",
+     "options": [
+      {
+       "text": "Multi-stage pipeline (e.g., stage 1 attention/block-level distillation or alignment, followed by stage 2 end-to-end diffusion/inpainting finetuning or step distillation)",
+       "p": 0.36
+      },
+      {
+       "text": "Single-stage teacher-student distillation (matching attention maps, hidden features, or denoising outputs in one unified training phase)",
+       "p": 0.24
+      },
+      {
+       "text": "Direct diffusion/inpainting finetuning with ground-truth denoising loss after architectural replacement (without a teacher-student distillation loss)",
+       "p": 0.2
+      },
+      {
+       "text": "Training-free or closed-form weight/matrix conversion without gradient-based finetuning",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "Alongside the sequential linear-attention + local-conv block, which additional technical pillar is MOST central to the paper's method?",
+     "options": [
+      {
+       "text": "Sampling-step acceleration (e.g., timestep/consistency/adversarial distillation, rectified flow, or fast few-step inpainting sampling)",
+       "p": 0.26
+      },
+      {
+       "text": "Model compression / pruning / quantization (e.g., channel/layer pruning, width reduction, weight quantization, or masked token skipping)",
+       "p": 0.24
+      },
+      {
+       "text": "Mask-aware architectural or loss design (e.g., gated/partial convolutions, mask-modulated features, or boundary/perceptual refinement)",
+       "p": 0.22
+      },
+      {
+       "text": "No major additional pillar\u2014the paper centers primarily on the linear-attention + local-conv block conversion and its training/distillation strategy",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q34 confirmed domain-specific or non-text-guided diffusion models on standard academic or specialized inpainting benchmarks (e.g., CelebA-HQ, Places2, medical, remote sensing). Q37 confirmed the goal is fast, lightweight, mobile/edge diffusion image inpainting cutting latency, FLOPs, or memory. Combined with Q21/Q25/Q31, a pretrained quadratic-attention diffusion model is converted/distilled into a lightweight inpainting backbone using sequential global non-recurrent kernel linear attention and local conv/FFN mixers. Next, we pinpoint the backbone/domain, exact linear-attention formulation, conversion/training pipeline, and any co-designed efficiency or mask-conditioning pillar.",
+   "guide_reason": "The paper proposes a lightweight latent-diffusion U-Net evaluated on natural-image inpainting benchmarks, built around lambda-matrix linear self/cross-attention plus local depthwise convs (none of Q2's kernel forms) and trained via unified multi-granularity teacher-student latent distillation without any third unrelated pillar. The candidate has not yet recovered the lambda self/cross-attention mechanism or the adaptive multi-granularity latent distillation with gradient-norm weighting, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    2,
+    4
+   ],
+   "cost": 8.88720068102311,
+   "K": 103.79289503396774,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight mask-based image inpainting achieved by converting and distilling a pretrained quadratic-attention diffusion UNet into an efficient student UNet built with sequential non-recurrent global kernel linear attention and local convolutional mixing blocks, trained via single-stage teacher-student distillation on standard natural-image inpainting benchmarks.",
+    "findings": [
+     "Replacing quadratic self-attention blocks in a diffusion inpainting UNet with sequential global non-recurrent linear attention and local convolutional mixers preserves both global semantic coherence across missing regions and fine local texture continuity.",
+     "Single-stage teacher-student distillation effectively transfers inpainting capability from the pretrained quadratic-attention UNet to the linear-attention student without multi-stage training.",
+     "The resulting linear-attention diffusion inpainting model substantially reduces latency, FLOPs, and memory footprint for edge/lightweight deployment while maintaining competitive visual quality on standard benchmarks."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "What is the diffusion domain and inpainting conditioning setup of the pretrained UNet?",
+     "options": [
+      {
+       "text": "Latent Diffusion Model (VAE latent space) whose UNet takes channel-concatenated noisy latent, masked-image latent, and downsampled mask",
+       "p": 0.45
+      },
+      {
+       "text": "Pixel-space diffusion UNet taking channel-concatenated noisy image, masked image, and binary mask directly in RGB space",
+       "p": 0.22
+      },
+      {
+       "text": "Pretrained unconditional diffusion UNet (pixel or latent) adapted to inpainting via mask-projection/resampling (e.g., RePaint-style teacher) or student mask injection during distillation",
+       "p": 0.14
+      },
+      {
+       "text": "Diffusion UNet using a separate condition encoder branch, cross-attention, or spatial modulation (rather than simple input channel concatenation) to inject the masked image and mask",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which best describes the linear-attention + local-conv block structure inside the student UNet?",
+     "options": [
+      {
+       "text": "Multi-scale kernel linear attention (e.g., EfficientViT-style small depthwise convs on Q/K/V for multi-scale tokens + non-negative kernel global Q(K^T V) attention) followed by a ConvFFN / inverted-residual local conv mixer",
+       "p": 0.32
+      },
+      {
+       "text": "Elementwise kernel/normalized linear attention phi(Q)(phi(K)^T V) (without multi-scale QKV conv branches, e.g., ReLU, ELU+1, SiLU/GELU, Softmax, or L2-norm) paired sequentially with a depthwise/local conv module or ConvFFN",
+       "p": 0.28
+      },
+      {
+       "text": "Transposed / channel-covariance linear attention (computing d x d channel attention with local depthwise convs on Q/K/V, e.g., Restormer-style MDTA + GDFN/ConvFFN)",
+       "p": 0.14
+      },
+      {
+       "text": "Sign-preserving/bipolar, focused/power, or polynomial/Taylor kernel linear attention paired sequentially with a local conv / ConvFFN module",
+       "p": 0.1
+      },
+      {
+       "text": "Additive / global context-vector summary attention (elementwise global query-key pooling without d x d matrix multiplication) paired sequentially with local convolutions",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What loss terms constitute the single-stage teacher-student distillation objective?",
+     "options": [
+      {
+       "text": "Standard diffusion loss + teacher output matching + intermediate UNet feature/block matching (without explicit mask-region loss reweighting or perceptual/GAN image losses)",
+       "p": 0.28
+      },
+      {
+       "text": "Explicitly mask-aware / region-weighted distillation or diffusion losses (e.g., distinct weights or separate terms for masked hole, boundary, or unmasked context regions)",
+       "p": 0.24
+      },
+      {
+       "text": "Teacher output and/or feature matching combined with decoded image/latent perceptual (LPIPS/VGG), adversarial (GAN), or frequency-domain reconstruction losses (without special mask-region reweighting)",
+       "p": 0.16
+      },
+      {
+       "text": "Intermediate feature / block-output matching and/or teacher output matching ONLY (omitting either the ground-truth diffusion loss or intermediate feature matching, without mask-region reweighting)",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How is the student UNet structured, initialized, and updated relative to the teacher UNet during single-stage distillation?",
+     "options": [
+      {
+       "text": "Same macro UNet with quadratic attention replaced; inherits non-attention UNet weights (without copying teacher QKV) and trains the full student UNet end-to-end",
+       "p": 0.24
+      },
+      {
+       "text": "Same macro UNet with quadratic attention replaced; inherits non-attention weights AND initializes linear-attention Q/K/V from teacher Q/K/V, training the full student or blocks in one stage",
+       "p": 0.24
+      },
+      {
+       "text": "Same macro UNet with quadratic attention replaced; freezes the inherited non-attention UNet backbone and trains ONLY the replaced linear-attention + local-conv blocks",
+       "p": 0.22
+      },
+      {
+       "text": "Architecturally compressed student UNet (narrower channels and/or fewer blocks alongside linear-attention + local-conv blocks) distilled end-to-end from the larger teacher UNet",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q38-Q41 narrowed the target considerably: converting a pretrained UNet diffusion model on standard natural-image inpainting benchmarks (CelebA-HQ, Places2, etc.) into a fast, lightweight model via single-stage teacher-student distillation, centered on replacing quadratic attention with sequential non-recurrent linear-attention + local-conv blocks (no extra pillar like step distillation or quantization). Now we pinpoint four orthogonal specifics: (1) latent vs. pixel UNet and mask conditioning, (2) exact formulation of the linear-attention + local-conv block, (3) exact single-stage distillation loss terms, and (4) student architecture sizing and weight inheritance.",
+   "guide_reason": "The candidate still misses the Local-lambda and Interactive-lambda attention-replacement mechanism (summarizing spatial context and global semantic prior via content softmax(K)^T V plus positional lambda matrices) as well as the adaptive gradient-norm-balanced multi-granularity latent distillation with latent LPIPS. We guide the generator toward the LDM conditioning setup, the non-standard lambda linear interaction (None of the above in Q2), the latent perceptual + feature/output distillation terms, and the end-to-end distilled compressed student UNet.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    6,
+    3,
+    4
+   ],
+   "cost": 9.744434277849638,
+   "K": 113.53732931181737,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight latent diffusion image inpainting via single-stage architectural compression and attention linearization: a pretrained UNet-based Latent Diffusion Inpainting model (taking channel-concatenated noisy latent, masked-image latent, and downsampled mask) is distilled end-to-end into an architecturally compressed student UNet (with reduced channel widths and/or block counts) that replaces quadratic self-attention with sequential hybrid blocks combining local convolutional operations and global non-recurrent linear-complexity attention.",
+    "findings": [
+     "Pairing local convolutional mixing with global non-recurrent linear attention inside a narrower/shallower student UNet preserves both global context propagation across missing regions and fine local texture synthesis without quadratic attention overhead.",
+     "Single-stage end-to-end teacher-student distillation\u2014combining teacher UNet output/feature matching with perceptual/reconstruction losses on decoded outputs\u2014transfers inpainting capability directly into the compressed linear-attention student without multi-stage training.",
+     "On standard natural-image inpainting benchmarks, the compressed linear-attention latent diffusion model drastically reduces parameters, FLOPs, memory footprint, and inference latency for edge/on-device deployment while maintaining competitive visual quality."
+    ]
+   },
+   "p_submit": 0.18,
+   "questions": [
+    {
+     "question": "Which mathematical family describes the global linear-complexity attention operation inside the student UNet's hybrid blocks?",
+     "options": [
+      {
+       "text": "Separate row- and column-normalized softmax attention (softmax_row(Q) * (softmax_col(K)^T V), Shen et al. Efficient Attention style) or L2/RMS-normalized associative Q(K^T V)",
+       "p": 0.2
+      },
+      {
+       "text": "Global context-vector / additive / separable attention (O(Nd) summary via learned token-weighting vector and elementwise interaction, e.g., SwiftFormer Additive, MobileViTv2 Separable, or Hydra style)",
+       "p": 0.22
+      },
+      {
+       "text": "Channel / transposed self-attention computing a d x d cross-covariance softmax map across channels in O(N d^2) time (e.g., Restormer MDTA / XCiT style)",
+       "p": 0.2
+      },
+      {
+       "text": "Associative kernel attention phi(Q)(phi(K)^T V) using a specific elementwise feature map phi (e.g., ReLU, ELU+1, GELU/SiLU, sigmoid/softplus, or polynomial/Taylor expansion)",
+       "p": 0.16
+      },
+      {
+       "text": "Token-bottleneck / agent / low-rank spatial-pooled attention aggregating via m << N proxy, anchor, or spatially downsampled K/V tokens in O(Nmd) time",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "What is the internal sublayer sequence of the linear-attention + local-conv block inside the student UNet?",
+     "options": [
+      {
+       "text": "Depthwise/local convolutions embedded in Q/K/V generation + global linear attention, followed by a convolutional or gated-depthwise-conv FFN (e.g., Restormer / EfficientViT style)",
+       "p": 0.22
+      },
+      {
+       "text": "Global linear-attention sublayer (1x1 linear projections) followed sequentially by a local convolutional / inverted-residual / depthwise-conv FFN sublayer (2-sublayer MetaFormer/Sana style)",
+       "p": 0.22
+      },
+      {
+       "text": "Standard UNet ResBlock (convolutions + timestep conditioning) paired sequentially with a spatial linear-attention Transformer block [Linear Attention -> MLP/ConvFFN]",
+       "p": 0.2
+      },
+      {
+       "text": "Local convolutional / inverted-residual / ResBlock mixer first, followed sequentially by a global linear-attention sublayer without a separate third FFN sublayer",
+       "p": 0.16
+      },
+      {
+       "text": "Three-sublayer mobile hybrid block: local conv representation mixer -> global linear attention -> MLP / ConvFFN (e.g., SwiftFormer / FastViT style)",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Which exact combination of loss terms makes up the single-stage teacher-student distillation objective?",
+     "options": [
+      {
+       "text": "Teacher UNet output + intermediate UNet feature matching + decoded-image spatial/perceptual loss (L1/L2/LPIPS/VGG), with NO GAN and NO frequency-domain loss",
+       "p": 0.34
+      },
+      {
+       "text": "Teacher UNet output + intermediate UNet feature matching + adversarial (GAN) loss (plus optional L1/L2/LPIPS), with NO frequency-domain loss",
+       "p": 0.22
+      },
+      {
+       "text": "A single-stage distillation objective that explicitly includes a frequency-domain (FFT / focal frequency / wavelet) loss alongside teacher matching and spatial/perceptual losses",
+       "p": 0.16
+      },
+      {
+       "text": "Teacher output matching + decoded-image perceptual/LPIPS and/or GAN loss, WITHOUT intermediate UNet hidden-feature matching (no frequency-domain loss)",
+       "p": 0.14
+      },
+      {
+       "text": "Latent-space-only losses (teacher output + intermediate feature matching + latent perceptual/structural loss, without VAE decoding during training)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "How does the distilled student achieve inference speedup relative to the teacher LDM-Inpainting model?",
+     "options": [
+      {
+       "text": "Purely architectural per-step UNet compression (narrower channels, fewer blocks/stages, and linear-attention + local-conv blocks) under standard multi-step diffusion/DDIM sampling",
+       "p": 0.74
+      },
+      {
+       "text": "Joint architectural UNet compression AND sampling-step distillation into a few-step / one-step generator (1-4 denoising steps)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q41-Q45 establish almost the entire paper: a non-text-guided Latent Diffusion Inpainting UNet (concatenated noisy latent, masked-image latent, mask) is compressed into a narrower/shallower student UNet using sequential global non-recurrent linear-attention + local-conv hybrid blocks, trained in a single-stage end-to-end teacher-student distillation combining teacher output/feature matching with perceptual/GAN/frequency reconstruction losses for fast, lightweight inpainting. Remaining uncertainties are: (1) the exact mathematical form of the global linear attention (Q26/Q39 were NOTA), (2) the exact internal ordering of the hybrid block (Q43 was NOTA), (3) which reconstruction/feature losses are active in Q44, and (4) whether inference remains multi-step DDIM or includes step-reduction.",
+   "guide_reason": "The candidate still misses the Lambda-network formulation (Local-lambda and Interactive-lambda replacing both self- and cross-attention for global priors alongside DWConv residual blocks and Mix-FFN) and adaptive gradient-norm-weighted latent-space distillation. Q1 and Q2 require None of the above due to the dual self/cross-attention lambda modules and DWConv ResBlocks, while Q3=5 corrects the candidate to latent-space-only distillation and Q4=1 confirms purely architectural compression under multi-step sampling.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    6,
+    5,
+    1
+   ],
+   "cost": 12.03756573451138,
+   "K": 125.57489504632875,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 16,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight 2D mask-based image inpainting using an architecturally compressed Latent Diffusion Model (LDM) UNet\u2014taking channel-concatenated noisy latent, masked-image latent, and downsampled mask under standard multi-step diffusion sampling\u2014whose heavy quadratic self-attention blocks are replaced by hybrid blocks sequentially combining local convolutional operations and global non-recurrent linear-complexity attention, trained via single-stage latent-space-only teacher-student distillation.",
+    "findings": [
+     "Replacing quadratic self-attention alongside channel and depth/block compression in the student inpainting UNet substantially reduces parameters, FLOPs, memory, and per-step latency for edge/lightweight deployment while preserving global context and local texture coherence.",
+     "Single-stage end-to-end distillation transfers capability from a pretrained quadratic-attention LDM-inpainting teacher UNet to the compressed hybrid linear-attention student UNet without multi-stage progressive training.",
+     "Training purely in VAE latent space\u2014combining teacher denoising output matching, intermediate feature alignment, and a latent-space structural/perceptual loss\u2014avoids expensive VAE decoding during training while maintaining high inpainting fidelity on standard natural-image benchmarks."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "Which mechanism best describes the global non-recurrent linear-complexity attention operation in the student UNet?",
+     "options": [
+      {
+       "text": "Separate-axis normalization/softmax (e.g., Efficient Attention softmax_d(Q)[softmax_N(K)^T V] or L2-normalized Q and K)",
+       "p": 0.24
+      },
+      {
+       "text": "Global 1D context-vector / additive / separable summary (collapsing tokens via learned weights/softmax/pooling and gating elementwise, e.g., MobileViTv2/SwiftFormer style)",
+       "p": 0.24
+      },
+      {
+       "text": "Channel-wise / transposed covariance attention (computing a C x C attention map across feature channels, e.g., Restormer MDTA / XCA style)",
+       "p": 0.18
+      },
+      {
+       "text": "Spatial-pooled / strided / landmark / agent bottleneck K-V tokens (reducing K,V to M << N proxy tokens before attention)",
+       "p": 0.14
+      },
+      {
+       "text": "Smooth/gated activation kernel phi (e.g., SiLU/GELU/Sigmoid/Softplus or learned MLP feature map) in phi(Q)[phi(K)^T V]",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are the local convolution and global linear attention sequentially arranged in the student UNet's blocks?",
+     "options": [
+      {
+       "text": "Timestep-conditioned UNet convolutional ResBlock(s) followed directly by a lightweight global linear-attention module (replacing only the quadratic SpatialAttention block)",
+       "p": 0.3
+      },
+      {
+       "text": "Local depthwise/inverted-residual conv sublayer FIRST, followed by global linear attention, with no separate trailing MLP/FFN",
+       "p": 0.22
+      },
+      {
+       "text": "Local conv sublayer FIRST, followed by global linear attention, followed by an FFN / channel-MLP or second conv sublayer (Conv -> LinearAttn -> FFN/Conv)",
+       "p": 0.24
+      },
+      {
+       "text": "Global linear attention -> distinct local conv residual block -> distinct channel-MLP/FFN residual block (three sequential sublayers)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What specifically is the 'latent perceptual/structural loss' used without VAE decoding in the single-stage distillation objective?",
+     "options": [
+      {
+       "text": "SSIM / MS-SSIM, spatial gradient/edge (Sobel/Laplacian), or frequency (FFT/DCT/wavelet) loss computed directly on 4-channel latent maps",
+       "p": 0.34
+      },
+      {
+       "text": "Pretrained or dedicated latent-space perceptual encoder (e.g., latent LPIPS / latent VGG network operating directly on VAE latents without pixel decoding)",
+       "p": 0.24
+      },
+      {
+       "text": "Cosine similarity, Gram-matrix / channel-covariance, or spatial self-similarity / relational affinity loss on latent maps or UNet features",
+       "p": 0.22
+      },
+      {
+       "text": "Standard ground-truth diffusion noise/latent reconstruction loss (L1/L2/Huber on eps or z_0_hat) alongside teacher output and projected feature matching",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have tightly localized the target: a lightweight Latent Diffusion Model for 2D mask-based image inpainting (channel-concatenated noisy latent, masked-image latent, and mask) distilled in a single stage from a larger quadratic-attention LDM-inpainting teacher UNet into an architecturally compressed student UNet (fewer blocks/narrower channels) that uses sequential local-conv + global non-recurrent linear-attention blocks, trained purely in latent space (teacher output + intermediate feature matching + latent perceptual/structural loss, no VAE decoding) under standard multi-step sampling. Remaining gaps are the exact linear-attention formulation (Q26/39/46 were None), exact block sublayer ordering (Q43/47 were None), and exact latent structural/perceptual loss.",
+   "guide_reason": "Q1 and Q2 concrete options miss the Local-lambda and Interactive-lambda mechanism (fixed-size content softmax(K)^T V + positional lambda matrices replacing both self- and cross-attention alongside DWConv ResBlocks and Mix-FFN), so both are None of the above; Q3 matches E-LatentLPIPS (option 2). The candidate still omits the lambda modules and adaptive gradient-norm distillation weighting, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    2
+   ],
+   "cost": 8.798169443906977,
+   "K": 134.37306449023572,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 17,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight 2D mask-based image inpainting via architectural compression and single-stage latent-space distillation of a pretrained Latent Diffusion Model (LDM-Inpainting UNet conditioned on channel-concatenated noisy latent, masked-image latent, and downsampled mask). The method compresses the teacher into a narrower, shallower student UNet that replaces quadratic self-attention with hybrid blocks sequentially combining local convolution and non-recurrent global linear-complexity attention, trained end-to-end in a single distillation stage entirely in VAE latent space without pixel decoding.",
+    "findings": [
+     "Replaces heavy quadratic attention in an architecturally compressed (narrower-channel, fewer-block) inpainting UNet with sequential local-convolution and global non-recurrent linear-attention modules, substantially reducing per-step latency, FLOPs, and memory under standard multi-step sampling.",
+     "Trains the compressed student end-to-end via single-stage teacher-student distillation purely in VAE latent space, avoiding expensive VAE decoder passes during training.",
+     "Combines teacher denoising output matching and intermediate UNet feature alignment with a dedicated latent-space perceptual loss (e.g., latent LPIPS/VGG operating directly on VAE latents) to preserve structural and perceptual inpainting fidelity.",
+     "Achieves competitive natural-image inpainting quality on standard benchmarks at a small fraction of the teacher LDM-Inpainting model's parameter count and inference cost."
+    ]
+   },
+   "p_submit": 0.18,
+   "questions": [
+    {
+     "question": "By the algebraic shape of its global summary, which class describes the non-recurrent linear-complexity attention in the student UNet?",
+     "options": [
+      {
+       "text": "Associative d x d key-value summary Q~(K~^T V) using elementwise, channel/spatial-softmax (Shen Efficient Attention), or normalized projections on Q and K",
+       "p": 0.34
+      },
+      {
+       "text": "Transposed d x d channel-covariance attention V * Softmax(K^T Q / tau) across channels rather than spatial tokens (Restormer MDTA / XCiT style) ",
+       "p": 0.24
+      },
+      {
+       "text": "1 x d global context vector summary via attention-pooling / additive / separable self-attention combined elementwise with tokens (MobileViTv2 / SwiftFormer style) ",
+       "p": 0.24
+      },
+      {
+       "text": "M x d (1 < M << N) reduced-token summary via spatial pooling, strided/depthwise conv, or anchor/agent tokens",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "In student UNet stages that use attention, how are local convolutions and global linear attention organized relative to standard UNet ResBlock + SpatialTransformer modules?",
+     "options": [
+      {
+       "text": "Separate UNet convolutional ResBlocks (with timestep embedding) are retained, followed by an attention/Transformer block that ALSO contains spatial/depthwise convolutions (e.g., conv QKV or conv-FFN/MBConv) alongside linear attention",
+       "p": 0.34
+      },
+      {
+       "text": "Separate UNet convolutional ResBlocks serve as the local-conv component, followed by a linear-attention block having no spatial convolutions of its own (only 1x1 projections and optional pointwise MLP/GEGLU) ",
+       "p": 0.22
+      },
+      {
+       "text": "Unified hybrid blocks replace separate ResBlock + SpatialTransformer pairs, with local spatial convolution preceding global linear attention inside each block",
+       "p": 0.22
+      },
+      {
+       "text": "Unified hybrid blocks replace separate ResBlock + SpatialTransformer pairs, with global linear attention preceding the local spatial convolution / MBConv / conv-FFN sublayer",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "How is the dedicated latent-space perceptual loss computed within the single-stage distillation objective?",
+     "options": [
+      {
+       "text": "One-step predicted clean latent z0_hat (reconstructed from predicted noise/velocity at step t) is evaluated by a pretrained/adapted latent perceptual network (e.g., Latent-LPIPS / 4-channel VGG) alongside diffusion/output and intermediate feature losses",
+       "p": 0.66
+      },
+      {
+       "text": "Predicted noise/velocity outputs at step t are fed directly (without converting to z0_hat) into the latent perceptual network alongside output and intermediate feature losses",
+       "p": 0.14
+      },
+      {
+       "text": "Features from the frozen teacher UNet or VAE internal layers act as the latent perceptual loss without a separate VGG/LPIPS-style latent perceptual network",
+       "p": 0.1
+      },
+      {
+       "text": "Multi-step denoised student latents z0_hat are passed to a latent perceptual network during training",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q26/39/46/50 and Q43/47/51 returned None-of-the-above because earlier options bundled assumptions or missed non-kernel O(N) summaries (transposed channel attention, 1xD additive/separable vector context, or reduced tokens) and the exact relationship to UNet ResBlocks. Meanwhile Q48/49/52 nailed the latent-only single-stage distillation with a dedicated latent perceptual encoder (latent LPIPS/VGG without VAE decoding) and narrower/shallower student UNet compression. Next we cleanly partition: (1) exact algebraic tensor shape of the O(N) global attention, (2) exact block integration relative to UNet ResBlocks + SpatialTransformer, and (3) how latent perceptual loss is applied via one-step clean latent prediction.",
+   "guide_reason": "The candidate still misses key defining mechanisms: replacing both self- and cross-attention (global semantic prior) with Local-lambda and Interactive-lambda modules (content softmax(K)^T V plus positional mappings), DWConv residual blocks + Mix-FFN, and gradient-norm-based adaptive loss weighting. For the three questions, the global content lambda is an associative d x d key-value summary Q(softmax(K)^T V), the UNet retains separate (DWConv) ResBlocks alongside LlambdaMI blocks containing Mix-FFN/local convs, and E-LatentLPIPS evaluates one-step reconstructed clean latents.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    1
+   ],
+   "cost": 3.998552952621683,
+   "K": 138.3716174428574,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 18,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight mask-based image inpainting using an architecturally compressed Latent Diffusion Model (LDM) UNet\u2014taking channel-concatenated noisy latents, masked-image latents, and the downsampled mask\u2014distilled in a single stage from a larger quadratic-attention LDM-Inpainting teacher UNet. The student achieves per-step speedup under standard multi-step diffusion/DDIM sampling by using narrower channels and fewer blocks while retaining timestep-conditioned convolutional ResBlocks paired with hybrid attention blocks that combine non-recurrent associative dxd linear attention Q~(K~^T V) (such as channel/spatial-softmax Efficient Attention or normalized projections) sequentially with local depthwise/spatial convolutions (such as a convolutional FFN/MBConv). Single-stage training operates entirely in VAE latent space without pixel decoding, combining teacher output matching, intermediate UNet feature distillation, and a dedicated latent-space perceptual loss (e.g., Latent-LPIPS) on the one-step predicted clean latent z0_hat.",
+    "findings": [
+     "Replacing quadratic self-attention in a width- and depth-compressed student LDM-Inpainting UNet with sequential local convolutions and associative dxd global linear attention significantly cuts FLOPs, memory, and per-step latency while preserving both local texture coherence and global structural context across masked regions.",
+     "Single-stage latent-only knowledge distillation\u2014combining output matching, intermediate feature alignment, and a dedicated latent-space perceptual loss on one-step reconstructed clean latents without costly VAE decoding\u2014enables rapid, memory-efficient student training.",
+     "On standard natural-image inpainting benchmarks, the compressed linear-attention student matches or closely approaches the visual fidelity and perceptual quality of the full quadratic-attention teacher LDM at a fraction of the parameter count and inference cost."
+    ]
+   },
+   "p_submit": 0.35,
+   "questions": [
+    {
+     "question": "Which exact feature-map or normalization turns Q and K into Q~ and K~ inside the associative d x d linear attention Q~(K~^T V)?",
+     "options": [
+      {
+       "text": "Shen et al. Efficient Attention: channel-wise softmax over Q (across d) and spatial/token-wise softmax over K (across N)",
+       "p": 0.45
+      },
+      {
+       "text": "L2-normalization, RMSNorm, or cosine/unit-norm scaling of Q and K along the channel/head dimension",
+       "p": 0.22
+      },
+      {
+       "text": "Elementwise non-negative or gated activation on Q and K (e.g., sigmoid, SiLU/Swish, softplus, or exponential/Taylor kernel)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Inside the student UNet's hybrid attention/Transformer block (which follows the separate conv ResBlock), how are spatial/depthwise convolutions arranged with the linear attention?",
+     "options": [
+      {
+       "text": "Global linear-attention sublayer followed sequentially by a convolutional FFN / MixFFN / MBConv (1x1 conv -> 3x3 depthwise conv -> activation -> 1x1 conv)",
+       "p": 0.42
+      },
+      {
+       "text": "Depthwise/spatial convolutions compute or refine Q, K, V (and/or add a parallel depthwise-conv V branch) for linear attention, followed by an FFN/MLP",
+       "p": 0.25
+      },
+      {
+       "text": "A local depthwise/spatial convolutional mixer sublayer precedes the global linear-attention sublayer inside the block (Conv mixer -> Linear Attention [-> FFN])",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Which best specifies the exact single-stage latent distillation objective alongside the latent perceptual loss on one-step z0_hat?",
+     "options": [
+      {
+       "text": "Ground-truth noise/diffusion MSE + teacher noise/output distillation MSE + multi-stage UNet intermediate feature MSE (via 1x1 projection adapters) + Latent-LPIPS on z0_hat",
+       "p": 0.48
+      },
+      {
+       "text": "Teacher-only noise/output distillation loss + multi-stage intermediate UNet feature matching + Latent-LPIPS between student z0_hat and teacher z0_hat (or ground-truth z0), without a separate standard noise-to-GT MSE term",
+       "p": 0.32
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q53-Q55 narrowed the method tightly: (1) compressed student LDM-Inpainting UNet retains timestep-conditioned convolutional ResBlocks followed by a hybrid Transformer/attention block combining associative dxd linear attention Q~(K~^T V) with spatial/depthwise convolutions; (2) single-stage latent-only distillation combines teacher denoising output matching, intermediate feature matching, and a pretrained latent perceptual network (e.g., Latent-LPIPS) applied to the one-step reconstructed clean latent z0_hat without VAE decoding. Before high-probability submission, we ask three focused questions to pin down the exact Q/K normalization in Q~(K~^T V), the exact conv placement inside the attention block, and the exact distillation loss/compression details.",
+   "guide_reason": "All concrete options in Q1-Q3 miss core parts of Moebius: Q1 omits Lambda-layer content (softmax(K)^T V) plus positional mappings; Q2 omits Interactive-lambda cross-attention and Local-lambda's local window alongside Mix-FFN; Q3 wrongly specifies multi-stage feature MSE instead of coarse bottleneck + fine output + task + E-LatentLPIPS with adaptive gradient-norm weighting.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    3
+   ],
+   "cost": 8.417347659966044,
+   "K": 146.78896510282345,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 19,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight 2D mask-based image inpainting via an architecturally compressed Latent Diffusion Model (LDM) UNet trained with single-stage latent-space-only teacher-student distillation. Given a pretrained non-text-guided quadratic-attention LDM-Inpainting teacher UNet taking channel-concatenated noisy latent, masked-image latent, and downsampled mask, the method builds a narrower, shallower student UNet for standard multi-step/DDIM sampling. Separate timestep-conditioned convolutional ResBlocks are retained and followed by hybrid attention blocks that sequentially combine spatial/depthwise convolutions for local structure with non-recurrent global associative d x d linear attention Q~(K~^T V) for O(N) global context. The student is distilled end-to-end in a single latent-only phase\u2014without VAE pixel decoding\u2014combining denoising output alignment, intermediate UNet feature matching, and a dedicated latent-space perceptual loss (e.g., Latent-LPIPS/VGG on VAE latents) applied to one-step reconstructed clean latents z0_hat.",
+    "findings": [
+     "Compressing UNet width/depth and replacing quadratic self-attention with sequential spatial/depthwise-convolution plus global associative d x d linear-attention blocks substantially reduces per-step latency, FLOPs, and memory for fast or edge image inpainting under standard multi-step sampling.",
+     "Combining local convolutional mixing with global non-recurrent linear attention preserves sharp local boundary/texture continuity while propagating coherent global context into arbitrary masked interior regions.",
+     "Applying a dedicated latent-space perceptual network directly to one-step predicted clean latents z0_hat alongside output and intermediate feature distillation recovers high perceptual fidelity in a single training stage while avoiding costly VAE decoding.",
+     "Across standard natural-image inpainting benchmarks, the distilled linear-attention student closely matches the visual and perceptual quality of the larger quadratic-attention teacher UNet at a fraction of compute and memory."
+    ]
+   },
+   "p_submit": 0.16,
+   "questions": [
+    {
+     "question": "Which mathematical category characterizes how Q and K form Q~ and K~ in the student's associative d x d linear attention Q~(K~^T V)?",
+     "options": [
+      {
+       "text": "Smooth positive elementwise kernel on Q and K such as Softplus, Sigmoid, Exp, or shifted/non-negative GELU/SiLU",
+       "p": 0.22
+      },
+      {
+       "text": "Signed activation or normalization without a positive-kernel denominator (e.g., SiLU/GELU/identity or LayerNorm/RMSNorm/InstanceNorm/L1-norm on Q and K, using scaling or output normalization after Q~(K~^T V))",
+       "p": 0.22
+      },
+      {
+       "text": "Softmax or Lp-normalization along alternative or asymmetric axes (e.g., channel-wise softmax on both Q and K, spatial L1/L2 token normalization like SimA, or softmax/norm on only one of Q or K)",
+       "p": 0.18
+      },
+      {
+       "text": "Power/focused (|x|^p), polynomial/Taylor, sign-polarized, or learnable MLP/exponential feature map (e.g., Focused Linear Attention or Hedgehog style)",
+       "p": 0.13
+      },
+      {
+       "text": "A standard ReLU, ELU+1, Shen (channel-softmax Q, spatial-softmax K), or channel-L2 kernel IS used, augmented by an extra multiplicative gate, learnable temperature, or multi-scale depthwise QKV aggregation",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Inside the student UNet's hybrid attention block (following the separate conv ResBlock), what is the sequential macro-structure combining spatial/depthwise convolutions and global linear attention?",
+     "options": [
+      {
+       "text": "No separate FFN sublayer (replacing UNet AttnBlock): sequential pairing of a local conv / depthwise-separable / MBConv module and global linear attention (LocalConv -> LinearAttn or LinearAttn -> LocalConv)",
+       "p": 0.24
+      },
+      {
+       "text": "Mamba-inspired / gated conv-linear-attention block (e.g., MLLA / LinFusion style): linear expansion + depthwise 3x3 conv sequentially before global linear attention alongside a multiplicative gate branch (with or without an FFN)",
+       "p": 0.24
+      },
+      {
+       "text": "Three-part sequence or pre/post depthwise-conv residual stem (e.g., CPE/LocalConv -> LinearAttn -> FFN, or LinearAttn -> LocalConv refinement -> FFN)",
+       "p": 0.18
+      },
+      {
+       "text": "Two-sublayer Transformer (LinearAttn -> Conv-FFN or Conv-QKV LinearAttn -> FFN) distinguished by multi-scale depthwise QKV convs (LiteMLA-style), large/dilated kernels, or a gated depthwise FFN (GDFN)",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Why were previous specifications of the single-stage latent distillation objective (alongside the latent perceptual loss on one-step z0_hat) answered 'None of the above'?",
+     "options": [
+      {
+       "text": "An additional latent-space term is included beyond denoising output + intermediate features + latent perceptual loss (e.g., latent FFT/wavelet frequency loss, latent GAN loss, direct z0_hat L1/MSE, or attention-map loss)",
+       "p": 0.24
+      },
+      {
+       "text": "No extra loss category, and the latent perceptual network compares student z0_hat_S against the teacher's one-step reconstruction z0_hat_T rather than ground-truth clean z0",
+       "p": 0.24
+      },
+      {
+       "text": "No extra loss category, and the latent perceptual loss against clean z0 uses explicit timestep/SNR weighting or noise-level thresholding to downweight unreliable z0_hat at high-noise steps",
+       "p": 0.24
+      },
+      {
+       "text": "No extra loss category or special z0_hat weighting, but output/feature matching uses pure teacher KD without ground-truth noise loss (or vice versa) or channel-free relational/cosine/spatial-map feature alignment instead of 1x1-projected MSE",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 18 returned NOTA on Q56 (exact Q~, K~ mapping in associative d x d linear attention), Q57 (internal arrangement of spatial/depthwise convs with linear attention inside the hybrid block following the UNet ResBlock), and Q58 (exact single-stage latent distillation formulation alongside latent perceptual loss on one-step z0_hat). Q41 confirmed there is no extra pillar beyond the hybrid block and distillation strategy. We state a clean candidate removing any unconfirmed sub-assumptions (p_submit=0.16) and ask 3 orthogonal, broad-bucket questions to pinpoint Q56, Q57, and Q58.",
+   "guide_reason": "Q1 matches option 3 because the lambda content summary applies softmax only on K (softmax(K)^T V multiplied by Q). Q2 and Q3 are None of the above because the LlambdaMI block sequentially pairs Local-lambda (self-attention), Interactive-lambda (cross-attention with global semantic prior), and Mix-FFN, while the four-term latent distillation objective uses dynamic gradient-norm-ratio loss weighting.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    5,
+    5
+   ],
+   "cost": 8.843257333435515,
+   "K": 155.63222243625896,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 20,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight latent diffusion image inpainting via architectural compression and single-stage latent-space knowledge distillation of a pretrained quadratic-attention UNet Latent Diffusion Model (taking concatenated noisy latent, masked-image latent, and mask) into a compact hybrid linear-attention UNet.",
+    "findings": [
+     "Replaces quadratic self-attention in the student LDM-Inpainting UNet\u2014alongside narrower channels and fewer blocks\u2014with hybrid attention blocks (following standard timestep-conditioned convolutional ResBlocks) that pair local spatial/depthwise convolutions with global non-recurrent associative O(N d^2) linear attention Q~(K~^T V) using alternative/asymmetric-axis softmax or Lp-normalization on Q and K.",
+     "Trains the compressed student UNet in a single-stage teacher-student distillation framework entirely in VAE latent space without pixel-space VAE decoding during training.",
+     "Combines denoising output supervision and projected intermediate UNet feature matching with a dedicated latent-space perceptual loss (e.g., Latent-LPIPS / 4-channel VGG encoder) evaluated on the one-step reconstructed clean latent z0_hat.",
+     "Achieves substantial reductions in inference latency, FLOPs, and memory footprint under standard multi-step diffusion/DDIM sampling on natural-image inpainting benchmarks while preserving visual and structural completion fidelity."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "Within Q59, which specific normalization defines Q~ and K~ in the student's associative d x d linear attention Q~(K~^T V)?",
+     "options": [
+      {
+       "text": "Spatial-axis Lp-normalization (L1 or L2 norm across the N spatial tokens per channel, SimA-style) applied to Q and K",
+       "p": 0.34
+      },
+      {
+       "text": "Channel-axis softmax applied to BOTH Q and K (softmax_d(Q) * (softmax_d(K)^T V), optionally with temperature/scale)",
+       "p": 0.25
+      },
+      {
+       "text": "Asymmetric operators on Q vs. K: softmax on only one of Q or K, and Lp-norm or unnormalized/scaled linear projection on the other",
+       "p": 0.18
+      },
+      {
+       "text": "Asymmetric axes without Shen's (channel-Q, spatial-K) softmax: e.g., spatial softmax on Q + channel softmax on K, or channel Lp-norm on one + spatial Lp-norm on the other",
+       "p": 0.11
+      },
+      {
+       "text": "Normalization or softmax across the multi-head axis H (cross-head normalization) rather than solely along per-head channel d or spatial N",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Inside the student UNet's attention/Transformer module (which follows the separate conv ResBlock per Q54), how are spatial/depthwise convolutions structurally positioned?",
+     "options": [
+      {
+       "text": "Inside the linear-attention sublayer only (e.g., depthwise/multi-scale conv QKV projections or a local-conv residual branch fused with Q~(K~^T V)), followed by a standard pointwise/MLP/GEGLU FFN",
+       "p": 0.27
+      },
+      {
+       "text": "Inside BOTH the linear-attention sublayer (conv QKV or parallel local-conv branch) AND a depthwise-convolutional FFN sublayer",
+       "p": 0.25
+      },
+      {
+       "text": "Standard pointwise QKV linear-attention sublayer (no spatial conv inside attention) paired with a spatial/depthwise-convolutional FFN in a 2-sublayer Transformer block",
+       "p": 0.16
+      },
+      {
+       "text": "Attention-only hybrid module WITHOUT a separate FFN sublayer (local/depthwise convolutions + global linear attention + gating/projections directly replacing the SpatialTransformer)",
+       "p": 0.14
+      },
+      {
+       "text": "MobileViT / Unfold-Fold style module: local spatial convolutions -> patch unfolding/downsampling -> global linear attention -> folding/upsampling + convolutional skip fusion",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which exact set of loss terms comprises the single-stage latent-only distillation objective (Q48, Q55)?",
+     "options": [
+      {
+       "text": "4 terms: ground-truth diffusion loss (eps_s vs. true eps) + teacher output loss (eps_s vs. eps_t) + intermediate UNet feature matching + Latent-LPIPS on one-step z0_hat",
+       "p": 0.26
+      },
+      {
+       "text": "3 terms (teacher-only denoising target, no ground-truth eps MSE): teacher output loss (eps_s vs. eps_t) + intermediate UNet feature matching + Latent-LPIPS on one-step z0_hat",
+       "p": 0.24
+      },
+      {
+       "text": "Includes at least one additional latent loss (e.g., latent L1/MSE on z0_hat, attention/affinity matrix loss, latent FFT/frequency loss, or latent GAN loss) alongside eps, intermediate feature, and Latent-LPIPS losses",
+       "p": 0.28
+      },
+      {
+       "text": "3 terms (ground-truth eps MSE without separate eps_s vs. eps_t MSE): ground-truth diffusion loss + teacher intermediate UNet feature matching + Latent-LPIPS on one-step z0_hat",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q59 narrowed the associative d x d linear attention Q~(K~^T V) to alternative/asymmetric-axis softmax or Lp-normalization (such as spatial-token L1/L2 normalization like SimA, channel-wise softmax on both Q and K, or asymmetric normalization). Q54 confirmed UNet ResBlocks followed by a hybrid attention/Transformer block containing spatial/depthwise convolutions alongside linear attention, while Q60/Q61 rejected previous specific guesses on block topology and exact loss terms. We update our candidate with all confirmed components, set p_submit=0.22 in case the core essence is already sufficient, and ask 3 mutually exclusive partitioning questions to pinpoint: (1) the exact Q~/K~ normalization, (2) where spatial convolutions sit inside the attention block, and (3) the exact set of latent distillation loss terms.",
+   "guide_reason": "Q1=3 matches the lambda-layer content mapping where softmax is applied only to K (softmax(K)^T V) and multiplied by linearly projected Q. Q2=6 because LlambdaMI replaces both self- and cross-attention with Local-lambda (using a local positional lambda window) and Interactive-lambda followed by Mix-FFN, which none of options 1-5 match; Q3=1 matches the 4 latent distillation terms (task loss, teacher output KD, bottleneck feature KD, and E-LatentLPIPS), while submit=false as the candidate still misses the lambda formulation, cross-attention replacement, and adaptive gradient-norm weighting.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    6,
+    1
+   ],
+   "cost": 8.419657820653246,
+   "K": 164.0518802569122,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 21,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight mask-based 2D image inpainting in Latent Diffusion Models (LDMs), where a channel- and depth-compressed student UNet taking concatenated noisy latent, masked-image latent, and downsampled mask replaces quadratic self-attention blocks with hybrid spatial-convolution and asymmetric associative linear-attention blocks, trained via single-stage latent-space distillation.",
+    "findings": [
+     "Replaces expensive quadratic self-attention in the inpainting UNet's attention blocks (following standard timestep-conditioned ResBlocks) with an O(N) associative d x d linear attention Q~(K~^T V) using asymmetric normalization\u2014applying softmax to only one of Q or K and Lp-normalization or scaled linear projection to the other\u2014paired sequentially with local spatial/depthwise convolutions.",
+     "Compresses the student UNet architecture (narrower channel widths and fewer blocks/stages alongside the hybrid linear-attention + local-convolution blocks) to accelerate per-step inference under standard multi-step diffusion/DDIM sampling without multi-stage progressive training.",
+     "Trains the compressed linear-attention student end-to-end in a single latent-space-only distillation stage using four loss terms without costly VAE pixel decoding: ground-truth noise prediction loss, teacher noise output matching, intermediate UNet feature matching, and a dedicated Latent-LPIPS perceptual loss evaluated on the one-step reconstructed clean latent z0_hat.",
+     "Drastically reduces parameters, FLOPs, memory footprint, and inference latency compared to the quadratic-attention teacher LDM while preserving visual fidelity and coherent structure completion on standard natural-image inpainting benchmarks."
+    ]
+   },
+   "p_submit": 0.25,
+   "questions": [
+    {
+     "question": "In the student's asymmetric d x d linear attention Q~(K~^T V) (with N spatial tokens and d channels), which exact operators define Q~ and K~?",
+     "options": [
+      {
+       "text": "Channel-axis softmax on Q (along d) and L1/L2 normalization on K (along N or d)",
+       "p": 0.24
+      },
+      {
+       "text": "Channel-axis softmax on Q (along d) and unnormalized or scalar-scaled linear projection on K",
+       "p": 0.18
+      },
+      {
+       "text": "Spatial-axis softmax on K (along N) and L1/L2 normalization on Q (along d or N)",
+       "p": 0.26
+      },
+      {
+       "text": "Spatial-axis softmax on K (along N) and unnormalized or scalar-scaled linear projection on Q",
+       "p": 0.18
+      },
+      {
+       "text": "Spatial-axis softmax on Q (along N) or channel-axis softmax on K (along d), paired with Lp-norm or linear scaling on the other",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "Inside the student UNet's attention/Transformer module (following the separate conv ResBlock), which structural category describes how spatial/depthwise convolutions and linear attention are sequentially combined?",
+     "options": [
+      {
+       "text": "FFN-free 2-sublayer block: one Linear-Attention sublayer and one Local-Conv (e.g., DWConv / MBConv / ConvNeXt / ResConv) sublayer in either order, removing any separate channel MLP/FFN",
+       "p": 0.23
+      },
+      {
+       "text": "3-sublayer block: a dedicated Local-Conv mixer sublayer, a Linear-Attention sublayer, and a channel MLP/GEGLU FFN sublayer arranged sequentially (e.g., replacing one of LDM's two attention sublayers with a conv block)",
+       "p": 0.25
+      },
+      {
+       "text": "Conv-inside-Attention + channel FFN: spatial/depthwise convs act strictly inside the linear-attention sublayer (e.g., on V, output refinement, or strided/multi-scale K,V), followed by a standard channel MLP/GEGLU FFN",
+       "p": 0.2
+      },
+      {
+       "text": "Dual-conv 2-sublayer block: spatial/depthwise convs act BOTH inside the linear-attention sublayer (on QKV/V/output) AND inside a subsequent depthwise-convolutional FFN",
+       "p": 0.22
+      },
+      {
+       "text": "Pure 1x1-QKV Linear-Attention sublayer followed by a multi-scale/multi-kernel, dilated, or gated convolutional FFN",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q64 nailed the exact 4-term single-stage latent distillation objective (true noise loss, teacher noise loss, intermediate feature matching, and Latent-LPIPS on one-step z0_hat without VAE decoding). Q62 narrowed the associative dxd linear attention Q~(K~^T V) to asymmetric operators on Q vs. K (softmax on one, Lp-norm or scaled/unnormalized projection on the other). Only two defining details remain: (1) which axis/tensor gets softmax vs. Lp-norm/scaling in Q~(K~^T V), and (2) which exact sequential sublayer combination places spatial/depthwise convolutions alongside linear attention inside the student UNet's attention block. Two exhaustive partition questions will resolve both so we can submit confidently next turn.",
+   "guide_reason": "In the lambda modules, the content lambda matrix is formed via spatial/context-axis softmax on K (softmax(K)^T V) multiplied by linearly projected queries Q (Q1=4). Inside the LlambdaMI block, neither a 2-sublayer layout nor a standard channel-MLP 3-sublayer layout applies, as it replaces self-attention, cross-attention, and FFN with Local-lambda, Interactive-lambda, and Mix-FFN alongside DWConv residual blocks (Q2=6).",
+   "submit_flag": false,
+   "answers": [
+    4,
+    6
+   ],
+   "cost": 7.210896782498619,
+   "K": 171.26277703941082,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 22,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight mask-based image inpainting via architectural compression and single-stage latent-space distillation of a pretrained UNet-based Latent Diffusion Model (conditioned on channel-concatenated noisy latent, masked-image latent, and downsampled mask). The method compresses the teacher into a narrower, shallower student UNet for standard multi-step sampling, retaining timestep-conditioned convolutional ResBlocks while replacing quadratic attention modules with a sequential hybrid of local spatial/depthwise convolutional operations and O(N d^2) associative global linear attention Q~(K~^T V) that applies spatial-axis softmax across tokens N on keys K and an unnormalized/scalar-scaled linear projection on queries Q.",
+    "findings": [
+     "Combines local spatial/depthwise convolutions sequentially with non-recurrent O(N d^2) associative linear attention Q~(K~^T V)\u2014using spatial-axis softmax on K and scaled/unnormalized linear Q\u2014inside the compressed student UNet's attention modules to capture both local boundary coherence and global context efficiently.",
+     "Distills the wider quadratic-attention teacher UNet into the narrower, shallower student UNet in a single-stage latent-space-only training phase combining four objectives: ground-truth noise prediction loss, teacher noise-output matching, intermediate UNet feature matching, and a Latent-LPIPS perceptual loss on the one-step predicted clean latent z0_hat.",
+     "Evaluating perceptual quality directly on one-step reconstructed clean latents via a latent-space perceptual network eliminates costly VAE decoding to pixel space during distillation while preserving sharp textures and semantic consistency in inpainted regions.",
+     "Achieves substantial reductions in parameters, FLOPs, memory usage, and multi-step denoising latency compared to the teacher LDM-Inpainting model while maintaining strong visual quality on standard natural-image inpainting benchmarks."
+    ]
+   },
+   "p_submit": 0.72,
+   "questions": [
+    {
+     "question": "Inside the student UNet's hybrid attention module (following the separate conv ResBlock), what is the exact sequential layout of spatial/depthwise convolutions and Q~(K~^T V) linear attention?",
+     "options": [
+      {
+       "text": "Two-sublayer module with no separate MLP/FFN: Global linear attention followed by (or preceded by) a single local/depthwise/separable conv block",
+       "p": 0.22
+      },
+      {
+       "text": "Conv-sandwich module with no standard point-wise MLP: Local/depthwise conv block -> Global linear attention -> Local/depthwise/MBConv/gated-conv block",
+       "p": 0.22
+      },
+      {
+       "text": "Depthwise/spatial conv integrated into QKV projections (or added as a parallel/residual conv path on V/attn) -> Global linear attention -> Conv-FFN / Inverted-Residual / Gated-Conv FFN",
+       "p": 0.22
+      },
+      {
+       "text": "Three-sublayer Transformer block replacing cross-attention with a local conv mixer: Linear attention -> Local/depthwise conv mixer -> standard MLP/GEGLU FFN (or Local conv -> Linear attention -> MLP FFN) without conv QKV",
+       "p": 0.14
+      },
+      {
+       "text": "Multi-scale / multi-kernel or dilated depthwise convolutional mixer sequentially paired with Global linear attention",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We now have almost the entire method pinned down: compressing a channel-concatenated LDM-Inpainting teacher UNet into a narrower/shallower student UNet for multi-step sampling; replacing quadratic attention modules (following conv ResBlocks) with a sequential hybrid of local spatial/depthwise convolutions and O(Nd^2) associative linear attention Q~(K~^T V) using spatial-axis softmax on K and scaled/unnormalized Q; and training via single-stage latent-only distillation with four losses (ground-truth diffusion loss, teacher output loss, intermediate feature matching, and Latent-LPIPS on one-step z0_hat without VAE decoding). This likely already passes the judge (p_submit=0.72). We ask one focused question on the exact sequential conv + linear-attention module layout in case more detail is needed.",
+   "guide_reason": "None of options 1-5 accurately describe the three-sublayer LlambdaMI Transformer block (Local-lambda self-attention with windowed positional lambda, Interactive-lambda cross-attention for semantic priors, and Mix-FFN with depthwise conv). The current candidate still omits the lambda content/positional formulation, Interactive-lambda cross-attention, and gradient-norm-adaptive distillation weighting, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    6
+   ],
+   "cost": 5.158429362604482,
+   "K": 176.42120640201532,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 23,
+   "candidate": {
+    "setting_and_object": "A fast, lightweight Latent Diffusion Model (LDM) framework for mask-based 2D image inpainting on natural images (taking channel-concatenated noisy latent, masked-image latent, and downsampled mask), which compresses a pretrained quadratic-attention UNet teacher into a narrower, shallower hybrid student UNet trained via single-stage latent-space-only distillation.",
+    "findings": [
+     "Replaces expensive quadratic self-attention in the compressed student UNet (while retaining timestep-conditioned convolutional ResBlocks) with a hybrid module sequentially pairing local spatial/depthwise convolutions and non-recurrent O(N) associative d x d linear attention Q~(K~^T V), where K~ applies softmax normalization along the spatial token axis N to summarize V and Q~ is an unnormalized/scalar-scaled linear projection of Q.",
+     "Introduces an efficient single-stage teacher-student distillation procedure operating entirely in VAE latent space without expensive pixel-space VAE decoding during training.",
+     "Optimizes a four-term latent objective combining ground-truth diffusion noise loss, teacher noise-prediction matching, intermediate UNet feature alignment across compressed stages, and a dedicated Latent-LPIPS perceptual loss applied directly to the one-step predicted clean latent z0_hat at timestep t.",
+     "Achieves substantial reductions in parameters, FLOPs, memory, and per-step latency under standard multi-step diffusion/DDIM sampling while preserving competitive image completion fidelity on standard inpainting benchmarks."
+    ]
+   },
+   "p_submit": 0.58,
+   "questions": [
+    {
+     "question": "What is the macro stage composition of the student UNet's hybrid attention module (which follows the separate conv ResBlock)?",
+     "options": [
+      {
+       "text": "Single attention module with NO separate FFN sublayer (replacing UNet AttnBlock by combining spatial convolutions and Q~(K~^T V) linear attention)",
+       "p": 0.34
+      },
+      {
+       "text": "Two stages: Q~(K~^T V) attention stage followed by a spatial-convolutional FFN / MBConv stage",
+       "p": 0.24
+      },
+      {
+       "text": "Two stages: local spatial-convolution stage BEFORE the Q~(K~^T V) attention stage (with no FFN stage after it)",
+       "p": 0.14
+      },
+      {
+       "text": "Three or more stages (e.g., local-conv stage + Q~(K~^T V) attention stage + FFN stage, or two attention stages + FFN)",
+       "p": 0.14
+      },
+      {
+       "text": "Two stages: Q~(K~^T V) attention stage followed by a purely point-wise (1x1/linear) MLP/FFN stage",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "Relative to the Q~(K~^T V) global linear attention computation itself, where are spatial/local convolutions applied inside the attention stage?",
+     "options": [
+      {
+       "text": "Both before (on input or Q/K/V generation) AND after/alongside Q~(K~^T V) within the attention stage",
+       "p": 0.28
+      },
+      {
+       "text": "Before Q~(K~^T V) only (e.g., generating or refining Q, K, V or input features via spatial convs, with only 1x1/linear projection after)",
+       "p": 0.24
+      },
+      {
+       "text": "After Q~(K~^T V) only (e.g., 1x1/linear QKV projections followed by spatial conv refinement on the attended 2D feature map)",
+       "p": 0.2
+      },
+      {
+       "text": "Not inside the Q~(K~^T V) attention stage itself (which uses only 1x1/linear projections; spatial convs sit only in a separate sublayer)",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "Which type of spatial/local convolution is primarily used in the student UNet's hybrid attention module?",
+     "options": [
+      {
+       "text": "Ungated single-scale depthwise or depthwise-separable k x k convolution (e.g., 3x3 DWConv or MBConv)",
+       "p": 0.36
+      },
+      {
+       "text": "Multiplicatively gated spatial/depthwise convolution (e.g., Gated Convolution or ConvGLU / gated conv branch)",
+       "p": 0.24
+      },
+      {
+       "text": "Multi-scale or dilated spatial/depthwise convolutions (combining multiple kernel sizes or dilation rates)",
+       "p": 0.2
+      },
+      {
+       "text": "Ungated single-scale dense (full-channel) k x k convolution (e.g., standard 3x3 Conv)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have pinned down almost the entire paper: lightweight non-text LDM image inpainting via architectural UNet compression (narrower channels, fewer blocks) and single-stage latent-only distillation with 4 losses (GT noise, teacher noise KD, intermediate UNet feature matching, and dedicated Latent-LPIPS on one-step reconstructed z0_hat without VAE decoding). We also know the exact linear attention: associative d x d summary Q~(K~^T V) with spatial-axis softmax on K and linear/scaled Q. Previous micro-layout questions failed likely due to bundled assumptions on FFN presence, conv placement, and conv type. Three clean, orthogonal questions isolate stage structure, conv placement around Q~(K~^T V), and conv type while setting p_submit=0.58 since our candidate may already pass.",
+   "guide_reason": "The LlambdaMI block replaces SpatialTransformer's three sublayers with Local-lambda (self-attention), Interactive-lambda (cross-attention), and Mix-FFN (ungated 3x3 DWConv FFN), while inside Local-lambda the r=15 convolution computes a positional lambda in parallel with softmax(K)^T V rather than before, after, or both. The candidate is not ready for submission as it still omits the positional lambda, Interactive-lambda cross-attention for global semantic priors, and gradient-norm adaptive distillation loss weighting.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5,
+    1
+   ],
+   "cost": 9.620864912099067,
+   "K": 186.0420713141144,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 24,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight, edge-oriented latent diffusion image inpainting via an architecturally compressed student UNet distilled in a single latent-only stage from a pretrained non-text-guided LDM-Inpainting teacher UNet (taking channel-concatenated noisy latent, masked-image latent, and downsampled mask).",
+    "findings": [
+     "Replaces heavy quadratic SpatialTransformer attention in the compressed student UNet (narrower channels and fewer blocks while retaining timestep-conditioned convolutional ResBlocks) with a multi-stage hybrid module combining ungated single-scale depthwise/depthwise-separable convolutions and O(N d^2) associative global linear attention.",
+     "Formulates global non-recurrent linear attention asymmetrically as Q~(K~^T V), applying spatial-axis softmax across the N tokens on keys K to form a d x d global context summary multiplied by scaled/unnormalized linear queries Q.",
+     "Trains the compressed student UNet end-to-end in a single teacher-student distillation phase entirely in VAE latent space\u2014avoiding costly VAE pixel decoding during training\u2014via four losses: ground-truth noise prediction, teacher noise-output matching, intermediate UNet feature matching, and a pretrained Latent-LPIPS perceptual loss on the one-step predicted clean latent z0_hat.",
+     "Substantially reduces parameter count, memory footprint, FLOPs, and per-step latency under standard multi-step diffusion/DDIM sampling while maintaining competitive inpainting quality on standard natural-image benchmarks."
+    ]
+   },
+   "p_submit": 0.35,
+   "questions": [
+    {
+     "question": "What is the stage-level sequential structure of the student UNet's 3+ stage hybrid attention module (following the separate conv ResBlock)?",
+     "options": [
+      {
+       "text": "MobileViT-style 3-stage block: (1) local representation via depthwise/depthwise-separable convs, (2) global Transformer stage using Q(softmax_N(K)^T V) linear attention + FFN, and (3) conv/skip-concat fusion stage",
+       "p": 0.34
+      },
+      {
+       "text": "3-stage Conv-Attn-FFN (or Attn-Conv-FFN) block: a dedicated local DWConv/DSConv/MBConv mixer stage, a Q(softmax_N(K)^T V) linear-attention stage, and an MLP or Conv-FFN stage",
+       "p": 0.32
+      },
+      {
+       "text": "LDM BasicTransformerBlock-derived 3-stage block: two consecutive attention stages (attn1 -> attn2) plus an FFN/Conv-FFN stage",
+       "p": 0.12
+      },
+      {
+       "text": "4+ stage or sandwich/Macaron block (e.g., Conv/CPE -> Linear Attention -> Conv -> FFN, or FFN -> Linear Attention -> Conv -> FFN)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Why was Q69 ('where are spatial/local convolutions applied inside the Q~(K~^T V) attention stage itself?') answered 'None of the above'?",
+     "options": [
+      {
+       "text": "The Q(softmax_N(K)^T V) attention stage itself uses only pointwise/1x1/linear projections (no spatial k x k conv inside the attention op); all k x k DWConv/DSConv reside in the module's other stage(s)",
+       "p": 0.62
+      },
+      {
+       "text": "A residual depthwise convolution acts purely as Conditional Positional Encoding (CPE) on the stage input prior to normalization and linear QKV projections",
+       "p": 0.14
+      },
+      {
+       "text": "Depthwise/separable convolution is applied asymmetrically to only a subset of Q, K, V (e.g., K and V only, Q only, or a separate V skip path)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How is the student UNet's macro-architecture compressed relative to the teacher LDM-Inpainting UNet?",
+     "options": [
+      {
+       "text": "Reduced channel widths and fewer blocks per resolution stage across encoder/middle/decoder while keeping the multi-scale UNet stage hierarchy",
+       "p": 0.52
+      },
+      {
+       "text": "Block or stage pruning (e.g., BK-SDM style removal of middle or deepest resolution stages / specific ResBlock-Attention pairs) alongside channel reduction",
+       "p": 0.22
+      },
+      {
+       "text": "Asymmetric encoder-decoder compression or selective placement of hybrid linear-attention modules only at specific resolution levels",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q68-Q70 reveal the student UNet's attention module (following separate conv ResBlocks) has 3+ stages using ungated single-scale depthwise/depthwise-separable convolutions alongside associative d x d linear attention Q(softmax_N(K)^T V), while Q69's 'None of the above' strongly suggests no spatial conv sits inside the attention op itself (all k x k DWConv/DSConv reside in the other stages, e.g., MobileViT-style local-global-fusion or Conv-Attn-FFN). Our candidate already captures the setting, hybrid linear-attention architecture, and 4-term latent-only distillation with one-step z0_hat Latent-LPIPS (`p_submit=0.35`). Three focused questions resolve the exact 3+ stage layout, conv placement, and UNet compression topology.",
+   "guide_reason": "Q1=3 reveals the BasicTransformerBlock-derived 3-stage layout (Local-lambda self-attention -> Interactive-lambda cross-attention -> Mix-FFN). Q2=4 and Q3=4 avoid false claims because Local-lambda incorporates a local-window positional lambda mapping inside the attention stage, and the parameter compression relies heavily on DWConv ResBlocks, Mix-FFN, and lambda modules rather than the stated macro-pruning schemes; candidate is not ready for submission yet.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    4,
+    4
+   ],
+   "cost": 10.324238255574564,
+   "K": 196.36630956968895,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 25,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight mask-based 2D image inpainting via architectural compression and single-stage latent-space distillation of a pretrained Latent Diffusion Model (LDM) inpainting UNet (taking concatenated noisy latent, masked-image latent, and downsampled mask). The compressed student UNet retains convolutional ResBlocks while modifying the 3-stage BasicTransformerBlocks (attn1 -> attn2 -> FFN) inside SpatialTransformers to combine ungated depthwise/depthwise-separable convolutions with non-recurrent associative d x d global linear attention Q~(K~^T V) using asymmetric projections: spatial-axis softmax on K and unnormalized/scaled linear Q.",
+    "findings": [
+     "Replacing quadratic self-attention in LDM-Inpainting UNet Transformer blocks with asymmetric spatial-softmax-K linear attention Q~(K~^T V) paired with depthwise convolutions preserves global context coherence and local texture continuity at linear complexity.",
+     "Compressing the student UNet architecture (channels/blocks and linear-conv hybrid blocks) substantially cuts FLOPs, parameter count, memory footprint, and multi-step denoising latency for edge/on-device inpainting.",
+     "Single-stage latent-only teacher-student distillation combining ground-truth noise loss, teacher noise matching, intermediate UNet feature matching, and Latent-LPIPS on one-step predicted clean latents z0_hat avoids costly VAE pixel decoding during training while maintaining high visual fidelity on standard inpainting benchmarks."
+    ]
+   },
+   "p_submit": 0.16,
+   "questions": [
+    {
+     "question": "In the student's 3-stage BasicTransformerBlock (attn1 -> attn2 -> FFN) inside SpatialTransformer, what are the three stages and where does the ungated depthwise/depthwise-separable convolution (Q70) reside?",
+     "options": [
+      {
+       "text": "One of attn1/attn2 is replaced by a depthwise/depthwise-separable conv mixer, the other is Q~(K~^T V) linear attention, and stage 3 is a standard (non-conv) FFN",
+       "p": 0.22
+      },
+      {
+       "text": "One of attn1/attn2 is replaced by a depthwise/depthwise-separable conv mixer, the other is Q~(K~^T V) linear attention, and stage 3 ALSO uses depthwise conv (Conv-FFN",
+       "p": 0.14
+      },
+      {
+       "text": "Both attn1 and attn2 are Q~(K~^T V) self-attention (no spatial conv inside them), and depthwise/separable conv is ONLY in stage 3 (Conv-FFN) and/or SpatialTransformer proj_in/out",
+       "p": 0.24
+      },
+      {
+       "text": "Both attn1 and attn2 are Q~(K~^T V) self-attention augmented with depthwise/separable conv, followed by a standard (non-conv) FFN",
+       "p": 0.12
+      },
+      {
+       "text": "Both attn1 and attn2 are Q~(K~^T V) self-attention augmented with depthwise/separable conv, AND stage 3 is ALSO a Conv-FFN",
+       "p": 0.12
+      },
+      {
+       "text": "attn1 is Q~(K~^T V) self-attention while attn2 cross-attends to external/mask conditioning tokens, with depthwise conv in attention and/or Conv-FFN",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How specifically is the student UNet's macro-architecture compressed relative to the teacher LDM-Inpainting UNet (resolving Q73)?",
+     "options": [
+      {
+       "text": "UNet ResBlocks (and/or down/upsamplers) are ALSO converted to lightweight/depthwise-separable/group convolutions alongside width and/or depth reduction",
+       "p": 0.22
+      },
+      {
+       "text": "Standard conv ResBlocks are kept; compression uses structured/importance-based pruning or channel/block slicing derived from the teacher UNet",
+       "p": 0.15
+      },
+      {
+       "text": "Standard conv ResBlocks are kept; BOTH channel widths AND ResBlocks per stage are reduced across the UNet while keeping all resolution levels",
+       "p": 0.22
+      },
+      {
+       "text": "Standard conv ResBlocks are kept; the number of spatial resolution levels (down/upsampling stages) is reduced alongside width and/or block reduction",
+       "p": 0.13
+      },
+      {
+       "text": "Standard conv ResBlocks are kept; compression is asymmetric or stage-selective (e.g., encoder vs. decoder asymmetry, or pruning blocks/attention only at specific stages/resolutions",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "In the 4-term single-stage latent distillation objective (Q64), how is intermediate UNet feature matching formulated between the compressed student and larger teacher?",
+     "options": [
+      {
+       "text": "Trainable 1x1-conv / linear projections align channels across encoder, bottleneck, and decoder stages with standard elementwise (MSE/L1/cosine) loss and no mask weighting",
+       "p": 0.38
+      },
+      {
+       "text": "Trainable 1x1-conv / linear projections match features on ONLY a subset of UNet parts (e.g., bottleneck/decoder only, or attention outputs only) with elementwise loss",
+       "p": 0.22
+      },
+      {
+       "text": "Projection-free relational, Gram/affinity, or spatial-energy map matching handles mismatched channel widths without trainable 1x1 projections",
+       "p": 0.12
+      },
+      {
+       "text": "Outer stage output channel widths match the teacher (compression is internal/block-count), enabling direct unprojected elementwise feature matching",
+       "p": 0.12
+      },
+      {
+       "text": "Mask-weighted, boundary-aware, or frequency/wavelet-domain intermediate feature distillation",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q71 confirmed the student's attention module derives from LDM's 3-stage BasicTransformerBlock (attn1 -> attn2 -> FFN/Conv-FFN), paired with Q70's ungated depthwise/separable convolution and Q65's asymmetric Q~(K~^T V) linear attention (spatial softmax on K, linear Q). Q72 and Q73 returned None of the above, indicating we need the exact assignment of attn1, attn2, and FFN (and where DWConv sits) plus the exact UNet macro-compression rule and intermediate feature distillation formulation.",
+   "guide_reason": "The candidate still misses Interactive-lambda cross-attention to external semantic priors, DWConv residual blocks + Mix-FFN, coarse bottleneck-only KD, and dynamic gradient-norm loss weighting, so submit is false. Options 6, 1, and 2 truthfully reveal the self/cross-attention + Conv-FFN block structure, DWConv ResBlock compression, and bottleneck-subset feature matching.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    1,
+    2
+   ],
+   "cost": 8.264244099045545,
+   "K": 204.6305536687345,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 26,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight mask-based 2D image inpainting in VAE latent space via architectural compression and single-stage latent knowledge distillation of a pretrained UNet-based Latent Diffusion Inpainting model (which takes concatenated noisy latent, masked-image latent, and downsampled mask under multi-step diffusion/DDIM sampling). The student UNet reduces width/depth, replaces standard UNet ResBlocks (and/or up/downsamplers) with lightweight depthwise-separable/group-convolutional blocks, and converts the 3-stage SpatialTransformer BasicTransformerBlocks (self-attention -> cross-attention -> FFN) to pair non-recurrent associative d x d global linear attention Q(softmax_spatial(K)^T V) (spatial-axis softmax on keys K with linear projection on queries Q) alongside ungated depthwise/depthwise-separable convolutions to preserve local spatial detail and global context in O(N) complexity. The student is trained end-to-end in a single stage entirely in latent space\u2014without VAE pixel decoding\u2014using four losses: ground-truth diffusion noise loss, teacher noise-output distillation loss, intermediate UNet feature matching on selected modules via learnable 1x1-conv/linear projections, and a dedicated latent-space perceptual loss (Latent-LPIPS / latent VGG) evaluated on the one-step predicted clean latent z0_hat.",
+    "findings": [
+     "Replacing quadratic self-attention and heavy UNet convolutions with hybrid Q(softmax_spatial(K)^T V) global linear attention and lightweight depthwise-separable convolutions substantially cuts parameters, FLOPs, memory usage, and per-step latency for latent diffusion inpainting.",
+     "Single-stage latent-only distillation\u2014combining ground-truth diffusion supervision, teacher output matching, projected intermediate UNet feature alignment, and decoding-free Latent-LPIPS on one-step reconstructed clean latents z0_hat\u2014avoids costly VAE decoding during training while recovering perceptual sharpness and semantic consistency.",
+     "Across standard natural-image mask-inpainting benchmarks, the compressed linear-attention student matches or closely approaches the larger quadratic-attention LDM-Inpainting teacher in perceptual quality and fidelity at a fraction of the computational cost."
+    ]
+   },
+   "p_submit": 0.68,
+   "questions": [
+    {
+     "question": "Inside the student's 3-stage BasicTransformerBlock (attn1 -> attn2 -> FFN), how are linear attention and ungated depthwise/depthwise-separable convolutions distributed across the three stages?",
+     "options": [
+      {
+       "text": "Both attn1 and attn2 use linear attention, while the depthwise/depthwise-separable conv resides in a Conv-FFN stage (with no spatial conv inside attn1/attn2)",
+       "p": 0.28
+      },
+      {
+       "text": "attn1 uses Q(softmax_N(K)^T V) linear self-attention while attn2 keeps standard cross-attention (over few conditioning tokens), with depthwise conv in a Conv-FFN stage only",
+       "p": 0.24
+      },
+      {
+       "text": "Depthwise/depthwise-separable conv is applied inside attn1 (and/or attn2) on Q/K/V, values, or a parallel local branch, while the FFN remains a pointwise/MLP/GEGLU stage",
+       "p": 0.18
+      },
+      {
+       "text": "Depthwise/depthwise-separable conv is used in BOTH the attention stage(s) AND a Conv-FFN stage inside the 3-stage block",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "In the non-text-guided LDM-Inpainting setup (Q34, Q74), what conditioning tokens does attn2 cross-attend to inside the SpatialTransformer block?",
+     "options": [
+      {
+       "text": "Tokens/features encoded from the masked input image and/or binary mask via a dedicated conditioning encoder or spatial projection pathway",
+       "p": 0.35
+      },
+      {
+       "text": "Fixed, unconditional/null, or learned context/class tokens retained from the pretrained LDM SpatialTransformer conditioning interface",
+       "p": 0.3
+      },
+      {
+       "text": "Pooled or multi-scale summary tokens derived from the UNet's own latent feature maps",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.17
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We now have the complete core architecture and training framework: compressing a pretrained LDM-Inpainting UNet into a fast, lightweight student UNet using reduced width/depth, depthwise-separable/group-conv ResBlocks, and 3-stage SpatialTransformer blocks combining global associative linear attention Q(softmax_N(K)^T V), cross-attention, and ungated depthwise convolutions, trained via single-stage 4-term decoding-free latent distillation (ground-truth noise, teacher noise, 1x1-projected subset UNet feature matching, and Latent-LPIPS on one-step reconstructed z0_hat). This likely suffices for the judge (p_submit=0.68), while two targeted questions resolve DWConv placement and cross-attention conditioning if needed.",
+   "guide_reason": "In Q1, both attn1 and attn2 are replaced by Local-lambda and Interactive-lambda layers (content softmax(K)^T V plus positional lambda mappings, where Local-lambda uses an r=15 spatial 3D positional convolution rather than having no spatial conv or standard DWConv), paired with Mix-FFN (which contains 3x3 DWConv), so None of the above holds. In Q2, the teacher PixelHacker and student Moebius use learned Latent Categories Guidance (LCG) embeddings (plus null tokens for CFG) via the SpatialTransformer cross-attention interface, matching option 2; the candidate still omits Interactive-lambda, positional lambdas, and adaptive gradient-norm distillation weighting, so submit=false.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2
+   ],
+   "cost": 6.4397154729945,
+   "K": 211.070269141729,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 27,
+   "candidate": {
+    "setting_and_object": "A lightweight, fast latent diffusion image inpainting framework for resource-constrained and edge deployment that compresses and linearizes a pretrained UNet-based Latent Diffusion Model (conditioned on channel-concatenated noisy latent, masked-image latent, and downsampled mask) into a compact hybrid linear-attention and depthwise-convolutional student UNet trained via single-stage latent-space-only knowledge distillation.",
+    "findings": [
+     "The student UNet achieves per-step speed, FLOPs, and memory reductions under standard multi-step diffusion/DDIM sampling through narrower widths and/or fewer blocks alongside converting heavy convolutional ResBlocks (retaining timestep conditioning) and/or up/downsamplers into lightweight depthwise-separable or group convolutional modules.",
+     "Inside the UNet's SpatialTransformer blocks, the 3-stage BasicTransformerBlock (attn1 -> attn2 cross-attending to the pretrained LDM context tokens -> FFN) replaces quadratic spatial self-attention (attn1) with non-recurrent O(N d^2) associative linear attention Q~(K~^T V) defined by asymmetric operators\u2014spatial-axis softmax across the N tokens on keys K and an unnormalized/scaled linear projection on queries Q\u2014paired sequentially with ungated single-scale depthwise/depthwise-separable convolutions for local spatial mixing.",
+     "Student parameters are learned end-to-end in a single distillation stage entirely within VAE latent space (without pixel-space VAE decoding during training) using four losses: ground-truth noise-prediction loss, teacher noise-prediction output matching, intermediate UNet feature matching on a subset of network components via trainable 1x1-conv/linear projections, and a dedicated latent-space perceptual loss (Latent-LPIPS) on the one-step reconstructed clean latent z0_hat.",
+     "Combining the asymmetric linear self-attention + lightweight depthwise-convolutional UNet with the four-term latent-only perceptual and feature distillation objective preserves natural-image inpainting fidelity while substantially reducing model size and inference latency relative to the teacher LDM-Inpainting model."
+    ]
+   },
+   "p_submit": 0.68,
+   "questions": [
+    {
+     "question": "Inside the student UNet's SpatialTransformer module (containing BasicTransformerBlock: attn1 -> attn2 -> FFN), where specifically are the ungated depthwise/depthwise-separable convolutions placed (independent of attn2's formulation)?",
+     "options": [
+      {
+       "text": "Only in the FFN stage (replacing the standard FFN with an ungated Conv-FFN / inverted-residual depthwise-conv block), with no spatial convolution inside attn1 or attn2",
+       "p": 0.28
+      },
+      {
+       "text": "Only inside the attention stage(s) (e.g., depthwise conv on Q/K/V projections, on V/residual local branch, or on the attention output), while the FFN remains purely point-wise/MLP",
+       "p": 0.24
+      },
+      {
+       "text": "In BOTH the attention stage (e.g., conv QKV, local-value branch, or conv output) AND the FFN stage (ungated Conv-FFN)",
+       "p": 0.2
+      },
+      {
+       "text": "Outside the 3-stage BasicTransformerBlock inside the SpatialTransformer wrapper (e.g., replacing proj_in/proj_out or adding a pre/post depthwise-conv local mixer around the block)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "In the 4-term single-stage latent distillation objective, which specific subset of UNet features is aligned via trainable 1x1-conv / linear projections?",
+     "options": [
+      {
+       "text": "End-of-stage / multi-scale resolution feature maps across encoder, bottleneck, and decoder levels (e.g., stage outputs / skip-connection points)",
+       "p": 0.3
+      },
+      {
+       "text": "Outputs of a specific module type only across stages (specifically SpatialTransformer/attention outputs only, or ResBlock outputs only)",
+       "p": 0.26
+      },
+      {
+       "text": "Bottleneck (mid-block) and decoder (upsampling) features only, omitting encoder-only intermediate features",
+       "p": 0.2
+      },
+      {
+       "text": "Encoder and bottleneck features only, omitting decoder intermediate features",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "With Q74-Q76 and Q78 confirmed, we now have the full architecture and distillation framework: compressed LDM-Inpainting student UNet with lightweight depthwise-separable/group-conv ResBlocks, SpatialTransformer BasicTransformerBlocks replacing quadratic self-attention (attn1) with asymmetric spatial-key-softmax linear attention Q~(K~^T V) alongside ungated depthwise convolutions while preserving attn2 context cross-attention, trained via single-stage 4-term latent-only distillation (GT diffusion, teacher output, projected subset feature matching, and one-step Latent-LPIPS). Q77 likely failed due to bundling attn2 type with DWConv placement. Our candidate likely passes now (p_submit=0.68); if not, two clean decoupled questions pinpoint exact DWConv placement and feature-matching subset.",
+   "guide_reason": "In Q1, Mix-FFN holds the 3x3 DWConv while Local-lambda (attn1) uses a non-depthwise r=15 spatial positional-lambda convolution, making both Option 1 ('no spatial convolution inside attn1') and Option 3 false; in Q2, intermediate feature distillation aligns only the coarse bottleneck feature rather than multi-stage subsets. The candidate still misses Interactive-lambda cross-attention, positional lambdas, and gradient-norm adaptive loss weighting, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5
+   ],
+   "cost": 7.539251146545414,
+   "K": 218.6095202882744,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 28,
+   "candidate": {
+    "setting_and_object": "A lightweight, fast Latent Diffusion Model (LDM) framework for mask-based image inpainting on natural images that compresses and distills a pretrained quadratic-attention LDM-Inpainting teacher UNet (operating on channel-concatenated noisy latent, masked-image latent, and downsampled mask under standard multi-step sampling) into an efficient hybrid linear-attention student UNet. The student reduces UNet width and depth, converts standard convolutional ResBlocks and sampling layers into lightweight depthwise-separable/group convolutions, and replaces quadratic self-attention (attn1) inside the 3-stage SpatialTransformer blocks (attn1 -> attn2 -> FFN, retaining pretrained LDM context cross-attention in attn2) with global O(N d^2) associative linear attention Q(softmax_N(K)^T V) using spatial-axis softmax on keys K and linear/scaled queries Q, sequentially paired with ungated single-scale depthwise/depthwise-separable spatial convolutions.",
+    "findings": [
+     "Trained via single-stage end-to-end knowledge distillation purely in VAE latent space (without pixel-space VAE decoding during training) using a four-term objective: ground-truth noise prediction loss, teacher noise-output distillation loss, intermediate UNet feature matching on a subset of UNet representations via trainable 1x1-conv/linear projections, and a dedicated Latent-LPIPS perceptual loss applied directly to the one-step predicted clean latent z0_hat.",
+     "Combining global spatial-softmax associative linear self-attention Q(softmax_N(K)^T V) with local ungated depthwise/depthwise-separable convolutions preserves both global semantic coherence across masked regions and fine local spatial structure while removing quadratic O(N^2) attention bottlenecks.",
+     "Architectural per-step UNet compression paired with latent-only multi-level feature and latent-perceptual distillation achieves substantial reductions in parameter count, FLOPs, memory footprint, and inference latency for edge/on-device inpainting while maintaining competitive reconstruction fidelity against heavy quadratic-attention teachers."
+    ]
+   },
+   "p_submit": 0.42,
+   "questions": [
+    {
+     "question": "Partitioning the student UNet's SpatialTransformer into W (2D wrapper outside BasicTransformerBlock, e.g., proj_in/proj_out or pre/post 2D conv), S1 (attn1 self-attention), S2 (attn2 cross-attention), and S3 (FFN), which exact subset contains ungated k x k depthwise/depthwise-separable convolutions?",
+     "options": [
+      {
+       "text": "Exclusively S1 (only inside attn1; not in W, S2, or S3)",
+       "p": 0.16
+      },
+      {
+       "text": "Exclusively S3 (only inside FFN; not in W, S1, or S2)",
+       "p": 0.15
+      },
+      {
+       "text": "Exclusively W (only in the 2D SpatialTransformer wrapper outside BasicTransformerBlock; not in S1, S2, or S3)",
+       "p": 0.22
+      },
+      {
+       "text": "Both S1 and S3 without S2 (i.e., {S1, S3} or {W, S1, S3})",
+       "p": 0.17
+      },
+      {
+       "text": "Any subset including S2 (attn2 also contains k x k depthwise/depthwise-separable conv, e.g., {S1, S2} or {S1, S2, S3} or {W, S1, S2, S3})",
+       "p": 0.15
+      },
+      {
+       "text": "W combined with either S1 or S3, but not both and not S2 (i.e., {W, S1} or {W, S3})",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    },
+    {
+     "question": "Regardless of which SpatialTransformer sub-component(s) contain it, how is the ungated k x k depthwise/depthwise-separable convolution parameterized and connected?",
+     "options": [
+      {
+       "text": "Depthwise-separable unit (k x k DWConv + 1x1 PWConv, or 1x1 PWConv + k x k DWConv, without inverted-bottleneck 1x1-DW-1x1 sandwich) directly replacing dense Linear/1x1 layer(s)",
+       "p": 0.24
+      },
+      {
+       "text": "Inverted-bottleneck / Conv-MLP unit (1x1/Linear -> k x k DWConv -> activation -> 1x1/Linear, e.g., MBConv / MixFFN style)",
+       "p": 0.22
+      },
+      {
+       "text": "Pure k x k depthwise conv (groups = C, not paired into a DW+PW unit or 1x1-DW-1x1 bottleneck) applied serially or as a residual enhancer (e.g., x + DWConv(x) or DWConv on Q/K/V/output)",
+       "p": 0.2
+      },
+      {
+       "text": "Parallel local-conv branch summed or fused alongside the global linear-attention branch within the same stage (e.g., GlobalLinearAttn + LocalConv)",
+       "p": 0.14
+      },
+      {
+       "text": "Multiple distinct conv parameterizations used across SpatialTransformer (e.g., depthwise-separable projections/wrapper plus an inverted-bottleneck Conv-FFN or residual DWConv)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "Let parts(F) be the non-empty subset of UNet macro-regions {E = Encoder/input_blocks, M = Middle/bottleneck, D = Decoder/output_blocks} from which intermediate features F are matched via 1x1-conv/linear projections in the 4-term loss. Which holds?",
+     "options": [
+      {
+       "text": "parts(F) = {E, M, D} (includes Encoder, Bottleneck, and Decoder), matching stage/scale-level or non-attention-exclusive block outputs across all or selected scales",
+       "p": 0.22
+      },
+      {
+       "text": "parts(F) = {E, M, D} (includes Encoder, Bottleneck, and Decoder), matching EXCLUSIVELY SpatialTransformer / attention-module tensors",
+       "p": 0.15
+      },
+      {
+       "text": "parts(F) = {M, D} (Bottleneck and Decoder only; no Encoder features)",
+       "p": 0.17
+      },
+      {
+       "text": "parts(F) = {E, D} (Encoder and Decoder only, e.g., matched encoder/decoder stages or skip connections; no Bottleneck)",
+       "p": 0.16
+      },
+      {
+       "text": "parts(F) = {D} (Decoder output_blocks only; neither Encoder nor Bottleneck)",
+       "p": 0.12
+      },
+      {
+       "text": "parts(F) = {M} (Bottleneck middle_block only; neither Encoder nor Decoder)",
+       "p": 0.08
+      },
+      {
+       "text": "parts(F) = {E} or {E, M} (Encoder only, or Encoder + Bottleneck only; no Decoder output_blocks)",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 27 likely missed judge acceptance because Q78 just corrected attn2 (it retains the pretrained LDM fixed/null/learned context cross-attention interface rather than mask cross-attention) and because two core details remain unresolved by prior None-of-the-above answers: (1) where and how the ungated kxk depthwise/depthwise-separable convolution sits inside SpatialTransformer alongside Q(softmax_N(K)^T V) linear self-attention, and (2) which exact UNet macro-parts are aligned via 1x1-conv/linear projections in the 4-term latent distillation loss. We update the candidate with Q78, set p_submit=0.42, and ask three mathematically exhaustive partition questions covering {W, S1, S2, S3}, the conv parameterization, and all 7 subsets of {Encoder, Bottleneck, Decoder}.",
+   "guide_reason": "Inside the LlambdaMI SpatialTransformer block, the ungated k x k depthwise convolution resides exclusively in the Mix-FFN stage (S3) as a 1x1/Linear -> DWConv -> activation -> 1x1/Linear unit, while intermediate feature distillation matches only the coarse bottleneck features (M). The candidate still omits Mix-FFN, bottleneck-only coarse alignment, Interactive-lambda cross-attention, positional lambdas, and adaptive gradient-norm weighting, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2,
+    6
+   ],
+   "cost": 9.35112154972551,
+   "K": 227.96064183799993,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 29,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight mask-based image inpainting via architectural compression and single-stage latent-space knowledge distillation of a pretrained Latent Diffusion Model (LDM-Inpainting UNet operating on channel-concatenated noisy VAE latent, masked-image latent, and downsampled mask). A compact student UNet is constructed by reducing channel width and/or block depth, replacing standard heavy convolutions in UNet ResBlocks (and/or up/downsamplers) with lightweight depthwise-separable or group convolutions, and converting SpatialTransformer blocks (3-stage BasicTransformerBlock: attn1 -> attn2 -> FFN) into hybrid global-linear-attention + local-convolution blocks: quadratic self-attention (attn1) is replaced by associative O(N d^2) linear attention Q(softmax_N(K)^T V) using spatial-axis softmax over keys K and scaled/unnormalized linear queries Q, cross-attention (attn2) over the pretrained fixed/learned conditioning interface is retained/lightened, and the FFN is replaced by an ungated inverted-bottleneck depthwise-convolutional MLP (1x1/Linear -> k x k DWConv -> activation -> 1x1/Linear, MixFFN style) to restore local spatial detail. The student is trained end-to-end in a single stage entirely in VAE latent space (without costly pixel-space VAE decoding) using a four-term objective: ground-truth diffusion noise-prediction loss, teacher noise-output matching, bottleneck-only (middle_block) intermediate feature alignment via a trainable 1x1-conv/linear projection, and a dedicated latent-space perceptual loss (Latent-LPIPS / latent VGG) evaluated on the one-step reconstructed clean latent z0_hat.",
+    "findings": [
+     "Pairing associative spatial-key-softmax global linear self-attention Q(softmax_N(K)^T V) with an inverted-bottleneck depthwise-convolutional FFN (MixFFN) and depthwise-separable UNet ResBlocks preserves global structural coherence and local texture continuity in masked regions while eliminating quadratic attention overhead.",
+     "Performing single-stage distillation purely in VAE latent space\u2014combining diffusion noise loss, teacher output matching, projected bottleneck (middle_block) feature alignment, and Latent-LPIPS on one-step predicted clean latents z0_hat\u2014avoids expensive VAE decoding during training while recovering sharp perceptual quality.",
+     "On standard natural-image inpainting benchmarks under standard multi-step diffusion/DDIM sampling, the compressed linear-attention student UNet achieves large reductions in parameter count, FLOPs, memory footprint, and inference latency compared to the teacher LDM-Inpainting model with competitive visual fidelity."
+    ]
+   },
+   "p_submit": 0.88,
+   "questions": [
+    {
+     "question": "Which combination describes (i) how attn2 (cross-attention) is handled in the student's BasicTransformerBlock and (ii) what reference latent the Latent-LPIPS loss compares student one-step z0_hat against?",
+     "options": [
+      {
+       "text": "attn2 uses the same Q(softmax(K)^T V) linear-attention formulation (or standard short-context cross-attention), and Latent-LPIPS compares student z0_hat against ground-truth clean latent z0",
+       "p": 0.55
+      },
+      {
+       "text": "attn2 uses the same Q(softmax(K)^T V) linear-attention formulation (or standard short-context cross-attention), and Latent-LPIPS compares student z0_hat against teacher one-step predicted latent z0_hat_teacher",
+       "p": 0.27
+      },
+      {
+       "text": "attn2 is converted to an identity/bypass or merged linear layer on the fixed context, while Latent-LPIPS compares student z0_hat against z0 or z0_hat_teacher",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q81-Q83 resolved the remaining architectural and distillation specifics: inside the 3-stage BasicTransformerBlock (attn1 -> attn2 -> FFN), ungated k x k depthwise convolution resides exclusively in the FFN as an inverted-bottleneck Conv-MLP / MixFFN unit, paired with spatial-key-softmax linear self-attention Q(softmax_N(K)^T V) in attn1, alongside lightweight depthwise-separable/group-conv UNet ResBlocks and width/depth compression. Furthermore, intermediate feature distillation via 1x1/linear projection applies specifically to the UNet bottleneck (middle_block) within the 4-term latent-only objective (diffusion noise loss, teacher output loss, bottleneck feature loss, and Latent-LPIPS on one-step z0_hat). This fully captures the paper's setting, architecture, and distillation mechanism; I set p_submit=0.88 with one backup refinement question.",
+   "guide_reason": "In Moebius, cross-attention is replaced by Interactive-lambda (which combines a content lambda softmax(K)^T V with a positional lambda mapping, rather than pure Q(softmax(K)^T V) or standard cross-attention), and the candidate still omits both the positional/local-lambda mechanism and the dynamic gradient-norm loss weighting in distillation.",
+   "submit_flag": false,
+   "answers": [
+    4
+   ],
+   "cost": 6.7027498788282935,
+   "K": 234.66339171682822,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 30,
+   "candidate": {
+    "setting_and_object": "A lightweight, fast latent diffusion image inpainting framework designed for resource-constrained/on-device inference, compressing a pretrained quadratic-attention Latent Diffusion Model (LDM) inpainting UNet (taking channel-concatenated noisy latent, masked-image latent, and downsampled mask) into a compact hybrid linear-attention student UNet trained via single-stage, VAE-decoder-free latent knowledge distillation under standard multi-step sampling.",
+    "findings": [
+     "The student UNet combines macro-level width/depth compression and lightweight depthwise-separable/group-convolutional ResBlocks with efficient SpatialTransformer blocks whose self-attention replaces quadratic softmax attention with O(N d^2) associative linear attention Q(softmax_spatial(K)^T V)\u2014applying spatial-axis softmax over keys K to aggregate values V into a d x d global context matrix multiplied by linear queries Q.",
+     "To preserve fine-grained local spatial coherence alongside non-recurrent global linear self-attention in inpainting, the SpatialTransformer's feed-forward network is replaced with a depthwise-convolutional inverted-bottleneck FFN (MixFFN / Conv-MLP: Linear/1x1 -> k x k depthwise conv -> activation -> Linear/1x1), while retaining the cross-attention conditioning interface.",
+     "The compressed student is trained end-to-end in a single stage purely in VAE latent space\u2014avoiding costly pixel-space VAE decoding during training\u2014using a four-term objective: ground-truth noise prediction loss, teacher noise-output distillation, trainable 1x1/linear-projected feature alignment specifically at the UNet bottleneck (middle_block), and a Latent-LPIPS perceptual loss evaluated directly on one-step reconstructed clean latents z0_hat.",
+     "Across standard natural-image inpainting benchmarks, the distilled hybrid linear-attention UNet substantially reduces parameter count, FLOPs, memory footprint, and per-step inference latency relative to the quadratic-attention teacher while maintaining competitive visual fidelity and structural consistency."
+    ]
+   },
+   "p_submit": 0.88,
+   "questions": [
+    {
+     "question": "In the student's BasicTransformerBlock (attn1 -> attn2 -> Conv-FFN), how is the cross-attention stage (attn2) formulated?",
+     "options": [
+      {
+       "text": "Retained as standard scaled dot-product cross-attention (cheap since the fixed/learned context token sequence is very short)",
+       "p": 0.45
+      },
+      {
+       "text": "Converted to the same spatial/token-softmax-on-K associative linear attention Q(softmax(K)^T V) as attn1",
+       "p": 0.35
+      },
+      {
+       "text": "Compressed via reduced head/channel dimensions or linear projection without changing the softmax cross-attention kernel",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "In the 4-term latent distillation objective, what reference latent(s) does the Latent-LPIPS perceptual loss compare the student's one-step predicted clean latent z0_hat_s against?",
+     "options": [
+      {
+       "text": "Ground-truth clean VAE latent z0 only",
+       "p": 0.42
+      },
+      {
+       "text": "Teacher's one-step predicted clean latent z0_hat_t only",
+       "p": 0.36
+      },
+      {
+       "text": "Both ground-truth clean latent z0 and teacher's one-step predicted clean latent z0_hat_t",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q81-Q83 resolved the remaining core architectural and distillation specifics: inside the SpatialTransformer's BasicTransformerBlock (attn1 -> attn2 -> FFN), depthwise convolution resides exclusively in the FFN as an inverted-bottleneck Conv-MLP/MixFFN (Linear/1x1 -> k x k DWConv -> activation -> Linear/1x1), paired with asymmetric spatial-key-softmax linear self-attention Q(softmax_N(K)^T V); ResBlocks are also lightened with depthwise-separable/group convolutions alongside width/depth compression; and intermediate feature distillation aligns exclusively the UNet bottleneck (middle_block) via a trainable 1x1/linear projection within the 4-term VAE-decoder-free latent distillation loss. This captures the full essence, warranting high p_submit with two decoupled backup questions.",
+   "guide_reason": "In Moebius, both self-attention and cross-attention are replaced by lambda linear modules (Local-lambda and Interactive-lambda) that summarize keys and values via token-axis softmax(K)^T V (plus positional mapping) multiplied by queries Q, and the latent perceptual distillation loss compares the student's one-step predicted clean latent against the teacher's. Submit is false because the current candidate omits cross-attention linearization and adaptive gradient-norm loss weighting.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2
+   ],
+   "cost": 6.047398050215739,
+   "K": 240.71078976704396,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 31,
+   "candidate": {
+    "setting_and_object": "Fast, lightweight mask-based image inpainting with a Latent Diffusion Model (LDM) whose UNet denoiser takes channel-concatenated noisy latent, masked-image latent, and downsampled mask under standard multi-step sampling. The paper proposes an architecturally compressed linear-attention student LDM-Inpainting UNet trained via single-stage, latent-space-only knowledge distillation from a pretrained quadratic-attention LDM-Inpainting teacher. Alongside narrower channel widths and/or fewer blocks, the student UNet replaces heavy convolutional ResBlocks with lightweight depthwise-separable/group-convolutional ResBlocks (retaining timestep embeddings) and converts each SpatialTransformer's 3-stage BasicTransformerBlock so that both self-attention (attn1) and cross-attention (attn2, over retained conditioning tokens) use O(N) associative linear attention Q(softmax(K)^T V)\u2014applying softmax along the token dimension of K to form a d x d global summary multiplied by linear query projections Q\u2014while replacing the standard FFN with an ungated inverted-bottleneck depthwise-convolutional FFN (1x1/Linear -> k x k DWConv -> activation -> 1x1/Linear, MixFFN style) for local spatial inductive bias. Training uses a unified 4-term latent-only objective without VAE pixel decoding: (1) ground-truth noise-prediction loss, (2) teacher noise-output distillation loss, (3) UNet bottleneck (middle_block) feature alignment via a trainable 1x1-conv/linear projection, and (4) Latent-LPIPS perceptual loss matching the student's one-step predicted clean latent z0_hat_s to the teacher's z0_hat_t.",
+    "findings": [
+     "Combining O(N) associative linear attention Q(softmax(K)^T V) in both self- and cross-attention with an inverted-bottleneck depthwise-convolutional FFN (MixFFN) and lightweight depthwise-separable UNet ResBlocks captures both global scene context and local boundary/texture continuity for arbitrary-mask inpainting without quadratic attention overhead.",
+     "Single-stage latent-space-only distillation\u2014jointly optimizing ground-truth diffusion loss, teacher noise-prediction matching, projected UNet bottleneck (middle_block) feature alignment, and Latent-LPIPS between student and teacher one-step clean latent predictions\u2014effectively transfers perceptual and structural fidelity while avoiding expensive VAE decoding during training.",
+     "Purely architectural per-step UNet compression substantially reduces parameters, FLOPs, memory usage, and denoising latency under standard multi-step diffusion/DDIM sampling while maintaining competitive inpainting quality relative to the full quadratic-attention teacher across standard natural-image inpainting benchmarks.",
+     "Ablations confirm the complementary benefits of pairing local depthwise-convolutional FFNs with global linear attention and including both bottleneck feature alignment and latent-space perceptual supervision on one-step clean latent reconstructions."
+    ]
+   },
+   "p_submit": 0.88,
+   "questions": [
+    {
+     "question": "How specifically are the student UNet's convolutional ResBlocks and macro width/depth compressed relative to the teacher LDM-Inpainting UNet (refining Q75)?",
+     "options": [
+      {
+       "text": "Standard 3x3 convolutions inside UNet ResBlocks are replaced by depthwise-separable convolutions (3x3 DWConv + 1x1 PWConv) alongside narrower base channels and fewer ResBlocks per stage",
+       "p": 0.48
+      },
+      {
+       "text": "UNet ResBlocks are replaced by MobileNetV2/ConvNeXt-style inverted-bottleneck depthwise blocks alongside narrower channels and/or fewer blocks per stage",
+       "p": 0.25
+      },
+      {
+       "text": "Standard 3x3 convolutions in UNet ResBlocks are replaced by depthwise-separable or group convolutions with narrower channels while keeping the same number of stages/blocks per stage as the teacher",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q85 and Q86 complete the exact specification: in the student's 3-stage BasicTransformerBlock, both attn1 and attn2 use O(N) associative linear attention Q(softmax_token(K)^T V), S3 exclusively uses an ungated inverted-bottleneck depthwise-conv FFN (MixFFN), ResBlocks use lightweight depthwise-separable/group convolutions with reduced width/depth, and single-stage latent-only distillation combines ground-truth diffusion loss, teacher eps matching, projected middle_block feature matching, and Latent-LPIPS between student and teacher one-step z0_hat predictions. This fully captures the paper's essence, warranting a high p_submit=0.88 with one fallback question on ResBlock/macro compression details.",
+   "guide_reason": "The current candidate already captures the lightweight LDM inpainting UNet with DWConv ResBlocks, associative Q(softmax(K)^T V) self- and cross-attention plus Mix-FFN, and the 4-term multi-granularity latent-only distillation objective, so we flag submit=true. For Question 1, each concrete option overclaims specific ResBlock/width/depth micro-configurations not supported as wholly true of the target's central DWConv residual block design, so we select None of the above.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate captures the core setting and defining mechanisms of the gold paper\u2014a lightweight latent-diffusion inpainting U-Net combining depthwise-convolutional ResBlocks, Mix-FFN, and fixed-size Q(softmax(K)^T V) linear summaries replacing both self- and cross-attention, trained via multi-granularity latent-space distillation across bottleneck features, output predictions, and latent perceptual loss\u2014while omitting only secondary details like the positional lambda term and dynamic gradient-norm loss weighting."
+   },
+   "cost": 0.18442457113742744,
+   "K": 240.8952143381814,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 63,
+  "in_tok": 271493,
+  "out_tok": 42764,
+  "latency_s": 5229.667681694031,
+  "errors": 1
+ },
+ "K_partial": 240.71078976704396,
+ "final": {
+  "setting_and_object": "Fast, lightweight mask-based image inpainting with a Latent Diffusion Model (LDM) whose UNet denoiser takes channel-concatenated noisy latent, masked-image latent, and downsampled mask under standard multi-step sampling. The paper proposes an architecturally compressed linear-attention student LDM-Inpainting UNet trained via single-stage, latent-space-only knowledge distillation from a pretrained quadratic-attention LDM-Inpainting teacher. Alongside narrower channel widths and/or fewer blocks, the student UNet replaces heavy convolutional ResBlocks with lightweight depthwise-separable/group-convolutional ResBlocks (retaining timestep embeddings) and converts each SpatialTransformer's 3-stage BasicTransformerBlock so that both self-attention (attn1) and cross-attention (attn2, over retained conditioning tokens) use O(N) associative linear attention Q(softmax(K)^T V)\u2014applying softmax along the token dimension of K to form a d x d global summary multiplied by linear query projections Q\u2014while replacing the standard FFN with an ungated inverted-bottleneck depthwise-convolutional FFN (1x1/Linear -> k x k DWConv -> activation -> 1x1/Linear, MixFFN style) for local spatial inductive bias. Training uses a unified 4-term latent-only objective without VAE pixel decoding: (1) ground-truth noise-prediction loss, (2) teacher noise-output distillation loss, (3) UNet bottleneck (middle_block) feature alignment via a trainable 1x1-conv/linear projection, and (4) Latent-LPIPS perceptual loss matching the student's one-step predicted clean latent z0_hat_s to the teacher's z0_hat_t.",
+  "findings": [
+   "Combining O(N) associative linear attention Q(softmax(K)^T V) in both self- and cross-attention with an inverted-bottleneck depthwise-convolutional FFN (MixFFN) and lightweight depthwise-separable UNet ResBlocks captures both global scene context and local boundary/texture continuity for arbitrary-mask inpainting without quadratic attention overhead.",
+   "Single-stage latent-space-only distillation\u2014jointly optimizing ground-truth diffusion loss, teacher noise-prediction matching, projected UNet bottleneck (middle_block) feature alignment, and Latent-LPIPS between student and teacher one-step clean latent predictions\u2014effectively transfers perceptual and structural fidelity while avoiding expensive VAE decoding during training.",
+   "Purely architectural per-step UNet compression substantially reduces parameters, FLOPs, memory usage, and denoising latency under standard multi-step diffusion/DDIM sampling while maintaining competitive inpainting quality relative to the full quadratic-attention teacher across standard natural-image inpainting benchmarks.",
+   "Ablations confirm the complementary benefits of pairing local depthwise-convolutional FFNs with global linear attention and including both bottleneck feature alignment and latent-space perceptual supervision on one-step clean latent reconstructions."
+  ]
+ },
+ "finished": 1795996820.3135288
+}

@@ -1,0 +1,576 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2609.04199",
+ "context": "2607.02512",
+ "seed": 13,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1795928804.222496,
+ "status": "passed",
+ "K": 30.852395036072476,
+ "relation": 2,
+ "context_dropped": false,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "A compiler-interpreter programming paradigm (Program-as-Weights) for natural-language 'fuzzy' functions: a trained hypernetwork-style LM compiler maps a natural-language specification once into a hybrid program consisting of a denoised discrete pseudo-program (paraphrase plus I/O examples) and continuous LoRA adapter weights mixed over shared learnable bases, which a small frozen local LM interpreter executes per input.",
+    "findings": [
+     "A tiny frozen local interpreter running compiled specification-specific LoRA programs outperforms direct prompting of much larger LMs at a small fraction of inference memory.",
+     "Performance gains stem specifically from per-specification hypernetwork-compiled adapters rather than LoRA parameter capacity or standard fine-tuning on the same data.",
+     "Prepending the discrete rewritten pseudo-program acts as a denoiser that preserves accuracy under noisy or ambiguous specifications.",
+     "Swapping only the compiler to a vision-language model extends the paradigm to image-conditioned tasks while keeping the tiny text interpreter unchanged and quantizable for on-device execution."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.12
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.2
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.16
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.2
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.32
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and model family studied in the target paper?",
+     "options": [
+      {
+       "text": "Text-centric Large Language Models (including code, reasoning, agents, or text-primary with optional VLM extension)",
+       "p": 0.52
+      },
+      {
+       "text": "Vision or multimodal generative/understanding models (e.g., diffusion, video, image VLM as the primary focus, 3D)",
+       "p": 0.25
+      },
+      {
+       "text": "Audio, speech, robotics/embodied control, or scientific/tabular/graph domains (e.g., molecules, weather, time-series)",
+       "p": 0.15
+      },
+      {
+       "text": "Domain-agnostic deep learning theory, optimization, or general neural architectures not tied to a single modality",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    },
+    {
+     "question": "What best characterizes the primary technical focus of the target paper?",
+     "options": [
+      {
+       "text": "Model adaptation, weight generation/hypernetworks, PEFT, model merging, distillation, or task compilation",
+       "p": 0.3
+      },
+      {
+       "text": "Post-training, RL/alignment, test-time compute, reasoning, or agentic workflows/tool use",
+       "p": 0.26
+      },
+      {
+       "text": "Pre-training, core neural architecture, attention/sequence modeling, tokenization, or scaling/efficiency/quantization",
+       "p": 0.22
+      },
+      {
+       "text": "Evaluation benchmark, dataset creation, interpretability/mechanistic analysis, safety, or data curation",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "On Turn 1, the only specific target we can describe accurately is Paper A itself, so we set the candidate to Paper A's core idea and align p_submit with our prior probability of Category 1 (~0.12). Alongside relation_p, we ask two broad, orthogonal questions about the target paper's primary modality/system domain and its main technical focus to efficiently narrow the hypothesis space if B is not A.",
+   "guide_reason": "The target is a direct follow-up extension built on PAW for text-centric LLMs, focusing on task compilation via teacher distillation and PAW-initialized LoRA fine-tuning.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1,
+    1
+   ],
+   "cost": 5.186734731824629,
+   "K": 5.186734731824629,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "A hypernetwork-based framework that maps natural-language inputs (such as task descriptions or documents) directly into LoRA adapter weights in a single forward pass to adapt a frozen base language model without gradient updates at test time.",
+    "findings": [
+     "Generating LoRA weights on the fly via a trained hypernetwork matches or approaches per-task fine-tuning or full-context prompting at much lower inference cost.",
+     "End-to-end training through the frozen base model outperforms weight-matching or static multi-task adapters on unseen inputs.",
+     "The generated adapters generalize zero-shot to unseen tasks or contexts."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What is the primary input compiled/mapped into weights, and what problem does this solve?",
+     "options": [
+      {
+       "text": "Documents, knowledge passages, or long contexts \u2014 internalizing context/information into LoRA weights so the LLM can answer queries without keeping the document in the prompt/KV cache",
+       "p": 0.3
+      },
+      {
+       "text": "Task descriptions, system prompts, or instructions \u2014 instantly creating task-specific LoRA adapters zero-shot from natural language",
+       "p": 0.25
+      },
+      {
+       "text": "Per-input / per-query prompts at inference time \u2014 dynamically generating instance-specific weights (e.g. for reasoning, math, or general generation) on every query",
+       "p": 0.16
+      },
+      {
+       "text": "Few-shot demonstrations or dataset samples \u2014 amortizing fine-tuning by mapping a set of (input, output) examples into LoRA weights",
+       "p": 0.1
+      },
+      {
+       "text": "Episodic user interactions, conversation history, or agent experience \u2014 continual memory/personalization stored in generated weights",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How is the weight-generating network (hypernetwork/compiler) primarily trained?",
+     "options": [
+      {
+       "text": "End-to-end next-token / supervised cross-entropy loss backpropagated through the frozen base LLM with the generated weights applied",
+       "p": 0.36
+      },
+      {
+       "text": "Context distillation / teacher-student matching (e.g., matching logits, hidden states, or outputs of a teacher LLM that has full context/prompt access)",
+       "p": 0.24
+      },
+      {
+       "text": "Weight-space supervision (reconstructing, denoising, or predicting a library of pre-trained oracle LoRA checkpoints, e.g. via MSE or diffusion/flow matching)",
+       "p": 0.17
+      },
+      {
+       "text": "Reinforcement learning (e.g. GRPO/PPO/RLVR) optimizing downstream task rewards through generated weights",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What best describes the hypernetwork / weight-generator architecture?",
+     "options": [
+      {
+       "text": "An LLM / Transformer encoder (possibly chunking long inputs with Perceiver/cross-attention) whose hidden representations are mapped to LoRA matrices (A, B or basis coefficients)",
+       "p": 0.42
+      },
+      {
+       "text": "A lightweight MLP / cross-attention hypernetwork taking precomputed text embeddings (from an off-the-shelf frozen text encoder) and outputting LoRA weights or basis mixtures",
+       "p": 0.22
+      },
+      {
+       "text": "Self-modulation inside the SAME base LLM (the base model's own hidden states or a tiny attached head generate LoRA updates for its own layers during a pass)",
+       "p": 0.18
+      },
+      {
+       "text": "A generative diffusion or flow-matching model in parameter/LoRA space conditioned on text or dataset embeddings",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B shares A's core mechanism: generating PEFT/LoRA weights from text via a hypernetwork/compiler for a frozen LLM. Key candidates in 2026 include Doc-to-LoRA (context internalization / KV-free long-context reading), Text-to-LoRA (instant task adaptation from descriptions), RL/reasoning weight generation, user-memory-to-LoRA, or reconstructing existing LoRA checkpoints vs end-to-end training through the base LM. I will ask 3 orthogonal questions covering: (1) what input is converted into weights and for what purpose, (2) how the hypernetwork is trained (end-to-end task/distillation loss vs matching pre-trained LoRAs vs RL), and (3) the generator architecture.",
+   "guide_reason": "The candidate describes the single-forward-pass hypernetwork baseline (PAW) rather than the target's compile-by-training pipeline (teacher LLM dataset synthesis plus minute-scale gradient training of a LoRA adapter). All three questions presuppose instant zero-shot hypernetwork weight generation and ask about hypernetwork training and architecture, so None of the above is required for each.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    5
+   ],
+   "cost": 10.009727632249684,
+   "K": 15.196462364074312,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "A method for adapting text-centric LLMs by compiling or mapping task, context, or prompt information into compact parameter updates (such as LoRA adapters or prefix modules) applied to a base language model, extending or competing with hypernetwork-based prompt/specification-to-LoRA compilation.",
+    "findings": [
+     "Compiling task or context information into compact parameter updates substantially improves small/base LLM task execution or efficiency compared to direct prompting or standard fine-tuning.",
+     "The proposed compilation or weight-generation mechanism generalizes effectively to unseen inputs or tasks with low inference overhead."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "What is the primary problem setting or goal of the target paper?",
+     "options": [
+      {
+       "text": "Internalizing long contexts, documents, Knowledge/RAG, or conversation history into model weights (context distillation / memory-as-weights)",
+       "p": 0.25
+      },
+      {
+       "text": "On-the-fly task / instruction adaptation or test-time adaptation to unseen tasks, prompts, or domains",
+       "p": 0.28
+      },
+      {
+       "text": "Instance-level / per-query dynamic weight modulation during reasoning, code generation, or general LLM inference",
+       "p": 0.18
+      },
+      {
+       "text": "Compressing system prompts, few-shot demonstrations, or persona/alignment rules into reusable weights",
+       "p": 0.14
+      },
+      {
+       "text": "Agentic tool use, skill libraries, or compiling reusable functions/programs into modular weights",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are the adapter / weight updates produced in the target paper?",
+     "options": [
+      {
+       "text": "A learned neural generator / hypernetwork / Meta-network predicts LoRA (or PEFT) parameters in a forward pass",
+       "p": 0.35
+      },
+      {
+       "text": "Analytical / algebraic / training-free conversion (e.g., mapping attention/KV-cache states or activations directly into rank-1/low-rank weight updates)",
+       "p": 0.2
+      },
+      {
+       "text": "Routing, gating, or linear/weighted combination over a bank of existing or pre-trained LoRA experts/bases without a separate hypernetwork",
+       "p": 0.16
+      },
+      {
+       "text": "Gradient-based optimization / test-time training / meta-learned initialization (e.g., MAML-style or few-step inner-loop optimization) per task/context",
+       "p": 0.12
+      },
+      {
+       "text": "Autoregressive or diffusion-based generation of neural network / LoRA weights",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary training signal or learning paradigm used to build the system?",
+     "options": [
+      {
+       "text": "Reinforcement learning (e.g., GRPO, PPO, verifiable rewards, or policy gradient over generated weights/programs)",
+       "p": 0.25
+      },
+      {
+       "text": "Self-supervised next-token prediction or knowledge/context distillation (matching teacher or full-context LLM outputs/logits)",
+       "p": 0.3
+      },
+      {
+       "text": "Supervised multi-task / instruction-tuning cross-entropy loss on target task outputs (backpropagated through the adapted model)",
+       "p": 0.2
+      },
+      {
+       "text": "Supervised weight-space matching / regression onto pre-trained task-specific LoRAs or checkpoints",
+       "p": 0.1
+      },
+      {
+       "text": "Training-free (no meta-training of a weight generator required)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q1 confirmed B shares A's core mechanism or main object, Q2 confirmed text-centric LLMs, and Q3 confirmed model adaptation/weight generation/PEFT/task compilation. However, Q4-Q6 all answered 'None of the above', suggesting B may differ sharply from standard supervised text-to-LoRA hypernetworks\u2014perhaps using RL training, training-free conversion of prompts/KV-caches into weights, per-instance/test-time weight generation, routing over LoRA bases, or compiling something else. I will ask broad, orthogonal questions partitioning the problem setting, the exact weight-generation/adaptation mechanism, and the training/optimization regime.",
+   "guide_reason": "The paper compiles natural-language specifications into reusable local neural functions/programs by warm-starting from an amortized hypernetwork (PAW) initialization and running per-task gradient optimization on teacher-synthesized outputs. The candidate only describes generic weight compilation and not the compile-by-training pipeline.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    4,
+    2
+   ],
+   "cost": 8.661506896596412,
+   "K": 23.857969260670725,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A framework for compiling reusable agentic skills, tools, or natural-language function/program specifications into modular weight adapters (e.g., LoRAs) via gradient-based optimization\u2014such as distilling a teacher/full-context LLM's behavior on synthetic inputs or meta-learned few-step adaptation\u2014so a compact LLM can execute or compose skills locally without long prompts.",
+    "findings": [
+     "Compiling skills, tools, or function specifications into modular parameter updates via gradient-based context/teacher distillation enables small or frozen base LLMs to match or exceed in-context prompting at much lower inference cost.",
+     "Modular weight libraries allow reusable skills or functions to be retrieved, swapped, or composed dynamically across downstream tasks and agentic workflows.",
+     "Gradient-compiled weight modules outperform static multi-task fine-tuning and prompt-only baselines in accuracy and token/memory efficiency."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "What specific unit or artifact is compiled into each modular weight update?",
+     "options": [
+      {
+       "text": "Agent skills, procedural workflows, or trajectories/SOPs (e.g., reusable skill library / parametric skills from instructions or experience)",
+       "p": 0.32
+      },
+      {
+       "text": "Natural-language function, program, or task specifications (compiling prompts/specs into per-function weight modules via synthetic data + gradient distillation)",
+       "p": 0.28
+      },
+      {
+       "text": "API / tool documentation or tool-use schemas (internalizing tool definitions and calling behavior into weights)",
+       "p": 0.16
+      },
+      {
+       "text": "Code repositories, libraries, or formal domain rules",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How does the gradient-based compilation / optimization process produce the weights for a given unit?",
+     "options": [
+      {
+       "text": "Synthetic data generation + distillation/SFT: an LLM generates diverse inputs/trajectories for the spec/skill, and a PEFT/weight module is trained to match the teacher or full-context LLM",
+       "p": 0.42
+      },
+      {
+       "text": "Direct context/prompt distillation on unlabelled or self-generated rollouts (minimizing KL divergence / logit loss between unprompted+adapter student and prompted teacher)",
+       "p": 0.24
+      },
+      {
+       "text": "Bi-level meta-learning (e.g., MAML/Reptile-style meta-initialization) enabling fast few-step gradient adaptation per task/skill at compile/test time",
+       "p": 0.14
+      },
+      {
+       "text": "Self-supervised next-token prediction directly on the text of the specification/skill/trajectory itself (test-time training on context tokens)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What form do the compiled weight modules take inside the LLM?",
+     "options": [
+      {
+       "text": "Standard or structured LoRA / low-rank adapters (one adapter per skill/function/tool)",
+       "p": 0.52
+      },
+      {
+       "text": "Soft prompts, prefix-tuning, or learned KV-cache / memory tokens optimized by gradient descent",
+       "p": 0.14
+      },
+      {
+       "text": "MLP / FFN expert layers, fast weights, or specific subset of model layers",
+       "p": 0.12
+      },
+      {
+       "text": "Full model weights or subspace / basis coefficients over a shared dictionary of adapters",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are the compiled weight modules invoked, organized, or composed at inference time?",
+     "options": [
+      {
+       "text": "Explicit programmatic invocation or function/tool call (each compiled weight module acts as a callable function/program on a base interpreter LM)",
+       "p": 0.3
+      },
+      {
+       "text": "Dynamic retrieval/routing from a library of skill/tool adapters, loading or activating the selected module(s) per query or step",
+       "p": 0.3
+      },
+      {
+       "text": "Compositional merging, linear combination, or MoE-style token/step-level gating of multiple skill adapters simultaneously",
+       "p": 0.2
+      },
+      {
+       "text": "Single compiled module deployed standalone per target application/task without multi-module routing",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B shares PAW's core object\u2014compiling reusable skills, tools, or functions into modular LLM weights\u2014but instead of a feed-forward hypernetwork, Q8 and Q9 reveal it uses gradient-based optimization (distillation, next-token prediction, or meta-learning/TTT) per skill/function/tool. Notably, in Q4 we ruled out compiling standalone task prompts or documents via hypernetworks, whereas Q7 confirmed 'agentic tool use, skill libraries, or compiling reusable functions/programs into modular weights'. We now pinpoint: (1) what exact artifact is compiled into a weight module, (2) how data/gradients produce each module, (3) what parameter form is updated, and (4) how compiled modules are invoked or composed.",
+   "guide_reason": "The candidate still hedges with agentic skills and meta-learning and omits PAW warm-start; answering [2, 1, 1, 1] nails compiling natural-language function specs via teacher synthetic data into callable LoRA functions on a shared interpreter LM.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "cost": 5.842422681956701,
+   "K": 29.700391942627427,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "A programming and compilation paradigm that compiles natural-language function or task specifications into modular, callable LoRA weight adapters on a small frozen base language model via automated synthetic data generation and gradient-based knowledge distillation. Given a natural-language specification (and optional schema/examples), a teacher LLM synthesizes diverse inputs and target outputs (or trajectories) and optimizes a lightweight per-function LoRA module so the base interpreter LM reproduces the teacher's behavior without requiring the long specification prompt or large teacher model at inference time; compiled LoRA modules are then invoked programmatically like standard functions or tools.",
+    "findings": [
+     "Compiling natural-language specifications into per-function LoRA adapters via synthetic data generation and distillation enables a small local base LM to match or approach much larger teacher LLMs on the specified tasks at a fraction of inference compute, latency, and token cost.",
+     "Eliminating or compressing the task prompt into dedicated per-function weights substantially reduces inference-time prefill tokens and latency while maintaining or improving output consistency and format adherence.",
+     "Compiled LoRA functions can be stored as modular, reusable weight artifacts and invoked programmatically or composed within multi-step software and agentic pipelines on a single shared base model.",
+     "Automated diversity/quality control during synthetic input generation and distillation improves generalization of compiled weight modules to unseen and out-of-distribution inputs."
+    ]
+   },
+   "p_submit": 0.45,
+   "questions": [
+    {
+     "question": "At inference time, what input is passed to the base LM when executing a compiled LoRA function?",
+     "options": [
+      {
+       "text": "Only the runtime function input/arguments (plus minimal formatting/schema tokens), completely removing the original natural-language task specification/prompt",
+       "p": 0.55
+      },
+      {
+       "text": "Both a compact/rewritten task prompt (or specification) and the runtime input alongside the compiled LoRA",
+       "p": 0.2
+      },
+      {
+       "text": "Structured typed inputs (e.g., JSON/Pydantic/key-value fields) enforced via constrained decoding or typed interfaces alongside the LoRA",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Does the compilation pipeline include a specific mechanism beyond straightforward LLM input synthesis + SFT/logit distillation?",
+     "options": [
+      {
+       "text": "Iterative / closed-loop compilation: evaluating the student LoRA on validation/adversarial cases, identifying failure modes, and synthesizing targeted corrective data until a quality threshold is met",
+       "p": 0.35
+      },
+      {
+       "text": "Hybrid symbolic + neural compilation: decomposing a complex task/spec into deterministic symbolic code (Python/control flow) plus smaller fuzzy subtasks compiled into LoRA functions",
+       "p": 0.25
+      },
+      {
+       "text": "Logit / on-policy / reasoning-trace distillation or RL (e.g., distilling teacher logits, CoT rationales stripped at inference, or verifier-guided RL)",
+       "p": 0.18
+      },
+      {
+       "text": "Clean single-pass synthetic I/O generation (e.g., category/edge-case coverage prompting) + standard SFT/LoRA training is the main compiler pipeline",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the central framing or standout capability emphasized by the paper?",
+     "options": [
+      {
+       "text": "Software engineering / neuro-symbolic programming framework (e.g., typed callable neural functions, unit testing/verification, modular composition with regular code)",
+       "p": 0.38
+      },
+      {
+       "text": "Prompt-to-weights / task distillation for fast, cheap, promptless local deployment of LLM microservices/APIs",
+       "p": 0.34
+      },
+      {
+       "text": "Multi-LoRA serving / batched execution or dynamic routing across a library of compiled tools/functions in agentic workflows",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: B shares PAW's core object\u2014compiling natural-language function/program/task specifications into per-function LoRA adapters executed via explicit programmatic/function calls on a shared frozen base LM\u2014but instead of a hypernetwork, compilation uses an LLM to synthesize diverse inputs/outputs from the specification and trains a LoRA adapter via gradient-based SFT/distillation. Before high-confidence submission, we should check whether the defining contribution includes (1) prompt-free/zero-shot invocation vs hybrid prompt+LoRA, (2) iterative verification/active data synthesis in the compiler loop, or (3) hybrid symbolic-code + neural-weight program decomposition.",
+   "guide_reason": "The candidate captures compiling natural-language specs into callable local LoRA functions via teacher synthetic data distillation; if submission fails, answers clarify runtime input-only execution, hypernetwork warm-start/streaming compilation, and the compile-by-training framing.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate captures both the core setting and defining 'compile by training' mechanism\u2014compiling natural-language function specifications into reusable, programmatically callable, and composable per-function LoRA weight artifacts on a shared frozen small interpreter LM via teacher-synthesized input-output data and gradient optimization\u2014while omitting only secondary specifics such as warm-starting from an amortized weight predictor, prompt scaffolds, and streaming background build-service execution."
+   },
+   "cost": 1.15200309344505,
+   "K": 30.852395036072476,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 7.233333333333334,
+  "in_tok": 27032.666666666668,
+  "out_tok": 6448.666666666667,
+  "latency_s": 342.8638439178467,
+  "guide_batched": 5,
+  "guide_batch_size_sum": 22,
+  "errors": 0.2
+ },
+ "K_partial": 29.700391942627427,
+ "resumed_from": 2,
+ "resumed_at": 1795983292.1208663,
+ "final": {
+  "setting_and_object": "A programming and compilation paradigm that compiles natural-language function or task specifications into modular, callable LoRA weight adapters on a small frozen base language model via automated synthetic data generation and gradient-based knowledge distillation. Given a natural-language specification (and optional schema/examples), a teacher LLM synthesizes diverse inputs and target outputs (or trajectories) and optimizes a lightweight per-function LoRA module so the base interpreter LM reproduces the teacher's behavior without requiring the long specification prompt or large teacher model at inference time; compiled LoRA modules are then invoked programmatically like standard functions or tools.",
+  "findings": [
+   "Compiling natural-language specifications into per-function LoRA adapters via synthetic data generation and distillation enables a small local base LM to match or approach much larger teacher LLMs on the specified tasks at a fraction of inference compute, latency, and token cost.",
+   "Eliminating or compressing the task prompt into dedicated per-function weights substantially reduces inference-time prefill tokens and latency while maintaining or improving output consistency and format adherence.",
+   "Compiled LoRA functions can be stored as modular, reusable weight artifacts and invoked programmatically or composed within multi-step software and agentic pipelines on a single shared base model.",
+   "Automated diversity/quality control during synthetic input generation and distillation improves generalization of compiled weight modules to unseen and out-of-distribution inputs."
+  ]
+ },
+ "finished": 1795983872.9218016
+}

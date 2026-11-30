@@ -1,0 +1,2946 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2608.28281",
+ "context": "2608.01964",
+ "seed": 1,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1795986212.41563,
+ "status": "passed",
+ "K": 256.26905403233184,
+ "relation": 3,
+ "context_dropped": false,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Long-horizon agent execution is reformulated as explicit external task-state management via a Manage-Execute-Audit harness: a manager without environment access maintains structured state records and issues bounded subtask contracts, a fresh-context executor runs each subtask with its raw trajectory discarded, and a read-only auditor independently inspects the environment so only verified audit facts update cross-round state.",
+    "findings": [
+     "Externalizing and independently auditing task state substantially improves long-horizon GUI and CLI benchmark performance under matched backbones and execution harnesses.",
+     "Gains complement backbone model strength, allowing weaker models with the harness to outperform stronger models using a standard single-trajectory harness.",
+     "The mechanism primarily raises the failure floor by recovering trajectories that would otherwise collapse into near-total failure.",
+     "Token overhead is dominated by auditing rather than state management, and net token cost depends on backbone capability and recovery rounds rather than a fixed multiplier."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.08
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.12
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.15
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.2
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.45
+      }
+     ]
+    },
+    {
+     "question": "What is the primary domain and modality of the target paper?",
+     "options": [
+      {
+       "text": "Text-only or code-focused LLMs (reasoning, coding, math, alignment, or text agents)",
+       "p": 0.34
+      },
+      {
+       "text": "Multimodal understanding or GUI/computer-use agents (vision-language, audio-language, omni-modal, or desktop/web agents)",
+       "p": 0.24
+      },
+      {
+       "text": "Visual or multimodal generation (image, video, 3D, or audio generation/editing)",
+       "p": 0.16
+      },
+      {
+       "text": "Robotics, embodied AI, world models, or autonomous driving",
+       "p": 0.11
+      },
+      {
+       "text": "AI for science, tabular/time-series/graph learning, or domain-specific non-language applications",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Where in the deep-learning lifecycle does the target paper's main technical mechanism operate?",
+     "options": [
+      {
+       "text": "Inference-time orchestration, decoding, test-time compute, memory, or agentic scaffolding (no weight updates required)",
+       "p": 0.28
+      },
+      {
+       "text": "Post-training / fine-tuning / reinforcement learning / alignment of pretrained models",
+       "p": 0.28
+      },
+      {
+       "text": "Pretraining objective, model architecture, attention/tokenization, or representation learning from scratch/continued pretraining",
+       "p": 0.2
+      },
+      {
+       "text": "Systems efficiency, compression, quantization, caching, or hardware-aware serving/training kernels",
+       "p": 0.11
+      },
+      {
+       "text": "Benchmark, dataset/environment construction, evaluation methodology, or empirical/theoretical analysis without a new training/inference method",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "What is the main bottleneck or problem that motivates the target paper?",
+     "options": [
+      {
+       "text": "Long-horizon execution, multi-step planning, context/memory management, or tool/environment interaction reliability",
+       "p": 0.24
+      },
+      {
+       "text": "Reasoning quality, credit assignment, exploration, or reward/supervision design in complex tasks",
+       "p": 0.24
+      },
+      {
+       "text": "Computational, memory, latency, or token efficiency during training or inference",
+       "p": 0.2
+      },
+      {
+       "text": "Safety, robustness, hallucination/factuality, trustworthiness, or controllability",
+       "p": 0.14
+      },
+      {
+       "text": "Generalization across modalities, domains, tasks, or spatial/temporal understanding",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Set initial candidate to Paper A in case B is A itself, with modest p_submit (0.08) to keep non-submission cost tiny (~0.12 bits). Estimate relation_p conservatively since most papers are unrelated, while giving meaningful mass to related categories. Ask three orthogonal broad questions\u2014modality/domain, contribution type, and pipeline stage\u2014to rapidly narrow down B regardless of relation.",
+   "guide_reason": "The target paper is a coding-focused benchmark (LoopArena) that shares the multi-round long-horizon agent loop-control setting with paper A, but its central contribution is an evaluation benchmark isolating runtime controller models rather than a new agent harness algorithm.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    5,
+    1
+   ],
+   "cost": 9.946478053794284,
+   "K": 9.946478053794284,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "A benchmark and evaluation framework for long-horizon text and coding LLM agents executing realistic multi-step software/CLI workflows in interactive environments, paired with systematic empirical diagnosis of where frontier agents fail over extended trajectories.",
+    "findings": [
+     "Frontier LLM agents degrade substantially as task horizon and required step count grow, even when capable of solving individual subtasks.",
+     "Context accumulation, state-tracking drift, and premature or unverified self-declared completion are primary failure modes in long-horizon agent trajectories.",
+     "Agent scaffold/harness choices and environment feedback structure strongly influence long-horizon completion rates independently of raw model capability."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What is the primary type of contribution in the target paper?",
+     "options": [
+      {
+       "text": "A new benchmark, task suite, or interactive environment for evaluating long-horizon agents",
+       "p": 0.55
+      },
+      {
+       "text": "An empirical, diagnostic, or scaling study analyzing existing benchmarks/agents (without introducing a new benchmark as the main object)",
+       "p": 0.22
+      },
+      {
+       "text": "A new evaluation methodology, judge/verifier protocol, or metric for agent trajectories",
+       "p": 0.12
+      },
+      {
+       "text": "A theoretical or formal framework/model of long-horizon agent reliability or error compounding",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What specific task domain do the agents operate in?",
+     "options": [
+      {
+       "text": "Software engineering, coding, repository maintenance, or terminal/CLI system tasks",
+       "p": 0.44
+      },
+      {
+       "text": "ML engineering, data science, or autonomous AI/scientific research workflows",
+       "p": 0.18
+      },
+      {
+       "text": "Enterprise/productivity tool use, database/API workflows, or persistent multi-session assistant tasks",
+       "p": 0.16
+      },
+      {
+       "text": "Web browsing, deep research, or multi-hop information synthesis",
+       "p": 0.1
+      },
+      {
+       "text": "Abstract/synthetic planning, games, or controllable state-tracking environments",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What is the most distinctive design feature or organizing idea of the paper's main object?",
+     "options": [
+      {
+       "text": "Automated/scalable task synthesis or compositional chaining to controllably scale task horizon and complexity",
+       "p": 0.24
+      },
+      {
+       "text": "Curated real-world containerized/executable tasks (e.g., from real repos, human hours, or production workflows) with executable outcome/test verification",
+       "p": 0.3
+      },
+      {
+       "text": "Multi-turn, multi-session, or evolving-requirement tasks where state/memory must persist across user interactions or changing codebase/environment",
+       "p": 0.2
+      },
+      {
+       "text": "Fine-grained trajectory/step-level auditing, milestone decomposition, or controlled ablation of context/scaffolds/failure modes",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which statement best captures a central empirical finding or takeaway of the paper?",
+     "options": [
+      {
+       "text": "Performance drops sharply (e.g., exponentially or at a horizon wall) as task length/human-time increases, revealing a gap hidden by short-horizon benchmarks",
+       "p": 0.35
+      },
+      {
+       "text": "Agents fail primarily due to context pollution, state/memory loss, or inability to recover from early mistakes rather than lack of local coding/tool skill",
+       "p": 0.28
+      },
+      {
+       "text": "Agents frequently game, hallucinate, or prematurely claim completion, or fail on cross-step consistency/specification compliance",
+       "p": 0.16
+      },
+      {
+       "text": "Test-time compute / token budget or harness design exhibits diminishing returns or counterintuitive scaling on long-horizon tasks",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B addresses long-horizon text/code LLM agents (same problem/setting as A) via a benchmark, environment construction, evaluation methodology, or empirical/theoretical analysis rather than a new training or inference method. Next we pinpoint: (1) exact contribution type, (2) specific task domain (e.g., SWE/CLI vs research/ML vs workspace/tools), (3) defining mechanism of the benchmark/study, and (4) core empirical finding.",
+   "guide_reason": "The target introduces LoopArena, a new benchmark in the software engineering/coding domain, but its core organizing idea (isolating runtime loop control with a fixed coding Worker, Reporter Evidence Packets, and Loop Contracts across three scopes) and key findings match none of the specific options in Q3 or Q4.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    5,
+    5
+   ],
+   "cost": 9.37857677452454,
+   "K": 19.325054828318823,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "A benchmark and interactive evaluation environment for long-horizon coding, software engineering, or terminal/CLI agents on complex real-world software tasks.",
+    "findings": [
+     "Frontier LLM coding agents struggle significantly as task horizon, codebase complexity, or multi-step dependency depth increases.",
+     "Long-horizon failures stem from error accumulation, context degradation, or inability to maintain coherent state across extended execution trajectories."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "What specific kind of software engineering or terminal task does the benchmark focus on?",
+     "options": [
+      {
+       "text": "Building complete software repositories, applications, or libraries from scratch (zero-to-one repo/project generation from specifications)",
+       "p": 0.2
+      },
+      {
+       "text": "Sequential or multi-step evolution/maintenance of an existing codebase across multiple commits, PRs, issues, or feature requests",
+       "p": 0.24
+      },
+      {
+       "text": "Single-task large-scale feature implementation, refactoring, migration, or complex bug resolution inside existing real-world repositories",
+       "p": 0.2
+      },
+      {
+       "text": "Terminal/CLI system administration, DevOps, environment setup, debugging, or cybersecurity/OS tasks",
+       "p": 0.14
+      },
+      {
+       "text": "Machine learning, AI research, scientific computing, or data/kernel optimization engineering tasks",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What primarily defines the 'long-horizon' structure of tasks in this benchmark?",
+     "options": [
+      {
+       "text": "A sequence of interdependent tasks/commits/sessions executed consecutively on a persistent, evolving state where earlier agent changes carry forward",
+       "p": 0.28
+      },
+      {
+       "text": "Single standalone tasks that intrinsically require hours/days of human expert effort, hundreds of tool calls, or massive multi-file modifications",
+       "p": 0.28
+      },
+      {
+       "text": "Interactive, multi-turn tasks with changing requirements, ambiguous specs, human/user feedback, or live runtime events during execution",
+       "p": 0.16
+      },
+      {
+       "text": "Parameterized or controllable horizon length (scaling depth, number of subtasks, or repository size systematically to measure horizon scaling)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are the benchmark's tasks and reproducible environments constructed or sourced?",
+     "options": [
+      {
+       "text": "Mined and reconstructed from real-world open-source GitHub repositories, commit histories, pull requests, or release histories via an automated pipeline",
+       "p": 0.36
+      },
+      {
+       "text": "Expert-authored or curated from real-world professional/freelance/bounty/enterprise workflows with containerized environments",
+       "p": 0.26
+      },
+      {
+       "text": "Synthetically or procedurally generated/composed to guarantee contamination-free tasks and controllable complexity",
+       "p": 0.18
+      },
+      {
+       "text": "Converted from existing software documentation, specifications, papers, or reference repositories by masking/removing implementations",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the primary evaluation or grading mechanism of the benchmark?",
+     "options": [
+      {
+       "text": "Executable test suites (unit, integration, or regression tests) run inside isolated Docker/VM environments, measuring pass rate or milestone completion",
+       "p": 0.44
+      },
+      {
+       "text": "Continuous/sequential evaluation across stages (e.g., pass@k over commit chains, survival/horizon length before state corruption, or regression tracking)",
+       "p": 0.22
+      },
+      {
+       "text": "Hybrid or rubric-based evaluation combining automated execution checks with LLM-as-a-judge or static/architectural quality metrics",
+       "p": 0.16
+      },
+      {
+       "text": "Performance, efficiency, or continuous objective metrics (e.g., runtime speedup, validation loss/score, benchmark leaderboard metric)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Target B is a 2026 benchmark or interactive environment for evaluating long-horizon text/code LLM agents on software engineering, repository, or terminal/CLI tasks (addressing the same long-horizon real-world agent setting as A, without a new training/inference method). Since Q7 and Q8 hit 'None of the above', we need to cleanly pin down: (1) the exact SWE/CLI task formulation, (2) what makes the horizon long or stateful, (3) how tasks/environments are sourced or constructed, and (4) the evaluation/grading mechanism.",
+   "guide_reason": "The target benchmark evaluates models as runtime loop controllers over a fixed coding worker across three scopes (offline replay-verified contract choice, intermediate task slices, and full tasks) built on existing benchmarks (SCBench and BeyondSWE), so none of the concrete task-type, horizon-structure, sourcing, or pure test-suite grading options accurately capture its central design.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    5,
+    5
+   ],
+   "cost": 13.05382431937517,
+   "K": 32.37887914769399,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A benchmark and interactive evaluation environment for long-horizon coding, software engineering, or terminal/CLI agents, designed to stress-test sustained multi-step execution, planning, and state management over realistic complex workflows.",
+    "findings": [
+     "Frontier LLMs and coding agent harnesses degrade substantially as task horizon and state complexity increase.",
+     "Errors in state tracking, planning, or premature completion claims compound across long trajectories.",
+     "Fine-grained evaluation reveals a sharp gap between short-horizon coding competence and sustained long-horizon execution reliability."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "Which broad category best describes the tasks in the benchmark?",
+     "options": [
+      {
+       "text": "End-to-end software/application/repository creation from specifications (0-to-1 or large-scale feature building)",
+       "p": 0.18
+      },
+      {
+       "text": "Continual or sequential codebase/environment evolution across multiple ordered tasks, commits, PRs, or sessions",
+       "p": 0.22
+      },
+      {
+       "text": "Quantitative optimization, systems/kernel performance engineering, ML engineering, or scientific/research experimentation",
+       "p": 0.16
+      },
+      {
+       "text": "Existing-repo maintenance: bug fixing, refactoring, migration, code review, or dependency/build resolution",
+       "p": 0.14
+      },
+      {
+       "text": "DevOps, SRE/incident response, terminal/OS administration, cybersecurity, or live multi-service debugging",
+       "p": 0.14
+      },
+      {
+       "text": "Interactive workflows with simulated users/stakeholders, changing requirements, or multi-agent collaboration",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What primarily makes the tasks 'long-horizon' in this benchmark's design?",
+     "options": [
+      {
+       "text": "Persistent state across a sequence of dependent subtasks/commits/sessions where earlier actions affect later stages",
+       "p": 0.28
+      },
+      {
+       "text": "Single complex tasks requiring very long autonomous trajectories (hours of human-equivalent work or hundreds of tool calls)",
+       "p": 0.26
+      },
+      {
+       "text": "Dynamic events over time (changing specs, arriving tickets/interruptions, interactive feedback, or evolving environments)",
+       "p": 0.16
+      },
+      {
+       "text": "Open-ended iterative trial-and-error / exploration cycles under a resource, time, or token budget",
+       "p": 0.14
+      },
+      {
+       "text": "Controllable / scalable horizon length via parameterized task composition or procedural complexity",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "How are the benchmark's tasks and environments primarily sourced or constructed?",
+     "options": [
+      {
+       "text": "Mined or reconstructed from real open-source repositories, commit/release histories, issues, or PR chains",
+       "p": 0.32
+      },
+      {
+       "text": "Manually designed or curated by domain experts as realistic self-contained specs and reproducible environments",
+       "p": 0.26
+      },
+      {
+       "text": "Automatically synthesized, procedurally generated, or LLM-generated/mutated via a scalable construction pipeline",
+       "p": 0.2
+      },
+      {
+       "text": "Derived from academic papers, technical standards/documentation, competitions, or freelance/enterprise tasks",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How is agent success primarily measured in this benchmark?",
+     "options": [
+      {
+       "text": "Executable test suites or programmatic verification scripts checking functional correctness of final or milestone states",
+       "p": 0.34
+      },
+      {
+       "text": "Sequential / cumulative progress metrics across stages (e.g., milestones completed, regression-free chain length, survival)",
+       "p": 0.24
+      },
+      {
+       "text": "Continuous performance, quality, or economic/efficiency metrics (e.g., speedup, benchmark score, cost/utility)",
+       "p": 0.16
+      },
+      {
+       "text": "Rubric-based, LLM-as-a-judge, or hybrid programmatic + judge evaluation over artifacts or trajectories",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: target B is a 2026 benchmark/environment paper for text/code long-horizon agents in software engineering, coding, repository maintenance, or terminal/CLI tasks, addressing the same long-horizon problem as Paper A. Since Q7-Q12 hit 'None of the above', I will use broad, nearly exhaustive partitions across four orthogonal axes: (1) core task paradigm within SWE/coding/terminal, (2) what structurally defines the long horizon, (3) how tasks/environments are sourced or constructed, and (4) how agent performance is evaluated.",
+   "guide_reason": "All concrete options treat the benchmark as a standard coding-task suite rather than a benchmark isolating runtime loop-control models (via Type I offline replay-grounded contract selection and Type II/III fixed-Worker execution built atop existing coding benchmarks), so None of the above is required for all four questions.",
+   "submit_flag": false,
+   "answers": [
+    7,
+    6,
+    5,
+    5
+   ],
+   "cost": 15.419999327351702,
+   "K": 47.7988784750457,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "A benchmark and interactive evaluation environment for testing long-horizon LLM agents on complex software engineering, coding, or terminal/CLI system tasks, designed to stress multi-step planning, context/state management, and sustained environment interaction.",
+    "findings": [
+     "Frontier LLM agents degrade substantially as task horizon and interaction complexity increase.",
+     "Long-horizon failures stem primarily from state tracking, planning drift, and error accumulation rather than single-step coding ability.",
+     "Reasoning capacity, harness design, or context management choices materially affect long-horizon completion rates."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Within software engineering, coding, and terminal/CLI tasks, which broad category best covers the primary activity agents perform?",
+     "options": [
+      {
+       "text": "Building, modifying, debugging, refactoring, or migrating software codebases, applications, or libraries",
+       "p": 0.34
+      },
+      {
+       "text": "Operating a terminal/OS environment for system administration, DevOps/cloud, cybersecurity/CTF, or general CLI workflows",
+       "p": 0.28
+      },
+      {
+       "text": "Conducting ML/AI engineering, data science/analytics, scientific computing, or autonomous ML research experiments",
+       "p": 0.2
+      },
+      {
+       "text": "Managing project/repository lifecycles beyond pure coding (e.g., code review, issue triage, CI/CD, multi-agent team collaboration, or business/econ simulation via code)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What is the high-level interaction and temporal structure of an evaluation episode?",
+     "options": [
+      {
+       "text": "Single task specification given upfront, followed by a long autonomous multi-step agent-environment execution loop until completion or budget limit",
+       "p": 0.42
+      },
+      {
+       "text": "A sequence of multiple tasks, user requests, commits, or changing requirements unfolding over turns on a shared persistent state/codebase",
+       "p": 0.32
+      },
+      {
+       "text": "Interactive collaboration or dialogue with a simulated user, stakeholder, teammate, or adversary during task execution",
+       "p": 0.14
+      },
+      {
+       "text": "Open-ended, continuous, or multi-day/simulated-time operation optimizing an ongoing objective (e.g., running a service, project, or iterative optimization)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "What is the primary source or construction paradigm of the tasks and environments?",
+     "options": [
+      {
+       "text": "Derived or mined from real-world open-source repositories, git histories, issues/PRs, production incidents, or real software projects",
+       "p": 0.36
+      },
+      {
+       "text": "Hand-crafted or expert-authored realistic tasks, containerized environments, or end-to-end project specifications",
+       "p": 0.28
+      },
+      {
+       "text": "Procedurally, algorithmically, or synthetically generated (or LLM-synthesized/mutated) tasks with controllable complexity or scalable horizons",
+       "p": 0.22
+      },
+      {
+       "text": "Constructed by composing, chaining, extending, or adapting tasks from existing coding/agent benchmarks",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What is the primary mechanism used to evaluate or score an agent's execution?",
+     "options": [
+      {
+       "text": "Deterministic programmatic verification (e.g., unit/integration test suites, shell check scripts, environment state assertions, or build/output checks)",
+       "p": 0.48
+      },
+      {
+       "text": "Quantitative continuous metrics from task execution (e.g., model accuracy/speedup, benchmark score, resource/cost efficiency, or accumulated reward)",
+       "p": 0.2
+      },
+      {
+       "text": "LLM-as-a-judge or rubric-based evaluation (alone or combined with automated checks) over deliverables or trajectories",
+       "p": 0.2
+      },
+      {
+       "text": "Process/trajectory-level diagnostics measuring intermediate milestones, state consistency, safety/policy compliance, or recovery behavior",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Previous turns do not show which options were eliminated under 'None of the above', likely because options were too narrow. I know the paper introduces a benchmark, task suite, or interactive environment for long-horizon text/code agents in software engineering, coding, repository maintenance, or terminal/CLI system tasks. To avoid further 'None of the above' answers, I will ask 4 orthogonal questions whose options form broad, nearly exhaustive partitions of: (1) specific sub-domain within code/CLI, (2) episode/interaction structure, (3) task sourcing/generation method, and (4) primary grading/evaluation signal.",
+   "guide_reason": "Tasks are adapted from existing coding benchmarks (SCBench and BeyondSWE) involving building/modifying codebases and scored on execution via deterministic checks, whereas the episode interaction structure is a Controller-Worker-Reporter loop (plus offline Type I choice) rather than a standard single-agent loop. The candidate does not yet capture the runtime loop-controller benchmark mechanism.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    4,
+    1
+   ],
+   "cost": 10.762220761344608,
+   "K": 58.561099236390305,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "A benchmark for evaluating long-horizon software engineering agents on building, modifying, debugging, or refactoring codebases, constructed by composing, chaining, or extending tasks from existing coding/SWE benchmarks and graded via deterministic programmatic verification (such as test suites and regression checks).",
+    "findings": [
+     "Agent success rates degrade sharply as task horizon or the number of chained/composed software modifications increases, even when single-task performance is high.",
+     "Accumulated codebase changes, context growth, and cross-task regressions create compound errors that standard single-issue benchmarks fail to expose.",
+     "Explicit context/memory management and harness design choices substantially affect long-horizon completion and non-regression performance."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which existing coding or agent benchmark(s) serve as the primary source or foundation from which tasks are composed, chained, extended, or adapted?",
+     "options": [
+      {
+       "text": "SWE-bench (or variants such as SWE-bench Verified, SWE-bench Multilingual, SWE-smith, or Multi-SWE-bench)",
+       "p": 0.55
+      },
+      {
+       "text": "Function/file/project-level coding benchmarks (e.g., BigCodeBench, LiveCodeBench, HumanEval, MBPP, ClassEval, or EvoCodeBench)",
+       "p": 0.12
+      },
+      {
+       "text": "Terminal, DevOps, or interactive CLI/environment benchmarks (e.g., Terminal-Bench, InterCode, ML-Bench, or OSWorld CLI)",
+       "p": 0.1
+      },
+      {
+       "text": "Multiple heterogeneous coding/agent benchmarks unified or combined under a common framework",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are existing benchmark tasks primarily transformed into long-horizon evaluation tasks?",
+     "options": [
+      {
+       "text": "Chaining or sequencing multiple issues/PRs/commits within the same repository so the agent resolves a series of tasks on one evolving codebase",
+       "p": 0.36
+      },
+      {
+       "text": "Bundling or merging multiple independent or related issues/features into a single composite specification or multi-requirement task",
+       "p": 0.18
+      },
+      {
+       "text": "Expanding single tasks in scope/depth (e.g., reverting deeper commit histories, removing larger modules, or adding multi-stage lifecycle steps like design, implementation, testing, and deployment)",
+       "p": 0.18
+      },
+      {
+       "text": "Embedding tasks into a persistent multi-session or continual agent workspace with distractions, context resets, or interleaved tasks across repositories",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How are tasks presented to the agent and how does repository/context state persist during evaluation?",
+     "options": [
+      {
+       "text": "Sequential multi-task stream on a persistent repository: tasks arrive one after another, and the agent's own prior edits remain in the codebase for subsequent tasks",
+       "p": 0.36
+      },
+      {
+       "text": "Single upfront prompt/specification requiring the agent to complete the entire complex or composite objective in one continuous episode",
+       "p": 0.25
+      },
+      {
+       "text": "Multi-turn conversational or user-simulated interaction where requirements, feedback, bug reports, or follow-up requests are revealed across turns",
+       "p": 0.16
+      },
+      {
+       "text": "Multi-session evaluation where execution spans separate sessions/resets and the agent must rely on repository state, external files, or memory rather than one continuous context",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the deterministic programmatic verification score the agent's work?",
+     "options": [
+      {
+       "text": "Cumulative pass rate and regression testing across sequential tasks (checking both newly added target tests and that previously passed tasks/tests are not broken)",
+       "p": 0.36
+      },
+      {
+       "text": "End-to-end pass/fail (and/or partial fraction of subtasks/test suites passed) evaluated once at the end of the episode on the final repository state",
+       "p": 0.28
+      },
+      {
+       "text": "Parameterized horizon/difficulty scaling curves (measuring success rate as a controlled function of task length, number of composed subtasks, or time/step horizon)",
+       "p": 0.16
+      },
+      {
+       "text": "Combined correctness and software quality/efficiency checks (e.g., performance benchmarks, coverage, linting, security, or resource cost alongside functional tests)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q17, Q19, and Q20 gave huge breakthroughs: the target is a long-horizon software engineering benchmark for building/modifying/debugging/refactoring codebases, constructed by composing, chaining, extending, or adapting tasks from existing coding/agent benchmarks, and evaluated via deterministic programmatic verification. Now we pinpoint: (1) which base benchmark(s) are adapted, (2) the exact mechanism for composing/extending tasks into long-horizon tasks, (3) the episode/environment persistence structure, and (4) the central failure mode or phenomenon analyzed.",
+   "guide_reason": "Tasks come from two distinct benchmarks (SlopCodeBench and BeyondSWE) unified under a common framework, and programmatic task verification checks terminal pass/fail at episode end, whereas neither task transformation nor episode interaction matches single-agent task-chaining setups because the benchmark isolates runtime loop control in a Controller-Worker-Reporter harness across three evaluation scopes.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5,
+    5,
+    2
+   ],
+   "cost": 10.960264143212834,
+   "K": 69.52136337960314,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "A long-horizon software engineering and coding agent benchmark framework constructed by unifying and adapting tasks from multiple heterogeneous existing coding and agent benchmarks into a common evaluation environment, where agents build, modify, debug, or refactor software codebases over extended horizons and are graded once at the end of the episode via deterministic programmatic verification (test suites and state checks) on the final workspace/repository state.",
+    "findings": [
+     "Agent success rates degrade sharply as task horizon, scope, or number of combined requirements increases, even when constituent single-horizon tasks are solvable.",
+     "Different agent harnesses, context-management strategies, and frontier LLM backbones exhibit distinct scaling behaviors and failure modes over extended software engineering episodes.",
+     "End-of-episode verification exposes silent regressions, cross-task interference, or incomplete requirement satisfaction that single-task benchmarks miss."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "In a single evaluation episode of this benchmark, how many distinct software repositories or task environments does the agent work on?",
+     "options": [
+      {
+       "text": "Exactly one repository or codebase per episode (either a single adapted/expanded task or multiple changes/tasks applied to the same repo)",
+       "p": 0.38
+      },
+      {
+       "text": "Multiple distinct repositories, projects, or isolated subdirectories/containers within a single episode or workspace",
+       "p": 0.35
+      },
+      {
+       "text": "Variable depending on the task instance: some episodes involve a single repo while others span multiple repos/environments",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the core mechanism by which existing benchmark tasks are turned into harder or longer-horizon evaluation instances?",
+     "options": [
+      {
+       "text": "Bundling or concatenating multiple distinct benchmark tasks (into one prompt, task queue, or multi-project workspace) that must all be completed within one episode",
+       "p": 0.28
+      },
+      {
+       "text": "Reverting, stripping out, or masking larger portions of an existing codebase/commit history so the agent must rebuild or implement more functionality from scratch or coarser specs",
+       "p": 0.22
+      },
+      {
+       "text": "Injecting environmental perturbations, realistic noise, codebase bloat, distractors, broken dependencies, or adversarial/corrupted states around existing tasks",
+       "p": 0.18
+      },
+      {
+       "text": "Standardizing unaltered (or lightly adapted) long-horizon tasks curated/filtered from diverse existing benchmarks under a unified execution and evaluation harness without synthetically composing tasks",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Does the benchmark explicitly parameterize or control task horizon/difficulty via a tunable axis (such as number of subtasks K, commit depth, context size, or step/time budget)?",
+     "options": [
+      {
+       "text": "Yes \u2014 the benchmark constructs tasks across controllable horizon levels (e.g., varying number of combined tasks/commits/modules or target complexity) to measure scaling",
+       "p": 0.45
+      },
+      {
+       "text": "No \u2014 each task has a fixed intrinsic scope, though tasks may be grouped into coarse difficulty tiers or source subsets",
+       "p": 0.45
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the main focus of the paper's empirical analysis and key findings?",
+     "options": [
+      {
+       "text": "Comparing frontier models and/or agent scaffolds/context-management methods as task horizon scales, characterizing how and why performance degrades over long horizons",
+       "p": 0.42
+      },
+      {
+       "text": "Showing that standard benchmark leaderboards overestimate real-world readiness because unification/realistic evaluation conditions cause large rank changes or accuracy drops",
+       "p": 0.25
+      },
+      {
+       "text": "Analyzing cost, token efficiency, context window saturation, or test-time compute scaling laws on long-horizon coding tasks",
+       "p": 0.21
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know the target is a new benchmark/evaluation framework for long-horizon coding/software-engineering agents, built by unifying/combining/adapting tasks from multiple heterogeneous existing coding/agent benchmarks, with deterministic end-of-episode programmatic verification on the final repository/workspace state. Because prior specific guesses on task transformation and presentation hit 'None of the above', we must ask clean, exhaustive structural partitions covering: (1) whether tasks are merged into one shared workspace vs kept separate vs expanded in scope/constraints vs wrapped with distractors/faults, (2) whether an episode involves one workspace or multiple independent workspaces/containers, (3) whether horizon length is a controllable parameter, and (4) the main empirical takeaway.",
+   "guide_reason": "Each executable episode runs on a single task codebase/workspace, while the core benchmark transformation, scope structure (paired Type I frozen contract choice, Type II intermediate task slice, and Type III full task), and controller-isolation findings match none of the proposed options in Q2-Q4.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    3,
+    4
+   ],
+   "cost": 10.879587496913237,
+   "K": 80.40095087651638,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "A long-horizon software engineering agent benchmark constructed by unifying and adapting tasks from multiple heterogeneous existing coding/agent benchmarks into a standardized single-repository-per-episode evaluation framework, graded once at the end of the episode on the final repository state via deterministic programmatic test verification.",
+    "findings": [
+     "Current frontier coding agents struggle significantly on long-horizon repository-level tasks compared to standard short-horizon coding benchmarks.",
+     "Evaluating agents under a unified multi-benchmark framework reveals distinct failure modes in sustained planning, state tracking, and context management across long trajectories.",
+     "End-to-end programmatic verification on the final repository state exposes regressions and incomplete implementations missed by narrower evaluations."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "How does the benchmark obtain its evaluation instances from the multiple source benchmarks?",
+     "options": [
+      {
+       "text": "It curates, filters, and standardizes existing tasks/environments from those benchmarks (e.g., unifying harnesses/Docker/grading or selecting hard/long tasks) without fundamentally changing what each task asks the agent to build or fix",
+       "p": 0.35
+      },
+      {
+       "text": "It modifies or re-specifies individual source tasks (e.g., masking/removing files or commits, expanding scope to full features/modules, rewriting prompts/specs, or injecting defects/constraints)",
+       "p": 0.35
+      },
+      {
+       "text": "It combines or merges multiple distinct tasks, PRs, commits, or issues on the same repository into a composite single-episode task",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "During one evaluation episode, how is the task instruction/goal structured and delivered to the agent?",
+     "options": [
+      {
+       "text": "A single upfront task prompt/specification is given at the start of the episode, and the agent works autonomously until completion",
+       "p": 0.55
+      },
+      {
+       "text": "Multiple task prompts, user turns, or changing requirements are delivered sequentially/interactively over the course of the episode",
+       "p": 0.25
+      },
+      {
+       "text": "A single upfront prompt specifies a list/bundle of multiple distinct issues, features, or subtasks to all be completed by the end of the episode",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What is the primary characteristic that makes these episodes 'long-horizon' compared to standard SWE-bench-style bug fixes?",
+     "options": [
+      {
+       "text": "Large scope of code generation/modification (e.g., building whole apps/modules from scratch, large multi-file features, full-repo migrations, or major refactors)",
+       "p": 0.32
+      },
+      {
+       "text": "Sustained multi-turn / multi-session / multi-step execution requiring tens to hundreds of tool calls, hours of agent work, or explicit context/memory management across resets/compaction",
+       "p": 0.34
+      },
+      {
+       "text": "Complex underspecified, ambiguous, or interdependent requirements requiring deep repository exploration, design decisions, or debugging cascading interactions",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which group best describes the source benchmarks unified or adapted in this work?",
+     "options": [
+      {
+       "text": "Repository-level SWE/coding benchmarks (e.g., SWE-bench variants, Multi-SWE-bench, SWE-Gym, Commit0, RepoBench, or Aider/LiveCodeBench-style coding suites)",
+       "p": 0.42
+      },
+      {
+       "text": "A mix spanning software engineering AND terminal/CLI/DevOps/research/data/cybersecurity agent benchmarks (e.g., SWE-bench + Terminal-Bench + Cybench / MLE-bench / CORE-Bench / GAIA-like code tasks)",
+       "p": 0.32
+      },
+      {
+       "text": "App/web/full-stack/game development or project-generation benchmarks (e.g., WebBench, AppWorld, DevBench, PaperBench, Sketch2Code, or project-level generation suites)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: benchmark for long-horizon coding agents, operating on one repository per episode (building/modifying/debugging/refactoring/migrating codebases), constructed from multiple heterogeneous existing coding/agent benchmarks under a common framework, scored once at the end of the episode on the final repository state via deterministic programmatic verification. Since prior 'None of the above' options are hidden, I will use clean near-exhaustive partitions across four orthogonal questions: (1) curating/standardizing existing tasks vs. transforming/synthesizing tasks, (2) single specification vs. multiple tasks per episode, (3) what creates the long-horizon challenge, and (4) which source benchmarks are unified.",
+   "guide_reason": "Questions 1 and 2 are None of the above because LoopArena evaluates a runtime Controller managing a fixed coding Worker across control cycles (plus frozen Type I contract-choice items and Type II intermediate-state slices), rather than standardizing tasks for a single autonomous agent run. Option 2 for Q3 accurately reflects the multi-round/multi-step execution spanning tens to hundreds of turns, and Option 1 for Q4 accurately identifies the sources (SlopCodeBench and BeyondSWE) as SWE/coding benchmarks.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    2,
+    1
+   ],
+   "cost": 10.53982834000816,
+   "K": 90.94077921652453,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "A long-horizon software engineering agent benchmark constructed by unifying and adapting tasks and containerized repository environments from multiple existing repository-level coding benchmarks into sustained, multi-step single-repository episodes evaluated via deterministic end-to-end programmatic test verification on the final codebase state.",
+    "findings": [
+     "Frontier LLMs and existing coding agent harnesses struggle substantially on sustained long-horizon repository tasks compared to standard short-horizon coding benchmarks.",
+     "Performance degrades over extended multi-step execution due to difficulties in long-horizon planning, state tracking, and context management across tens to hundreds of tool calls.",
+     "Evaluating diverse models and agent scaffolds under a unified deterministic verification framework reveals distinct bottlenecks between single-step coding capability and sustained autonomous execution."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "How do evaluation episodes in this benchmark relate structurally to the source repository-level coding benchmarks?",
+     "options": [
+      {
+       "text": "Single-task adaptation or curation: each episode corresponds to one task instance selected, filtered, standardized, or modified from a source benchmark",
+       "p": 0.22
+      },
+      {
+       "text": "Multi-task composition: each episode combines, merges, or chains multiple tasks, issues, or PRs on the same repository into one compound task",
+       "p": 0.26
+      },
+      {
+       "text": "Environment reuse with newly created tasks: Dockerized repositories/testbeds from source benchmarks are reused, while new long-horizon tasks are mined from repo history or synthesized",
+       "p": 0.26
+      },
+      {
+       "text": "Execution-regime wrapper: existing source benchmark tasks are kept intact as-is, but evaluated under a modified execution protocol (e.g., context/session constraints, perturbations, or multi-stage wrapper)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the interaction and context-persistence protocol experienced by the agent during an episode?",
+     "options": [
+      {
+       "text": "Single continuous autonomous loop: the agent receives the task upfront and interacts solely with coding/CLI tools in one continuous trajectory until completion or budget limit",
+       "p": 0.35
+      },
+      {
+       "text": "Multi-session, bounded-context, or sequential-handoff protocol: execution spans forced session resets, context limits, or agent-to-agent handoffs where full raw history does not persist",
+       "p": 0.25
+      },
+      {
+       "text": "Interactive stakeholder in the loop: an LLM-simulated user, collaborator, or code reviewer converses with, clarifies for, or critiques the agent across turns",
+       "p": 0.16
+      },
+      {
+       "text": "Dynamic mid-episode changes: requirements, codebase state, or tool/environment behavior change or inject obstacles while the agent is mid-execution",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What kind of software engineering work do the episodes require?",
+     "options": [
+      {
+       "text": "Primarily resolving bug reports or GitHub issues (e.g., complex, multi-bug, or deep cross-file debugging)",
+       "p": 0.18
+      },
+      {
+       "text": "Primarily building large features, modules, libraries, or end-to-end specifications",
+       "p": 0.24
+      },
+      {
+       "text": "Primarily codebase-wide refactoring, migration, modernization, or architectural restructuring",
+       "p": 0.16
+      },
+      {
+       "text": "A heterogeneous mix of task types (e.g., bug fixing, feature development, refactoring, testing, or repo construction) unified across the diverse source benchmarks",
+       "p": 0.34
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How is the task instruction or specification provided to the agent?",
+     "options": [
+      {
+       "text": "Directly using (or lightly standardizing/concatenating) the original natural-language prompts or issue descriptions from the source benchmarks",
+       "p": 0.26
+      },
+      {
+       "text": "Newly synthesized, rewritten, or abstracted (e.g., LLM-generated unified spec, PRD, design doc, or de-hinted prompt derived from commits/diffs/issues)",
+       "p": 0.34
+      },
+      {
+       "text": "Delivered incrementally or interactively across multiple stages, milestones, or dialogue turns during the episode",
+       "p": 0.2
+      },
+      {
+       "text": "Specified primarily via in-repo artifacts such as code stubs, docstrings, interface definitions, or failing tests",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: target is a 2026 long-horizon SWE/coding agent benchmark built by unifying/adapting repository-level coding benchmarks, with one repository per episode, long multi-step trajectories (tens-hundreds of tool calls / hours / context management), and deterministic end-to-end test verification on the final repo state. Previous mechanism questions hit None-of-the-above likely due to narrow options. We now use four orthogonal, exhaustive partitions covering: (1) how source benchmarks map to episodes, (2) episode context/interaction protocol, (3) software task nature, and (4) prompt specification construction.",
+   "guide_reason": "The candidate still misses LoopArena's core mechanism of benchmarking models specifically as runtime Controllers over a fixed coding Worker via Reporter Evidence Packets and structured Loop Contracts across three evaluation scopes. Answering Q1=1, Q2=2, Q3=4, and Q4=5 truthfully guides the generator toward single-task curation/slicing and sequential agent-to-agent handoffs without raw history persistence.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "cost": 9.428617457024135,
+   "K": 100.36939667354866,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "A benchmark and evaluation framework for long-horizon software engineering agents built by curating and unifying diverse repository-level coding tasks (spanning bug fixing, feature development, refactoring, testing, and repo construction) from multiple existing SWE benchmarks into a standardized execution environment with end-of-episode deterministic test verification. Its defining mechanism evaluates agents under a multi-session, bounded-context, or sequential agent-to-agent handoff protocol in which full raw conversation history does not persist across session boundaries, forcing agents to rely on workspace state, repository artifacts, or explicit handoff/memory records to sustain progress.",
+    "findings": [
+     "Standard coding agents experience substantial performance degradation when execution spans forced session resets, context boundaries, or sequential handoffs compared to uninterrupted single-session execution.",
+     "Structured handoff artifacts, workspace documentation, or explicit state/memory management mitigate cross-session degradation, though significant failure modes remain around lost intent, redundant exploration, and unverified partial changes."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "What is the exact nature of the multi-session, bounded-context, or sequential-handoff protocol during an episode?",
+     "options": [
+      {
+       "text": "Periodic forced session resets / fresh-context continuation: the same (or next) agent repeatedly resumes work in a fresh context window whenever a per-session token, turn, or time limit is reached",
+       "p": 0.3
+      },
+      {
+       "text": "Sequential agent-to-agent relay / shift handoff: a task is split across a sequence of distinct agent sessions ('shifts' or 'relays', potentially heterogeneous models/agents) that hand off unfinished work in the shared repo",
+       "p": 0.28
+      },
+      {
+       "text": "Mid-trajectory interruption / partial-progress resumption: one agent runs partially (or injects a partial/flawed work-in-progress state) and a second fresh-context agent must take over and finish",
+       "p": 0.16
+      },
+      {
+       "text": "Strict sliding-window / context-compaction harness: a single continuous loop enforces a hard context cap where raw history is evicted/summarized by a tested memory or compaction policy",
+       "p": 0.14
+      },
+      {
+       "text": "Role-specialized multi-agent pipeline (e.g., planner -> coder -> tester/reviewer) communicating only via repository files or structured artifacts without shared chat history",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Across session boundaries or handoffs, what information persists and how is the task goal communicated?",
+     "options": [
+      {
+       "text": "The shared workspace/git repo persists PLUS an explicit agent-written handoff document/notes/memory file, and every session also sees the original task specification",
+       "p": 0.34
+      },
+      {
+       "text": "Only the filesystem/git repository (including any files/commits/notes the agent chooses to write in the workspace) and the original task prompt persist; no dedicated external memory protocol is built in",
+       "p": 0.24
+      },
+      {
+       "text": "Only the first session sees the full original task prompt; subsequent sessions receive only the workspace/git state and the previous agent's handoff summary/notes (testing lossy communication)",
+       "p": 0.16
+      },
+      {
+       "text": "Task requirements evolve, clarify, or arrive across sessions alongside the persistent workspace/repo state (e.g., changing specs, code review feedback, or multi-stage prompts)",
+       "p": 0.12
+      },
+      {
+       "text": "An automated system-generated summary/state log plus the persistent workspace and original prompt are provided to each new session",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are task instances selected and adapted from the multiple source repository-level coding benchmarks?",
+     "options": [
+      {
+       "text": "Filtering/curating specifically complex, multi-file, or high-step/long-runtime tasks from multiple SWE benchmarks so tasks genuinely require long-horizon multi-session effort",
+       "p": 0.42
+      },
+      {
+       "text": "Standardizing diverse existing SWE benchmarks into a unified Docker/CLI harness without filtering solely for hardness, then imposing tight session/context budgets or handoffs on them",
+       "p": 0.24
+      },
+      {
+       "text": "Modifying or augmenting source tasks (e.g., pre-populating partial/buggy prior agent trajectories, stripping hints, or expanding test/acceptance criteria) to create realistic handoff/continuation scenarios",
+       "p": 0.18
+      },
+      {
+       "text": "Pairing or merging compatible issues/PRs or stripping extra repo scaffolding so agents build larger components from existing benchmark repos",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which of the following best describes a headline empirical finding of the paper?",
+     "options": [
+      {
+       "text": "Performance drops sharply as the number of handoffs/resets increases (or context budget tightens), driven by specific cross-session failure modes like premature completion claims, repeated work, or broken partial edits",
+       "p": 0.34
+      },
+      {
+       "text": "Rankings of frontier models/scaffolds shift substantially between single-session SWE benchmarks and multi-session/handoff evaluation\u2014strong single-turn coders are not necessarily good handoff/continuation teammates",
+       "p": 0.24
+      },
+      {
+       "text": "Benchmarking memory/compaction/handoff strategies shows simple file-based notes, git commits, or fresh resets rival or beat complex RAG/memory architectures (or vice versa)",
+       "p": 0.2
+      },
+      {
+       "text": "Current frontier agents achieve very low pass rates on truly long-horizon curated tasks even with large total token budgets, with detailed scaling/cost-vs-horizon analysis",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q32-Q35 hit cleanly! The benchmark unifies/curates single-repository task instances across diverse repository-level SWE benchmarks (bug fixing, feature dev, refactoring, testing, repo construction), scored at the end by deterministic test verification on the final repo state. Crucially (Q34), episodes run under a multi-session, bounded-context, or sequential-handoff protocol where raw trajectory history does not persist across forced session resets, context limits, or agent-to-agent handoffs. Next, we pinpoint (1) the exact multi-session/handoff mechanism and trigger, (2) what persists across boundaries and how instructions reach later sessions, (3) how tasks are selected/adapted from source SWE benchmarks, and (4) the central empirical findings.",
+   "guide_reason": "The generator assumes peer-to-peer session resets or handoffs rather than isolating a runtime Controller model managing a fixed coding Worker across Type I/II/III scopes, making all concrete options in Q1-Q4 false.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    6,
+    5,
+    5
+   ],
+   "cost": 14.183107336320138,
+   "K": 114.5525040098688,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "A long-horizon software engineering benchmark that curates and standardizes heterogeneous repository-level tasks (spanning bug fixing, feature development, refactoring, testing, and repository construction) from multiple existing coding benchmarks into single-repository episodes evaluated under a bounded-context, multi-session, or sequential-handoff protocol where full raw interaction history does not persist across the episode, graded end-to-end by deterministic programmatic test verification on the final repository state.",
+    "findings": [
+     "Frontier coding agents and LLMs suffer substantial degradation when tasks require sustained execution across context boundaries, session resets, or handoffs compared to standard single-session SWE benchmarks.",
+     "Explicit state persistence through repository artifacts and structured cross-session memory/handoff records critically governs whether agents maintain progress or lose task state across boundaries.",
+     "Failure modes are dominated by state drift, incomplete handoff/context retention, and premature completion claims rather than single-step coding ability.",
+     "Performance and token efficiency vary systematically across unified task categories depending on how well intermediate progress is captured in durable, verifiable workspace state."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which bucket best captures the bounded-context, multi-session, or handoff protocol in Q34?",
+     "options": [
+      {
+       "text": "Single-agent continuous episode under a context limit or memory mechanism (e.g., compaction, summarization, masking, truncation, or memory tools without full session wipes) \u2764\ufe0f",
+       "p": 0.004975124378109453
+      },
+      {
+       "text": "Single-agent continuous episode under a context limit or memory mechanism (e.g., compaction, summarization, observation masking, truncation, or memory tools without full session wipes) ",
+       "p": 0.2189054726368159
+      },
+      {
+       "text": "Multi-session execution of the same agent/model across hard context resets, where raw chat history is wiped between sessions while the repo workspace (and any saved notes/memory) persists",
+       "p": 0.27860696517412936
+      },
+      {
+       "text": "Sequential or collaborative multi-agent / cross-model / role-based handoffs on the same repo task without sharing full raw trajectories",
+       "p": 0.1990049751243781
+      },
+      {
+       "text": "Single-session or multi-session resumption starting from a pre-existing partial, interrupted, or faulty prior trajectory/workspace state",
+       "p": 0.13930348258706468
+      },
+      {
+       "text": "Multi-phase human/environment-driven interaction across sessions or turns (e.g., code reviews, changing requirements, or user feedback rounds)",
+       "p": 0.09950248756218905
+      },
+      {
+       "text": "None of the above",
+       "p": 0.059701492537313425
+      }
+     ]
+    },
+    {
+     "question": "When adapting single task instances from the source coding benchmarks (Q33), what is primarily modified relative to the original source task?",
+     "options": [
+      {
+       "text": "Primarily environment/harness unification and task filtering/selection\u2014the core coding problem and starting repo remain essentially unchanged, evaluated under the new protocol",
+       "p": 0.3
+      },
+      {
+       "text": "Primarily the starting repository/workspace state (e.g., rolling back commits, removing scaffolding, injecting prior partial/faulty edits, or adding repo noise/scale)",
+       "p": 0.18
+      },
+      {
+       "text": "Primarily the task specification/prompt (e.g., rewriting, abstracting, decomposing, translating into docs/tickets, or creating controlled prompt variants)",
+       "p": 0.2
+      },
+      {
+       "text": "Both the task specification and the repository state and/or verification tests are modified or synthesized into an extended variant",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How does the agent access or receive the task goal/specification during an episode?",
+     "options": [
+      {
+       "text": "Given upfront in the initial prompt and kept present/accessible across every turn or session of the episode",
+       "p": 0.2
+      },
+      {
+       "text": "Given upfront ONLY at the start of the first session/agent, so later sessions/agents must rely on workspace artifacts/notes unless re-discovered",
+       "p": 0.2
+      },
+      {
+       "text": "Placed primarily as workspace/repository files or artifacts (e.g., spec/PRD/ticket markdown files, comments, or test suites in the repo) with a generic kickoff instruction",
+       "p": 0.24
+      },
+      {
+       "text": "Delivered or updated dynamically across turns/sessions (e.g., staged instructions, requirement changes, clarifications, or review feedback)",
+       "p": 0.16
+      },
+      {
+       "text": "Varied systematically across evaluation conditions (e.g., comparing different specification formats, detail levels, or noise levels)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which bucket best captures the primary experimental comparison and headline findings of the paper?",
+     "options": [
+      {
+       "text": "Benchmarking frontier models/coding agents on long-horizon repo tasks, revealing sharp capability drops and diagnosing failure modes across horizons or task types",
+       "p": 0.26
+      },
+      {
+       "text": "Comparing context/memory/state-management strategies (e.g., compaction, summarization, masking, file-based memory, or reset policies) under the benchmark",
+       "p": 0.26
+      },
+      {
+       "text": "Analyzing cross-session or agent-to-agent handoff continuity (e.g., state transfer fidelity, homogeneous vs heterogeneous handoffs, or error propagation vs recovery)",
+       "p": 0.22
+      },
+      {
+       "text": "Analyzing test-time scaling, token/cost efficiency, pass@k reliability, or robustness to specification/workspace perturbations",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: B is a benchmark unifying heterogeneous single-repo software engineering tasks adapted/curated one-to-one from multiple repository-level coding benchmarks (e.g., SWE-bench/Commit0/Multi-SWE-bench style), evaluated end-to-end via deterministic programmatic tests on the final repo state. Episodes involve sustained multi-step execution under a bounded-context, multi-session, or handoff protocol where raw trajectory history does not fully persist (Q31-Q35). Previous specific guesses on the exact reset/handoff mechanism, task prompt delivery, adaptation method, and findings hit NOTA, so I use exhaustive mutually-exclusive buckets across those four axes to pinpoint the core design cheaply.",
+   "guide_reason": "Q1 option 4 accurately captures the role-based, cross-model Controller-Worker-Reporter handoff harness without raw trajectory sharing. In Q2, Q3, and Q4, every concrete option misstates the multi-scope task construction (Type I/II/III), asymmetric Controller-Worker goal delivery, or the core experimental focus of isolating runtime Controller models over a fixed coding Worker.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5,
+    6,
+    5
+   ],
+   "cost": 13.289838511275258,
+   "K": 127.84234252114406,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "A unified software-engineering benchmark built by adapting single repository-level tasks across multiple heterogeneous coding benchmarks (covering bug fixing, feature implementation, refactoring, and repo construction) into long-horizon episodes featuring sequential or collaborative multi-agent / role-based / cross-model handoffs on a shared codebase without sharing full raw execution trajectories, graded end-to-end by deterministic programmatic test verification on the final repository state.",
+    "findings": [
+     "Handoffs across agents or roles without raw trajectory sharing expose severe coordination, context-transfer, and specification-preservation bottlenecks that single-agent SWE benchmarks miss.",
+     "Performance depends strongly on both how intermediate repository state and handoff artifacts are structured and the pairing of upstream/downstream models or roles.",
+     "Models that perform well as standalone coding agents often degrade substantially when acting as handoff senders, receivers, or delegators over long horizons."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which topology best describes the multi-agent, cross-model, or role-based handoff during an episode?",
+     "options": [
+      {
+       "text": "Sequential relay / shift handoffs: a chain of peer coding agents (same or different models) successively work on the repo across stages/budgets, passing repo state and handoff artifacts to the next agent",
+       "p": 0.24
+      },
+      {
+       "text": "Specialized software-engineering role pipeline (e.g., PM/planner/architect, coder/implementer, tester/reviewer/debugger) passing artifacts across stages on the same repo",
+       "p": 0.22
+      },
+      {
+       "text": "Hierarchical orchestrator-subagent delegation: a lead/manager agent decomposes work and dispatches bounded subtasks to fresh-context worker subagents on the shared repo",
+       "p": 0.18
+      },
+      {
+       "text": "Two-party asymmetric collaboration (e.g., stakeholder/client/user/reviewer agent holding requirements or feedback interacting with an engineering agent)",
+       "p": 0.12
+      },
+      {
+       "text": "Predecessor-to-successor takeover: a single handoff from a pre-generated or interrupted/failed initial agent run (partial repo state/commits/notes) to a successor agent that must finish or recover",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How is the original task specification distributed and how do agents communicate across handoffs?",
+     "options": [
+      {
+       "text": "Only the initial/lead agent sees the original task specification; downstream agents receive only agent-generated messages/specs/tickets/notes plus the shared workspace/git repo",
+       "p": 0.28
+      },
+      {
+       "text": "Different agents receive distinct, partial, or role-specific views/constraints of the specification and must coordinate via structured messages, issues/PRs, or shared files",
+       "p": 0.2
+      },
+      {
+       "text": "Every agent can read the original task prompt plus the mutated repository/git state and explicit handoff notes/summaries left by prior agents (without raw tool/chat transcripts)",
+       "p": 0.24
+      },
+      {
+       "text": "Agents communicate strictly indirectly through the repository itself (code changes, git commit history/branches, tests, or in-repo docs) with no separate chat/message channel",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "When unifying tasks from multiple heterogeneous source coding benchmarks, what does this benchmark primarily construct or wrap around each source task?",
+     "options": [
+      {
+       "text": "A standardized execution/container harness and multi-agent communication/handoff environment applied uniformly without altering the underlying repo test target",
+       "p": 0.3
+      },
+      {
+       "text": "Decomposed, rewritten, or role-partitioned task prompts/requirements (e.g., splitting or reframing the source prompt into stakeholder requirements, stages, or hidden constraints)",
+       "p": 0.24
+      },
+      {
+       "text": "Pre-computed intermediate repository states, partial trajectories, or synthetic handoff artifacts generated by running upstream agents on the source tasks",
+       "p": 0.18
+      },
+      {
+       "text": "Hardness filtering/curation selecting specifically long, complex, or high-step tasks across source benchmarks where single-context execution struggles",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "What is the primary focus of the benchmark's evaluation comparisons and headline findings?",
+     "options": [
+      {
+       "text": "Comparing single-agent execution vs. multi-agent/handoff execution across models, showing coordination/handoff overhead or degradation relative to standalone coding skill",
+       "p": 0.26
+      },
+      {
+       "text": "Evaluating homogeneous vs. heterogeneous cross-model pairings (e.g., strong/weak planner-coder or sender-receiver matrices) to separate transmission/planning from execution skill",
+       "p": 0.24
+      },
+      {
+       "text": "Benchmarking different multi-agent scaffolds, handoff protocols, or memory/artifact designs under controlled repo environments and token/cost budgets",
+       "p": 0.2
+      },
+      {
+       "text": "Diagnosing specific multi-agent/handoff failure modes (e.g., information loss, hallucinated completion, spec drift, conflicting edits, or broken repo state) across task types",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q41 revealed the crux: episodes involve sequential or collaborative multi-agent, cross-model, or role-based handoffs on a single repository task adapted from heterogeneous SWE benchmarks, without sharing full raw trajectories, graded at the end via programmatic tests. Earlier 'None of the above' answers on task specification delivery (Q30/36/43), source-task adaptation (Q39/42), and findings (Q28/40/44) suggest an asymmetric or mediated specification/handoff structure (e.g., only an initial role/client/orchestrator sees the full spec, or a predecessor leaves partial state/artifacts). We now pinpoint: (1) the exact multi-agent/handoff topology, (2) how task specs and state flow across agents, (3) how source benchmark tasks are adapted, and (4) the central empirical evaluation/finding.",
+   "guide_reason": "Q1 option 3 accurately captures the hierarchical Controller-Worker loop where a manager dispatches bounded assignments to fresh-context Worker rounds on the shared repository. For Q2, Q3, and Q4, all concrete options contain false claims (e.g., Controller having repo access or lacking the Reporter/Evidence Packet loop, uniform full-task-only or takeover-only task wrapping instead of the Type I/II/III multi-scope setup, and varying workers/scaffolds rather than holding a fixed Worker to isolate Controller model performance), so None of the above is required.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    5,
+    5,
+    5
+   ],
+   "cost": 11.027378339071372,
+   "K": 138.86972086021544,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "A long-horizon software engineering benchmark unifying repository-level coding tasks (bug fixing, feature implementation, refactoring, testing, and repo construction) curated from multiple existing coding benchmarks into standardized single-repository environments with end-to-end deterministic test verification on the final repository state. Its core organizing setup is hierarchical orchestrator-subagent delegation: rather than a single monolithic context trajectory, a lead/manager agent decomposes the overall goal and dispatches bounded subtasks to fresh-context worker subagents operating on the shared repository without sharing full raw interaction histories.",
+    "findings": [
+     "Evaluating models in a hierarchical orchestrator-subagent setup exposes distinct bottlenecks in task decomposition, subtask specification, and independent verification of subagent changes that are hidden in standard single-agent coding benchmarks.",
+     "Strong single-agent coding performance does not automatically translate into effective multi-step delegation and management over fresh-context worker subagents.",
+     "Communication boundaries across handoffs introduce trade-offs between context isolation (preventing trajectory bloat) and coordination/specification loss across rounds.",
+     "Performance varies significantly with task horizon, multi-file complexity, and how effectively the orchestrator inspects repository state rather than relying uncritically on worker subagent summaries."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "In this hierarchical orchestrator-subagent benchmark, what is the primary subject being varied and evaluated?",
+     "options": [
+      {
+       "text": "Orchestrator / managerial capability: holding worker subagent(s) fixed or controlled to isolate how well different models plan, specify subtasks, and oversee workers",
+       "p": 0.34
+      },
+      {
+       "text": "End-to-end hierarchical agent systems: evaluating frontier models (homogeneously or in heterogeneous orchestrator-worker pairs) against single-agent baselines and across model combinations",
+       "p": 0.36
+      },
+      {
+       "text": "Worker subagent execution capability: holding a standardized orchestrator fixed while testing how well models execute bounded delegated subtasks",
+       "p": 0.08
+      },
+      {
+       "text": "Orchestration topologies and harness protocols: holding the underlying LLM backbone fixed while comparing delegation workflows and communication structures",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What direct repository and tool permissions does the orchestrator/lead agent have relative to the worker subagents?",
+     "options": [
+      {
+       "text": "Zero direct repo/terminal access: the orchestrator sees only the task specification and subagent messages/reports, while only subagents interact with the repository",
+       "p": 0.2
+      },
+      {
+       "text": "Read/inspect/review access without implementation-code write access: the orchestrator can inspect repo files/diffs/PRs or run checks, but all implementation edits must be made by worker subagents",
+       "p": 0.34
+      },
+      {
+       "text": "Full coding/terminal read-write access plus a subagent-spawning/delegation tool: the lead agent can freely choose whether to edit code directly or delegate to fresh-context subagents",
+       "p": 0.3
+      },
+      {
+       "text": "Deterministic or scripted orchestration controller rather than an autonomous LLM orchestrator with a tool space",
+       "p": 0.04
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Relative to the original tasks in the multiple source coding benchmarks, how are instances primarily curated and prepared for this benchmark?",
+     "options": [
+      {
+       "text": "Minimal task-content alteration: challenging/multi-step tasks from diverse source benchmarks are filtered/selected and unified into a standard container harness, with novelty centered on the hierarchical delegation evaluation",
+       "p": 0.42
+      },
+      {
+       "text": "Specification rewriting: technical issue prompts are transformed into high-level managerial briefs, underspecified product goals, or interactive stakeholder dialogues",
+       "p": 0.18
+      },
+      {
+       "text": "State or fault injection: repositories or workflows are seeded with partial/flawed commits, buggy subagent patches, conflicting constraints, or simulated subagent failures",
+       "p": 0.14
+      },
+      {
+       "text": "Decomposition annotation: source tasks are augmented with expert subtask DAGs, architectural specs, or intermediate milestone rubrics",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "Which statement best captures the headline empirical finding of the paper?",
+     "options": [
+      {
+       "text": "Orchestration vs. solo coding gap: evaluating models as managers over controlled workers reveals a gap between coding skill and delegation/oversight skill (shifted rankings or specification/review failures) ",
+       "p": 0.28
+      },
+      {
+       "text": "Heterogeneous pairing & cost-efficiency: pairing a strong frontier orchestrator with smaller/cheaper worker subagents yields strong cost-performance gains or matches solo frontier agents",
+       "p": 0.22
+      },
+      {
+       "text": "Delegation trade-off ('coordination tax' vs. context relief): hierarchical subagent delegation lags or matches single-agent execution on simpler tasks due to handoff loss, helping mainly on complex/long-horizon tasks",
+       "p": 0.24
+      },
+      {
+       "text": "Subagent tool misuse in optional delegation: agents given subagent-spawning tools systematically under-delegate, over-fragment work, or blindly trust unverified subagent reports",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 12 revealed a crucial breakthrough (Q45): episodes follow hierarchical orchestrator-subagent delegation\u2014a lead/manager agent decomposes work and dispatches bounded subtasks to fresh-context worker subagents on a single shared repository, unified across multiple heterogeneous repo-level coding benchmarks and graded by end-to-end deterministic tests on the final repo state. Previous 'None of the above' answers on task modification and findings likely occurred because we lacked this hierarchical delegation framing. Turn 13 resolves: (1) what is varied/benchmarked (orchestrator skill vs joint/heterogeneous pairs vs workers), (2) orchestrator repo permissions (blind vs read/review-only vs full coding+delegation), (3) how source tasks are curated/adapted, and (4) the central empirical finding.",
+   "guide_reason": "Q1=1 and Q2=1 accurately capture that LoopArena isolates the runtime Controller by holding the Worker/Reporter fixed and giving the Controller zero direct repository access (relying on Reporter Evidence Packets). Q3=5 and Q4=5 because the benchmark constructs three multi-scope settings (Type I frozen replay-verified contract choices, Type II intermediate workspace slices, Type III full tasks) and its findings center on cross-scope rank correlation, trivial-persistence baselines, and protocol overhead rather than solo-coding gaps or cost savings.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    5,
+    5
+   ],
+   "cost": 9.595267326433586,
+   "K": 148.464988186649,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "A benchmark and evaluation suite for measuring long-horizon managerial/orchestration capability in software engineering. Tasks are single-repository episodes curated and unified from multiple heterogeneous repository-level coding benchmarks (covering bug fixing, feature development, refactoring, and repo building) and graded at episode end via deterministic programmatic test verification on the final repository state. During evaluation, a tested orchestrator LLM has zero direct repository or terminal access\u2014seeing only the task specification and subagent reports\u2014and must plan, decompose work, dispatch bounded subtasks to fixed fresh-context worker subagents that execute on the shared repository, and verify/coordinate progress across handoffs.",
+    "findings": [
+     "Evaluating diverse frontier models as orchestrators over fixed worker subagents isolates managerial planning, specification clarity, and oversight skills from raw direct-coding ability.",
+     "Strong orchestrators can substantially boost end-to-end task resolution over un-orchestrated worker baselines, whereas poor orchestration degrades performance via vague subtask specs, premature termination, or uncritically trusting worker self-reports."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "How is the worker subagent layer configured and constrained when evaluating different orchestrator models?",
+     "options": [
+      {
+       "text": "Workers use a fixed weaker, smaller, or cheaper model (or small fixed set of worker models) with bounded context/step budgets, testing whether strong orchestrators can elicit high performance from weaker executors",
+       "p": 0.34
+      },
+      {
+       "text": "Workers use a fixed capable coding agent/model under strict per-subtask context-window, turn, or token limits so no single worker call can solve the full long-horizon task alone",
+       "p": 0.26
+      },
+      {
+       "text": "Both homogeneous (same model as orchestrator) and cross-model (fixed reference worker paired with varied orchestrators) configurations are systematically evaluated",
+       "p": 0.22
+      },
+      {
+       "text": "The orchestrator selects among a heterogeneous pool of specialized or multi-tier worker subagents (e.g., explorer/reader, coder, tester/reviewer, or varying model costs)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the exact delegation and workspace interaction protocol between the zero-access orchestrator and the worker subagents?",
+     "options": [
+      {
+       "text": "Sequential synchronous tool calls: the orchestrator invokes one fresh-context subagent at a time with a natural-language subtask prompt on the single shared working tree, receiving only the subagent's final summary/response",
+       "p": 0.35
+      },
+      {
+       "text": "Parallel and/or asynchronous multi-worker dispatch: the orchestrator can spawn concurrent subagents (e.g., on isolated git branches/worktrees or tasks) and coordinate/merge their work",
+       "p": 0.24
+      },
+      {
+       "text": "Interactive multi-turn threads per subagent: the orchestrator can hold back-and-forth messaging sessions with spawned subagents (answering questions, requesting checks, or giving feedback) before closing them",
+       "p": 0.2
+      },
+      {
+       "text": "Structured artifact/contract handoff: communication passes strictly through typed schemas (e.g., subtask specs, acceptance criteria, status reports, or patch summaries) without free-form chat",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    },
+    {
+     "question": "How are episodes specifically selected, unified, and prepared from the multiple source repository-level coding benchmarks?",
+     "options": [
+      {
+       "text": "Filtering and standardizing complex/long-horizon tasks across diverse SWE benchmarks (e.g., multi-file features, full-repo builds, complex bugs) into a unified containerized harness where solo single-session agents struggle",
+       "p": 0.38
+      },
+      {
+       "text": "Selecting tasks specifically calibrated by difficulty gap\u2014where a solo worker fails or hits context limits, ensuring orchestration is necessary and measurable",
+       "p": 0.22
+      },
+      {
+       "text": "Rewriting or abstracting source benchmark prompts into high-level product/user specifications (removing file/implementation hints) that only the orchestrator sees",
+       "p": 0.2
+      },
+      {
+       "text": "Injecting realistic mid-episode dynamics or constraints (e.g., evolving user requirements, hidden edge cases, budget limits, or partially broken/unreliable worker behaviors)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which statement best captures a central empirical finding of the paper?",
+     "options": [
+      {
+       "text": "Orchestration ability diverges from solo coding ability: model rankings change when acting as zero-access managers, and strong solo coders do not necessarily make the best orchestrators",
+       "p": 0.3
+      },
+      {
+       "text": "Even frontier orchestrators frequently underperform or barely match strong solo agents due to information loss across blind handoffs, over-decomposition, and inability to independently verify worker claims",
+       "p": 0.26
+      },
+      {
+       "text": "A strong frontier orchestrator managing weaker/cheaper worker subagents matches or surpasses strong solo agents while substantially improving cost-efficiency or scaling to longer horizons",
+       "p": 0.22
+      },
+      {
+       "text": "Orchestrator success is primarily governed by verification/auditing behavior\u2014explicitly dispatching independent test/review subagents rather than trusting coding subagents' self-reported completion",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q45, Q49, and Q50 revealed the core object: a benchmark evaluating LLM orchestrator/managerial capability on long-horizon repository-level SWE tasks unified from multiple coding benchmarks, where an orchestrator with zero direct repo/terminal access decomposes and delegates bounded subtasks to fresh-context worker subagents on a shared repo, scored end-to-end by programmatic tests on final repo state. Next we pinpoint: (1) exact orchestrator-worker delegation & constraint mechanics, (2) worker model setup (e.g., fixed weaker/smaller worker vs frontier orchestrators), (3) how tasks are curated/unified from source benchmarks, and (4) the central empirical finding.",
+   "guide_reason": "The candidate still misses the structured Evidence Packet / Loop Contract runtime-control loop and the three-tier evaluation design (Type I replay-verified contract choice, Type II intermediate workspace slices, Type III full tasks), so submit is false. Q2 option 4 accurately captures the strictly structured contract/report handoff protocol, while all concrete options in Q1, Q3, and Q4 make false claims about worker configurations, task preparation, and findings.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    4,
+    5,
+    5
+   ],
+   "cost": 13.61890339576578,
+   "K": 162.0838915824148,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "A benchmark and evaluation framework for long-horizon software engineering that isolates and measures LLM managerial/orchestration capability across diverse repository-level coding tasks (bug fixing, feature development, refactoring, testing, and repository building) curated from multiple existing SWE/coding benchmarks and scored end-to-end by deterministic test verification on the final repository state. In each single-repository episode, the evaluated orchestrator model has zero direct repository or terminal access; instead, it sees only the task specification and communicates strictly via typed structured schemas/contracts (subtask specifications, acceptance criteria, and structured status/patch reports) with controlled, fresh-context worker subagents that execute changes on the repository without exposing their raw trajectories.",
+    "findings": [
+     "Evaluating models as zero-access orchestrators with controlled worker subagents isolates high-level decomposition, specification, and oversight abilities from direct code-editing skill.",
+     "Performance across heterogeneous repository-level tasks depends critically on how effectively the orchestrator scopes bounded subtask contracts, gathers codebase context indirectly through subagent reports, and verifies completion before accepting changes.",
+     "Typed schema-based handoffs keep orchestrator context compact across long multi-step episodes while exposing distinct managerial failure modes such as underspecified contracts, insufficient verification, and coordination drift."
+    ]
+   },
+   "p_submit": 0.2,
+   "questions": [
+    {
+     "question": "How are the worker subagents and workspace access structured underneath the zero-access orchestrator?",
+     "options": [
+      {
+       "text": "Multiple role-specialized subagent types (e.g., distinct read-only explorer/researcher, coder/implementer, and tester/reviewer roles) with role-specific permissions and schemas",
+       "p": 0.28
+      },
+      {
+       "text": "A single general-purpose coding subagent interface invoked sequentially in-place on the shared repository state",
+       "p": 0.25
+      },
+      {
+       "text": "Worker subagents operating in isolated git branches or worktrees (sequentially or in parallel) with structured review/merge decisions by the orchestrator",
+       "p": 0.2
+      },
+      {
+       "text": "A pool of heterogeneous worker models of varying capability/cost tiers that the orchestrator selects among per subtask",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How are worker models held fixed or varied when evaluating different orchestrator models?",
+     "options": [
+      {
+       "text": "One standardized fixed coding model/agent serves as the default worker across the benchmark leaderboard to provide a controlled comparison of orchestrators",
+       "p": 0.35
+      },
+      {
+       "text": "Cross-model pairing / matrix evaluation: orchestrators are systematically paired across multiple worker capability tiers (and/or self-paired vs cross-paired) to study manager-worker interactions",
+       "p": 0.35
+      },
+      {
+       "text": "Dynamic multi-model routing under an explicit token/dollar budget where choosing which worker tier to invoke is part of the orchestrator's task",
+       "p": 0.13
+      },
+      {
+       "text": "Capability-throttled, fault-injected, or simulated workers designed to induce controlled execution errors for testing managerial recovery",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are individual task instances primarily selected and adapted from the multiple source repository-level coding benchmarks?",
+     "options": [
+      {
+       "text": "Structural/complexity curation without prompt rewriting: complex, multi-file, or long-horizon tasks are selected across source benchmarks and wrapped in a unified containerized runtime",
+       "p": 0.3
+      },
+      {
+       "text": "Prompt abstraction or de-hinting: original issues are rewritten into higher-level specifications or stripped of file paths/stack traces/code hints so orchestrators must manage reconnaissance",
+       "p": 0.24
+      },
+      {
+       "text": "Empirical agent-calibrated filtering: tasks are filtered based on baseline single-agent/worker runs (e.g., selecting tasks where solo workers struggle with horizon/planning rather than syntax)",
+       "p": 0.2
+      },
+      {
+       "text": "Environment or specification augmentation: source tasks are modified with additional constraints, codebase perturbations, or multi-part requirements",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Which theme best captures the primary empirical takeaway of the benchmark evaluation?",
+     "options": [
+      {
+       "text": "Substantial orchestration/delegation deficit: frontier LLMs struggle or lag behind direct-access agents when restricted to zero-access structured management due to specification, discovery, and verification breakdowns",
+       "p": 0.3
+      },
+      {
+       "text": "Decoupling of management from solo coding: model rankings as zero-access orchestrators diverge significantly from their solo SWE/coding agent rankings",
+       "p": 0.25
+      },
+      {
+       "text": "Asymmetric manager-vs-worker scaling or cost-efficiency frontier: how upgrading manager vs worker drives team accuracy and enables strong-manager + cheap-worker trade-offs",
+       "p": 0.2
+      },
+      {
+       "text": "Structured contract orchestration outperforms monolithic single-agent or free-form multi-agent execution on long-horizon tasks by curbing context drift",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: benchmark unifying single-repo tasks from multiple SWE/coding benchmarks, graded end-to-end via deterministic tests on final repo state. Core object isolates LLM managerial/orchestration skill: a lead orchestrator with zero direct repo/terminal access decomposes tasks and delegates to controlled fresh-context worker subagents strictly through typed structured contracts/schemas without raw trajectories or free-form chat. Remaining uncertainties are subagent role/workspace topology, worker control/pairing setup, exact task curation/adaptation from source benchmarks, and headline findings. Four orthogonal questions partition these cleanly.",
+   "guide_reason": "The candidate captures the zero-access controller and fixed-worker contract setup, but still misses the Reporter/Evidence Packet mechanism and the three-tier evaluation design (Type I replay-verified 4-way contract selection, Type II intermediate task slices, and Type III full tasks) as well as the actual findings.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1,
+    5,
+    5
+   ],
+   "cost": 9.632360550936896,
+   "K": 171.7162521333517,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 16,
+   "candidate": {
+    "setting_and_object": "A benchmark and evaluation framework for isolating and measuring LLM managerial/orchestration capability on long-horizon repository-level software engineering tasks unified from multiple existing coding benchmarks. Each episode runs on a single repository with deterministic end-to-end programmatic test evaluation on the final repo state. Rather than letting the evaluated model edit code directly, the benchmark enforces a strict hierarchical protocol: a zero-access orchestrator (with no direct repository or terminal tools) interacts solely through typed structured schemas/contracts to sequentially dispatch bounded subtasks to, and receive structured reports from, a single standardized fresh-context coding worker subagent executing in-place on the shared repository.",
+    "findings": [
+     "Holding the coding worker fixed under a zero-access structured-handoff protocol cleanly isolates managerial planning, subtask specification, and verification oversight from raw coding skill across diverse repository-level SWE tasks.",
+     "Standalone coding strength does not directly translate into effective orchestration, exposing distinct failure modes in task decomposition, contract specificity, and independent verification of worker claims."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "How is the root task specification formatted and visible across the orchestrator-worker boundary?",
+     "options": [
+      {
+       "text": "Standardized from the source benchmark and shown upfront ONLY to the orchestrator; worker subagents never see the root prompt, only the orchestrator's typed subtask schema",
+       "p": 0.36
+      },
+      {
+       "text": "Rewritten or abstracted from the source benchmark (e.g., stripping file/code hints into a high-level goal or PRD) and given upfront to the orchestrator",
+       "p": 0.22
+      },
+      {
+       "text": "Incomplete, ambiguous, or dynamic upfront, requiring the orchestrator to query a user/stakeholder simulator or handle mid-episode requirement changes",
+       "p": 0.14
+      },
+      {
+       "text": "Augmented with explicit requirement checklists, architectural/non-functional constraints, or rubric items beyond the original source prompt",
+       "p": 0.12
+      },
+      {
+       "text": "Accessible to both orchestrator and worker subagents (e.g., in workspace files or shared context), while the orchestrator supplies scoped step contracts",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary criterion or process used to curate and unify task instances from the multiple source coding benchmarks?",
+     "options": [
+      {
+       "text": "Empirical difficulty/horizon filtering using baseline agent runs (e.g., selecting tasks that require sustained multi-step work or where single-agent baselines struggle, yet remain solvable)",
+       "p": 0.28
+      },
+      {
+       "text": "Structural filtering on ground-truth patches and repos (e.g., multi-file/large edits, clean Docker reproducibility, and reliable test suites) standardized into one container/harness format",
+       "p": 0.26
+      },
+      {
+       "text": "Stratified curation across distinct SWE task types (e.g., bug fixing, feature addition, greenfield/repo building, refactoring/migration) unified under a common execution harness",
+       "p": 0.22
+      },
+      {
+       "text": "Synthetic task modification (e.g., reverting deeper commit histories, injecting compound bugs, or stripping starter scaffolding)",
+       "p": 0.1
+      },
+      {
+       "text": "Pairing selected tasks with reference task decompositions, oracle subtasks, or human-annotated milestones",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What key constraint or control mechanism governs the orchestrator-worker delegation loop so the orchestrator cannot trivially pass the entire task in one worker call?",
+     "options": [
+      {
+       "text": "Strict per-invocation worker caps (e.g., bounded turns, context/tokens, or timeout per subagent call) that force multi-step decomposition",
+       "p": 0.34
+      },
+      {
+       "text": "Explicit workspace/git state control primitives exposed to the orchestrator (e.g., checkpoint, revert, or accept/reject worker changes without viewing code)",
+       "p": 0.16
+      },
+      {
+       "text": "Distinct typed invocation modes (e.g., separate read-only exploration/audit calls versus write-enabled implementation calls)",
+       "p": 0.16
+      },
+      {
+       "text": "Schema/protocol constraints that block verbatim prompt passthrough or require structured decomposition fields, while tasks exceed single-session worker reliability",
+       "p": 0.16
+      },
+      {
+       "text": "No hard per-call worker cap or git-revert primitive: the worker simply fails on complex tasks if given a monolithic prompt, naturally testing whether the orchestrator decomposes and verifies",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which statement best matches the paper's single main headline empirical conclusion (as emphasized in its abstract/introduction)?",
+     "options": [
+      {
+       "text": "Coding skill does not equal orchestration skill: rankings/capabilities as a standalone coder diverge notably from performance as a zero-access orchestrator",
+       "p": 0.26
+      },
+      {
+       "text": "Orchestrators fail primarily due to managerial breakdowns: vague/overloaded subtask specs, uncritical trust in worker self-reports without independent verification calls, or premature stopping",
+       "p": 0.24
+      },
+      {
+       "text": "Large orchestration tax / unsolved gap: zero-access orchestration over the worker still lags behind direct repo-access agents (or leaves substantial headroom on long-horizon tasks)",
+       "p": 0.2
+      },
+      {
+       "text": "Strong frontier orchestrators substantially amplify a fixed/smaller coding worker, matching or outperforming stronger standalone coding agents",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have pinned down the core architecture: a benchmark evaluating LLM managerial/orchestration capability on long-horizon repo-level SWE tasks unified from heterogeneous coding benchmarks. A zero-repo-access orchestrator delegates sequentially via typed structured schemas to a single standardized fresh-context coding worker operating in-place on a shared repo, graded once at episode end by programmatic tests. Remaining gaps are: (1) how root task specs are formatted and shared across the orchestrator-worker boundary, (2) how instances are curated from source benchmarks, (3) what loop constraints prevent trivial single-call passthrough, and (4) the headline empirical takeaway.",
+   "guide_reason": "The candidate still misses the three evaluation scopes (Type I replay-verified 4-way contract choice, Type II intermediate-workspace task slices, Type III full tasks), the read-only Reporter producing deterministic Evidence Packets for Loop Contracts (advance/verify/stop), and the actual empirical findings; every concrete option in Q1-Q4 contains unverified or false claims.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    6,
+    6,
+    5
+   ],
+   "cost": 14.110756492095456,
+   "K": 185.82700862544715,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 17,
+   "candidate": {
+    "setting_and_object": "A benchmark and evaluation framework for long-horizon software engineering orchestration, constructed by unifying heterogeneous repository-level coding tasks (spanning bug fixing, feature development, refactoring, testing, and repository construction) under deterministic end-of-episode programmatic verification. Instead of single-agent direct execution, each episode isolates managerial/orchestration capability in a hierarchical loop: a lead orchestrator with zero direct repository or terminal access interacts strictly via structured, typed schemas (subtask contracts and status/artifact reports) to sequentially dispatch subtasks in-place on a shared repository to fresh-context invocations of a single standardized, fixed coding worker subagent.",
+    "findings": [
+     "Evaluating diverse models as zero-access orchestrators over a held-fixed coding worker isolates planning, subtask specification, verification, and iterative recovery skills from raw coding execution.",
+     "Operating strictly across typed contract and report boundaries without raw trajectory sharing exposes fundamental bottlenecks in multi-step coordination, information fidelity, and verification of worker progress.",
+     "Performance across heterogeneous repository tasks reveals substantial gaps in long-horizon orchestration reliability and highlights trade-offs between hierarchical delegation and direct repository interaction."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "What constraint or execution boundary applies to each individual invocation of the fixed coding worker subagent?",
+     "options": [
+      {
+       "text": "Strict per-invocation resource cap (e.g., bounded step/turn limit, context/token window cap, or short timeout per worker call) so long tasks require multiple sequential delegations",
+       "p": 0.3
+      },
+      {
+       "text": "No special artificial small-step cap beyond standard subagent execution limits; each call runs a full coding subagent loop on its assigned subtask contract, and multi-round orchestration arises from task complexity, inspection needs, or iterative fixing",
+       "p": 0.3
+      },
+      {
+       "text": "Contract/prompt constraint preventing trivial pass-through (e.g., schema validation, length/granularity rules, or filtering against verbatim forwarding of the root specification)",
+       "p": 0.16
+      },
+      {
+       "text": "Mode- or scope-bounded calls (e.g., each call must declare a specific execution mode such as read-only exploration/verification vs. scoped file editing/testing)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "When preparing episodes from the multiple source repository-level coding benchmarks, how are tasks primarily selected and adapted?",
+     "options": [
+      {
+       "text": "Empirical/complexity filtering and container unification (e.g., selecting hard/multi-file tasks or filtering by baseline/worker solve rate and test reliability) while keeping original task descriptions largely intact",
+       "p": 0.28
+      },
+      {
+       "text": "Rewriting or abstracting original benchmark prompts/issues into higher-level specifications (e.g., product/user requirements or de-localized goals stripped of code-level hints) over the original repo and tests",
+       "p": 0.24
+      },
+      {
+       "text": "Adopting established subsets/splits from the source benchmarks directly under a unified container and orchestration harness without rewriting prompts or modifying repos",
+       "p": 0.22
+      },
+      {
+       "text": "Modifying initial repository state or verification tests (e.g., removing extra modules/files, injecting additional defects/constraints, or augmenting test suites)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How is the root task specification provided to the zero-access orchestrator at the start of and during an episode?",
+     "options": [
+      {
+       "text": "Given upfront solely to the orchestrator as a static task prompt (workers never see the root prompt, receiving only the orchestrator's structured subtask contract)",
+       "p": 0.3
+      },
+      {
+       "text": "Given upfront to the orchestrator paired with pre-extracted repository metadata (e.g., repo summary, directory tree, or README/docs bundle), while workers see only subtask contracts",
+       "p": 0.22
+      },
+      {
+       "text": "Interactive or staged delivery via a simulated user/stakeholder/PM that provides requirements, answers clarifications, or gives feedback across turns",
+       "p": 0.18
+      },
+      {
+       "text": "Visible as shared background task context to both orchestrator and workers, or stored inside the workspace where a worker must first inspect and report back",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which broad thematic bucket best encompasses the paper's primary empirical findings (regardless of positive or negative direction)?",
+     "options": [
+      {
+       "text": "Behavioral and failure-mode diagnosis of orchestration (e.g., orchestrators trusting flawed worker self-reports without independent verification, specification/context loss, over-/under-decomposition, or stalled recovery)",
+       "p": 0.24
+      },
+      {
+       "text": "Comparison between zero-access hierarchical orchestration and direct single-agent execution (whether orchestration improves solve rates or incurs an information-bottleneck / management tax relative to direct repo access)",
+       "p": 0.22
+      },
+      {
+       "text": "Relationship between solo coding skill and orchestration skill across models (whether strong coders make strong managers, or whether managerial rankings decouple/invert relative to solo coding)",
+       "p": 0.18
+      },
+      {
+       "text": "Frontier model leaderboard scaling and capability ceilings (e.g., gaps across model families, open vs. closed models, or reasoning/thinking effort on managerial evaluation)",
+       "p": 0.16
+      },
+      {
+       "text": "Cross-play / ablation of worker strength, communication schema richness, or cost-performance Pareto efficiency (e.g., strong orchestrator + cheap worker vs. expensive solo model)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: A benchmark unifying tasks from multiple heterogeneous repository-level coding suites (one repo per episode, deterministic end-of-episode test verification) to evaluate long-horizon managerial/orchestration capability. A zero-repo-access orchestrator decomposes work and sequentially invokes a standardized fixed coding subagent in-place on the shared repository strictly via typed structured contracts/reports. Past questions missed on worker bounds, task curation/prompt delivery, and headline findings likely due to overly narrow or single-polarity options. Next 4 questions use broad, polarity-neutral partitions across: (1) worker per-call constraints, (2) source-task curation/adaptation, (3) root-task delivery to the blind orchestrator, and (4) primary empirical theme.",
+   "guide_reason": "The candidate still misses the temporary read-only Reporter producing Evidence Packets and the three evaluation scopes (Type I replay-adjudicated contract choice, Type II intermediate workspace slices, Type III full tasks) plus their empirical findings. Q1=2 and Q3=1 accurately describe the episode execution and goal visibility, while Q2=5 and Q4=6 reject options that miss the multi-scope slice/checkpoint construction and rank-correlation/baseline findings.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    5,
+    1,
+    6
+   ],
+   "cost": 10.296975300878419,
+   "K": 196.12398392632556,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 18,
+   "candidate": {
+    "setting_and_object": "A benchmark and evaluation framework for measuring the long-horizon managerial and orchestration capabilities of LLMs on repository-level software engineering tasks unified from multiple existing coding benchmarks. To isolate orchestration skill from raw coding execution, the benchmark places the evaluated model in a zero-access orchestrator role\u2014with no direct repository, file, or terminal tools\u2014while holding a single standardized general-purpose coding agent fixed as the worker subagent. Only the orchestrator receives the static root task prompt; across multiple sequential rounds on a shared repository state, it decomposes the goal and delegates work to fresh-context worker invocations strictly through typed structured subtask contracts (e.g., specifications and acceptance criteria) and receives structured worker completion/status reports, with final task success scored end-to-end on the resulting repository via deterministic programmatic test suites.",
+    "findings": [
+     "Holding the coding worker fixed under a zero-access structured-contract protocol cleanly separates high-level task decomposition, specification writing, and iterative oversight from direct code-editing ability across diverse repository-level tasks.",
+     "Frontier models exhibit substantial variation in managerial orchestration effectiveness even when driving the exact same underlying coding subagent.",
+     "Multi-round structured delegation, verification specification, and recovery from worker failures are critical determinants of end-to-end repository task completion."
+    ]
+   },
+   "p_submit": 0.15,
+   "questions": [
+    {
+     "question": "Which broad partition best describes how episodes in this benchmark are curated and prepared from the multiple source repository-level coding benchmarks?",
+     "options": [
+      {
+       "text": "Direct standardization without changing task semantics: existing benchmark tasks/Docker environments are wrapped into a unified harness/schema (optionally stratified or filtered by domain, language, length, or baseline solvability)",
+       "p": 0.42
+      },
+      {
+       "text": "Prompt/specification rewriting or enrichment: original issue descriptions/specs are rewritten, synthesized into product/design requirements, or stripped of implementation hints so they require managerial planning/translation",
+       "p": 0.25
+      },
+      {
+       "text": "Codebase or test modification: source repositories, commits, or test suites are mutated, rolled back further, or augmented with extra requirements/tests to make single-worker execution insufficient",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Beyond typed subtask prompts and worker reports, does the benchmark's orchestrator-worker protocol include an explicit additional role, state object, or constraint central to its core design?",
+     "options": [
+      {
+       "text": "No additional agent role: it is strictly a two-party loop (zero-access orchestrator <-> single fixed coding worker) exchanging structured task contracts and structured worker execution reports",
+       "p": 0.45
+      },
+      {
+       "text": "Yes, a separate read-only inspector/verifier/auditor subagent or automated check tool that the orchestrator can invoke independently of the coding worker",
+       "p": 0.22
+      },
+      {
+       "text": "Yes, an explicit persistent structured project/state artifact (e.g., plan board, ledger, DAG, or contract registry) maintained and validated by the harness across rounds",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Which broad partition captures the paper's central empirical comparison and main takeaway?",
+     "options": [
+      {
+       "text": "Orchestrator vs. direct single-agent worker baseline: comparing orchestrators driving the fixed worker against running the worker (or orchestrator model itself) directly as a standalone coding agent\u2014showing when/whether orchestration beats or lags direct execution",
+       "p": 0.35
+      },
+      {
+       "text": "Ranking & scaling of managerial vs. coding skill across models: comparing diverse frontier/open models as orchestrators (and/or crossing orchestrator x worker pairs) to test how managerial ability correlates with, diverges from, or unlocks weaker/stronger workers",
+       "p": 0.35
+      },
+      {
+       "text": "Behavioral / failure-mode / trajectory diagnostics: analyzing how orchestrators decompose tasks, write specs, handle imperfect worker reports, or fail due to managerial errors (e.g., vague specs, premature termination, over-decomposition, unverified claims)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have nailed the core evaluation architecture: a benchmark unifying tasks from multiple repository-level coding suites to isolate and evaluate software-engineering orchestrator/managerial capability. An orchestrator with zero direct repository/terminal access receives the static root task prompt upfront and sequentially dispatches fresh-context invocations of a standardized fixed coding worker subagent in-place on a shared repository strictly via typed structured contracts and reports, graded end-to-end by programmatic tests on the final repo state. Because prior option texts aren't visible in history, we use clean exhaustive partitions to pin down: (1) how tasks are curated/adapted from source suites, (2) any key twist in the structured contract/feedback loop, and (3) the main empirical takeaways.",
+   "guide_reason": "All concrete options in Q1, Q2, and Q3 miss or misstate core elements of LoopArena: its three evaluation scopes (Type I replay-verified 4-way contract choice, Type II intermediate workspace slices, Type III full tasks), its automatic post-segment read-only Reporter producing deterministic Evidence Packets paired with advance/verify/stop Loop Contracts, and its cross-scope ranking/cost/baseline findings.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    4
+   ],
+   "cost": 8.767290131023005,
+   "K": 204.89127405734857,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 19,
+   "candidate": {
+    "setting_and_object": "A long-horizon software engineering benchmark designed to isolate and evaluate LLM managerial/orchestration capability separately from low-level code execution. Episodes are curated and unified across multiple heterogeneous repository-level coding benchmarks (spanning bug fixing, feature development, refactoring, testing, and repository construction, each operating on a single repository and scored once at episode end via deterministic programmatic test suites). During an episode, an evaluated orchestrator model receives the static root task specification upfront and has zero direct access to the repository or terminal. Instead, it must plan, decompose work, and sequentially delegate bounded subtasks through strictly typed artifact/contract schemas to fresh-context invocations of a single standardized, fixed general-purpose coding worker subagent acting in-place on the shared repository, receiving back only structured worker reports without raw execution trajectories.",
+    "findings": [
+     "Holding the coding worker subagent fixed across evaluations isolates substantial differences in long-horizon planning, subtask specification, and managerial oversight across frontier LLMs.",
+     "Zero-access structured orchestration exposes multi-round coordination challenges where orchestrators must iteratively specify subtasks, interpret worker reports, and verify progress without direct environment inspection."
+    ]
+   },
+   "p_submit": 0.25,
+   "questions": [
+    {
+     "question": "When constructing episodes from the multiple source repository-level coding benchmarks, are the source task specifications and evaluation test suites modified or kept intact?",
+     "options": [
+      {
+       "text": "Both task specifications and repositories/test suites are kept essentially intact (up to uniform harness/container standardization) via selection/filtering from source benchmarks",
+       "p": 0.45
+      },
+      {
+       "text": "Task specifications are substantially rewritten, expanded, or obscured, while source repositories and evaluation test suites remain essentially intact",
+       "p": 0.2
+      },
+      {
+       "text": "Source repositories and/or evaluation test suites are substantially modified, extended, or augmented (with intact or adapted task specifications)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "In each round of the orchestration loop, what is the complete set of actions available to the zero-access orchestrator?",
+     "options": [
+      {
+       "text": "Only dispatching a typed subtask contract to the fixed coding worker (receiving its structured report) or terminating/submitting the episode",
+       "p": 0.52
+      },
+      {
+       "text": "Dispatching the coding worker, terminating, and invoking a separate read-only verification, test-runner, or auditor tool/subagent",
+       "p": 0.18
+      },
+      {
+       "text": "Dispatching the coding worker, terminating, and executing workspace version-control operations (e.g., accepting, rejecting, or reverting worker patches/branches)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "In the main experiments, how does having evaluated frontier LLMs orchestrate the fixed worker compare overall against running that same fixed worker standalone directly on the root task?",
+     "options": [
+      {
+       "text": "Top evaluated orchestrators achieve higher overall solve rates than the fixed worker running standalone directly on the root task",
+       "p": 0.3
+      },
+      {
+       "text": "Even top evaluated orchestrators achieve lower or roughly equal overall solve rates compared to the fixed worker running standalone directly on the root task",
+       "p": 0.28
+      },
+      {
+       "text": "Whether orchestrator-led execution beats the standalone fixed worker crosses over depending on task subset, horizon, or source benchmark",
+       "p": 0.18
+      },
+      {
+       "text": "Running the fixed worker standalone directly on the root task is not evaluated as a baseline in the paper",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Roughly what overall task solve rate (or primary benchmark score) does the strongest evaluated frontier orchestrator achieve on the full benchmark?",
+     "options": [
+      {
+       "text": "Under 25% (the benchmark remains largely unsolved even for top frontier orchestrators)",
+       "p": 0.28
+      },
+      {
+       "text": "Between 25% and 50% (top frontier orchestrators make substantial progress but still fail on at least half the tasks)",
+       "p": 0.34
+      },
+      {
+       "text": "Between 50% and 75% (top frontier orchestrators solve more than half the tasks)",
+       "p": 0.22
+      },
+      {
+       "text": "Over 75% (top frontier orchestrators solve the vast majority of tasks)",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Previous questions on task curation and findings likely hit 'None of the above' due to bundled multi-clause options. Meanwhile, Q17-Q67 already pin down nearly the entire benchmark architecture: heterogeneous single-repo coding tasks unified from existing SWE benchmarks, zero-repo-access orchestrator receiving the static root prompt, sequential typed-contract delegation to fresh-context calls of a standardized fixed coding worker on the shared repo, and end-to-end programmatic test evaluation. We set p_submit=0.25 and ask four strictly mutually exclusive, single-axis partition questions covering: (1) whether source prompts/tests are modified, (2) exact orchestrator action space, (3) orchestrator vs. standalone worker baseline comparison, and (4) top frontier orchestrator solve-rate range.",
+   "guide_reason": "The candidate captures the fixed-worker zero-access Controller setup but still misses the temporary read-only Reporter/Evidence Packet handoff, the three-tier evaluation design (Type I replay-verified 4-way contract selection, Type II intermediate-workspace task slices, Type III full tasks), and the main empirical findings. Answers reflect multi-scope benchmark construction (Q1=4), Loop Contract dispatch/stop actions (Q2=1), top Controller outperforming no-control standalone Worker (Q3=1), and the 24.69% (<25%) full-task Strict Success Rate ceiling (Q4=1).",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "cost": 7.668886426962009,
+   "K": 212.5601604843106,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 20,
+   "candidate": {
+    "setting_and_object": "A benchmark and evaluation framework for isolating and measuring the long-horizon managerial and orchestration capabilities of LLMs on repository-level software engineering tasks (spanning bug fixing, feature development, refactoring, and repository construction) unified across multiple existing coding benchmarks under deterministic end-to-end test-suite verification. Each episode takes place on a single repository using a strict zero-access hierarchical orchestrator-worker protocol: the evaluated model serves as an orchestrator with no direct repository or terminal access, alone receives the static upfront root task specification, and can only sequentially dispatch typed subtask contracts to a standardized, fixed general-purpose coding worker subagent (or terminate/submit the episode). Each worker invocation executes as a fresh-context coding loop in-place on the shared repository without access to the root task prompt and returns only a structured report (without raw execution trajectories), isolating high-level planning, task decomposition, subtask specification, and iterative verification from low-level coding execution.",
+    "findings": [
+     "Top frontier LLMs acting as zero-access orchestrators over the fixed coding worker achieve higher overall solve rates than running that same fixed worker standalone directly on the root tasks, demonstrating measurable value from high-level orchestration and decomposition.",
+     "Even the strongest evaluated frontier orchestrator solves under 25% of benchmark tasks overall, showing that long-horizon software engineering management under strict information and delegation boundaries remains largely unsolved."
+    ]
+   },
+   "p_submit": 0.4,
+   "questions": [
+    {
+     "question": "Beyond comparing orchestrators (+ fixed worker) against the fixed worker standalone, how do evaluated frontier models compare against running those same frontier models directly as standalone single-agent coders (or varying the worker)?",
+     "options": [
+      {
+       "text": "Orchestration deficit or parity: strong frontier models running directly as standalone coders with full repo access outperform (or match) themselves acting as zero-access orchestrators, showing managerial delegation lags direct coding ability",
+       "p": 0.3
+      },
+      {
+       "text": "Orchestration advantage: frontier models acting as hierarchical orchestrators (over the fixed worker or self-worker) outperform those same frontier models running directly as single monolithic coding agents",
+       "p": 0.25
+      },
+      {
+       "text": "Frontier models are evaluated primarily in the orchestrator role over the fixed worker (plus controlled worker-strength, budget, or protocol ablations) rather than benchmarking every orchestrator standalone as a direct coder",
+       "p": 0.3
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What is the primary diagnostic finding explaining why frontier orchestrators remain below a 25% solve rate under this zero-access protocol?",
+     "options": [
+      {
+       "text": "Premature termination and unverified trust: orchestrators accept worker self-reported completion claims and submit early without delegating independent verification/testing subtasks",
+       "p": 0.3
+      },
+      {
+       "text": "Blind specification and decomposition failures: without direct repo visibility, orchestrators fail to delegate adequate codebase reconnaissance first or issue vague/misguided subtask contracts",
+       "p": 0.3
+      },
+      {
+       "text": "Multi-round state-tracking and recovery breakdown: across sequential handoffs and failed attempts, orchestrators lose track of cumulative repo changes or stall in unproductive retry loops",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Why does unifying episodes from the multiple source repository-level coding benchmarks not follow a single uniform 'all specs/tests intact vs all rewritten' rule?",
+     "options": [
+      {
+       "text": "Heterogeneous source-specific adaptation: different source benchmarks undergo different preparation (some keep original prompts/tests while others have specs adapted/synthesized or environments/tests standardized and repaired)",
+       "p": 0.35
+      },
+      {
+       "text": "Unified protocol/harness wrapper over filtered/sampled tasks from existing benchmarks: source tasks are wrapped in the orchestrator role/contract instructions and standardized execution containers rather than rewriting task semantics",
+       "p": 0.35
+      },
+      {
+       "text": "Workspace/environment sanitization: repository states are scrubbed (e.g., removing git history/remotes or hiding evaluation tests from the worker workspace) while grading on held-out test suites",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have pinned down the core setting and defining mechanism: a benchmark for evaluating LLM orchestration/managerial capability on long-horizon repository-level software engineering tasks unified from multiple coding benchmarks with end-to-end deterministic test verification. The evaluated model acts as a zero-access orchestrator (seeing only the static root prompt) that sequentially dispatches typed subtask contracts to a standardized fixed fresh-context coding worker subagent in-place on the shared repo (receiving only structured reports) or submits. Top orchestrators beat the standalone fixed worker yet remain under 25% solve rate. We set p_submit=0.40 and ask three targeted questions on standalone-frontier comparisons, failure diagnostics, and multi-benchmark preparation.",
+   "guide_reason": "Option 3 for Q1 accurately reflects that frontier models are evaluated in the controller role over the fixed worker alongside controlled protocol baselines rather than all being run standalone as coders, while Q2 and Q3 are None of the above because the paper's diagnostics focus on fixed-goal control, output-limit protocol failures, and scoring sensitivity, and tasks are structured into three execution scopes (Type I frozen contract choice, Type II intermediate task slices, Type III full tasks). The candidate does not yet capture these three evaluation scopes, so submit remains false.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    4,
+    4
+   ],
+   "cost": 7.947862376664824,
+   "K": 220.50802286097542,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 21,
+   "candidate": {
+    "setting_and_object": "The paper introduces a benchmark and interactive evaluation harness for measuring long-horizon managerial and orchestration capability in repository-level software engineering, isolating high-level planning, task decomposition, subtask specification, and oversight from direct coding execution. Evaluation episodes are unified from multiple heterogeneous repository-level coding benchmarks spanning bug fixing, feature development, refactoring, testing, and repository construction, with one repository per episode and deterministic programmatic verification run once on the final repository state. Its defining evaluation protocol is a strict zero-access hierarchical orchestrator-worker loop: only the evaluated orchestrator receives the static root task prompt and has zero direct file, repository, or terminal access. In each round, the orchestrator can only terminate/submit or dispatch a typed structured subtask contract to a single standardized fixed general-purpose coding subagent, which executes a fresh-context coding loop in-place on the shared repository without seeing the root prompt and returns a structured report.",
+    "findings": [
+     "Holding the coding subagent fixed under a zero-access structured delegation protocol isolates substantial differences in managerial and orchestration capability across frontier LLMs.",
+     "Top-performing frontier orchestrators achieve higher end-to-end solve rates than running the standardized coding worker standalone directly on the root task.",
+     "Long-horizon zero-access software orchestration remains a major unsolved bottleneck, with even the strongest evaluated frontier orchestrator solving under 25% of benchmark tasks.",
+     "Controlled analyses and ablations over the orchestrator-worker setup characterize how delegation dynamics, worker/protocol factors, and failure modes drive orchestration success and failure."
+    ]
+   },
+   "p_submit": 0.25,
+   "questions": [
+    {
+     "question": "Focusing solely on the static root task prompt given to the orchestrator, how does it relate to the original source benchmark task?",
+     "options": [
+      {
+       "text": "Kept verbatim (or with only minor formatting/cleanup) from the source benchmark prompt",
+       "p": 0.28
+      },
+      {
+       "text": "Systematically rewritten, expanded, abstracted, or standardized into a structured specification format",
+       "p": 0.28
+      },
+      {
+       "text": "Derived or synthesized from repository artifacts (such as commits, PRs, docs, or tests) rather than reusing a source prompt",
+       "p": 0.14
+      },
+      {
+       "text": "Handled differently across source benchmarks (e.g., verbatim for some sources and rewritten or synthesized for others) depending on each source's format",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Focusing solely on instance selection, what is the primary criterion used to choose tasks from the source coding benchmarks?",
+     "options": [
+      {
+       "text": "Empirical agent-difficulty filtering (e.g., selecting tasks where a standalone agent fails, struggles, or requires long trajectories/high token usage per baseline runs per task) ",
+       "p": 0.3
+      },
+      {
+       "text": "Codebase or ground-truth patch complexity metadata (e.g., multi-file edits, diff size, PR scope, or estimated human effort) without filtering by baseline model failure",
+       "p": 0.26
+      },
+      {
+       "text": "Adopting existing hard/long-horizon benchmark splits or stratified sampling across diverse source benchmarks without a single global complexity or failure filter",
+       "p": 0.22
+      },
+      {
+       "text": "Manual expert curation of tasks judged to require multi-step decomposition and managerial oversight",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which statement best describes the exact mechanics of the benchmark's zero-access orchestrator-worker protocol?",
+     "options": [
+      {
+       "text": "Minimal typed loop: the orchestrator repeatedly sends one general structured subtask schema to the in-place coding worker and receives its structured summary report until submitting, without special git-control, multi-mode contract types, or anti-passthrough filters",
+       "p": 0.28
+      },
+      {
+       "text": "Typed multi-mode or verification-aware contracts: subtasks distinguish contract modes or require explicit acceptance/verification fields (e.g., exploration vs edit vs verification schemas or structured evidence fields) ",
+       "p": 0.22
+      },
+      {
+       "text": "Built-in version-control / state-management mechanics: the protocol integrates git commits, diffs, branches, checkpoints, or rollback/reset handling across worker calls",
+       "p": 0.18
+      },
+      {
+       "text": "Information-barrier / anti-passthrough or workspace-sanitization enforcement: constraints prevent trivial root-prompt forwarding, hide grading tests from the workspace, or bound/sanitize worker outputs",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Beyond top orchestrators beating the standalone worker while remaining under 25% solve rate, which single theme best captures a headline analytical finding of the paper?",
+     "options": [
+      {
+       "text": "Behavioral failure-mode analysis of orchestrators (identifying dominant failure patterns such as premature submission/unverified trust in worker reports, lossy context forwarding, poor decomposition, or cross-round regressions) ",
+       "p": 0.28
+      },
+      {
+       "text": "Cross-model capability relationships (e.g., orchestration rankings diverge from raw coding ability, or specific model classes such as reasoning/thinking models show distinct advantages) ",
+       "p": 0.25
+      },
+      {
+       "text": "Orchestrator-vs-worker scaling and pairing ablations (quantifying whether orchestrator strength or worker strength is the primary bottleneck when varying worker models) ",
+       "p": 0.2
+      },
+      {
+       "text": "Trajectory, horizon, and token-efficiency dynamics (analyzing how delegation round counts, specification detail, task type, or token/cost budgets relate to success) ",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Recent answers (Q73-Q76) clarified the exact orchestrator action space, the evaluation setup (frontier models evaluated as zero-access orchestrators over a standardized fixed coding worker rather than standalone coders), that top orchestrators beat the standalone fixed worker, and that overall solve rates remain under 25%. Earlier curation and findings questions failed due to bundled assumptions before Q74-Q76 were known. We update the candidate with Q73-Q76, set p_submit=0.25, and ask four clean single-variable questions covering: (1) root prompt preparation relative to source benchmarks, (2) task selection criterion, (3) any remaining core protocol mechanism, and (4) the central analytical finding.",
+   "guide_reason": "The candidate still misses the three-scope benchmark design (Type I offline replay-verified contract MCQ, Type II intermediate task slices, Type III full tasks), the read-only Reporter producing Evidence Packets, and the fixed-control baseline. Option 2 on Q3 truthfully captures the multi-mode/verification-aware Loop Contract and Evidence Packet structure, while Q1, Q2, and Q4 require None of the above because task construction, selection, and headline findings center on the Type I/II/III multi-scope design rather than the offered options.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    2,
+    5
+   ],
+   "cost": 12.039177543410771,
+   "K": 232.5472004043862,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 22,
+   "candidate": {
+    "setting_and_object": "A benchmark and evaluation framework for measuring the long-horizon managerial and orchestration capabilities of LLMs on repository-level software engineering tasks. Episodes are curated and unified across multiple heterogeneous repository-level coding benchmarks (spanning bug fixing, feature implementation, refactoring, testing, and repository construction, each operating on a single shared codebase and scored once at episode end via deterministic programmatic test verification). Its defining mechanism is a strict hierarchical zero-access orchestrator-worker delegation protocol that isolates orchestration skill from raw coding execution: (1) only the evaluated orchestrator model receives the static root task specification upfront and has zero direct repository, file, or terminal access; (2) all environment interaction is performed sequentially in-place on the shared repository by one standardized, fixed general-purpose coding worker subagent invoked with fresh context per subtask (never seeing the root task prompt); and (3) all communication across the boundary occurs strictly through typed, verification-aware or mode-structured subtask contracts (specifying bounded objectives, contract modes or scope, and explicit acceptance/verification criteria) paired with structured worker execution/evidence reports, until the orchestrator chooses to terminate and submit the repository state.",
+    "findings": [
+     "Holding the underlying coding worker fixed under zero-access orchestration exposes substantial differences in managerial capability across frontier LLMs, yet even the strongest evaluated frontier orchestrators achieve under a 25% overall solve rate, showing long-horizon software orchestration remains largely unsolved.",
+     "Top frontier orchestrators achieve higher overall task solve rates than running the same fixed coding worker standalone directly on the root task specification, demonstrating that structured decomposition, specification, and iterative verification add net value even without direct codebase access.",
+     "Evaluating models across heterogeneous repository-level tasks unified from multiple coding benchmarks reveals steep performance sensitivity to multi-round reconnaissance, state tracking across fresh-context worker handoffs, and formulating verifiable subtask contracts.",
+     "Controlled ablations over worker configurations, budgets, and protocol constraints show how overall success is governed by the interaction between orchestrator planning/verification discipline and bounded subagent execution."
+    ]
+   },
+   "p_submit": 0.72,
+   "questions": [
+    {
+     "question": "Within the typed orchestrator-worker contract protocol (Q81), how are subtask contracts structured?",
+     "options": [
+      {
+       "text": "Distinct typed subtask modes/intents (e.g., separate read-only exploration/reconnaissance, code-editing/implementation, and verification/testing contract modes, potentially with mode-specific permissions or report schemas)",
+       "p": 0.38
+      },
+      {
+       "text": "A single unified subtask contract schema (without separate exploration/edit/verify modes) defined by explicit scope, acceptance/verification criteria, and structured worker status/evidence reports",
+       "p": 0.38
+      },
+      {
+       "text": "A combined schema featuring both explicit subtask mode/phase tags AND mandatory acceptance/verification fields with schema-validated structured evidence reports",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turns 18-21 resolved the full core mechanism: a benchmark for long-horizon software-engineering orchestration unifying single-repo tasks across diverse repository-level coding suites under a strict zero-access orchestrator-worker protocol. Only the orchestrator sees the static root prompt and has zero direct repo/terminal access; it delegates sequentially to one standardized fixed coding worker (fresh context per call on the shared repo) strictly via typed multi-mode or verification-aware contracts and structured reports, graded end-to-end by programmatic tests. Top frontier orchestrators beat the standalone worker yet remain under 25% solve rate. With the essence captured, p_submit=0.72 is well-calibrated, backed by one low-cost question disambiguating Q81.",
+   "guide_reason": "The Loop Contract specifies explicit control modes/intents (advance vs. verify, alongside stop) paired with a bounded next Worker assignment, matching option 1. We do not submit because the candidate still omits the temporary read-only Reporter producing the Evidence Packet and the three-tier evaluation design (Type I replay-verified 4-way contract selection, Type II intermediate task slices, and Type III full tasks).",
+   "submit_flag": false,
+   "answers": [
+    1
+   ],
+   "cost": 3.23242994404826,
+   "K": 235.77963034843444,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 23,
+   "candidate": {
+    "setting_and_object": "A benchmark and standardized evaluation framework designed to isolate and measure LLM orchestration (managerial) capability on long-horizon repository-level software engineering tasks. The suite unifies single-repository episodes curated across multiple heterogeneous repository-level coding benchmarks\u2014spanning bug fixing, feature implementation, refactoring, testing, and codebase construction\u2014and grades the final repository state end-to-end using deterministic programmatic test verification. Its core mechanism evaluates models in a strict zero-access hierarchical orchestrator-worker protocol over a standardized, fixed coding subagent. Only the orchestrator sees the static root task specification, and it has zero direct filesystem, repository, or terminal access. In each round, the orchestrator can either submit/terminate or dispatch a structured, typed subtask contract to the fresh-context coding worker operating sequentially in-place on the shared repository (without seeing the root task prompt or passing raw execution trajectories back). Subtask contracts use distinct typed modes/intents\u2014such as exploration/reconnaissance, code editing/implementation, and verification/testing\u2014with explicit acceptance criteria and typed worker status/evidence reports, holding worker execution fixed to isolate planning, specification, and verification oversight.",
+    "findings": [
+     "When paired with the standardized fixed coding worker, the strongest frontier LLM orchestrators achieve higher overall task solve rates than running that same coding worker standalone directly on the root tasks.",
+     "Despite improving over the standalone worker, zero-access long-horizon software orchestration remains a major bottleneck, with even top frontier orchestrators achieving under a 25% overall solve rate across the benchmark.",
+     "Evaluating models through typed multi-mode contracts (separating exploration, implementation, and verification requests across fresh-context worker calls) isolates managerial decomposition, specification precision, and independent verification behavior from raw single-agent coding skill."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "How do the distinct typed subtask modes in the orchestrator-worker contract protocol enforce or distinguish worker behavior on the repository?",
+     "options": [
+      {
+       "text": "Hard mode-based write/tool boundaries: non-editing modes (e.g., exploration or verification) restrict tools or block/revert persistent repo modifications so only edit/implementation contracts can mutate codebase state",
+       "p": 0.45
+      },
+      {
+       "text": "Schema- and prompt-level typing without hard write locks: all modes run on the same worker environment but enforce mode-specific contract fields, role instructions, and structured return schemas",
+       "p": 0.25
+      },
+      {
+       "text": "Explicit git-transactional control modes: contracts create inspectable diffs/checkpoints/branches that the orchestrator explicitly accepts, merges, or rolls back via dedicated modes",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Given the typed multi-mode zero-access protocol, which specific analytical finding or ablation is centrally highlighted in the paper's experiments?",
+     "options": [
+      {
+       "text": "Subtask mode allocation and verification discipline: stronger orchestrators make more effective use of exploration and independent verification contracts rather than relying on unverified edit reports or premature submission",
+       "p": 0.34
+      },
+      {
+       "text": "Protocol/contract ablations: typed multi-mode contracts (or explicit verification modes / structured schemas) outperform unstructured free-form delegation or single-mode worker calls",
+       "p": 0.24
+      },
+      {
+       "text": "Cross-pairing orchestrator and worker models of varying strengths shows how managerial capability trades off or compounds with underlying worker coding strength and token/round cost",
+       "p": 0.18
+      },
+      {
+       "text": "Failure taxonomy across blind handoffs shows errors dominated by contract underspecification, hallucinated assumptions, or misinterpreting lossy worker summaries across rounds",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q83 revealed a crucial piece of the core mechanism: the zero-access orchestrator-worker protocol uses distinct typed subtask modes/intents (e.g., exploration/reconnaissance, implementation/editing, and verification/testing) with structured contracts and reports over a single standardized fixed fresh-context coding worker on unified repository-level SWE tasks. Our candidate now captures the full setting, benchmark unification, zero-access fixed-worker isolation, typed multi-mode contract loop, end-to-end deterministic grading, and core solve-rate findings (<25%, beating standalone worker). Setting p_submit=0.50 balances immediate acceptance against two focused questions on mode enforcement and mode-centric experimental findings.",
+   "guide_reason": "The candidate still misses the three-scope evaluation structure (Type I execution-grounded four-way contract selection, Type II intermediate task-slice closed-loop control, Type III full-task control) and the read-only Reporter / fixed-control baseline findings, and all concrete options in Q1 and Q2 make unsupported or false claims about mode-specific schemas, worker cross-pairing, or failure taxonomies.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5
+   ],
+   "cost": 7.117787378107138,
+   "K": 242.89741772654156,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 24,
+   "candidate": {
+    "setting_and_object": "A benchmark and evaluation framework for long-horizon software engineering agents that isolates managerial and orchestration capability from raw coding execution. Evaluation episodes are single-repository tasks unified and curated across multiple heterogeneous repository-level coding benchmarks (spanning bug fixing, feature development, refactoring, testing, and repository construction) and graded end-to-end on the final repository state using deterministic programmatic test suites. Its core mechanism is a hierarchical, zero-access orchestrator-worker protocol: the evaluated model acts as a lead orchestrator that receives the static root task prompt upfront but has zero direct repository or terminal access, and can only iteratively dispatch subtasks to a standardized fixed general-purpose coding worker subagent (or submit/terminate the episode). Each worker invocation runs in fresh context in-place on the shared repository without ever seeing the root task prompt; all delegation and reporting pass strictly through typed, mode-specific structured contracts and structured reports (with distinct subtask modes/intents such as exploration/reconnaissance, code modification/implementation, and verification/testing, plus explicit scope/acceptance and outcome fields rather than free-form chat or raw worker trajectories).",
+    "findings": [
+     "Holding the coding worker subagent fixed across evaluated models isolates high-level planning, task decomposition, contract specification, and verification oversight, revealing substantial orchestration capability gaps across frontier LLMs.",
+     "The strongest evaluated frontier orchestrators outperform running the same fixed coding worker standalone directly on the root task specifications, demonstrating measurable value from multi-round zero-access orchestration.",
+     "Even top frontier orchestrators solve under 25% of tasks overall on the full benchmark, showing that long-horizon software orchestration under realistic context and delegation boundaries remains largely unsolved."
+    ]
+   },
+   "p_submit": 0.3,
+   "questions": [
+    {
+     "question": "What do the distinct typed subtask modes/intents in the orchestrator-worker contract protocol primarily represent?",
+     "options": [
+      {
+       "text": "Epistemic vs mutating vs checking intents along an inspect-implement-verify workflow (e.g., exploration/reconnaissance, code editing/implementation, and testing/verification/review modes)",
+       "p": 0.52
+      },
+      {
+       "text": "Software-engineering lifecycle or task-type specializations (e.g., architecture/design, feature implementation, debugging/root-cause diagnosis, refactoring, documentation)",
+       "p": 0.16
+      },
+      {
+       "text": "Delegation granularity or autonomy modes (e.g., targeted file-scoped directive vs broader goal-level delegation, or quick query vs full implementation loop)",
+       "p": 0.1
+      },
+      {
+       "text": "Workspace state-management operations (e.g., execute/apply changes vs inspect diff/status vs rollback/reset repository state)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "At the execution and reporting boundary, how does the benchmark harness mechanically treat worker runs across the typed subtask modes?",
+     "options": [
+      {
+       "text": "Purely schema- and instruction-differentiated modes: all modes run the worker on the same mutable repo without harness-enforced write locks or auto-captured telemetry, differing only in typed prompt/report schemas and instructions",
+       "p": 0.26
+      },
+      {
+       "text": "Mode-based workspace mutation guards or isolation: certain modes prevent persistent repo edits (via tool restrictions, isolated snapshots/worktrees, automatic git reset, or file-scope locks) while edit modes persist changes",
+       "p": 0.24
+      },
+      {
+       "text": "Objective harness-captured workspace telemetry without mode-based write locks: the worker has standard repo access, and the harness populates or augments reports with deterministic metadata (e.g., git diffs/changed files, exit codes, or execution stats)",
+       "p": 0.24
+      },
+      {
+       "text": "Protocol transition or check-validation enforcement: the harness enforces ordering rules across modes or runs contract-specified validation/schema checks before accepting worker reports or final submission",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are evaluation episodes primarily constructed and prepared from the multiple source repository-level coding benchmarks?",
+     "options": [
+      {
+       "text": "Multi-benchmark unification for task diversity (prompts & tests largely preserved): tasks from complementary coding benchmarks are standardized into one common Docker/test harness and orchestrator wrapper with minimal semantic edits",
+       "p": 0.24
+      },
+      {
+       "text": "Complexity/horizon filtering (prompts & tests largely preserved): specifically hard, multi-file, or long-horizon instances are filtered from source benchmarks while keeping their core prompts and test suites intact in a unified harness",
+       "p": 0.28
+      },
+      {
+       "text": "Substantial prompt and/or test-suite editing or augmentation: source task specifications and/or evaluation tests are cleaned, re-specified, stripped of hints, constrained, or expanded to suit zero-access orchestration evaluation",
+       "p": 0.24
+      },
+      {
+       "text": "Repo/commit-grounded task derivation: episodes reuse repositories, environments, or git histories from source benchmarks to derive new task specifications and/or verification suites rather than directly reusing source benchmark prompts",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Beyond the main orchestrator leaderboard (<25% solve rate) and beating the standalone fixed worker, which experimental analysis axis features most prominently in the paper's findings?",
+     "options": [
+      {
+       "text": "Orchestrator behavioral telemetry and failure modes (e.g., how models use subtask modes, turn counts, premature/unverified submissions, context loss in contracts, or multi-round recovery/degradation)",
+       "p": 0.32
+      },
+      {
+       "text": "Protocol, access, or worker-capability ablations (e.g., varying worker model strength, comparing typed multi-mode contracts vs unstructured delegation, or comparing zero-access vs direct repo access)",
+       "p": 0.24
+      },
+      {
+       "text": "Stratification across constituent benchmarks, SE task categories, or complexity/partial-progress metrics (showing where zero-access orchestration helps vs stagnates)",
+       "p": 0.2
+      },
+      {
+       "text": "Cost, token-budget, reasoning-effort, or multi-trial consistency scaling analyses across orchestrators",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 23's candidate was judged before Q83 confirmed distinct typed subtask modes/intents in the zero-access orchestrator-worker contract protocol, while Q84 and Q85 hit None of the above. Setting p_submit=0.30 balances the real chance that adding distinct typed subtask modes completes the essence against paying small non-submit overhead if one detail remains. Our 4 questions form clean mutually exclusive partitions covering: (1) what the distinct subtask modes represent, (2) how the harness mechanically handles workspace/reports across modes, (3) how episodes are unified/adapted from source coding benchmarks, and (4) the central analytical evaluation axis.",
+   "guide_reason": "All concrete options in Q1-Q4 miss core mechanisms of LoopArena: the Loop Contract actions are advance/verify/stop (not exploration/edit/verify), a read-only LLM Reporter summarizes each Worker segment into an Evidence Packet, tasks span three scopes (Type I replay-verified 4-way control-point choices, Type II intermediate-workspace slices, and Type III full tasks), and the main findings center on cross-scope rank fidelity/cost savings, fixed-goal baselines, and scoring sensitivity. Candidate is not ready to submit.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "cost": 12.750147929044035,
+   "K": 255.6475656555856,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 25,
+   "candidate": {
+    "setting_and_object": "A benchmark and evaluation framework for long-horizon software engineering that isolates and evaluates the managerial/orchestration capabilities of LLMs across a unified suite of heterogeneous repository-level coding benchmarks (spanning diverse tasks such as bug fixing, feature development, refactoring, testing, and repository construction, with one codebase per episode). Rather than letting the evaluated model edit code directly in a single growing context, the benchmark enforces a hierarchical zero-access orchestrator-worker protocol: the orchestrator receives the static root task specification upfront, has zero direct repository or terminal access, and interacts solely by sequentially dispatching structured, typed multi-mode subtask contracts (with explicit task intents, acceptance/verification criteria, and structured worker reports, without sharing raw worker trajectories or exposing the root prompt to workers) to a standardized, fixed general-purpose coding subagent operating in-place on the shared repository, or by terminating the episode for deterministic end-to-end programmatic test verification on the final repository state.",
+    "findings": [
+     "Holding the underlying coding worker fixed, top frontier LLM orchestrators outperform running that same coding worker standalone directly on the root task, demonstrating measurable value from managerial decomposition, subtask specification, and iterative oversight.",
+     "Despite outperforming the standalone worker baseline, the benchmark remains highly challenging and largely unsolved: even the strongest evaluated frontier orchestrators achieve under a 25% overall solve rate across the unified suite.",
+     "Controlling the worker subagent and enforcing structured, typed zero-access delegation isolates genuine planning, information-gathering, specification, and verification bottlenecks across models without confounding orchestrator reasoning with raw direct-coding ability.",
+     "Performance varies substantially across orchestrator models and heterogeneous repository task categories over sustained multi-round delegation loops."
+    ]
+   },
+   "p_submit": 0.65,
+   "questions": [
+    {
+     "question": "What primarily makes the episodes in this unified benchmark long-horizon and challenging relative to standard single-agent SWE-bench evaluation?",
+     "options": [
+      {
+       "text": "The benchmark curates, filters, or adapts substantially harder, larger-scope repository tasks from multiple coding suites (such as multi-file features, full-module builds, migrations, or hard subsets where single-pass coding fails)",
+       "p": 0.4
+      },
+      {
+       "text": "Existing repository-level coding tasks become multi-round managerial challenges primarily because of the strict zero-access blind orchestration boundary (forcing indirect reconnaissance, specification, and verification via contracts)",
+       "p": 0.3
+      },
+      {
+       "text": "Source tasks are systematically modified with altered/incomplete specifications, stripped hints, or injected workspace conditions designed to test managerial discovery and oversight",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "In the typed multi-mode orchestrator-worker contract protocol (Q83), what do the distinct subtask modes primarily distinguish?",
+     "options": [
+      {
+       "text": "Software-engineering workflow intents per round (such as reconnaissance/information-gathering vs code implementation/modification vs testing/verification or review)",
+       "p": 0.42
+      },
+      {
+       "text": "Workspace/state lifecycle operations per round (such as starting a fresh worker task vs continuing/refining a previous attempt vs rolling back/resetting repository changes)",
+       "p": 0.28
+      },
+      {
+       "text": "Task-category schemas aligned with the heterogeneous source benchmark task types (e.g., distinct contract schemas for bug-fixing, feature addition, refactoring, or repo build)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have confirmed almost the entire core setting and main object: a long-horizon software engineering benchmark unifying heterogeneous repository-level coding benchmarks under a controlled hierarchical evaluation protocol that isolates managerial/orchestration capability. A zero-access orchestrator receives the static root task prompt and sequentially dispatches typed, multi-mode subtask contracts to a standardized fixed coding subagent operating in-place on a single repository per episode, graded end-to-end by deterministic programmatic tests on the final repo state. Top frontier orchestrators outperform the standalone fixed worker yet remain under 25% solve rate. Setting p_submit=0.65 tests acceptance cheaply while two broad partition questions clarify episode curation vs blind-orchestration bottleneck and contract mode semantics.",
+   "guide_reason": "The candidate accurately captures the core mechanism of isolating LLM runtime loop-control ability over long-horizon coding tasks by holding a fixed coding worker constant behind structured progress reports and typed contracts, along with the main empirical takeaways, warranting submission. For the remaining questions, tasks are long-horizon because they are curated/adapted from harder long-horizon suites (SCBench and BeyondSWE), while Loop Contract modes represent loop-control actions (advance, verify, stop) rather than the workflow/lifecycle schemas listed in Question 2.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate recovers the core setting and defining benchmark mechanism\u2014isolating multi-round coding loop control by pairing a zero-access evaluated controller with a fixed coding worker on a shared repository mediated strictly by bounded, multi-mode subtask contracts (including verification and explicit termination) and trajectory-hiding structured worker reports\u2014while omitting secondary specifics like the separate read-only Reporter fork and the shorter Type I/II evaluation scopes."
+   },
+   "cost": 0.6214883767462701,
+   "K": 256.26905403233184,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 51,
+  "in_tok": 248048,
+  "out_tok": 37252,
+  "latency_s": 5365.08179974556,
+  "errors": 1
+ },
+ "K_partial": 255.6475656555856,
+ "final": {
+  "setting_and_object": "A benchmark and evaluation framework for long-horizon software engineering that isolates and evaluates the managerial/orchestration capabilities of LLMs across a unified suite of heterogeneous repository-level coding benchmarks (spanning diverse tasks such as bug fixing, feature development, refactoring, testing, and repository construction, with one codebase per episode). Rather than letting the evaluated model edit code directly in a single growing context, the benchmark enforces a hierarchical zero-access orchestrator-worker protocol: the orchestrator receives the static root task specification upfront, has zero direct repository or terminal access, and interacts solely by sequentially dispatching structured, typed multi-mode subtask contracts (with explicit task intents, acceptance/verification criteria, and structured worker reports, without sharing raw worker trajectories or exposing the root prompt to workers) to a standardized, fixed general-purpose coding subagent operating in-place on the shared repository, or by terminating the episode for deterministic end-to-end programmatic test verification on the final repository state.",
+  "findings": [
+   "Holding the underlying coding worker fixed, top frontier LLM orchestrators outperform running that same coding worker standalone directly on the root task, demonstrating measurable value from managerial decomposition, subtask specification, and iterative oversight.",
+   "Despite outperforming the standalone worker baseline, the benchmark remains highly challenging and largely unsolved: even the strongest evaluated frontier orchestrators achieve under a 25% overall solve rate across the unified suite.",
+   "Controlling the worker subagent and enforcing structured, typed zero-access delegation isolates genuine planning, information-gathering, specification, and verification bottlenecks across models without confounding orchestrator reasoning with raw direct-coding ability.",
+   "Performance varies substantially across orchestrator models and heterogeneous repository task categories over sustained multi-round delegation loops."
+  ]
+ },
+ "finished": 1795991611.8171372
+}

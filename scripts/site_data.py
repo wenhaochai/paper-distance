@@ -306,6 +306,18 @@ def summ(xs, planned):
             'calls': sum(x['stats'].get('calls', 0) for x in xs), 'start': iso(t0), 'end': iso(t1) if len(done) >= planned else None, 'last': iso(t1)}
 
 
+def orig_row(pack='test87', planned=87):
+    """test87 under the original scaffold: the latest directional record per target in orig_batch.py's index."""
+    last = {}
+    for f in (f'{ROOT}/runs/orig_carbon/index_{pack}_s1.jsonl',):
+        for l in open(f) if os.path.exists(f) else []:
+            r = json.loads(l)
+            if r['stage'] == 'directional': last[r['target']] = r
+    done = [r for r in last.values() if r['status'] in ('pass', 'fail')]
+    return {'games': f'{len(done)} of {planned}', 'passed': sum(r['status'] == 'pass' for r in done), 'calls': '',
+            'start': '2026-11-29T15:13', 'end': None}
+
+
 extra = {(j['target'], j['context']) for j in json.load(open(f'{ROOT}/specs/bench_kpg3_extra.json'))}
 REC = [
     dict(name=T('Title recall audit, 127 papers', '127 篇论文的标题回忆检查'), proto=T('Recall from title, then judge', '只给标题回忆，再评分'),
@@ -329,17 +341,19 @@ REC = [
          figs=['fig-noise'], state='Stopped'),
     dict(name=T('Guide calls shared across games', '多局共用 guide 调用'), proto=T('Fixed relation question, batched guide', '固定的关系问题，合并 guide 调用'),
          **{**summ(rowset('bench_kpg3_gb'), 32), 'end': summ(rowset('bench_kpg3_gb'), 32)['last'],
-            'calls': round(sum(x['stats'].get('calls', 0) for x in rowset('bench_kpg3_gb')))}, figs=['fig-batch'], state='Stopped'),
+            'calls': round(sum(x['stats'].get('calls', 0) for x in rowset('bench_kpg3_gb')))}, figs=['fig-batch'], state='Done'),
     dict(name=T('Novelty test, 12 papers', 'novelty 检验，12 篇论文'), proto=T('Fixed relation question, price map', '固定的关系问题，价格映射'),
-         **{**summ(rowset('novelty'), 100), 'end': summ(rowset('novelty'), 100)['last']}, figs=['fig-novelty'], state='Stopped'),
+         **summ(rowset('novelty'), 100), figs=['fig-novelty'], state='Running'),
     dict(name=T('Original scaffold on Carbon, 1 paper', '原文脚手架上的 Carbon，1 篇论文'), proto=T('Original reference pair, all roles Carbon', '原文参考组合，所有角色都是 Carbon'),
          games='1 of 1', passed=1, calls=79, start='2026-11-28T21:15', end='2026-11-28T23:28', figs=['fig-orig'], state='Done'),
+    dict(name=T('Original scaffold on Carbon, test87', '原文脚手架上的 Carbon，test87'), proto=T('Original reference pair, all roles Carbon, medium effort', '原文参考组合，所有角色都是 Carbon，medium 推理强度'),
+         **orig_row(), figs=['fig-orig'], state='Running'),
 ]
-EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/cd50d78/{}'   # the public export commit (scripts/export_public.py)
+EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/298d005/{}'   # the public export commit (scripts/export_public.py)
 CODE = [('scripts/memo_batch.py', 'data/memo/scores.csv'), ('scripts/kpg.py', 'runs/val1'), ('scripts/kpg2.py', 'runs/val2'),
         ('scripts/kpg3.py', 'runs/val3'), ('scripts/kpg3.py', 'runs/bench_kpg3'), ('scripts/kpg4.py', 'runs/bench_kpg4'),
         ('scripts/kpg2.py', 'runs/heldout_kpg2'), ('scripts/kpg3.py', 'runs/heldout_kpg3'), ('scripts/knoise.py', 'runs/bench_kpg3'),
-        ('scripts/guide_batch.py', 'runs/bench_kpg3_gb'), ('scripts/kpg3.py', 'runs/novelty'), (None, None)]
+        ('scripts/guide_batch.py', 'runs/bench_kpg3_gb'), ('scripts/kpg3.py', 'runs/novelty'), (None, None), (None, None)]
 for r, (code, data) in zip(REC, CODE if os.environ.get('KYD_CODE_LINKS') else []):   # set once the repo is public
     r['code'] = ([[T('Code', '代码'), EXPORT.format('blob', code)],
                   [T('Data', '数据'), EXPORT.format('blob' if '.' in data.split('/')[-1] else 'tree', data)]] if code else

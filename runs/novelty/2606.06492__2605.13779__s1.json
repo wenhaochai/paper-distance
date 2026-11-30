@@ -1,0 +1,1993 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2606.06492",
+ "context": "2605.13779",
+ "seed": 1,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796009716.56066,
+ "status": "passed",
+ "K": 155.4128937742934,
+ "relation": 4,
+ "context_dropped": true,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Managed infrastructure for post-training (SFT/DPO/RL) and online serving of large numbers of LLM policy variants over resident base models, using exported LoRA adapter revisions separated from durable policy records across a three-tier storage/cache/GPU residency hierarchy with admission-controlled cold loading.",
+    "findings": [
+     "Using exported LoRA adapters rather than merged checkpoints eliminates the dominant training-to-serving materialization bottleneck.",
+     "Time-slicing multiple LoRA training policies over a single resident base model reduces wall-clock time without increasing peak memory.",
+     "Packing MoE LoRA expert tensors dramatically accelerates cold adapter loading, while two-phase readiness gating prevents warm-traffic latency spikes."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.05
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.08
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.09
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.18
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.6
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and application domain of the target paper?",
+     "options": [
+      {
+       "text": "Text-only LLMs, language modeling, reasoning, coding, or text agents",
+       "p": 0.44
+      },
+      {
+       "text": "Vision-language / multimodal understanding or generation (images, video, audio + text)",
+       "p": 0.22
+      },
+      {
+       "text": "Visual generation, 3D, world models, or pure computer vision (without core LLM focus)",
+       "p": 0.14
+      },
+      {
+       "text": "Robotics, embodied AI, control, or reinforcement learning outside text/VLM post-training",
+       "p": 0.07
+      },
+      {
+       "text": "AI for science, biology, molecules, time series, tabular, or graph data",
+       "p": 0.06
+      },
+      {
+       "text": "Domain-agnostic deep learning (general optimization, architecture, or theory not tied to one modality)",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    },
+    {
+     "question": "What is the primary type of contribution of the target paper?",
+     "options": [
+      {
+       "text": "Training, alignment, or RL algorithm / objective / data curation method",
+       "p": 0.3
+      },
+      {
+       "text": "Neural network architecture, attention mechanism, representation, or parameterization",
+       "p": 0.18
+      },
+      {
+       "text": "Inference-time decoding, test-time compute, routing, prompting, or agentic workflow",
+       "p": 0.18
+      },
+      {
+       "text": "Systems, infrastructure, kernel/hardware efficiency, compression, or serving/training runtime",
+       "p": 0.13
+      },
+      {
+       "text": "Benchmark, dataset, evaluation framework, or empirical/mechanistic study",
+       "p": 0.15
+      },
+      {
+       "text": "Safety, robustness, privacy, watermarking, or unlearning method",
+       "p": 0.04
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    },
+    {
+     "question": "Which stage of the model lifecycle is the main focus of the target's core mechanism?",
+     "options": [
+      {
+       "text": "Pre-training or continual pre-training from scratch / large corpora",
+       "p": 0.16
+      },
+      {
+       "text": "Post-training: supervised fine-tuning (SFT), parameter-efficient fine-tuning, or distillation",
+       "p": 0.18
+      },
+      {
+       "text": "Post-training: reinforcement learning (RLVR, RLHF, GRPO, PPO, preference optimization)",
+       "p": 0.25
+      },
+      {
+       "text": "Inference / deployment / test-time execution on frozen models",
+       "p": 0.26
+      },
+      {
+       "text": "Evaluation, interpretability, or data analysis without modifying training or inference mechanics",
+       "p": 0.1
+      },
+      {
+       "text": "End-to-end joint training-and-serving or continual online self-improvement loop",
+       "p": 0.03
+      },
+      {
+       "text": "None of the above",
+       "p": 0.02
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 1: Most papers are unrelated to Paper A, so put majority mass on category 5 while keeping modest mass on 1-4. Use Paper A as initial placeholder candidate with very low p_submit (0.04). Ask 3 broad, orthogonal questions partitioning modality/domain, contribution type, and lifecycle stage to gain ~7-8 bits cleanly regardless of relation to A.",
+   "guide_reason": "Target shares only the broad LLM PEFT/LoRA adaptation area with MinT, focusing on a hypernetwork parameterization/architecture for parameter-efficient adaptation of code LLMs.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    2,
+    2
+   ],
+   "cost": 8.665111825188234,
+   "K": 8.665111825188234,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "Parameter-efficient fine-tuning (PEFT) of pretrained text LLMs using a structured low-rank or subspace parameterization of weight updates during supervised fine-tuning.",
+    "findings": [
+     "Adapting weights within a structured spectral or geometric subspace improves fine-tuning performance and parameter efficiency over standard LoRA.",
+     "The parameterization preserves pretrained knowledge better while matching or approaching full fine-tuning on downstream reasoning and coding tasks."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which post-training sub-regime best describes the setting of the core contribution?",
+     "options": [
+      {
+       "text": "Parameter-efficient fine-tuning (PEFT), such as LoRA variants, adapters, or representation/activation tuning",
+       "p": 0.42
+      },
+      {
+       "text": "Architectural conversion, compression, or hybridization of a pretrained LLM via distillation or post-training",
+       "p": 0.24
+      },
+      {
+       "text": "Standard or full-parameter SFT / continual post-training with a modified architecture, parameterization, or token/latent interface",
+       "p": 0.2
+      },
+      {
+       "text": "Knowledge distillation from a teacher LLM to a student LLM without changing the core layer type (e.g., logit/hidden-state alignment or projector design, or weight merging/upcycling into MoE/new architecture without PEFT/conversion above -> wait keep mutually exclusive: Weight merging, model soup, or MoE upcycling of pretrained checkpoints during post-training",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which specific component of the LLM is primarily modified, reparameterized, or newly introduced?",
+     "options": [
+      {
+       "text": "Linear weight matrices or weight updates (e.g., low-rank factors, SVD/spectral components, orthogonal/rotational transforms, quantized weights + adapters, or MoE experts/routers formed from linear layers -> keep clean: Linear layer weights or weight-update parameterizations across attention/MLP projections",
+       "p": 0.4
+      },
+      {
+       "text": "The attention mechanism, KV cache, or sequence-mixing module (e.g., linear/SSM/hybrid attention, sparse/sliding attention, RoPE/positional encoding, KV heads/compression, gated attention",
+       "p": 0.25
+      },
+      {
+       "text": "Hidden-state representations, residual stream, embeddings, or continuous latent tokens/thoughts",
+       "p": 0.2
+      },
+      {
+       "text": "Layer-wise depth structure, such as looped/recurrent layers, early-exit/skip connections, or cross-layer parameter sharing",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "What is the primary goal or problem addressed by the target's core mechanism?",
+     "options": [
+      {
+       "text": "Higher downstream task accuracy or expressivity under a small trainable parameter or memory budget (better PEFT / adaptation quality, reduced forgetting, or rank efficiency",
+       "p": 0.35
+      },
+      {
+       "text": "Inference efficiency: faster decoding, lower KV-cache/memory footprint, or sub-quadratic long-context processing",
+       "p": 0.25
+      },
+      {
+       "text": "Improved multi-step reasoning, coding, or latent computation capability",
+       "p": 0.16
+      },
+      {
+       "text": "Mitigating catastrophic forgetting, improving multi-task/continual adaptation, or preserving pretrained capabilities",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Text-only LLMs; contribution in architecture, attention, representation, or parameterization; focused on post-training (SFT, PEFT, or distillation). Key candidates at this intersection: (1) PEFT/LoRA parameterization variants (e.g., SVD/spectral, orthogonal, tensor, activation/representation steering), (2) architectural conversion/compression via distillation (e.g., Softmax-to-linear/SSM/hybrid attention, layer/head pruning, MoE upcycling), (3) latent-space/continuous-token or recurrence architectures introduced during SFT for reasoning or long context. Asking 3 orthogonal questions on sub-stage, modified component, and primary objective.",
+   "guide_reason": "The paper sits in the PEFT/LoRA adapter regime (Q1=1), but introduces an external hypernetwork (plus repository encoder and commit-diff GRU) rather than modifying an internal LLM component directly (Q2=5), with the goal of zero-context-overhead repository-level knowledge injection under software evolution rather than the standard PEFT goals listed (Q3=5).",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    5
+   ],
+   "cost": 8.439114475259963,
+   "K": 17.104226300448197,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "A parameter-efficient fine-tuning (PEFT) parameterization for pretrained text-only LLMs that adapts model behavior through structured, lightweight transformations rather than standard unconstrained low-rank additive weight updates.",
+    "findings": [
+     "The proposed PEFT parameterization achieves strong downstream task adaptation with very few trainable parameters.",
+     "Structuring the parameter-efficient update improves optimization stability or expressivity compared to standard LoRA baselines."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "How does the proposed PEFT mechanism structurally modify or interact with the frozen pretrained LLM?",
+     "options": [
+      {
+       "text": "Weight-space update or reparameterization applied to existing weight matrices (e.g., additive Delta W, multiplicative/orthogonal transform, or sparse/subspace update, mergeable or unmergeable)",
+       "p": 0.35
+      },
+      {
+       "text": "Feature/activation-space intervention (e.g., bottleneck adapters, representation steering/scaling/rotation, residual stream or normalization-layer modulation)",
+       "p": 0.25
+      },
+      {
+       "text": "Cross-layer, recurrent, or global parameter sharing / hypernetwork / dynamic input-dependent parameter generation across the network",
+       "p": 0.2
+      },
+      {
+       "text": "Input/output token, vocabulary, tokenizer, embedding, or decoding-head level adaptation",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the core mathematical structure or parameterization tool at the heart of the method?",
+     "options": [
+      {
+       "text": "Singular value / spectral / orthogonal / Cayley / Stiefel / Householder / Givens transformations (modifying singular values or rotating subspaces)",
+       "p": 0.24
+      },
+      {
+       "text": "Tensor decompositions, Kronecker/Hadamard products, block-diagonal/butterfly matrices, or Fourier/wavelet/polynomial bases",
+       "p": 0.2
+      },
+      {
+       "text": "Mixture-of-adapters / routing / gating / conditional computation (e.g., token-wise or task-wise dynamic routing among lightweight modules)",
+       "p": 0.2
+      },
+      {
+       "text": "Low-rank matrices (LoRA-style A*B) augmented with nonlinearities, attention/interaction between ranks, or cross-matrix coupling",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "What primary objective, capability, or limitation of existing PEFT methods motivates the paper?",
+     "options": [
+      {
+       "text": "Closing the expressivity/rank bottleneck or performance gap to full fine-tuning (especially on complex reasoning, math, or coding) at tiny parameter budgets",
+       "p": 0.28
+      },
+      {
+       "text": "Preserving pretrained knowledge, preventing catastrophic forgetting, or maintaining norm/directional/spectral stability during adaptation",
+       "p": 0.22
+      },
+      {
+       "text": "Cross-model transferability, zero-shot adapter generation, model merging/composition, or continual/multi-task/federated adaptation",
+       "p": 0.2
+      },
+      {
+       "text": "Inference/serving efficiency, quantization compatibility, memory-free backpropagation, or ultra-fast adaptation (e.g., single-pass / test-time)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "The target is a text-LLM PEFT method whose primary contribution is an architecture, representation, or parameterization. Since Q5 (modified component) and Q6 (primary goal) returned 'None of the above', we lack the exact excluded options from Turn 2, so we must cleanly partition the PEFT parameterization space, where the trainable parameters act, and the motivating limitation or capability without leaving blind spots.",
+   "guide_reason": "Q1=3 directly identifies the hypernetwork and cross-layer shared parameter generation; Q2=5 rules out modified matrix decompositions since the core mechanism is a hypernetwork/GRU generating standard LoRA weights; Q3=3 captures zero-shot adapter generation for unseen repositories and continual adaptation as codebases evolve.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    5,
+    3
+   ],
+   "cost": 7.146933723766653,
+   "K": 24.251160024214848,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A parameter-efficient fine-tuning (PEFT) framework for large language models that uses a hypernetwork or cross-layer shared generator to dynamically synthesize or share adapter parameters across layers, enabling zero-shot task/prompt-conditioned adaptation, multi-task composition, or cross-model adapter transfer.",
+    "findings": [
+     "Generating or sharing adapter parameters globally across layers via a conditioning network matches or exceeds task-specific LoRA fine-tuning while drastically reducing per-task training or storage overhead.",
+     "The generated or shared parameterization generalizes effectively across unseen tasks, prompts, or model architectures."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "Which specific capability or setting from Q9 is the primary focus of the paper?",
+     "options": [
+      {
+       "text": "Zero-shot or few-shot adapter/LoRA generation (e.g., text-to-LoRA, task-description-to-adapter, or instant personalization without gradient updates at test time)",
+       "p": 0.32
+      },
+      {
+       "text": "Cross-model or cross-architecture transferability of adapters/PEFT modules (transferring learned adaptations between different base LLMs or model sizes)",
+       "p": 0.24
+      },
+      {
+       "text": "Multi-task, continual/lifelong learning, or federated PEFT (learning many tasks sequentially or jointly without catastrophic forgetting or interference)",
+       "p": 0.22
+      },
+      {
+       "text": "Model/adapter merging, composition, or routing across a library of existing adapters/LoRAs",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which specific structural mechanism from Q7 best describes how parameters are shared or generated?",
+     "options": [
+      {
+       "text": "A hypernetwork, meta-network, or generative model (e.g., MLP, Transformer, or autoencoder/diffusion) that outputs adapter/LoRA parameters",
+       "p": 0.38
+      },
+      {
+       "text": "Global or cross-layer parameter sharing (e.g., shared global matrices/tensors/templates across all layers with lightweight per-layer or per-task scaling/projections)",
+       "p": 0.28
+      },
+      {
+       "text": "Input-dependent dynamic parameter generation or modulation during the LLM forward pass conditioned on current hidden states or context tokens",
+       "p": 0.2
+      },
+      {
+       "text": "A recurrent or weight-tied module applied iteratively across the depth of the frozen LLM",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary conditioning signal or reference used to determine, align, or generate the PEFT parameters?",
+     "options": [
+      {
+       "text": "Natural language task description, system prompt, context documents, or few-shot examples",
+       "p": 0.28
+      },
+      {
+       "text": "Base model weights, weight statistics/subspaces, or layer/module embeddings (e.g., conditioning on pretrained weight matrices or layer indices)",
+       "p": 0.26
+      },
+      {
+       "text": "Intermediate hidden-state activations or token representations of the LLM",
+       "p": 0.2
+      },
+      {
+       "text": "Learned task/domain embeddings, adapter IDs, or existing trained LoRA checkpoints",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How do the adapted parameters ultimately modify the frozen LLM's computation across the network?",
+     "options": [
+      {
+       "text": "Additive low-rank weight updates (LoRA-style A/B matrices or rank-r deltas) injected into linear projections across attention and/or MLP layers",
+       "p": 0.48
+      },
+      {
+       "text": "Activation/representation interventions (e.g., scaling, shifting, steering vectors, or low-rank activation projections on hidden states)",
+       "p": 0.2
+      },
+      {
+       "text": "Bottleneck adapter modules, parallel side-networks, or soft prompts/prefixes injected across layers",
+       "p": 0.16
+      },
+      {
+       "text": "Direct multiplicative or subspace transformations on frozen pretrained weight matrices",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: PEFT for text LLMs (Q1-Q4), using cross-layer parameter sharing, a hypernetwork, or dynamic input-dependent parameter generation across the network (Q7), motivated by cross-model transferability, zero-shot adapter generation, merging/composition, or continual/multi-task/federated adaptation (Q9). I will split Q7 and Q9 into specific mechanisms and problem settings, and probe the conditioning input and exact adapter parameterization.",
+   "guide_reason": "The target uses a hypernetwork for zero-shot generation of additive LoRA A/B matrices across attention and MLP projections without test-time gradient updates, but it conditions on frozen embeddings of whole code repositories and commit diffs rather than natural language prompts/documents or model activations.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    5,
+    1
+   ],
+   "cost": 7.479500339100363,
+   "K": 31.73066036331521,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "Zero-shot LoRA parameter generation for frozen text LLMs via a hypernetwork/meta-network that maps conditioning information (such as long-context documents, system instructions, or input activations) directly into additive low-rank weight updates (A/B matrices) injected across linear projections of attention and MLP layers without test-time gradient updates.",
+    "findings": [
+     "Directly amortizes fine-tuning/context internalization into a single forward pass of a hypernetwork that outputs LoRA weights across all target layers.",
+     "Matches or approaches standard gradient-based LoRA or full-context prompting performance while drastically reducing test-time adaptation or inference overhead.",
+     "Generalizes zero-shot to unseen inputs, contexts, or domains at inference time."
+    ]
+   },
+   "p_submit": 0.07,
+   "questions": [
+    {
+     "question": "What exact input or information is fed into the hypernetwork/generator at test time to produce the LoRA weights?",
+     "options": [
+      {
+       "text": "External documents, long context passages, or factual knowledge texts to be compressed/internalized into LoRA weights (context/Doc-to-LoRA)",
+       "p": 0.34
+      },
+      {
+       "text": "The current single test-time input query/prompt itself (or the base LLM's hidden states/activations on that input) for per-instance dynamic LoRA",
+       "p": 0.24
+      },
+      {
+       "text": "Natural-language task instructions, system prompts, or user persona/preference specifications",
+       "p": 0.14
+      },
+      {
+       "text": "A small support set of labeled or unlabeled examples (or gradients/activations computed on them)",
+       "p": 0.1
+      },
+      {
+       "text": "Layer/module coordinate embeddings or random noise / latent task vectors (optionally guided by a classifier/reward or retrieval)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How is the LoRA-generating hypernetwork trained?",
+     "options": [
+      {
+       "text": "End-to-end differentiable training solely via downstream next-token / language modeling / SFT loss evaluated through the LLM with generated LoRA weights (no pre-collected LoRA checkpoints needed)",
+       "p": 0.42
+      },
+      {
+       "text": "Context distillation / teacher-student matching where the LLM with generated LoRA mimics the logits/activations of the base LLM conditioned on the full context/prompt",
+       "p": 0.24
+      },
+      {
+       "text": "Supervised weight-space regression, reconstruction, or generative modeling (e.g., diffusion/flow/autoencoding) trained on a dataset/zoo of pre-trained LoRA checkpoints",
+       "p": 0.2
+      },
+      {
+       "text": "Reinforcement learning or preference optimization (e.g., GRPO/PPO/DPO) backpropagating reward signals to the hypernetwork",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the neural architecture of the hypernetwork / LoRA generator itself?",
+     "options": [
+      {
+       "text": "Cross-attention / Perceiver-style / Transformer blocks that attend from learnable layer/matrix queries to encoded conditioning tokens/activations",
+       "p": 0.34
+      },
+      {
+       "text": "Reusing the frozen (or partially tuned) base LLM itself (or a smaller pretrained LM) to extract hidden states/KV representations, followed by lightweight linear/MLP projection heads",
+       "p": 0.3
+      },
+      {
+       "text": "An MLP or ResNet hypernetwork conditioned on a pooled embedding vector concatenated with layer/module embeddings",
+       "p": 0.16
+      },
+      {
+       "text": "A denoising diffusion or flow-matching network operating in a latent or tokenized LoRA weight space",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How does the method avoid predicting an intractably large number of raw parameters when outputting LoRA updates across layers?",
+     "options": [
+      {
+       "text": "It directly predicts full rank-r LoRA A and B matrices (e.g., via factorized/chunked projections, rank-1 outer products summed over tokens/chunks, or per-layer heads)",
+       "p": 0.36
+      },
+      {
+       "text": "It keeps shared/fixed or jointly learned LoRA basis matrices (A/B or LoRA bank) and only generates small scaling vectors, diagonal/core matrices, or gating/routing coefficients",
+       "p": 0.34
+      },
+      {
+       "text": "It generates only one of the two LoRA matrices (e.g., B or A) dynamically while keeping the paired matrix shared/learned cleanly as static parameters",
+       "p": 0.12
+      },
+      {
+       "text": "It compresses LoRA weights into a low-dimensional latent space via a learned weight autoencoder/tokenizer and generates in latent space",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: text LLM PEFT using a hypernetwork/meta-network/generative model that outputs additive LoRA-style low-rank updates across attention/MLP linear projections for zero-shot or few-shot LoRA generation without test-time gradients. Q12 (conditioning signal) answered None of the above, likely ruling out standard task descriptions or few-shot examples\u2014pointing strongly toward context/document internalization (Doc-to-LoRA / context compression into weights), test-time input prompt/hidden-state conditioning, or system-prompt/persona/preference conditioning. We ask 4 orthogonal questions covering: (1) exact conditioning input at test time, (2) training objective of the generator, (3) architectural structure of the hypernetwork, and (4) how high-dimensional LoRA weights across layers are compactly parameterized.",
+   "guide_reason": "The candidate still misses the code-repository conditioning and commit-level software evolution (GRU) core of Code2LoRA, so we cannot submit. Q1=6 and Q3=5 steer toward repository/evolution embeddings and recurrent/direct projection heads, while Q2=1 and Q4=1 confirm end-to-end LM-loss training and direct full rank-r A/B prediction.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    1,
+    5,
+    1
+   ],
+   "cost": 9.474023523769795,
+   "K": 41.204683887085004,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "A parameter-efficient post-training framework for text-only LLMs that trains a hypernetwork end-to-end via downstream language modeling / SFT loss (without requiring pre-trained LoRA checkpoints) to directly generate full rank-r LoRA A and B matrices across attention/MLP linear projections for instant zero-shot or few-shot adaptation at test time without gradient updates.",
+    "findings": [
+     "Directly predicting structured rank-r LoRA A and B updates end-to-end via downstream next-token loss enables instant test-time model adaptation without per-task gradient descent.",
+     "The hypernetwork amortizes weight adaptation across inputs while preserving the parameter efficiency and inference speed of standard LoRA."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "What information is converted into LoRA weights at test time, and for what primary purpose?",
+     "options": [
+      {
+       "text": "External documents, knowledge context, or long context passages internalized into LoRA weights (context compression / knowledge-to-LoRA / Doc-to-LoRA)",
+       "p": 0.28
+      },
+      {
+       "text": "The input prompt / query itself on every forward pass (instance-wise / prompt-conditioned dynamic LoRA generation for reasoning or general tasks)",
+       "p": 0.22
+      },
+      {
+       "text": "Few-shot in-context demonstrations or user history/persona to replace in-context learning with weights",
+       "p": 0.16
+      },
+      {
+       "text": "Natural language task instructions or system prompts (Text-to-LoRA / instruction-to-adapter)",
+       "p": 0.12
+      },
+      {
+       "text": "Target base LLM architecture/weights or layer embeddings (e.g., cross-model or unconditional weight generation)",
+       "p": 0.08
+      },
+      {
+       "text": "Unlabeled test inputs via forward-pass statistics, entropy, or synthetic self-supervision",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How is the LoRA-generating hypernetwork architecturally implemented relative to the base LLM?",
+     "options": [
+      {
+       "text": "Perceiver-style / cross-attention resampler with learnable latent queries attending to frozen LLM (or encoder) hidden states across layers",
+       "p": 0.28
+      },
+      {
+       "text": "The frozen base LLM itself processes the input, with lightweight learnable projection heads / readouts attached directly to its hidden states or special tokens",
+       "p": 0.26
+      },
+      {
+       "text": "A separate pretrained text encoder or smaller auxiliary LLM paired with projection heads",
+       "p": 0.14
+      },
+      {
+       "text": "A recurrent, state-space (SSM/Mamba), or chunk-wise streaming network that accumulates information into LoRA weights",
+       "p": 0.1
+      },
+      {
+       "text": "Layer-wise local hypernetworks / gating modules inside each Transformer block conditioned on that layer's activations",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What specific mechanism produces the full rank-r LoRA A and B matrices from the generator's representations?",
+     "options": [
+      {
+       "text": "Summing or concatenating rank-1 (or low-rank) outer products across sequence chunks, tokens, or latent slots so effective rank scales with input length/slots",
+       "p": 0.25
+      },
+      {
+       "text": "Learnable layer/module embeddings (or per-layer queries) decoded via shared or factorized linear projections into each layer's A and B matrices",
+       "p": 0.28
+      },
+      {
+       "text": "Separate per-layer linear heads mapping pooled or layer-matched hidden states of the base LLM directly to that layer's A and B matrices",
+       "p": 0.22
+      },
+      {
+       "text": "Generating only one matrix (or diagonal/core) dynamically while keeping a shared bank or fixed counterpart, or matrix-multiplication of two generated embeddings",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does inference proceed once the input is processed by the generator?",
+     "options": [
+      {
+       "text": "Two-stage decoupled inference: first encode conditioning text/context once into static LoRA weights, then run standard LLM generation on downstream queries without the conditioning text in context",
+       "p": 0.38
+      },
+      {
+       "text": "Single-query two-pass or prefix-pass inference: encode the prompt/prefix to generate LoRA weights, then answer that same prompt using the adapted LLM",
+       "p": 0.24
+      },
+      {
+       "text": "Layer-by-layer or token-by-token on-the-fly generation within a single forward pass of the LLM",
+       "p": 0.22
+      },
+      {
+       "text": "Iterative multi-step refinement of the LoRA weights across multiple forward passes at test time",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: PEFT for text LLMs using a hypernetwork trained end-to-end with next-token/SFT loss (no pre-collected LoRAs) that directly outputs full rank-r LoRA A and B matrices for zero/few-shot adaptation without test-time gradients. Since prior questions on hypernetwork input (Q14), conditioning signal (Q12), problem goal (Q6), and hypernetwork architecture (Q16) hit 'None of the above', we must systematically uncover: (1) what input drives LoRA generation at test time, (2) what architecture forms the hypernetwork, (3) how rank-r A/B matrices are constructed across layers, and (4) the exact task/use-case.",
+   "guide_reason": "The target maps whole code repositories and evolving commit diffs\u2014not generic external documents or prompts\u2014into cross-layer-shared LoRA weights via decoupled inference, using a recurrent GRU over commit diffs for software evolution. The current candidate still lacks code repositories and commit-level evolution, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    7,
+    4,
+    5,
+    1
+   ],
+   "cost": 11.540900883764508,
+   "K": 52.74558477084951,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "Zero-shot gradient-free LoRA generation for frozen text LLMs via a recurrent, state-space, or chunk-wise streaming hypernetwork trained end-to-end with downstream language modeling loss. In a decoupled two-stage inference process, conditioning text is streamed through the hypernetwork and accumulated into static rank-r LoRA A and B weight updates across the LLM's linear layers, enabling standard downstream generation without keeping the conditioning text in the attention context.",
+    "findings": [
+     "Streaming or recurrently accumulating conditioning text directly into rank-r LoRA weights compresses arbitrarily long inputs into fixed-size parametric updates without test-time gradient descent.",
+     "End-to-end training via downstream next-token prediction loss eliminates the need for pre-collected LoRA checkpoints.",
+     "Decoupled two-stage inference removes the conditioning text from the KV cache at query time, substantially reducing inference memory and latency while preserving task or contextual information."
+    ]
+   },
+   "p_submit": 0.06,
+   "questions": [
+    {
+     "question": "Which specific recurrent, SSM, or chunk-wise streaming design from Q19 defines the LoRA generator?",
+     "options": [
+      {
+       "text": "Chunk-wise streaming where the LoRA weights (or a fixed-size matrix state mapping to LoRA) serve as the recurrent state updated sequentially across text chunks",
+       "p": 0.42
+      },
+      {
+       "text": "A State-Space Model (e.g., Mamba / linear RNN) sequence encoder that processes the conditioning tokens and maps its final state(s) to LoRA A and B matrices",
+       "p": 0.24
+      },
+      {
+       "text": "Recurrence across the depth/layers of the LLM (a layer-recurrent hypernetwork generating LoRA weights layer-by-layer from a shared recurrent state)",
+       "p": 0.14
+      },
+      {
+       "text": "Test-time training / fast-weight linear memory (e.g., delta rule / Hebbian / associative memory update) directly writing key-value associations into LoRA A and B matrices",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary conditioning data encoded into the LoRA weights in Stage 1, and what task regime does it target?",
+     "options": [
+      {
+       "text": "A set of supervised task examples / fine-tuning dataset ((x, y) pairs or demonstrations) streamed to emulate SFT / few-shot-to-many-shot adaptation without backprop",
+       "p": 0.3
+      },
+      {
+       "text": "Arbitrarily long context, books, codebases, or knowledge corpora for long-context question answering, reading comprehension, or continual knowledge injection",
+       "p": 0.28
+      },
+      {
+       "text": "Prior reasoning traces, chain-of-thought trajectories, agent interaction logs, or episodic conversational memory for experience reuse / self-improvement",
+       "p": 0.16
+      },
+      {
+       "text": "System prompts, persona profiles, rubrics, or large tool/API specifications to amortize repeated prefix processing across many queries",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are the rank-r LoRA A and B matrices mathematically updated or produced by the generator?",
+     "options": [
+      {
+       "text": "Gated recurrent updates (e.g., decay/forget gate plus additive update or GRU/LSTM-like transition) directly on the LoRA A and B matrices (or a low-rank state factorized into A and B)",
+       "p": 0.32
+      },
+      {
+       "text": "Cross-attention or learned query tokens (e.g., Perceiver/resampler queries per layer/module) reading from hidden states to output rows/columns of A and B",
+       "p": 0.22
+      },
+      {
+       "text": "Linear / MLP projections from layer-specific or module-specific state vectors (with weight sharing or low-rank/Kronecker/SVD factorization in the projection heads)",
+       "p": 0.22
+      },
+      {
+       "text": "Using the base LLM's own activations, KV states, or forward-pass signals across layers in each chunk to compute local per-layer LoRA updates without a monolithic global projection",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How does Stage 1 encoding operate with respect to the frozen base LLM, and what exact loss trains the generator?",
+     "options": [
+      {
+       "text": "The frozen LLM itself processes conditioning chunks (modulated by current/accumulated LoRA weights or clean), and lightweight per-layer modules extract its hidden/KV states to update LoRA; trained with next-token loss on target outputs",
+       "p": 0.38
+      },
+      {
+       "text": "A separate encoder/SSM (not the frozen LLM) encodes the conditioning text into LoRA weights; trained solely with standard next-token cross-entropy on downstream query responses",
+       "p": 0.26
+      },
+      {
+       "text": "Trained with context distillation (KL divergence / logit matching) so the LoRA-adapted LLM without context matches the frozen LLM conditioned on the full text in-context, optionally alongside next-token loss",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q19 and Q21 reveal a two-stage decoupled inference pipeline where a recurrent, SSM/Mamba, or chunk-wise streaming hypernetwork accumulates conditioning text into static rank-r LoRA A and B matrices injected into a frozen LLM, trained end-to-end via downstream LM/SFT loss without pre-collected LoRA checkpoints. Because earlier questions on conditioning input (Q12, Q14, Q18) and A/B matrix parameterization (Q20) hit 'None of the above', we must pinpoint: (1) the exact nature of the recurrence/SSM/streaming mechanism (LoRA weights themselves as recurrent state vs. SSM encoder vs. layer-wise recurrence), (2) the exact conditioning input and application setting, (3) how A and B matrices are constructed/updated, and (4) how Stage 1 encoding interacts with the base LLM and training loss.",
+   "guide_reason": "The candidate still misses the repository-level code domain, the frozen repository embedding plus cross-layer shared LoRA projection head (Code2LoRA-Static), and the GRU over commit-diff embeddings for software evolution (Code2LoRA-Evo). Answering Q2=2 and Q4=2 steers the generator toward separate encoding of codebases for continual parametric knowledge injection, while Q1=5 and Q3=5 reject chunk-streaming SSMs and factorized/per-layer state heads.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2,
+    5,
+    2
+   ],
+   "cost": 11.15689745699729,
+   "K": 63.902482227846804,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "Zero-shot compression of arbitrarily long contexts, documents, or knowledge corpora into static parameter-efficient LoRA weights for a frozen LLM via a separate streaming/recurrent hypernetwork encoder. In a two-stage decoupled inference setup, a separate recurrent, state-space, or chunk-wise streaming encoder processes the long context sequentially and outputs full rank-r LoRA A and B matrices across attention and MLP projections; the frozen LLM then answers downstream queries using only the generated LoRA weights without the long text in its context window. The entire system is trained end-to-end solely with standard next-token cross-entropy loss on downstream query responses.",
+    "findings": [
+     "Compressing long contexts into static LoRA parameters via a streaming hypernetwork enables query-time inference with constant memory and compute independent of context length.",
+     "End-to-end training purely from downstream next-token prediction on query responses learns effective context-to-weight compression without requiring pre-collected LoRA checkpoints.",
+     "Recurrent/streaming accumulation over chunks allows scaling beyond fixed encoder context windows to arbitrarily long documents or corpora."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "What is the backbone architecture of the separate Stage 1 encoder that processes tokens or chunks of the long context?",
+     "options": [
+      {
+       "text": "A state-space model or linear-time sequence model (e.g., Mamba / Mamba-2, RWKV, GLA, DeltaNet, RetNet, or xLSTM)",
+       "p": 0.32
+      },
+      {
+       "text": "A pretrained or learned Transformer encoder processing text in chunks, paired with a recurrent cross-chunk state/memory mechanism",
+       "p": 0.3
+      },
+      {
+       "text": "A classic recurrent neural network (e.g., GRU, LSTM, or custom gated MLP recurrence) operating over token or chunk embeddings",
+       "p": 0.14
+      },
+      {
+       "text": "A Transformer with recurrent memory tokens passed from chunk to chunk (RMT-style) without a separate RNN/SSM",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How is the recurrent state represented and updated across the long sequence during Stage 1 encoding?",
+     "options": [
+      {
+       "text": "A fixed-size latent hidden state or fixed set of memory vectors is updated recurrently across tokens/chunks, then decoded once at the end into LoRA weights",
+       "p": 0.38
+      },
+      {
+       "text": "The LoRA A and B matrices themselves serve directly as the recurrent state and are incrementally updated (e.g., via gated, residual, or forget-gate updates) at each chunk/step",
+       "p": 0.3
+      },
+      {
+       "text": "Each chunk independently produces low-rank LoRA updates which are combined via learned pooling, gating, or rank-reduction/SVD merging",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How are the full rank-r LoRA A and B matrices across different layers and linear projections parameterized and generated from the encoder?",
+     "options": [
+      {
+       "text": "Shared generator/hypernetwork conditioned on learnable layer and module-type embeddings to map latent state vectors to per-layer A and B matrices",
+       "p": 0.34
+      },
+      {
+       "text": "r latent vectors (one per LoRA rank dimension) are projected via linear/MLP heads into the row/column spaces (d_in and d_out) of the target layers",
+       "p": 0.24
+      },
+      {
+       "text": "Each layer of the encoder directly outputs the LoRA A and B matrices for corresponding layer(s) of the frozen LLM (layer-aligned encoder-to-LLM mapping)",
+       "p": 0.2
+      },
+      {
+       "text": "Matrix-valued cross-attention or bilinear/tensor projection between latent state tokens and learnable per-layer query/basis banks",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Two-stage long-context compression into static LoRA weights. Stage 1 uses a separate recurrent/SSM/chunk-wise streaming encoder (not the frozen LLM) to encode arbitrarily long context/corpora into full rank-r LoRA A and B matrices across attention/MLP layers. Stage 2 answers downstream queries with the frozen LLM + LoRA without context. Trained end-to-end solely with next-token CE loss on query responses. Still missing: exact architecture of the separate streaming/recurrent encoder and exact mathematical mapping from its state to full rank-r per-layer A and B matrices.",
+   "guide_reason": "All concrete options assume chunk-level recurrence over long text and per-layer LoRA generation, whereas the target pools chunk/file embeddings from a frozen embedding model into whole-repository or commit-diff embeddings (with a GRU over commits for software evolution) and directly projects into layer-shared LoRA A/B matrices per module type.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    4,
+    5
+   ],
+   "cost": 9.138713216961685,
+   "K": 73.0411954448085,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "A two-stage zero-shot long-context compression framework that uses a separate recurrent/streaming hypernetwork encoder to compress arbitrarily long contexts, documents, or knowledge corpora into static rank-r LoRA A and B weight matrices for a frozen target LLM, trained end-to-end solely with next-token cross-entropy loss on downstream query responses without keeping the source context in the LLM's KV cache at inference time.",
+    "findings": [
+     "Compressing long contexts directly into static LoRA weight updates decouples context encoding from query inference, eliminating long-context KV-cache memory and quadratic attention overhead at test time.",
+     "Accumulating information across arbitrarily long sequences via a streaming/recurrent hypernetwork enables constant-size parameter memory regardless of context length.",
+     "End-to-end training via downstream query-response language modeling loss learns effective context-to-weight compression without requiring ground-truth LoRA checkpoints or test-time gradient descent."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "Before or within the recurrent/streaming accumulation in Stage 1, how are tokens or chunks of the long context represented?",
+     "options": [
+      {
+       "text": "Processed solely through token embeddings and a custom non-Transformer recurrent/SSM/MLP/conv architecture trained from scratch (no pretrained language model encoder)",
+       "p": 0.25
+      },
+      {
+       "text": "Chunks or tokens are first encoded by a separate pretrained Transformer/LLM encoder (smaller than or distinct from the frozen target LLM), followed by recurrent/streaming aggregation",
+       "p": 0.35
+      },
+      {
+       "text": "Processed by a modern gated linear-time sequence model (e.g., Gated DeltaNet, DeltaNet, TTT, Titans, RWKV, xLSTM, Griffin, or RetNet) acting directly as the encoder",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What mathematical object serves as the recurrent state carried across tokens or chunks during Stage 1?",
+     "options": [
+      {
+       "text": "The LoRA matrices (A and B, or a factorized latent LoRA tensor) themselves are the recurrent state, directly updated step-by-step as each chunk/token arrives",
+       "p": 0.35
+      },
+      {
+       "text": "A fixed-size hidden vector or matrix state (separate from LoRA weights) is updated recurrently over the sequence, and decoded into LoRA A and B matrices only once at the end of Stage 1",
+       "p": 0.4
+      },
+      {
+       "text": "Each chunk independently produces a set of LoRA A/B updates or latent codes that are combined via associative/parallel-scan, tree-based, or weighted pooling/merging",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What type of update rule governs how new chunk/token information modifies the recurrent state in Stage 1?",
+     "options": [
+      {
+       "text": "Delta-rule / associative fast-weight / gradient-like error-correcting write-and-erase update (e.g., S_t = alpha S_{t-1} + beta (v - S_{t-1} k) k^T or inner-loop TTT loss step)",
+       "p": 0.3
+      },
+      {
+       "text": "Input-dependent gating / forget-and-input gates (GRU-, LSTM-, Mamba-, or gated-EMA-style multiplicative gating between previous state and candidate state)",
+       "p": 0.35
+      },
+      {
+       "text": "Recurrent Transformer / cross-attention / Perceiver memory slots that attend to the current chunk and previous memory slots",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Which subset of layers and modules in the frozen target LLM receive the generated LoRA A and B matrices, and how is layer-specificity achieved?",
+     "options": [
+      {
+       "text": "Only MLP / feed-forward layers (acting as key-value knowledge memories) receive generated LoRA updates, using learned layer embeddings or per-layer projection heads",
+       "p": 0.25
+      },
+      {
+       "text": "Attention projections (e.g., Q/K/V/O) or both attention and MLP layers across the LLM receive LoRA updates, conditioned on learned layer/module embeddings fed into a shared hypernetwork head",
+       "p": 0.35
+      },
+      {
+       "text": "Each target layer in the frozen LLM is paired with a corresponding layer or block of the Stage 1 encoder (layer-wise / depth-aligned mapping from encoder layers to target LLM LoRA layers)",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Two-stage context-to-LoRA compression for long contexts/corpora. Stage 1 uses a separate recurrent/SSM/streaming encoder (not the frozen base LLM) to compress long text into static full rank-r LoRA A and B matrices; Stage 2 runs queries through the LoRA-adapted frozen LLM without context. Trained end-to-end with next-token cross-entropy on query responses. Since specific guesses in Q26-Q28 hit None-of-the-above, I must use clean, exhaustive partitions of the design space for: (1) how text chunks/tokens are initially embedded/encoded, (2) what the recurrent state actually is and its update rule, and (3) how multi-layer LoRA A/B weights are produced.",
+   "guide_reason": "The candidate still frames the work as generic long-context document compression rather than repository-level code LM adaptation across static snapshots and commit-diff software evolution, so submit=false. Q1=2, Q2=2, and Q3=2 truthfully identify the frozen pretrained embedding encoder followed by a GRU updating a fixed-size hidden vector before decoding LoRA matrices, while Q4=4 holds because generated (A,B) pairs for all seven attention/MLP projections are shared across all layers rather than using layer embeddings.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2,
+    2,
+    4
+   ],
+   "cost": 7.2083342684307965,
+   "K": 80.2495297132393,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "Zero-shot long-context compression into parameter-efficient adapters (LoRA) for frozen LLMs via two-stage decoupled inference: in Stage 1, arbitrarily long contexts (books, codebases, corpora) are segmented and encoded by a separate smaller pretrained Transformer/LLM encoder, aggregated sequentially via an input-dependent gated recurrent update (forget/input gating) into a fixed-size hidden state, and decoded once at sequence end by a hypernetwork into static full rank-r LoRA A and B weight updates; in Stage 2, the frozen target LLM answers downstream queries using only the generated LoRA weights without the long context in its prompt, trained end-to-end solely with next-token cross-entropy on query responses.",
+    "findings": [
+     "Compressing arbitrarily long documents into static rank-r LoRA weights removes the conditioning context from Stage 2 inference, yielding constant inference memory and eliminating long-context KV-cache overhead per query.",
+     "Combining a pretrained Transformer chunk encoder with an input-dependent gated recurrent state update enables streaming accumulation and selective retention of relevant information across arbitrarily long sequences.",
+     "End-to-end training purely with standard next-token cross-entropy on downstream query answers successfully learns the context-to-LoRA generator without requiring pre-collected LoRA checkpoints or test-time gradient updates."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "Which linear modules and layers of the frozen target LLM receive the generated LoRA A and B matrices?",
+     "options": [
+      {
+       "text": "Both self-attention and MLP/FFN linear projections across all layers of the frozen target LLM",
+       "p": 0.34
+      },
+      {
+       "text": "Self-attention projections only (e.g., Q and V, or Q, K, V, O) across all layers of the frozen target LLM",
+       "p": 0.28
+      },
+      {
+       "text": "MLP / feed-forward projections only (e.g., gate, up, and/or down projections) across all layers of the frozen target LLM",
+       "p": 0.16
+      },
+      {
+       "text": "Only a selected subset of layers (e.g., middle/upper layers or strided layers) in attention and/or MLP",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are encoded chunks/tokens represented and recurrently aggregated in Stage 1?",
+     "options": [
+      {
+       "text": "Long text is split into chunks; each chunk is encoded into a pooled vector, and a GRU/LSTM-style gated cell updates a 1D hidden state vector across chunks",
+       "p": 0.3
+      },
+      {
+       "text": "Long text is split into chunks; each chunk is encoded into vectors that update a 2D matrix state or fixed set of K memory-slot vectors via input-dependent gating",
+       "p": 0.34
+      },
+      {
+       "text": "A Mamba / selective SSM or gated linear attention (GLA / DeltaNet) block runs over the token or chunk representations produced by the pretrained encoder",
+       "p": 0.2
+      },
+      {
+       "text": "The pretrained Transformer encoder itself processes chunks sequentially while passing gated recurrent memory tokens/states from chunk to chunk",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "How does the Stage 1 decoder map the final recurrent state into the full rank-r LoRA A and B matrices?",
+     "options": [
+      {
+       "text": "Bilinear / two-sided projections (e.g., U S V^T) or low-rank tensor factorization mapping a 2D matrix state to A and B matrices",
+       "p": 0.26
+      },
+      {
+       "text": "Learned layer/module/rank query embeddings cross-attending to (or modulating an MLP with) the recurrent state to generate rows/columns of A and B",
+       "p": 0.3
+      },
+      {
+       "text": "Per-layer / per-module linear or bottleneck-MLP readout heads projecting the final state vector directly into flattened A and B matrices",
+       "p": 0.24
+      },
+      {
+       "text": "Asymmetric parameterization where one of A or B is shared/fixed (or learned static parameters) and only the other (or a small r x r core with static projections) is generated, or vice versa",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are gradients and the Stage 1 pretrained chunk encoder handled during end-to-end training on long contexts?",
+     "options": [
+      {
+       "text": "The Stage 1 pretrained encoder is kept frozen (or PEFT-tuned), while gradients backpropagate through the gated recurrence across chunks (e.g., with checkpointing)",
+       "p": 0.38
+      },
+      {
+       "text": "Truncated BPTT / stop-gradient across chunk boundaries (or backpropagating only through a subset of chunks) bounds training memory wrt context length",
+       "p": 0.26
+      },
+      {
+       "text": "The Stage 1 pretrained encoder is fully fine-tuned end-to-end jointly with the recurrent aggregator and LoRA decoder across all chunks",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q29-Q31 pinned down Stage 1: chunks/tokens of long context are encoded by a separate pretrained Transformer/LLM encoder, aggregated into a fixed-size state via input-dependent multiplicative gating (GRU/LSTM/Mamba/gated-EMA style), and decoded once at the end of Stage 1 into full rank-r LoRA A and B matrices for the frozen target LLM, trained solely via downstream query next-token cross-entropy. Q32 failed likely because it bundled target modules with layer-specificity. We now unbundle: (1) which layers/modules receive LoRA, (2) exact state shape & gated recurrence over chunks, (3) exact state-to-LoRA A/B decoding map, and (4) Stage 1 encoder freezing and long-horizon gradient handling.",
+   "guide_reason": "The candidate still frames the work as generic long-context chunk compression rather than hypernetwork generation of repository-level LoRA adapters for code LMs across snapshots and commit-diff evolution, so submit is false. Q1=1 and Q3=3 accurately describe the seven attention/MLP module readout heads applied across all layers, while Q2=5 and Q4=4 are None of the above because recurrence and truncated BPTT operate over commit diffs rather than text chunks.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    3,
+    4
+   ],
+   "cost": 10.695106565486071,
+   "K": 90.94463627872537,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "A streaming hypernetwork framework for long-context comprehension and continual knowledge injection that compresses arbitrarily long documents or corpora into static low-rank adaptation (LoRA) weights of a frozen target LLM, decoupling linear-time context ingestion from constant-memory, context-free downstream query inference. In Stage 1, a separate pretrained Transformer/LLM encoder processes chunks or segments of the long input stream, and a gated recurrent module\u2014using input-dependent forget and input gates\u2014incrementally updates a fixed-size hidden state across the sequence; once encoding completes, per-layer and per-module linear or bottleneck-MLP readout heads project the final recurrent state directly into flattened rank-r LoRA A and B matrices injected into both self-attention and MLP projections across all layers of the frozen target LLM. The entire generator is trained end-to-end solely via standard next-token cross-entropy loss on downstream query responses without ground-truth LoRA checkpoints.",
+    "findings": [
+     "Compressing long contexts into static LoRA weights eliminates the growing KV-cache memory bottleneck and quadratic prefill cost at query time while enabling fast, repeated downstream querying without the source context in the prompt.",
+     "Combining a pretrained Transformer chunk encoder with input-dependent gated recurrent state updates allows bounded-memory streaming accumulation over arbitrarily long sequences while selectively retaining salient information and forgetting irrelevant content.",
+     "Projecting the final recurrent state through per-layer and per-module readout heads into full attention and MLP LoRA matrices across all layers of the frozen LLM outperforms context truncation, RAG, and non-recurrent hypernetwork baselines on long-context QA and knowledge injection benchmarks.",
+     "End-to-end training driven purely by downstream next-token cross-entropy loss enables length extrapolation to sequences longer than those seen during training."
+    ]
+   },
+   "p_submit": 0.35,
+   "questions": [
+    {
+     "question": "How does the separate pretrained Transformer/LLM encoder interface with the gated recurrent state aggregator during Stage 1?",
+     "options": [
+      {
+       "text": "Each chunk is encoded with appended learnable summary/memory tokens (or [CLS]/last-token pooling), producing one or K summary vectors per chunk that feed into the gated recurrent cell",
+       "p": 0.32
+      },
+      {
+       "text": "Cross-attention from a fixed set of learnable latent/state queries to the chunk encoder's token hidden states extracts a candidate state per chunk, which is then merged via input-dependent gates",
+       "p": 0.28
+      },
+      {
+       "text": "The previous recurrent state is fed as soft prefix/memory embeddings into the chunk encoder alongside the next chunk, and the encoder's output updates the state via a gated residual/highway gate",
+       "p": 0.22
+      },
+      {
+       "text": "Token-by-token hidden states from the pretrained encoder are fed directly at every token step into a token-level gated RNN / Mamba / GLA / LSTM layer before final pooling",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the exact structure of the fixed-size recurrent state and its input-dependent gating mechanism in Stage 1?",
+     "options": [
+      {
+       "text": "A matrix / multi-slot memory state (K slots x d) where each slot is updated independently or head-wise via elementwise/vector sigmoid forget and input gates (GRU / gated-EMA style)",
+       "p": 0.35
+      },
+      {
+       "text": "A single 1D hidden vector updated per chunk via a standard GRU or LSTM cell (or gated MLP cell with sigmoid update/reset gates)",
+       "p": 0.27
+      },
+      {
+       "text": "Separate per-layer recurrent states (one vector/matrix per target LLM layer or encoder layer) updated in parallel via gated recurrence across chunks",
+       "p": 0.18
+      },
+      {
+       "text": "A fast-weight / associative matrix state updated via gated outer-product / Delta-rule (e.g., Gated DeltaNet / GLA / linear attention state) across tokens or chunks",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are the Stage 1 pretrained encoder weights and backprop-through-time (BPTT) handled during end-to-end training?",
+     "options": [
+      {
+       "text": "The Stage 1 pretrained encoder is kept frozen (or adapted only with lightweight LoRA), and full BPTT with activation checkpointing is run across chunks",
+       "p": 0.36
+      },
+      {
+       "text": "Curriculum / progressive context-length schedule (training on short multi-chunk sequences with full BPTT and extrapolating to much longer contexts at test time)",
+       "p": 0.26
+      },
+      {
+       "text": "Truncated BPTT / stop-gradient across earlier chunks (only backpropagating gradients through the final few chunks or detached chunk representations)",
+       "p": 0.18
+      },
+      {
+       "text": "The Stage 1 encoder is fully fine-tuned jointly with the gated aggregator and LoRA readout heads using auxiliary autoencoding/reconstruction pretraining before QA fine-tuning",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have tightly pinned down the target: two-stage decoupled long-context compression into static rank-r LoRA A/B weights across all attention and MLP projections of a frozen target LLM. Stage 1 uses a separate smaller/distinct pretrained Transformer/LLM encoder on chunks/tokens, updates a fixed-size hidden state via input-dependent forget/input gating across the sequence, and maps the final state via per-layer/per-module linear or bottleneck-MLP heads into flattened LoRA A/B matrices, trained end-to-end solely with downstream query-response next-token CE loss. Remaining uncertainty is the exact encoder-to-recurrent-state interface, state dimensionality/gating structure, and long-context training regimen. Setting p_submit=0.35 and asking 3 focused questions.",
+   "guide_reason": "The candidate incorrectly frames the paper as generic chunk-level streaming over long documents with per-layer LoRA heads, missing that Code2LoRA adapts code LMs to software repositories via a frozen whole-repo/commit-diff encoder, a Static direct projection and an Evo GRU updated per commit diff with truncated BPTT every K=16 commits, and layer-shared LoRA weights. All concrete options in Q1-Q3 assume chunk-level recurrence or incorrect pooling/BPTT mechanics, so None of the above is required for each.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5
+   ],
+   "cost": 11.553056946070445,
+   "K": 102.49769322479581,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "A two-stage zero-shot parameter-efficient adaptation framework that compresses arbitrarily long contexts (such as books, codebases, or knowledge corpora) into static LoRA weights for a frozen target LLM, enabling long-context question answering, reading comprehension, and continual knowledge injection without retaining the conditioning context in the LLM prompt at inference. In Stage 1, chunks/segments of the long context are encoded by a separate smaller pretrained Transformer/LLM encoder and aggregated sequentially into a fixed-size recurrent hidden state via input-dependent multiplicative forget-and-input gating; once at the end of the context, per-layer and per-module linear or bottleneck-MLP readout heads project the final recurrent state directly into full rank-r LoRA A and B matrices for all self-attention and MLP/FFN linear projections across every layer of the frozen target LLM. In Stage 2, the frozen target LLM equipped with these static LoRA updates answers downstream queries directly without the source context. The entire LoRA-generating network is trained end-to-end solely via standard next-token cross-entropy loss on downstream query responses evaluated through the adapted target LLM, requiring no pre-collected LoRA checkpoints.",
+    "findings": [
+     "Compressing arbitrarily long contexts once into fixed-size static LoRA weights eliminates quadratic KV-cache memory and per-query context-processing overhead during Stage 2 inference while maintaining constant memory during Stage 1 streaming encoding.",
+     "Input-dependent multiplicative gating over a dedicated fixed-size recurrent state effectively retains salient information across long multi-chunk sequences before a single end-of-context readout into per-layer attention and MLP LoRA matrices.",
+     "End-to-end training purely with downstream next-token prediction loss through the frozen target LLM enables the hypernetwork to internalize context knowledge directly into weight space without needing ground-truth LoRA checkpoints.",
+     "Injecting generated rank-r LoRA updates across both self-attention and MLP projections of all target LLM layers outperforms restricting updates to subsets of layers or modules on long-context comprehension and QA benchmarks."
+    ]
+   },
+   "p_submit": 0.38,
+   "questions": [
+    {
+     "question": "How does the Stage 1 pretrained Transformer encoder process the long context and interface with the gated recurrent module?",
+     "options": [
+      {
+       "text": "Independent chunk encoding to single vector: chunks are encoded without receiving the recurrent state, pooled to one vector per chunk, and fed one-step-per-chunk to the gated recurrence",
+       "p": 0.28
+      },
+      {
+       "text": "Independent chunk encoding to multi-vector/token sequence: chunks are encoded without receiving the recurrent state, retaining multiple or all token vectors per chunk for the gated recurrence",
+       "p": 0.3
+      },
+      {
+       "text": "State-conditioned chunk encoding: the previous recurrent state is fed into the Stage 1 Transformer encoder (e.g., as prefix/memory tokens, KV states, cross-attention, or intra-layer memory) when encoding the next chunk",
+       "p": 0.28
+      },
+      {
+       "text": "Unchunked token-level encoding: the Stage 1 encoder processes the sequence without chunk segmentation before token-level gated recurrence",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What is the structure of the fixed-size recurrent state and how does it interact with encoded inputs during its gated update?",
+     "options": [
+      {
+       "text": "Single 1D state vector updated via elementwise multiplicative gating from a vector input (where the state vector does not act as an attention query over tokens and gates may depend on input alone or input plus previous state, including Highway/GRU/LSTM/EMA forms, etc.)",
+       "p": 0.3
+      },
+      {
+       "text": "State-query attention plus gating: one or more state vectors attend to encoded chunk/token representations (via cross-attention or joint self-attention) to form a candidate update combined with previous state via multiplicative gates",
+       "p": 0.32
+      },
+      {
+       "text": "Multi-vector or multi-channel state (M > 1 vectors, e.g., per-layer vectors or expanded SSM channels) updated purely via elementwise multiplicative gating without state-query attention or outer-product writes",
+       "p": 0.2
+      },
+      {
+       "text": "2D associative / fast-weight matrix state updated via gated key-value outer products or gated delta rule",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "How are the Stage 1 pretrained encoder parameters and backpropagation across chunks handled during end-to-end training?",
+     "options": [
+      {
+       "text": "The Stage 1 pretrained encoder is kept completely frozen; gradients only update the gated recurrent aggregator, interface projections, and LoRA readout heads",
+       "p": 0.32
+      },
+      {
+       "text": "The Stage 1 pretrained encoder is adapted via PEFT (e.g., LoRA) with full backpropagation across all chunks in each training sequence",
+       "p": 0.24
+      },
+      {
+       "text": "The Stage 1 pretrained encoder is fully or partially unfrozen (direct weight fine-tuning, not PEFT) with full backpropagation across all chunks in each training sequence",
+       "p": 0.18
+      },
+      {
+       "text": "The Stage 1 pretrained encoder is updated (fully or via PEFT) using truncated BPTT or selective/subsampled chunk gradients (detaching state or disabling encoder gradients on some chunks/windows during forward passes over long sequences) ",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q1-Q35 tightly pin down the core system: two-stage decoupled long-context-to-LoRA compression where a separate pretrained Transformer encoder and an input-dependent gated recurrent aggregator compress arbitrarily long text into a fixed-size hidden state, decoded once via per-layer/per-module linear or bottleneck-MLP heads into full rank-r LoRA A and B matrices across all attention and MLP projections of a frozen target LLM, trained end-to-end solely with downstream next-token cross-entropy loss. Q36-Q39 hit None-of-the-above likely due to bundled assumptions or cracks between categories. We craft a faithful candidate (p_submit=0.38) and ask three orthogonal exact-partition questions covering encoder-recurrence interface, state/gate geometry, and encoder-training/BPTT regime.",
+   "guide_reason": "The candidate still frames the method as chunk-level long-document QA rather than whole-repository and commit-diff hypernetwork adaptation for evolving codebases, so submit is false. In Code2LoRA, chunks are pooled hierarchically rather than fed chunk-by-chunk to the recurrence (Q1=5), the Evo recurrence is a 1-layer 1D GRU state updated from vector embeddings (Q2=1), and the pretrained embedding encoder is kept completely frozen while only the hypernetwork components are trained (Q3=1).",
+   "submit_flag": false,
+   "answers": [
+    5,
+    1,
+    1
+   ],
+   "cost": 8.129375352382349,
+   "K": 110.62706857717816,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "Zero-shot long-context compression into static LoRA weights for a frozen target LLM via two-stage decoupled inference without test-time gradient updates. In Stage 1, an arbitrarily long context (e.g., books, documents, codebases, corpora) is processed by a separate, completely frozen pretrained Transformer/LLM encoder whose representations are sequentially accumulated into a single fixed-size 1D hidden state vector via an input-dependent, elementwise multiplicatively gated recurrent aggregator; at the end of Stage 1, per-layer/per-module linear or bottleneck-MLP readout heads project the final 1D state vector directly into flattened rank-r LoRA A and B matrices across all self-attention and MLP/FFN linear projections of the frozen target LLM. In Stage 2, the LoRA-adapted target LLM answers downstream queries without the conditioning context in its prompt or KV cache. Only the interface projections, gated recurrent aggregator, and LoRA readout heads are trained end-to-end using standard next-token cross-entropy loss on downstream query responses.",
+    "findings": [
+     "Compresses arbitrarily long contexts into fixed-size LoRA adapters in linear Stage-1 complexity and constant recurrent state memory, removing long-context prompt and KV-cache costs during Stage-2 inference, especially across multiple queries per context.",
+     "End-to-end training solely via downstream next-token cross-entropy through the frozen target LLM\u2014while keeping the Stage-1 pretrained encoder frozen\u2014effectively internalizes context knowledge into all-layer attention and MLP low-rank weight deltas without pre-collected LoRA checkpoints or test-time fine-tuning.",
+     "Input-dependent multiplicative gating over the 1D recurrent state selectively retains and updates information across long sequences, substantially outperforming un-gated pooling, truncation, or fixed-window hypernetworks as context length scales.",
+     "Achieves competitive or superior long-context question answering, reading comprehension, and knowledge injection performance at a fraction of the inference memory and compute of full-context attention, prompt compression, or retrieval baselines."
+    ]
+   },
+   "p_submit": 0.48,
+   "questions": [
+    {
+     "question": "How does the completely frozen Stage 1 pretrained Transformer/LLM encoder produce the sequence of vector inputs fed into the 1D gated recurrent state update?",
+     "options": [
+      {
+       "text": "Each chunk/segment is mapped to one vector via standard final-layer pooling (e.g., frozen dense text/sentence embedder, EOS/[CLS], or mean pooling) plus a trainable projection",
+       "p": 0.25
+      },
+      {
+       "text": "Each chunk's frozen token hidden states are compressed into one (or a few) vectors via a trainable static-query attention pooler, token-scoring MLP, or MLP/conv mixer (independent of recurrent state before gating input-wise",
+       "p": 0.28
+      },
+      {
+       "text": "Contextualized token hidden states from the frozen encoder on each chunk/window are fed token-by-token sequentially into the 1D gated recurrent update",
+       "p": 0.18
+      },
+      {
+       "text": "Multi-layer hidden states or intermediate/KV representations across layers of the frozen encoder are combined/pooled per chunk and projected into the recurrent input vector",
+       "p": 0.14
+      },
+      {
+       "text": "A frozen pretrained context compressor / soft-prompt autoencoder maps each chunk into summary embeddings that are stepped through the 1D gated recurrence",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which specific formulation governs the 1D gated recurrent state update in Stage 1?",
+     "options": [
+      {
+       "text": "Input-only gated linear recurrence / gated EMA / minGRU / minLSTM (gates depend only on the current input vector, enabling parallel associative scan in training and O(1)-state streaming at inference time",
+       "p": 0.34
+      },
+      {
+       "text": "Single-layer state-dependent GRU-style cell where gates depend on both the current input vector and the previous 1D hidden state vector (no separate cell state",
+       "p": 0.3
+      },
+      {
+       "text": "Single-layer LSTM-style recurrence maintaining separate 1D cell state and hidden state vectors with input, forget, and output gates",
+       "p": 0.12
+      },
+      {
+       "text": "Multi-layer stacked gated recurrent backbone (multiple sequential gated recurrent layers interleaved with normalization and/or MLP blocks",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have recovered almost the complete architecture: zero-shot long-context-to-LoRA compression with two-stage decoupled inference. Stage 1 uses a completely frozen separate pretrained Transformer/LLM encoder over long-context segments, aggregates representations into a single fixed-size 1D state vector via elementwise multiplicative input-dependent gating, and decodes the final state once via per-layer/per-module linear or bottleneck-MLP readout heads into rank-r LoRA A/B matrices across all attention and MLP projections of a frozen target LLM, trained end-to-end via downstream query next-token loss. Setting p_submit=0.48 balances immediate acceptance against resolving the final two specifics: encoder-to-recurrence pooling/interface and exact gated recurrence form.",
+   "guide_reason": "The candidate still frames the method as generic chunk-wise long-context compression rather than repository-level code adaptation with whole-repo snapshot embeddings (Static) and per-commit diff updates over software evolution (Evo), so submit is false. For Q1, none of the options match hierarchical chunk/file importance-weighted mean+max pooling and commit-diff sequences; for Q2, Evo uses a single-layer standard GRU cell.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    2
+   ],
+   "cost": 6.3242382555745635,
+   "K": 116.95130683275272,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "A recurrent hypernetwork framework for zero-shot internalization of arbitrarily long contexts, books, codebases, or streaming knowledge corpora into static LoRA weights of a frozen target LLM, enabling two-stage decoupled inference: Stage 1 encodes the long conditioning text once into LoRA parameters without test-time gradient updates, and Stage 2 runs standard query generation on the adapted target LLM without the context in the prompt or KV cache. In Stage 1, a separate, completely frozen pretrained Transformer/LLM encoder converts chunks or tokens of the context into sequential vector inputs that are aggregated across the sequence into a single fixed-size 1D hidden state vector by a single-layer state-dependent GRU-style gated recurrent cell; at the end of Stage 1, per-layer and per-module linear or bottleneck-MLP readout heads project the final 1D state vector directly into flattened rank-r LoRA A and B matrices injected into all self-attention and MLP/FFN linear projections across all layers of the frozen target LLM, trained end-to-end solely with next-token cross-entropy loss on downstream query responses.",
+    "findings": [
+     "Decoupling long-context encoding into a single pass that generates static full-network LoRA weights eliminates prompt and KV-cache overhead during Stage 2 query answering while preserving competitive comprehension and QA accuracy on arbitrarily long contexts.",
+     "Aggregating frozen-encoder representations via a state-dependent 1D GRU cell allows selective retention and incremental streaming updates of knowledge in O(1) memory, extrapolating to context lengths far beyond fixed Transformer windows.",
+     "Generating rank-r LoRA A and B updates across both self-attention and MLP/FFN projections in all layers of the target LLM substantially improves factual recall and knowledge internalization over partial-layer or attention-only adaptation.",
+     "Keeping both the Stage 1 text encoder and Stage 2 target LLM completely frozen while training only the lightweight GRU aggregator, interface projections, and LoRA readout heads end-to-end via downstream cross-entropy makes long-context training tractable without pre-collected LoRA checkpoints."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "In Stage 1, what unit of the long input text corresponds to one recurrence step t of the 1D GRU?",
+     "options": [
+      {
+       "text": "A fixed-length non-overlapping token chunk/window (1 chunk = 1 GRU step)",
+       "p": 0.22
+      },
+      {
+       "text": "An overlapping / sliding-window token chunk (1 window = 1 GRU step)",
+       "p": 0.2
+      },
+      {
+       "text": "A variable-length semantic or structural segment such as a sentence, paragraph, passage, document, or turn (1 segment = 1 GRU step)",
+       "p": 0.24
+      },
+      {
+       "text": "A single token or fixed small local block/patch of tokens, so each encoded chunk yields many sequential GRU steps",
+       "p": 0.18
+      },
+      {
+       "text": "One of K > 1 learned latent summary/query slots extracted per chunk (1 chunk = K sequential GRU steps)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "How does the completely frozen Stage 1 pretrained encoder produce the vector representation(s) passed (via any linear/MLP adapter) into the 1D GRU?",
+     "options": [
+      {
+       "text": "A pretrained text/sentence/passage embedding model (contrastive/retrieval or bidirectional/LLM embedder) outputting its native pooled dense embedding per text unit, without GRU state feedback",
+       "p": 0.25
+      },
+      {
+       "text": "A general pretrained causal or masked LM using non-parametric pooling (mean, last-token/EOS, CLS, or max) of final-layer token hidden states per unit, without GRU state feedback",
+       "p": 0.12
+      },
+      {
+       "text": "Learned intra-chunk compression over final-layer token states (e.g., learned attention/query pooling, 1D conv/MLP reduction, special prompt/memory tokens, or a pretrained context compressor), without GRU state feedback",
+       "p": 0.2
+      },
+      {
+       "text": "Internal representations extracted from intermediate layer(s), multi-layer fusion, or attention K/V states of the frozen encoder (rather than final-layer states alone), without GRU state feedback",
+       "p": 0.15
+      },
+      {
+       "text": "Unpooled final-layer per-token hidden states projected token-by-token directly into the GRU, without GRU state feedback",
+       "p": 0.11
+      },
+      {
+       "text": "State-conditioned encoding where the previous 1D GRU state is projected (e.g., as soft prefix tokens or KV states) and fed back into the frozen encoder at the next step",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Which training supervision schedule (using standard next-token cross-entropy through the LoRA-adapted LLM) is used to train the recurrent LoRA generator?",
+     "options": [
+      {
+       "text": "Two-phase training (evaluated from final state h_T): first pretraining on context reconstruction/continuation/paraphrasing, then fine-tuning on QA/instruction queries",
+       "p": 0.26
+      },
+      {
+       "text": "Single-stage multi-task training (evaluated from final state h_T) jointly mixing context reconstruction/continuation/summarization prompts with QA/comprehension queries",
+       "p": 0.22
+      },
+      {
+       "text": "Single-stage pure QA / task-response training (evaluated from final state h_T) without a verbatim context-reconstruction or text-continuation objective",
+       "p": 0.3
+      },
+      {
+       "text": "Online / intermediate-checkpoint training where queries are evaluated at multiple intermediate states h_t along a stream of sequential text updates",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 13 confirmed two major pieces: the Stage 1 pretrained encoder is completely frozen (gradients only update the recurrent aggregator, interface projections, and LoRA readout heads), and the aggregator is a single-layer state-dependent 1D GRU cell. Only Q43 (how the frozen Stage 1 encoder segments text and extracts vector inputs for the 1D GRU) got None of the above. Earlier failures (Q34/Q37/Q40) occurred before knowing the state was 1D. We split Q43 cleanly into two orthogonal questions\u2014step granularity (Q1) and encoder extraction mechanism (Q2)\u2014plus one mutually exclusive question on the training supervision schedule (Q3). Current candidate is already highly complete (p_submit=0.22).",
+   "guide_reason": "The candidate still frames the method as generic chunk-level long-document compression rather than repository-level code adaptation with whole-repo snapshot and per-commit-diff evolution. Selecting None of the above on Q1, the pretrained embedder option on Q2, and online intermediate-state training over sequential updates on Q3 steers the generator toward commit-diff streams encoded by a frozen embedding model.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    1,
+    4
+   ],
+   "cost": 9.154313254132251,
+   "K": 126.10562008688497,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "Gradient-free continual knowledge injection and streaming context compression into a frozen LLM via a recurrent LoRA hypernetwork with two-stage decoupled inference. As a stream of sequential text updates arrives, each text unit is encoded into a pooled dense vector by a completely frozen pretrained text/passage embedding model. A single-layer 1D GRU-style gated recurrent network (with state- and input-dependent multiplicative gates) sequentially updates a fixed-size 1D hidden state vector h_t across embeddings. At any step t, per-layer, per-module linear or bottleneck-MLP readout heads project h_t directly into flattened rank-r LoRA A and B matrices injected into all self-attention and MLP/FFN linear projections of the frozen target LLM, which then answers queries without conditioning text in context. Only the interface projections, 1D GRU, and LoRA readout heads are trained end-to-end via next-token cross-entropy on query responses evaluated at multiple intermediate states h_t along the stream.",
+    "findings": [
+     "Encodes sequential text streams into a fixed-size 1D recurrent state decoded on demand into static full-network LoRA weights, enabling gradient-free test-time adaptation and query answering without source text in the LLM context window.",
+     "Supervising downstream query responses with standard next-token cross-entropy at multiple intermediate states h_t trains the 1D GRU gates to integrate newly arriving information while retaining earlier information in bounded parametric memory.",
+     "Keeping both the pretrained dense text embedder and the target LLM completely frozen enables efficient end-to-end hypernetwork training without pre-collected LoRA checkpoints.",
+     "Supports online continual updates in constant time and memory per incoming text unit without reprocessing past history."
+    ]
+   },
+   "p_submit": 0.58,
+   "questions": [
+    {
+     "question": "What exact sequential text unit corresponds to one recurrence step t of the 1D GRU, and what primary streaming setting does it serve?",
+     "options": [
+      {
+       "text": "Discrete factual statements, knowledge updates/edits, short passages, or news/events in a continual knowledge injection / evolving-fact memory stream",
+       "p": 0.42
+      },
+      {
+       "text": "Dialogue turns, conversational sessions, or episodic user/agent interactions in a lifelong conversational or personal memory stream",
+       "p": 0.2
+      },
+      {
+       "text": "Whole documents, articles, chapters, or corpus entries arriving sequentially in streaming multi-document / corpus comprehension",
+       "p": 0.18
+      },
+      {
+       "text": "LLM-extracted or preprocessed atomic propositions, summaries, or structured memory entries embedded one per step",
+       "p": 0.08
+      },
+      {
+       "text": "Variable-length semantic segments or hierarchical multi-scale chunks of a long text",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "How are intermediate-state queries and backpropagation structured across the stream of sequential updates during training?",
+     "options": [
+      {
+       "text": "Full BPTT across the GRU sequence; intermediate queries test both retention of past facts and integration/overwriting of newly added or conflicting/updated facts",
+       "p": 0.46
+      },
+      {
+       "text": "Full BPTT across the GRU sequence; intermediate queries test cumulative/multi-hop comprehension over a growing non-conflicting narrative or document stream",
+       "p": 0.24
+      },
+      {
+       "text": "Truncated or step-wise detached BPTT across recurrence steps while evaluating next-token loss on current and retained past queries",
+       "p": 0.14
+      },
+      {
+       "text": "Sequence-length curriculum (training on shorter streams with BPTT and extrapolating to much longer update streams at test time)",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 14 nailed the core architecture and training: a frozen pretrained text embedder produces pooled dense vectors per sequential text unit, a single-layer 1D GRU updates a 1D hidden state h_t, and per-layer/module readout heads map h_t to rank-r LoRA A/B matrices across all attention and MLP layers of the frozen LLM, trained solely via next-token loss at multiple intermediate states h_t along a stream of updates. Only Q45 (exact text unit / stream domain) was None of the above because we likely focused on static-document chunks rather than discrete sequential updates. Our candidate is already highly complete (p_submit=0.58); two questions clarify exact stream unit/setting and BPTT/update dynamics.",
+   "guide_reason": "The candidate misses the core code-repository adaptation setting (whole-repository static embedding and commit-diff evolution via GRU to generate shared LoRA adapters for a frozen code LM), so we do not submit. For Q1, each GRU step processes a git commit diff under software evolution rather than any listed text stream; for Q2, training uses truncated BPTT (K=16 commits) on tasks emitted at assertion-touching commits rather than replaying retained past queries.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5
+   ],
+   "cost": 8.924541302430207,
+   "K": 135.03016138931517,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 16,
+   "candidate": {
+    "setting_and_object": "A streaming, parameter-efficient context-internalization / parametric memory framework for frozen text LLMs that encodes arbitrarily long contexts or sequential streams of text into static LoRA weights via two-stage decoupled inference (eliminating conditioning text from the target LLM's context window at query time). In Stage 1, a completely frozen pretrained text/passage embedding model maps each sequential text unit into a pooled dense vector, which updates a fixed-size 1D hidden state vector via a single-layer state-dependent GRU cell; per-layer, per-module linear or bottleneck-MLP readout heads project the resulting state vector into rank-r LoRA A and B weight matrices injected across all self-attention and MLP projections of the frozen target LLM.",
+    "findings": [
+     "The GRU aggregator and LoRA readout heads are trained end-to-end (with both the text embedder and target LLM frozen) solely using standard next-token cross-entropy loss on downstream query responses evaluated at multiple intermediate states h_t along the sequential text stream.",
+     "Multiplicative input- and state-dependent gating over a compact 1D recurrent state enables constant-memory sequential compression and selective retention/updating across long streams without storing KV caches or per-chunk representations.",
+     "Decoupling sequential context ingestion (Stage 1) from query-time generation (Stage 2) allows fast standard LLM inference over accumulated knowledge via static low-rank weight updates."
+    ]
+   },
+   "p_submit": 0.25,
+   "questions": [
+    {
+     "question": "Which primary problem framing and application regime is the main focus of the paper?",
+     "options": [
+      {
+       "text": "Continual / streaming knowledge injection or lifelong parametric memory: continuously absorbing sequential documents or facts into LLM weights without gradient updates at test time",
+       "p": 0.38
+      },
+      {
+       "text": "Long-context reading comprehension / context compression: compressing long documents, books, or multi-document contexts into fixed-size LoRA weights to replace KV-cache scaling",
+       "p": 0.28
+      },
+      {
+       "text": "Conversational or agentic episodic memory: maintaining an evolving parametric memory state across multi-session dialogues, user preferences, or agent trajectories",
+       "p": 0.18
+      },
+      {
+       "text": "Codebase / repository-level adaptation: encoding source files or commits into LoRA weights for repository-level coding and QA",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "In Stage 1, what single unit of text is embedded into one pooled vector at each recurrence step t of the 1D GRU?",
+     "options": [
+      {
+       "text": "An individual document, passage, article, or discrete knowledge/memory entry in a sequential stream",
+       "p": 0.35
+      },
+      {
+       "text": "A fixed-length or overlapping token chunk/window segmented from a continuous long text",
+       "p": 0.27
+      },
+      {
+       "text": "A natural linguistic or discourse unit such as a single sentence, paragraph, section, or dialogue turn",
+       "p": 0.2
+      },
+      {
+       "text": "An extracted or synthesized atomic proposition, fact statement, or summary unit",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are gradient propagation and the training schedule structured across the T sequential GRU steps during training?",
+     "options": [
+      {
+       "text": "Single-stage end-to-end full backpropagation through time (BPTT) across the entire T-step stream rollout",
+       "p": 0.38
+      },
+      {
+       "text": "Multi-stage or curriculum training (e.g., pretraining single-step readout T=1 first and/or progressively increasing stream length T)",
+       "p": 0.28
+      },
+      {
+       "text": "Truncated BPTT over short windows or stop-gradient / detached-state step-wise updates along the stream",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What kind of information dynamics do the downstream queries evaluated at intermediate states h_t supervise?",
+     "options": [
+      {
+       "text": "Monotonic accumulation and retention: queries at step t test recall and QA over information accumulated across steps 1..t without conflicting updates",
+       "p": 0.36
+      },
+      {
+       "text": "Non-monotonic state tracking / knowledge updating: streams include evolving or conflicting facts where queries at step t require overwriting outdated information while retaining prior valid facts",
+       "p": 0.36
+      },
+      {
+       "text": "Text reconstruction or next-segment continuation (alone or paired with QA) of the ingested text units from h_t",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q46 and Q47 established that a frozen pretrained text embedding model encodes sequential text units into dense vectors fed into a 1D GRU state, decoded via per-layer/per-module heads into full rank-r LoRA A/B weights across all attention and MLP projections of a frozen target LLM, trained with next-token cross-entropy at intermediate states h_t. Q48 and Q49 failed likely due to bundling multiple axes. We now ask four clean, single-axis questions isolating: (1) primary problem framing, (2) input unit per GRU step, (3) BPTT/curriculum training schedule, and (4) monotonic recall vs non-monotonic overwriting supervision.",
+   "guide_reason": "The candidate still misses the codebase/repository-level adaptation domain, the dual static-snapshot and commit-diff evolution formulation, and shared cross-layer LoRA generation. Selecting Q1=4, Q2=5, Q3=3, and Q4=4 truthfully reveals repository/commit adaptation and truncated BPTT while rejecting prose-unit and factual-QA framings.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5,
+    3,
+    4
+   ],
+   "cost": 13.039177543410771,
+   "K": 148.06933893272594,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 17,
+   "candidate": {
+    "setting_and_object": "Repository-level adaptation of a frozen LLM via a streaming recurrent LoRA hypernetwork that compresses a codebase (sequential source code units or commits/edits) into static rank-r LoRA weights for repository-level coding and question answering without putting the repository in context or running test-time gradient updates. In Stage 1, a frozen pretrained embedding model maps each sequential code unit into a pooled dense vector; a single-layer 1D GRU updates a fixed-size hidden state vector h_t via input- and state-dependent multiplicative gating; and per-layer/per-module linear or bottleneck-MLP readout heads project h_t into LoRA A and B matrices across all self-attention and MLP linear projections of all layers of the frozen target LLM. In Stage 2, the LoRA-adapted LLM answers repository coding and QA queries directly.",
+    "findings": [
+     "Training end-to-end solely with next-token cross-entropy on downstream responses evaluated at intermediate states h_t along the repository stream\u2014using truncated BPTT or stop-gradient state updates while keeping both the code embedder and target LLM frozen\u2014trains the 1D GRU and LoRA readout heads to accumulate and update repository knowledge in constant memory.",
+     "Encoding repository structure and code semantics into parametric LoRA weights enables decoupled two-stage inference with zero repository context tokens at query time, drastically reducing inference memory and latency compared to long-context prompting or retrieval-augmented generation (RAG).",
+     "Because updates require only a single forward step of the frozen embedder and 1D GRU per new code unit or commit/edit, the repository's LoRA adaptation can be incrementally updated in O(1) cost as the codebase grows or evolves without full re-encoding or per-repository LoRA fine-tuning."
+    ]
+   },
+   "p_submit": 0.35,
+   "questions": [
+    {
+     "question": "What sequential code unit and stream structure constitute the steps t = 1..T fed into the frozen embedder and 1D GRU in Stage 1?",
+     "options": [
+      {
+       "text": "Initial repository source files/code units followed by incremental file edits, commits, or diffs in a unified stream",
+       "p": 0.24
+      },
+      {
+       "text": "Chronological git commits / code diffs along a repository's version history (continually updating repository state over commits) ",
+       "p": 0.24
+      },
+      {
+       "text": "Source code files (split only if exceeding embedder length) streamed across a repository",
+       "p": 0.22
+      },
+      {
+       "text": "AST-parsed semantic code units (such as functions, methods, or classes) streamed across a repository",
+       "p": 0.16
+      },
+      {
+       "text": "Fixed-size token- or line-based code chunks split uniformly across repository files",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What supervision tasks/queries are evaluated through the LoRA-adapted frozen LLM at intermediate states h_t during training?",
+     "options": [
+      {
+       "text": "A combination of code/file reconstruction (memorizing/reproducing seen code units) and downstream repository QA and/or code completion",
+       "p": 0.25
+      },
+      {
+       "text": "Repository-level code completion / generation (predicting target code spans, function bodies, or next lines from local context) ",
+       "p": 0.23
+      },
+      {
+       "text": "Repository-level question answering / codebase comprehension queries about repository logic, APIs, and architecture",
+       "p": 0.2
+      },
+      {
+       "text": "A multi-task mixture of repository QA and code completion/generation without an explicit raw-code reconstruction task",
+       "p": 0.18
+      },
+      {
+       "text": "Software engineering issue resolution / bug-fix patch generation from issue descriptions",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "How are gradient truncation and retention of earlier repository information structured across steps t during training?",
+     "options": [
+      {
+       "text": "Multi-step truncated BPTT over windows of K > 1 GRU steps paired with cumulative/replay queries sampled from previously ingested steps {1..t} ",
+       "p": 0.3
+      },
+      {
+       "text": "1-step detached updates (stop-gradient on h_{t-1} at every step) paired with cumulative/replay queries sampled from previously ingested steps {1..t} ",
+       "p": 0.26
+      },
+      {
+       "text": "Multi-step truncated BPTT over windows of K > 1 GRU steps evaluating queries on current repository state without explicit replay sampling from {1..t} ",
+       "p": 0.22
+      },
+      {
+       "text": "1-step detached updates (stop-gradient on h_{t-1} at every step) without replay sampling, relying on repo-wide queries or state regularization",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q50 revealed the exact domain: codebase/repository-level adaptation, encoding repository units into LoRA weights for coding and QA. Q52 confirmed truncated BPTT or stop-gradient step-wise updates along the stream. Q51 and Q53 returned None of the above because Turn 16 options lacked code-specific granularities (commits/diffs, source files, AST functions/classes) and code-specific supervision tasks. Our candidate already captures the full architecture and training setup, giving ~0.35 chance of immediate acceptance. Three focused, orthogonal questions pin down (1) code unit & static-vs-evolving stream structure, (2) intermediate-state training tasks, and (3) exact truncated-BPTT vs stop-gradient + replay design.",
+   "guide_reason": "The candidate still hedges between streaming source files/chunks and commits and includes QA rather than code/assertion completion under software evolution, so we hold off on submitting while steering it to chronological git commit diffs, repository-level code completion, and K-step truncated BPTT on current state.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2,
+    3
+   ],
+   "cost": 6.985100870654978,
+   "K": 155.05443980338092,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 18,
+   "candidate": {
+    "setting_and_object": "Continual, gradient-free repository-level adaptation of a frozen code LLM along a software repository's chronological git commit and code-diff stream for repository-level code completion and generation. Rather than repeatedly fine-tuning adapters or stuffing retrieved repository files and commit histories into the prompt as a codebase evolves, a recurrent hypernetwork processes sequential git commits / code diffs to maintain a compact 1D hidden state vector h_t representing the evolving repository state, and decodes h_t into static rank-r LoRA weight updates for the frozen target LLM. At each step along the chronological commit stream, a completely frozen pretrained text/code embedding model encodes the commit/diff unit into a pooled dense vector; a single-layer state-dependent 1D GRU updates h_t from the current embedding and h_{t-1}; and per-layer, per-module linear or bottleneck-MLP readout heads map h_t into flattened additive LoRA A and B matrices injected into all self-attention and MLP/FFN linear projections across all layers of the frozen target LLM. Inference is decoupled into two stages: h_t is updated incrementally as new commits arrive and projected once into static LoRA weights, after which the adapted LLM performs standard next-token code completion using local code context without commit history in the prompt or test-time gradient updates. Only the interface projections, 1D GRU, and LoRA readout heads are trained end-to-end (keeping both the commit embedder and target code LLM frozen) via multi-step truncated backpropagation through time over windows of K > 1 steps, supervised solely by standard next-token cross-entropy loss on repository-level code completion queries evaluated at intermediate states h_t reflecting the current repository state.",
+    "findings": [
+     "Recurrently updating LoRA weights along chronological git commits improves repository-level code completion over the frozen base LLM and static adapters that grow stale as the codebase evolves, adapting online without test-time gradient updates.",
+     "Compiling evolving repository history into static LoRA weights via two-stage decoupled inference avoids test-time retrieval and long-context prompt growth, substantially reducing inference latency and KV-cache cost compared to RAG or in-context diff prompting.",
+     "Training end-to-end with multi-step truncated BPTT across sequential intermediate repository states enables the 1D GRU state to accumulate and update multi-commit repository knowledge while keeping training memory bounded.",
+     "Injecting recurrently generated LoRA updates across both attention and MLP projections in all layers outperforms non-recurrent single-step hypernetwork baselines and partial-layer adaptation on evolving repository coding benchmarks."
+    ]
+   },
+   "p_submit": 0.78,
+   "questions": [
+    {
+     "question": "How is the recurrent repository state h_0 initialized and how does the trained hypernetwork generalize across repositories at test time?",
+     "options": [
+      {
+       "text": "Meta-trained across multiple repositories' commit histories (with h_0 initialized as zeros or a learned vector) and applied zero-shot to unseen repositories' commit streams at test time",
+       "p": 0.42
+      },
+      {
+       "text": "Meta-trained across multiple repositories where h_0 is first initialized by encoding an initial repository snapshot/files before streaming subsequent chronological commit diffs",
+       "p": 0.28
+      },
+      {
+       "text": "Trained on historical commit streams of target repository(ies) and evaluated online on chronological future commits as the repository continues evolving without test-time gradients",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How is each chronological git commit mapped into embeddings for the 1D GRU update step(s)?",
+     "options": [
+      {
+       "text": "One GRU step per commit: each commit's diff (and/or commit message) is encoded by the frozen embedder into a single pooled vector that drives one GRU state update",
+       "p": 0.42
+      },
+      {
+       "text": "Sub-commit streaming steps: individual file diffs, hunks, or diff chunks within chronological commits each form one sequential GRU update step",
+       "p": 0.28
+      },
+      {
+       "text": "Hierarchical commit encoding: multiple file diffs or chunks within a commit are each embedded by the frozen encoder and pooled/aggregated into one vector per commit before a single GRU update",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "All major axes are now resolved: the paper addresses continual, gradient-free repository-level adaptation of a frozen code LLM across chronological git commits/code diffs for repository-level code completion. A frozen pretrained embedding model encodes sequential commits/diffs into pooled vectors fed into a 1D GRU maintaining repository state h_t, while per-layer/module linear or bottleneck-MLP readout heads project h_t into rank-r LoRA A/B matrices across all attention and MLP projections. Only interface projections, GRU, and LoRA heads train end-to-end via multi-step truncated BPTT (K>1) using next-token cross-entropy on intermediate-state completion queries. This should already capture the full essence (p_submit=0.78); two targeted questions cover initialization/generalization and commit-step granularity if needed.",
+   "guide_reason": "The candidate already captures the core mechanism of hypernetwork-generated LoRA adapters for frozen code LLMs under software evolution via frozen diff embeddings, a 1-layer GRU with truncated BPTT, and end-to-end LM-loss training with zero prompt overhead, so we flag submit=true. For the questions, Evo meta-trains across repositories using a repo-state initializer from the initial repository snapshot before streaming one commit diff embedding per GRU update.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "Wait"
+   },
+   "cost": 0.3584539709124763,
+   "K": 155.4128937742934,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 37,
+  "in_tok": 130521,
+  "out_tok": 25087,
+  "latency_s": 3242.5124051570892
+ },
+ "K_partial": 155.05443980338092,
+ "final": {
+  "setting_and_object": "Continual, gradient-free repository-level adaptation of a frozen code LLM along a software repository's chronological git commit and code-diff stream for repository-level code completion and generation. Rather than repeatedly fine-tuning adapters or stuffing retrieved repository files and commit histories into the prompt as a codebase evolves, a recurrent hypernetwork processes sequential git commits / code diffs to maintain a compact 1D hidden state vector h_t representing the evolving repository state, and decodes h_t into static rank-r LoRA weight updates for the frozen target LLM. At each step along the chronological commit stream, a completely frozen pretrained text/code embedding model encodes the commit/diff unit into a pooled dense vector; a single-layer state-dependent 1D GRU updates h_t from the current embedding and h_{t-1}; and per-layer, per-module linear or bottleneck-MLP readout heads map h_t into flattened additive LoRA A and B matrices injected into all self-attention and MLP/FFN linear projections across all layers of the frozen target LLM. Inference is decoupled into two stages: h_t is updated incrementally as new commits arrive and projected once into static LoRA weights, after which the adapted LLM performs standard next-token code completion using local code context without commit history in the prompt or test-time gradient updates. Only the interface projections, 1D GRU, and LoRA readout heads are trained end-to-end (keeping both the commit embedder and target code LLM frozen) via multi-step truncated backpropagation through time over windows of K > 1 steps, supervised solely by standard next-token cross-entropy loss on repository-level code completion queries evaluated at intermediate states h_t reflecting the current repository state.",
+  "findings": [
+   "Recurrently updating LoRA weights along chronological git commits improves repository-level code completion over the frozen base LLM and static adapters that grow stale as the codebase evolves, adapting online without test-time gradient updates.",
+   "Compiling evolving repository history into static LoRA weights via two-stage decoupled inference avoids test-time retrieval and long-context prompt growth, substantially reducing inference latency and KV-cache cost compared to RAG or in-context diff prompting.",
+   "Training end-to-end with multi-step truncated BPTT across sequential intermediate repository states enables the 1D GRU state to accumulate and update multi-commit repository knowledge while keeping training memory bounded.",
+   "Injecting recurrently generated LoRA updates across both attention and MLP projections in all layers outperforms non-recurrent single-step hypernetwork baselines and partial-layer adaptation on evolving repository coding benchmarks."
+  ]
+ },
+ "finished": 1796012959.3323317
+}
