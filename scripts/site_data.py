@@ -343,6 +343,35 @@ F['fig-embrange'] = {'title': T('Conditional cost over the cosine range', '整�
                           {'type': 'dots', 'color': BLUE, 'r': 3, 'pts': [[a, b] for a, b, k in sp if k]}]}]}
 print('embrange', m1['slope_pooled_per_0.1cos'], r_sh, min(min(a, b) for a, b, _ in sp), max(max(a, b) for a, b, _ in sp))
 
+# 10e. Q13: keep-A control on the Q11b pairs (data/emb_keep_eval.json, scripts/emb_keep_eval.py)
+EK = json.load(open(f'{ROOT}/data/emb_keep_eval.json'))
+def ols_line(xs, ys):
+    n = len(xs); mx = sum(xs) / n; my = sum(ys) / n
+    b1 = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs); b0 = my - b1 * mx
+    return [[x, round(math.exp(b0 + b1 * x), 3)] for x in (0.3, 0.8)]
+kx = [r['cos'] for r in EK['pairs']]
+SL = ['1', '3', '10', '30', 'far']; S1 = EK['S1']['by_slot']
+dm = [{'type': 'line', 'color': INK, 'width': 1.0, 'alpha': 0.5, 'pts': [[-0.6, 0], [4.6, 0]]},
+      {'type': 'dots', 'color': BLUE, 'r': 4.5, 'pts': [[i, round(S1[k]['mean_ln_diff_paired'], 3)] for i, k in enumerate(SL)]}]
+dm += [{'type': 'line', 'color': BLUE, 'width': 1.5, 'alpha': 1.0, 'pts': [[i, round(S1[k]['ci_ln_paired'][0], 3)], [i, round(S1[k]['ci_ln_paired'][1], 3)]]}
+       for i, k in enumerate(SL)]
+F['fig-embkeep'] = {'title': T('Conditional cost with paper A always kept', '一直保留论文 A 时的条件代价'),
+    'quantity': [T('K(B | A) / K(B)', 'K(B | A) / K(B)'), T('ln K(B | A), A kept, minus ln K(B | A), drop rule', 'ln K(B | A)：保留 A 减去删除规则')],
+    'xlabel': T('Left: cosine(A, B); right: cosine rank of A among B\'s earlier papers', '左：余弦相似度(A, B)；右：A 在 B 的旧论文中的余弦排名'), 'cols': 2, 'height': 240,
+    'legend': [[T('A always kept', '一直保留 A'), BLUE, 'dot'], [T('Drop rule', '删除规则'), GREY, 'dot']],
+    'panels': [{'xlim': [0.25, 0.85], 'ylim': [0.55, 2.0], 'ylog': True, 'yticks': ticks([0.6, 0.8, 1, 1.25, 1.6, 2]), 'xticks': ticks([0.3, 0.4, 0.5, 0.6, 0.7, 0.8]),
+                'label': T(f"A kept: slope {EK['main']['P1']['slope_pooled_per_0.1cos']:+.2f} per 0.1 cosine, split-half r {EK['main']['P2']['pooled']['one_seed_r']:+.2f}",
+                           f"保留 A：斜率每 0.1 余弦 {EK['main']['P1']['slope_pooled_per_0.1cos']:+.2f}，两半相关 r {EK['main']['P2']['pooled']['one_seed_r']:+.2f}"),
+                'marks': [{'type': 'line', 'color': INK, 'width': 1.0, 'alpha': 0.5, 'pts': [[0.25, 1], [0.85, 1]]},
+                          {'type': 'line', 'color': GREY, 'width': 1.5, 'alpha': 1.0, 'pts': ols_line(kx, [r['ln_ratio_kpg3'] for r in EK['pairs']])},
+                          {'type': 'line', 'color': BLUE, 'width': 1.5, 'alpha': 1.0, 'pts': ols_line(kx, [r['ln_ratio'] for r in EK['pairs']])},
+                          {'type': 'dots', 'color': GREY, 'r': 4, 'pts': [[r['cos'], round(math.exp(r['ln_ratio_kpg3']), 3)] for r in EK['pairs']]},
+                          {'type': 'dots', 'color': BLUE, 'r': 4, 'pts': [[r['cos'], round(math.exp(r['ln_ratio']), 3)] for r in EK['pairs']]}]},
+               {'xlim': [-0.6, 4.6], 'ylim': [-0.3, 0.45], 'yticks': ticks([-0.3, -0.15, 0, 0.15, 0.3, 0.45]),
+                'cats': [T('Rank 1', '第 1'), T('Rank 3', '第 3'), T('Rank 10', '第 10'), T('Rank 30', '第 30'), T('Farthest 10%', '最远 10%')],
+                'marks': dm}]}
+print('embkeep', EK['main']['P1']['slope_pooled_per_0.1cos'], EK['main']['P2']['pooled']['one_seed_r'], [S1[k]['mean_ln_diff_paired'] for k in SL])
+
 # 11. the original Priced Guidance scaffold on Carbon (all roles), test87, against the paper's five models (data/test87_eval.json)
 T87 = json.load(open(f'{ROOT}/data/test87_eval.json'))
 MODELS = [('carbon', 'Carbon'), ('opus', 'Opus 5'), ('fable', 'Fable 5.1'), ('astra', 'Astra'), ('glm', 'GLM 5.3'), ('sol', 'Sol')]
@@ -430,14 +459,16 @@ REC = [
          games='2452 of 2452', passed='', calls=2452, start='2026-11-30T19:15', end='2026-11-30T20:20', figs=['fig-relq'], state='Done'),
     dict(name=T('Cost over the full cosine range, 8 papers', '整个余弦范围上的代价，8 篇论文'), proto=T('Fixed relation question, batched guide', '固定的关系问题，合并 guide 调用'),
          **summ(rowset('emb_range'), 144), figs=['fig-embrange'], state='Done'),
+    dict(name=T('A always kept, the same 40 pairs', '一直保留 A，同样的 40 对'), proto=T('Fixed relation question, A never removed, batched guide', '固定的关系问题，从不删除 A，合并 guide 调用'),
+         **summ(rowset('emb_keep'), 120), figs=['fig-embkeep'], state='Done'),
 ]
-EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/ebaf0a7/{}'   # the public export commit (scripts/export_public.py)
+EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/8371159/{}'   # the public export commit (scripts/export_public.py)
 CODE = [('scripts/memo_batch.py', 'data/memo/scores.csv'), ('scripts/kpg.py', 'runs/val1'), ('scripts/kpg2.py', 'runs/val2'),
         ('scripts/kpg3.py', 'runs/val3'), ('scripts/kpg3.py', 'runs/bench_kpg3'), ('scripts/kpg4.py', 'runs/bench_kpg4'),
         ('scripts/kpg2.py', 'runs/heldout_kpg2'), ('scripts/kpg3.py', 'runs/heldout_kpg3'), ('scripts/knoise.py', 'runs/bench_kpg3'),
         ('scripts/guide_batch.py', 'runs/bench_kpg3_gb'), ('scripts/kpg3.py', 'runs/novelty'),
         ('scripts/priced_guidance_carbon.patch', None), ('scripts/orig_batch.py', 'data/test87_eval.json'),
-        ('scripts/relq.py', 'runs/relq'), ('scripts/emb_range_eval.py', 'runs/emb_range')]
+        ('scripts/relq.py', 'runs/relq'), ('scripts/emb_range_eval.py', 'runs/emb_range'), ('scripts/emb_keep_eval.py', 'runs/emb_keep')]
 for r, (code, data) in zip(REC, CODE if os.environ.get('KYD_CODE_LINKS') else []):   # set once the repo is public
     r['code'] = ([[T('Code', '代码'), EXPORT.format('blob', code)],
                   *([[T('Data', '数据'), EXPORT.format('blob' if '.' in data.split('/')[-1] else 'tree', data)]] if data else [])] if code else

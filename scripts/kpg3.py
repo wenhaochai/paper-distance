@@ -46,6 +46,15 @@ PAPER A:
 {ctx}
 """
 
+KEEP_A = os.environ.get("KYD_KEEP_A") == "1"  # Q13: ask the relation question, never remove A
+if KEEP_A:
+    DROP = set()
+    _old = "If the guide answers category 4 or 5, paper A is removed and you play as if you never saw it. If it answers 1-3, use A \
+only as far as that answer says:"
+    assert _old in CTX_BLOCK
+    CTX_BLOCK = CTX_BLOCK.replace(_old, "Paper A stays in your prompt whatever the guide answers; after category 4 or 5 it tells you \
+nothing specific about B. Use A only as far as the answer says:")
+
 GEN_SCHEMA_REL = json.loads(json.dumps(GEN_SCHEMA))
 GEN_SCHEMA_REL["properties"]["relation_p"] = {"type": "array", "items": {"type": "number"},
                                              "description": "Probabilities for relation categories 1-5, in order."}
@@ -53,7 +62,7 @@ GEN_SCHEMA_REL["required"] = GEN_SCHEMA["required"] + ["relation_p"]
 
 
 def run(target_id: str, context_id: str | None, seed: int, out_path: str, max_turns: int = 25,
-        gen_base: str = GEN_SYS, clean=clean_questions, protocol: str = "kpg3-relq", resume: dict | None = None) -> dict:
+        gen_base: str = GEN_SYS, clean=clean_questions, protocol: str = "kpg3-keepA" if KEEP_A else "kpg3-relq", resume: dict | None = None) -> dict:
     P = {p["id"]: p for p in papers.load()}
     gold = P[target_id]["summary"]
     rel_txt = "\n".join(f"  {i+1}. {r}" for i, r in enumerate(REL))
