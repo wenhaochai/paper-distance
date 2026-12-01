@@ -293,6 +293,29 @@ F['fig-novelty2'] = {'title': T('Novelty with fresh seeds', '新种子下的 nov
                                  'marks': grp_dots({'followup': [REL2[b] for b in FOL], 'control': [REL2[b] for b in CTL]})}]}
 print('novelty2', P2['auc'], [REL2[b] for b in FOL], [REL2[b] for b in CTL])
 
+# 10c. Q12: relation-only screen of 1,226 pairs (data/relq.json, scripts/relq_eval.py)
+RQ = json.load(open(f'{ROOT}/data/relq.json'))
+bins = ['1', '2-3', '4-10']
+kept = [round(100 * RQ['readout3'][b]['kept_mean'], 1) for b in bins]
+r1 = RQ['readout1']; grp = ['all_cited', 'within10', 'beyond10']
+am = []
+for key, col, dx in (('relation', BLUE, -0.12), ('cosine', GREY, 0.12)):
+    am.append({'type': 'dots', 'color': col, 'r': 4.5, 'pts': [[i + dx, round(r1[g][f'auc_{key}'], 3)] for i, g in enumerate(grp)]})
+    am += [{'type': 'line', 'color': col, 'width': 1.5, 'alpha': 1.0, 'pts': [[i + dx, round(r1[g][f'auc_{key}_ci'][0], 3)], [i + dx, round(r1[g][f'auc_{key}_ci'][1], 3)]]}
+           for i, g in enumerate(grp)]
+F['fig-relq'] = {'title': T('Relation answers for 1,226 paper pairs', '1,226 对论文的关系回答'),
+                 'quantity': [T('Pairs where A stays in the prompt (%)', 'A 留在提示中的论文对（%）'), T('Within-paper AUC for the cited paper', '找被引用论文的 AUC（同一篇 B 内）')],
+                 'cols': 2, 'height': 220,
+                 'legend': [[T('Relation answer', '关系回答'), BLUE, 'dot'], [T('Cosine', '余弦相似度'), GREY, 'dot']],
+                 'panels': [{'xlim': [-0.6, 2.6], 'ylim': [0, 20], 'yticks': ticks([0, 5, 10, 15, 20]),
+                             'cats': [T('Nearest', '最近'), T('Rank 2 to 3', '第 2 到 3'), T('Rank 4 to 10', '第 4 到 10')],
+                             'label': T('Cosine rank of A', 'A 的余弦排名'),
+                             'marks': [{'type': 'bars', 'vals': kept, 'color': BLUE, 'name': T('Kept', '保留'), 'w': 0.6}]},
+                            {'xlim': [-0.6, 2.6], 'ylim': [0, 1], 'yticks': ticks([0, 0.25, 0.5, 0.75, 1]),
+                             'cats': [T('All 27 cited', '全部 27 对'), T('Cited, rank 1 to 10', '被引用，第 1 到 10'), T('Cited, rank above 10', '被引用，10 名以外')],
+                             'marks': [{'type': 'line', 'color': INK, 'width': 1.0, 'alpha': 0.5, 'pts': [[-0.6, 0.5], [2.6, 0.5]]}] + am}]}
+print('relq', kept, [round(r1[g]['auc_relation'], 2) for g in grp], [round(r1[g]['auc_cosine'], 2) for g in grp])
+
 # 11. the original Priced Guidance scaffold on Carbon (all roles), test87, against the paper's five models (data/test87_eval.json)
 T87 = json.load(open(f'{ROOT}/data/test87_eval.json'))
 MODELS = [('carbon', 'Carbon'), ('opus', 'Opus 5'), ('fable', 'Fable 5.1'), ('astra', 'Astra'), ('glm', 'GLM 5.3'), ('sol', 'Sol')]
@@ -376,13 +399,16 @@ REC = [
          games='1 of 1', passed=1, calls=79, start='2026-11-28T21:15', end='2026-11-28T23:28', figs=['fig-orig'], state='Done'),
     dict(name=T('Original scaffold on Carbon, test87', '原文脚手架上的 Carbon，test87'), proto=T('Original reference pair, all roles Carbon, medium effort', '原文参考组合，所有角色都是 Carbon，medium 推理强度'),
          **{**orig_row(), 'end': '2026-11-30T12:25'}, figs=['fig-orig'], state='Done'),
+    dict(name=T('Relation-only screen, 1,226 pairs', '只问关系的筛查，1,226 对论文'), proto=T('Guide answers the fixed relation question only', 'guide 只回答固定的关系问题'),
+         games='2452 of 2452', passed='', calls=2452, start='2026-11-30T19:15', end='2026-11-30T20:20', figs=['fig-relq'], state='Done'),
 ]
-EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/77e4e9c/{}'   # the public export commit (scripts/export_public.py)
+EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/06a6e4d/{}'   # the public export commit (scripts/export_public.py)
 CODE = [('scripts/memo_batch.py', 'data/memo/scores.csv'), ('scripts/kpg.py', 'runs/val1'), ('scripts/kpg2.py', 'runs/val2'),
         ('scripts/kpg3.py', 'runs/val3'), ('scripts/kpg3.py', 'runs/bench_kpg3'), ('scripts/kpg4.py', 'runs/bench_kpg4'),
         ('scripts/kpg2.py', 'runs/heldout_kpg2'), ('scripts/kpg3.py', 'runs/heldout_kpg3'), ('scripts/knoise.py', 'runs/bench_kpg3'),
         ('scripts/guide_batch.py', 'runs/bench_kpg3_gb'), ('scripts/kpg3.py', 'runs/novelty'),
-        ('scripts/priced_guidance_carbon.patch', None), ('scripts/orig_batch.py', 'data/test87_eval.json')]
+        ('scripts/priced_guidance_carbon.patch', None), ('scripts/orig_batch.py', 'data/test87_eval.json'),
+        ('scripts/relq.py', 'runs/relq')]
 for r, (code, data) in zip(REC, CODE if os.environ.get('KYD_CODE_LINKS') else []):   # set once the repo is public
     r['code'] = ([[T('Code', '代码'), EXPORT.format('blob', code)],
                   *([[T('Data', '数据'), EXPORT.format('blob' if '.' in data.split('/')[-1] else 'tree', data)]] if data else [])] if code else
