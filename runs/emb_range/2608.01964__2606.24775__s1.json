@@ -1,0 +1,664 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2608.01964",
+ "context": "2606.24775",
+ "seed": 1,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796080228.097377,
+ "status": "passed",
+ "K": 34.85354149617335,
+ "relation": 4,
+ "context_dropped": true,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "An analytical framework and empirical benchmark study for LLM agent memory systems that decomposes agent memory into four data-management modules (representation & storage, extraction, retrieval & query routing, and maintenance), evaluating representative systems and controlled single-module ablations across effectiveness, evidence retrieval fidelity, dynamic knowledge updates, long-horizon stability, and latency cost.",
+    "findings": [
+     "No single memory architecture dominates across all workloads; performance depends on matching memory topology to workload bottlenecks.",
+     "Structured, linked, or hierarchical memory sustains long-horizon retrieval fidelity far better than flat dense retrieval or long context.",
+     "Graph- and relation-organized memory handles knowledge updates and temporal reasoning best, while flat/append-only stores return stale facts.",
+     "Operational cost is governed by write propagation scope, and raw retention with conservative consolidation outperforms aggressive compression or filtering."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.05
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.1
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.1
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.15
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.6
+      }
+     ]
+    },
+    {
+     "question": "What is the primary research domain and modality of the target paper?",
+     "options": [
+      {
+       "text": "LLM agents, tool use, memory, planning, or multi-agent systems (primarily text/code)",
+       "p": 0.28
+      },
+      {
+       "text": "Core LLM pretraining, architecture, attention/state-space, scaling, or inference efficiency (text)",
+       "p": 0.2
+      },
+      {
+       "text": "LLM post-training, alignment, RLVR/RLHF, reasoning, or test-time compute (text/math/code)",
+       "p": 0.22
+      },
+      {
+       "text": "Multimodal / vision-language models, image/video generation, or 3D/embodied AI",
+       "p": 0.18
+      },
+      {
+       "text": "Speech/audio, AI for science (bio/chem/physics), time-series, tabular, or graph learning",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What is the primary type of contribution of the target paper?",
+     "options": [
+      {
+       "text": "A new training or post-training algorithm, objective, or data synthesis/curation pipeline",
+       "p": 0.3
+      },
+      {
+       "text": "A new model architecture, module, representation, or inference-time/system mechanism",
+       "p": 0.32
+      },
+      {
+       "text": "A benchmark, evaluation protocol, taxonomy, or empirical/diagnostic study of existing methods",
+       "p": 0.22
+      },
+      {
+       "text": "A theoretical analysis, scaling law, or interpretability/mechanistic study",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 1: Most likely B is unrelated to A, though there is a modest chance they are identical or related in agent memory/LLM agents. I place Paper A as the initial candidate with low p_submit, set realistic relation_p priors, and ask two orthogonal broad questions on research area/modality and contribution type to narrow down the search space efficiently regardless of the relation answer.",
+   "guide_reason": "The target paper is in the same broad area of LLM agents as context paper A, but proposes a new inference-time/system agent harness (Manage-Execute-Audit with external verified task state) for real-world long-horizon tasks rather than benchmarking conversational memory stores.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    2
+   ],
+   "cost": 6.27621674071162,
+   "K": 6.27621674071162,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "An inference-time agentic memory and planning mechanism for LLM agents operating over long-horizon text and code tasks, structuring past trajectories and observations into a compact representation to guide subsequent action and tool selection.",
+    "findings": [
+     "Improves task success rate on long-horizon agent benchmarks compared to standard ReAct and context-window baselines.",
+     "Reduces token consumption or inference latency by avoiding full-history context accumulation.",
+     "Generalizes across multiple backbone LLMs without requiring full model retraining."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "Which core aspect of LLM agents is the primary focus of the proposed mechanism?",
+     "options": [
+      {
+       "text": "Memory, context management, or experience/trajectory reuse across steps or episodes",
+       "p": 0.28
+      },
+      {
+       "text": "Planning, tree/graph search, lookahead, verification, or self-correction",
+       "p": 0.24
+      },
+      {
+       "text": "Multi-agent communication, topology, role assignment, or coordination",
+       "p": 0.18
+      },
+      {
+       "text": "Tool use, API/code execution, sandboxing, or action-space management",
+       "p": 0.15
+      },
+      {
+       "text": "Safety, security, prompt-injection defense, or access/policy control for agents",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "At what technical layer does the defining mechanism primarily operate?",
+     "options": [
+      {
+       "text": "Structured external representation (e.g., graph, tree, database, state machine, or symbolic workspace) read/written by the LLM",
+       "p": 0.32
+      },
+      {
+       "text": "Inference-time control flow, search algorithm, or orchestration protocol over LLM calls",
+       "p": 0.3
+      },
+      {
+       "text": "Model-internal / token-level / KV-cache / latent-space representation or neural module",
+       "p": 0.18
+      },
+      {
+       "text": "System/runtime/OS-level scheduling, caching, concurrency, or execution engine",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "What is the primary task setting or application domain evaluated in the paper?",
+     "options": [
+      {
+       "text": "Software engineering, coding, debugging, or repository-level tasks",
+       "p": 0.22
+      },
+      {
+       "text": "Information seeking, deep research, web browsing, or multi-hop QA with tools/search",
+       "p": 0.24
+      },
+      {
+       "text": "General multi-turn tool-use, interactive text environments, or diverse agent benchmarks (e.g., ALFWorld, WebShop, Tau-bench, GAIA, SWE-bench mixed Suite Learning/evals across multiple domains) ",
+       "p": 0.32
+      },
+      {
+       "text": "Scientific discovery, math/theorem proving, or data science/analysis",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know the paper proposes a new architecture, module, representation, or inference-time/system mechanism for LLM agents, tool use, memory, planning, or multi-agent systems (text/code). Next, we should narrow down three orthogonal dimensions: (1) which specific agentic sub-problem is addressed, (2) at what technical layer the mechanism operates (prompt/workflow/search vs external memory/graph vs model internals/KV-cache vs runtime/system), and (3) whether parameter training/fine-tuning is involved alongside the mechanism.",
+   "guide_reason": "The candidate lacks the externalized verified state and the Manage-Execute-Audit orchestration loop. Selecting verification, orchestration protocol, and diverse agent benchmarks steers the generator toward the harness architecture.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2,
+    3
+   ],
+   "cost": 5.454215042689614,
+   "K": 11.730431783401233,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "An inference-time search and planning mechanism for multi-turn LLM agents operating in interactive tool-use and text environments, orchestrating LLM calls to perform lookahead, verification, and adaptive action selection.",
+    "findings": [
+     "Improves task success rates across diverse multi-turn agent benchmarks compared to standard ReAct and naive tree-search baselines.",
+     "Achieves better compute-efficiency and robustness against compounding multi-step errors at inference time."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "How does the proposed mechanism interact with the environment during planning, lookahead, or search?",
+     "options": [
+      {
+       "text": "Simulates future observations/states internally (e.g., LLM as world model / mental lookahead) without stepping or resetting the real environment during lookahead",
+       "p": 0.32
+      },
+      {
+       "text": "Plans or searches purely in abstract plan, subgoal, or thought space before/between executing single real environment actions (no simulated observations and no real-env resets during search framing/branching, or re-plans online as real observations arrive) ",
+       "p": 0.28
+      },
+      {
+       "text": "Branches and backtracks/resets in the real environment (or assumes reversible/checkpointable environment state or undo actions) to explore multiple real trajectories",
+       "p": 0.18
+      },
+      {
+       "text": "Executes real environment actions sequentially in a single rollout while performing step-level verification, critique, or corrective recovery actions online without environment resets",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "What best describes the core algorithmic structure of the inference-time mechanism?",
+     "options": [
+      {
+       "text": "Tree search or Monte Carlo Tree Search (MCTS / beam search / best-first search) over actions, thoughts, or states",
+       "p": 0.3
+      },
+      {
+       "text": "Hierarchical planning, task/subgoal decomposition, or directed acyclic graph (DAG) / state-machine workflow generation and execution",
+       "p": 0.22
+      },
+      {
+       "text": "Iterative verification, critique, precondition/postcondition checking, or runtime guardrail/self-correction loop",
+       "p": 0.22
+      },
+      {
+       "text": "Adaptive compute allocation (deciding *when* or *how deeply* to plan/search/verify vs act fast based on uncertainty, difficulty, or state criticality Toggle/routing) ",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Is the proposed inference-time mechanism purely training-free over off-the-shelf LLMs, or does it rely on a specifically trained component?",
+     "options": [
+      {
+       "text": "Purely training-free / inference-only (uses frozen off-the-shelf LLMs with algorithmic control, prompting, or statistics collected online without weight updates) ",
+       "p": 0.62
+      },
+      {
+       "text": "Uses a trained auxiliary model (e.g., learned value/verifier/critic model, process reward model, or world model) to guide inference-time search/control",
+       "p": 0.25
+      },
+      {
+       "text": "Combines the inference-time search/planning mechanism with fine-tuning/RL of the policy LLM itself (e.g., search-guided training + inference search) ",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "What specific bottleneck or failure mode of existing LLM agent planning/search is the central motivation of the paper?",
+     "options": [
+      {
+       "text": "Irreversibility or non-resettable nature of real-world interactive/tool environments (cannot simply backtrack/clone real environment state) ",
+       "p": 0.24
+      },
+      {
+       "text": "Prohibitive inference cost, latency, or redundant exploration when applying search/planning uniformly across all steps",
+       "p": 0.26
+      },
+      {
+       "text": "Hallucinated transitions, inaccurate value estimates, or compounding reasoning/execution errors over long horizons",
+       "p": 0.28
+      },
+      {
+       "text": "Partial observability, uncertain/missing information, or need for active information gathering before committing to actions",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "The target is a 2026 paper proposing an inference-time control flow, search algorithm, or orchestration protocol over LLM calls for planning, search, lookahead, verification, or self-correction in general multi-turn tool-use and interactive agent environments. Still far too broad to submit (p_submit=0.02). I will ask 4 orthogonal questions covering: (1) how environment interaction vs simulation/reset is handled during search/planning, (2) the algorithmic structure (tree search vs verification/backtracking vs hierarchical/graph planning), (3) whether it is purely training-free vs uses learned world/value models, and (4) the core bottleneck addressed.",
+   "guide_reason": "The candidate still assumes tree search or lookahead rather than a Manage-Execute-Audit harness. Our answers clarify that it interacts with the real environment at the bounded-subtask level (Q1=5), uses training-free hierarchical subgoal decomposition (Q2=2, Q3=1), and targets compounding long-horizon execution/self-assessment errors (Q4=3).",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2,
+    1,
+    3
+   ],
+   "cost": 8.576233331619035,
+   "K": 20.306665115020266,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A training-free inference-time planning and execution framework for LLM agents in long-horizon interactive tool-use and text environments that decomposes tasks into structured hierarchical subgoals, DAG workflows, or state machines with verification and local recovery to prevent compounding execution errors.",
+    "findings": [
+     "Structuring long-horizon agent execution into explicit subgoals or state/workflow graphs mitigates compounding reasoning and transition errors compared to flat ReAct-style loops.",
+     "Training-free orchestration over frozen off-the-shelf LLMs achieves substantial gains across diverse interactive agent and tool-use benchmarks.",
+     "Local verification and targeted plan adaptation improve reliability and efficiency over unconstrained trajectory generation."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which specific structural representation is the central object constructed and executed by the framework?",
+     "options": [
+      {
+       "text": "A finite state machine (FSM), state-transition graph, or behavior tree with explicit states, guards, and transition rules",
+       "p": 0.25
+      },
+      {
+       "text": "A directed acyclic graph (DAG) of subtasks or tool-call nodes with explicit dataflow or dependency edges",
+       "p": 0.28
+      },
+      {
+       "text": "A hierarchical tree or stack of subgoals / recursive task decompositions (e.g., planner-executor or call-stack hierarchy)",
+       "p": 0.27
+      },
+      {
+       "text": "Executable code, neuro-symbolic program, or formal planning specification (e.g., PDDL, temporal logic, or Python control flow)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary mechanism used to prevent or recover from compounding errors and hallucinated transitions over long horizons?",
+     "options": [
+      {
+       "text": "Explicit preconditions, postconditions, invariants, or verification checks attached to each step/subgoal/state transition",
+       "p": 0.3
+      },
+      {
+       "text": "Context isolation / modular memory scoping (giving each subgoal/node clean, minimal context and passing only structured summaries upward/forward)",
+       "p": 0.22
+      },
+      {
+       "text": "Dynamic local plan repair, adaptive replanning, or backtracking within the plan/graph when execution diverges from expectations",
+       "p": 0.25
+      },
+      {
+       "text": "Generating, scoring, or merging multiple candidate plans/workflows before or during execution (e.g., ensemble/consensus or uncertainty-aware selection)",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "When and how is the plan/graph/hierarchy constructed relative to environment interaction?",
+     "options": [
+      {
+       "text": "Generated upfront before acting, then executed online with local retries or targeted dynamic edits/replanning upon failure or surprise",
+       "p": 0.35
+      },
+      {
+       "text": "Incrementally expanded or refined interleaving high-level planning and low-level environment execution (horizon-by-horizon or top-down on demand)",
+       "p": 0.38
+      },
+      {
+       "text": "Synthesized offline or across episodes as a reusable workflow/state-machine template for a task class, then instantiated per episode",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: training-free inference-time orchestration over frozen LLMs for general multi-turn agent/tool-use tasks, addressing compounding errors or hallucinated transitions over long horizons via hierarchical planning, subgoal decomposition, or DAG/state-machine workflow generation and execution. Still too broad to submit (p_submit=0.03). Next, we pinpoint: (1) the exact structural representation (subgoal hierarchy vs. DAG vs. FSM/automaton vs. programmatic/symbolic plan), (2) the core mechanism that prevents compounding errors (contracts/pre-postconditions, isolated context per subtask, local repair/replanning, or multi-candidate synthesis), and (3) how execution interacts with the real environment.",
+   "guide_reason": "The candidate frames the method as hierarchical/DAG/FSM planning rather than externalized task-state management with fresh-context execution and environment auditing. Answering Q1=5, Q2=2, and Q3=2 steers it away from graph structures toward per-round subtask isolation and horizon-by-horizon orchestration.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2,
+    2
+   ],
+   "cost": 7.268152784830888,
+   "K": 27.574817899851155,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "A training-free inference-time hierarchical orchestration framework for long-horizon multi-turn LLM agents that interleaves incremental task decomposition with environment execution while enforcing strict context isolation\u2014executing each dynamically spawned subtask in an isolated local context window and returning only compact structured summaries/results to parent or subsequent stages to prevent compounding reasoning and context-pollution errors.",
+    "findings": [
+     "Isolating subtask execution contexts and passing only structured return summaries prevents long-horizon error accumulation and context degradation in frozen off-the-shelf LLMs.",
+     "Interleaving top-down incremental decomposition with grounded environment execution avoids hallucinated multi-step lookahead plans.",
+     "Consistently improves success rates and token/context efficiency across diverse interactive agent and tool-use benchmarks without model finetuning."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "Which data structure or systems abstraction best matches the central object used for decomposition and context isolation?",
+     "options": [
+      {
+       "text": "A call stack, recursive function/subroutine frames, or dynamic thread spawning (pushing isolated child frames/threads that pop and return a summary/value on completion)",
+       "p": 0.32
+      },
+      {
+       "text": "A fixed-depth (e.g., two-level or three-level) manager/planner-to-worker/executor hierarchy with structured state/summary handoffs between horizons or subtasks",
+       "p": 0.25
+      },
+      {
+       "text": "Context folding, hierarchical memory compression, or git-like branching/commit workspaces controlled over a single agent trajectory",
+       "p": 0.16
+      },
+      {
+       "text": "Contract-based or formal specification units (e.g., subgoals/modules defined with explicit preconditions, postconditions, invariants, or input/output schemas)",
+       "p": 0.11
+      },
+      {
+       "text": "Shared blackboard, key-value state store, or file-system artifact workspace through which otherwise isolated subtasks communicate",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are isolated subtasks/contexts initiated and concluded during execution?",
+     "options": [
+      {
+       "text": "Self-directed via intrinsic agent actions/tool calls: the LLM explicitly decides when to spawn/enter a sub-context and when to return/commit a summary",
+       "p": 0.35
+      },
+      {
+       "text": "Orchestrator-driven loop: an outer high-level planner/controller LLM generates the next subgoal(s), invokes a fresh worker/executor context, and updates high-level state from its summary",
+       "p": 0.4
+      },
+      {
+       "text": "Trigger-based (e.g., triggered upon context length threshold, uncertainty/error detection, or phase boundary)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.13
+      }
+     ]
+    },
+    {
+     "question": "How does the framework handle subtask failure, verification, or replanning during environment execution?",
+     "options": [
+      {
+       "text": "When a subtask fails or reports an unexpected environment state, control returns to the parent/high-level planner with a failure/diagnostic summary to revise the remaining plan or retry",
+       "p": 0.45
+      },
+      {
+       "text": "A dedicated verifier/critic/judge checks each subtask's outcome against goal criteria before accepting its summary or triggering local retry/replanning",
+       "p": 0.25
+      },
+      {
+       "text": "Multiple candidate subtasks or local rollouts are sampled/compared (e.g., best-of-N or local branching) before committing and summarizing",
+       "p": 0.12
+      },
+      {
+       "text": "No explicit verification or replanning loop beyond standard forward execution and context scoping",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: training-free inference-time control flow for multi-turn LLM agents across diverse benchmarks; uses hierarchical planning/task decomposition interleaved incrementally with environment execution, using context isolation / modular memory scoping (clean minimal context per unit, passing structured summaries) to prevent compounding long-horizon errors. Q10 ruled out standard static trees/DAGs/FSMs. Strong candidates for the central object: (1) recursive call stack / thread-spawning frames, (2) context folding / workspace memory compression, (3) two-level receding-horizon planner-executor with structured state handoff, or (4) contract/precondition-postcondition subgoals. Next questions pinpoint the exact structural abstraction, control mechanism, and failure/state handling.",
+   "guide_reason": "The harness uses a fixed-depth manager-executor-auditor loop where the orchestrating manager dispatches isolated subtasks and an independent auditor verifies completion against acceptance criteria before updating state. The current candidate still lacks the independent verification/auditing step and explicit external state records, so do not submit yet.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2,
+    2
+   ],
+   "cost": 5.442222328605074,
+   "K": 33.01704022845623,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "A training-free, inference-time hierarchical agent orchestration framework for long-horizon interactive and tool-use tasks that mitigates compounding reasoning and execution errors via an outer planner, context-isolated subtask executors, and a dedicated subtask verifier. Operating in an interleaved loop over frozen LLMs, the high-level planner maintains a compact global state and incrementally dispatches subgoals with explicit success criteria; each subgoal is executed in a fresh, isolated worker context so low-level trajectories do not pollute global memory, and a verifier/critic checks whether the subtask outcome satisfies its goal criteria before returning a structured summary to update the planner's state or triggering local retry/replanning.",
+    "findings": [
+     "Isolating low-level subtask execution contexts and passing only verified, structured summaries back to the high-level planner prevents context degradation and error accumulation across long-horizon trajectories.",
+     "Coupling incremental subgoal decomposition with dedicated subtask-level verification and local retry/replanning catches execution failures early before errors propagate to subsequent steps.",
+     "Across diverse multi-turn interactive and tool-use agent benchmarks, this training-free planner-executor-verifier orchestration substantially outperforms flat ReAct-style agents and unisolated hierarchical planners, particularly as task horizon increases."
+    ]
+   },
+   "p_submit": 0.28,
+   "questions": [
+    {
+     "question": "What is the signature specification or state representation passed across the planner, isolated executor, and verifier?",
+     "options": [
+      {
+       "text": "Explicit subtask contracts / specifications (e.g., preconditions, postconditions, acceptance criteria, or input/output schemas) generated with each subgoal and checked by the verifier",
+       "p": 0.36
+      },
+      {
+       "text": "A compact Markovian / sufficient world-state summary (information bottleneck) so each step or subgoal depends only on the distilled current state rather than raw trajectory history",
+       "p": 0.28
+      },
+      {
+       "text": "Structured failure/diagnostic traces (error reports, lessons, or counterfactual critiques) passed on failed subtasks to guide local retry or high-level replanning",
+       "p": 0.18
+      },
+      {
+       "text": "Explicit resource/step budgets or confidence/uncertainty scores attached to each subgoal to bound worker exploration",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Does the paper emphasize a specific theoretical framing or central analytical lens for why this hierarchical isolated-context design works?",
+     "options": [
+      {
+       "text": "Formal error-compounding / horizon-scaling analysis (e.g., showing subtask isolation + verification reduces exponential long-horizon failure growth to linear/bounded scaling or boosts per-step reliability)",
+       "p": 0.3
+      },
+      {
+       "text": "Systems / software-engineering / OS abstraction (e.g., processes/threads, call stacks, design-by-contract, transactions/rollback, or microservices with isolated memory)",
+       "p": 0.26
+      },
+      {
+       "text": "Hierarchical MDP / POMDP / Options framework or information-theoretic context-compression / SNR framing",
+       "p": 0.18
+      },
+      {
+       "text": "Purely empirical / architectural systems paper without a formal mathematical theorem or OS/SE metaphor as its central thesis",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Is there an additional distinctive mechanism inside the worker execution, verification, or recovery stage beyond single-worker ReAct + single-LLM critic?",
+     "options": [
+      {
+       "text": "Environment rollback / checkpoint-restore or reversible state reset when a subtask fails verification",
+       "p": 0.12
+      },
+      {
+       "text": "Parallel / multi-sample worker rollouts, best-of-N selection, or multi-agent voting/debate at the subtask or verifier level",
+       "p": 0.14
+      },
+      {
+       "text": "Two-tier error handling: bounded local worker retries with verifier feedback first, escalating to outer high-level replanning only if local retries fail or state diverges",
+       "p": 0.38
+      },
+      {
+       "text": "Specialized tool/skill routing or dynamic synthesis of programmatic checks/assertions by the verifier",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above (standard single-trajectory isolated worker execution with LLM verification and planner feedback)",
+       "p": 0.22
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have tightly pinned down the architecture: a training-free inference-time hierarchical orchestration loop (planner, isolated worker/executor, and dedicated verifier/critic) for long-horizon interactive/tool-use LLM agents. The planner incrementally issues subgoals, invokes a fresh isolated worker context per subgoal to prevent context pollution and compounding errors, verifies subtask outcomes against criteria before committing structured summaries to high-level state, and retries or replans on failure. Before high-confidence submission, we should identify the paper's signature formalization: (1) the exact interface/specification between planner, executor, and verifier (e.g., preconditions/postconditions/contracts vs. Markovian state bottleneck), and (2) any key theoretical or empirical insight (e.g., exponential-to-linear error scaling or adaptive horizon sizing).",
+   "guide_reason": "The candidate accurately captures the training-free planner, fresh-context isolated executor, and dedicated subtask verifier updating compact global state; we flag submit and clarify explicit subtask contracts, empirical systems framing, and single-trajectory execution per round.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate recovers the essential Manage-Execute-Audit mechanism\u2014decoupling long-horizon execution into an outer state-maintaining planner dispatching subgoals with explicit criteria, fresh context-isolated executors whose raw trajectories are discarded, and a dedicated verifier whose verified structured summaries alone update global state\u2014while stating verification slightly more coarsely without secondary specifics like read-only tool-permission boundaries and backend adapters."
+   },
+   "cost": 1.8365012677171204,
+   "K": 34.85354149617335,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 8.483333333333334,
+  "in_tok": 23817.7,
+  "out_tok": 6558.183333333333,
+  "latency_s": 397.1056025028229,
+  "errors": 0.3333333333333333,
+  "guide_batched": 6,
+  "guide_batch_size_sum": 25
+ },
+ "K_partial": 33.01704022845623,
+ "final": {
+  "setting_and_object": "A training-free, inference-time hierarchical agent orchestration framework for long-horizon interactive and tool-use tasks that mitigates compounding reasoning and execution errors via an outer planner, context-isolated subtask executors, and a dedicated subtask verifier. Operating in an interleaved loop over frozen LLMs, the high-level planner maintains a compact global state and incrementally dispatches subgoals with explicit success criteria; each subgoal is executed in a fresh, isolated worker context so low-level trajectories do not pollute global memory, and a verifier/critic checks whether the subtask outcome satisfies its goal criteria before returning a structured summary to update the planner's state or triggering local retry/replanning.",
+  "findings": [
+   "Isolating low-level subtask execution contexts and passing only verified, structured summaries back to the high-level planner prevents context degradation and error accumulation across long-horizon trajectories.",
+   "Coupling incremental subgoal decomposition with dedicated subtask-level verification and local retry/replanning catches execution failures early before errors propagate to subsequent steps.",
+   "Across diverse multi-turn interactive and tool-use agent benchmarks, this training-free planner-executor-verifier orchestration substantially outperforms flat ReAct-style agents and unisolated hierarchical planners, particularly as task horizon increases."
+  ]
+ },
+ "finished": 1796081464.7535872
+}

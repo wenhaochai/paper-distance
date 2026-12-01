@@ -1,0 +1,630 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2608.01964",
+ "context": "2605.05242",
+ "seed": 1,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796080405.5253286,
+ "status": "passed",
+ "K": 37.85385189901288,
+ "relation": 4,
+ "context_dropped": true,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Direct Corpus Interaction (DCI) for agentic search: instead of querying a fixed top-k lexical or dense vector retrieval index, an LLM agent interacts directly with raw text corpora using general-purpose terminal tools (grep/ripgrep, file reads, shell pipelines) plus runtime context-compaction policies, shifting semantic interpretation from the index to the agent and enabling fine-grained span-level verification and iterative search.",
+    "findings": [
+     "Replacing a strong dense retriever with index-free terminal interaction improves end-to-end agentic search accuracy while lowering compute/API cost on matched LLM backbones.",
+     "Gains stem primarily from higher-resolution localization and span verification within documents rather than surfacing more gold documents overall.",
+     "Index-free terminal search also transfers competitively to multi-hop QA and reasoning-intensive document ranking.",
+     "Minimal primitives (grep and file read) capture most of the gain, while performance degrades as corpus breadth scales up dramatically."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.12
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.13
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.13
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.17
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.45
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and application domain of the target paper?",
+     "options": [
+      {
+       "text": "Text / language models: reasoning, tool-use agents, search/retrieval, or coding",
+       "p": 0.4
+      },
+      {
+       "text": "Text / language models: core pretraining, architecture, efficiency, alignment, or evaluation (non-agentic)",
+       "p": 0.22
+      },
+      {
+       "text": "Vision or multimodal (image/video understanding, generation, diffusion, VLA/robotics)",
+       "p": 0.22
+      },
+      {
+       "text": "Audio, speech, time-series, tabular, graphs, or AI for science (bio/chem/physics)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What best describes the primary contribution type of the target paper?",
+     "options": [
+      {
+       "text": "A new training or post-training method (RL, SFT, distillation, objective, data curation, optimization)",
+       "p": 0.34
+      },
+      {
+       "text": "A new inference-time / runtime algorithm, system, agent harness, decoding, or retrieval/memory mechanism (no new model weights required)",
+       "p": 0.3
+      },
+      {
+       "text": "A new neural architecture, attention/state-space module, representation, or parameterization",
+       "p": 0.16
+      },
+      {
+       "text": "Primarily an empirical study, scaling law, theoretical analysis, or new benchmark/evaluation framework",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "Which technical theme is most central to the paper's main object?",
+     "options": [
+      {
+       "text": "Information access, retrieval, context/memory management, or tool/environment interaction",
+       "p": 0.26
+      },
+      {
+       "text": "Reasoning, planning, test-time compute scaling, verification, or reward modeling",
+       "p": 0.24
+      },
+      {
+       "text": "Compute/memory efficiency: compression, quantization, sparsity,KV-cache, fast decoding, or kernels",
+       "p": 0.18
+      },
+      {
+       "text": "Generative modeling dynamics (diffusion/flow matching, autoregressive tokenization, controllability) or safety/alignment",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "On Turn 1, the relation to Paper A is unknown. Setting the initial candidate to Paper A lets us win immediately in ~3 bits if B is A (p_submit=0.12), costing only 0.18 bits otherwise. Alongside relation_p, we ask three orthogonal, high-entropy questions covering primary modality/domain, lifecycle stage/problem type, and core technical locus so we rapidly narrow B regardless of whether it relates to A.",
+   "guide_reason": "The candidate is still context paper A (DCI). The target shares only the broad area of LLM tool-use agents with A, introducing a training-free inference-time agent harness centered on task-state/context management and environment interaction.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    2,
+    1
+   ],
+   "cost": 7.743128080349014,
+   "K": 7.743128080349014,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "An inference-time framework for LLM agents that manages context, memory, and retrieval across multi-step reasoning and tool/environment interactions without updating model weights.",
+    "findings": [
+     "Significantly improves multi-step reasoning or agent task accuracy over standard RAG and full-context baselines.",
+     "Reduces token consumption or context-window overflow during long-horizon interactions."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "Which specific application setting best describes the primary focus of the paper?",
+     "options": [
+      {
+       "text": "Retrieval-augmented generation (RAG) or question answering over static text/document corpora or knowledge bases",
+       "p": 0.24
+      },
+      {
+       "text": "Long-horizon conversational memory, episodic agent memory, or managing ultra-long context histories across sessions/steps",
+       "p": 0.24
+      },
+      {
+       "text": "Deep research, web search, or multi-hop information-seeking agents interacting with search engines or live sources",
+       "p": 0.16
+      },
+      {
+       "text": "Software engineering, code repository navigation, debugging, or coding agents",
+       "p": 0.15
+      },
+      {
+       "text": "General tool-use / API-calling / GUI / OS / MCP agents interacting with external tools or environments",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Where does the paper's main algorithmic or structural mechanism reside?",
+     "options": [
+      {
+       "text": "Constructing, updating, or traversing a structured external memory or index (e.g., graph, tree, hierarchy, relational store, notes/zettelkasten, cache of experiences/skills/trajectories, or workspace files/state) outside the prompt",
+       "p": 0.3
+      },
+      {
+       "text": "Prompt/context window management: dynamically selecting, summarizing, folding, pruning, paging, or rewriting in-context tokens/history during execution",
+       "p": 0.24
+      },
+      {
+       "text": "Query planning, iterative search/retrieval formulation, reranking, or adaptive decision of when/what to retrieve or inspect",
+       "p": 0.17
+      },
+      {
+       "text": "Agent control flow / execution architecture: sub-agent delegation, programmatic/code-based orchestration, speculative/parallel execution, or state-machine workflows",
+       "p": 0.15
+      },
+      {
+       "text": "Model-internal KV-cache / attention manipulation (e.g., KV eviction, compression, or block retrieval) at decoding time",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What is the central limitation or failure mode of prior methods that motivates the main mechanism?",
+     "options": [
+      {
+       "text": "Context bloat / noise / lost-in-the-middle: accumulating raw tool outputs, trajectories, or long documents degrades reasoning or exceeds token budgets",
+       "p": 0.3
+      },
+      {
+       "text": "Flat or myopic retrieval: standard similarity search misses multi-hop structure, global/relational dependencies, or implicit connections across chunks/events",
+       "p": 0.24
+      },
+      {
+       "text": "Ineffective reuse of past experience / state: agents fail to consolidate, update, or generalize episodic knowledge, facts, or learned procedures over time",
+       "p": 0.2
+      },
+      {
+       "text": "High latency, redundant LLM calls, or excessive cost in iterative retrieval / agentic workflows",
+       "p": 0.13
+      },
+      {
+       "text": "Unreliable tool/environment interaction (e.g., brittle tool selection, schema overload, error cascades, or hallucinated facts/citations without verification/grounding Website/source reliability) ",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: LLM inference-time/runtime algorithm or system (no weight updates) focused on information access, retrieval, context/memory management, or tool/environment interaction. Now split orthogonal axes: (1) specific application setting, (2) structural locus of the main mechanism, and (3) primary bottleneck addressed.",
+   "guide_reason": "The candidate is still framed around generic retrieval/memory; pointing to GUI/OS/CLI tool-use agents, multi-role control-flow orchestration, and growing-trajectory context degradation moves it toward LongHorizon-Harness.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    4,
+    1
+   ],
+   "cost": 7.324932025744649,
+   "K": 15.068060106093663,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "An inference-time execution architecture for tool-using LLM agents that prevents context bloat from raw tool outputs and multi-step trajectories by isolating intermediate tool interactions outside the main LLM context\u2014using either programmatic/code-driven orchestration over symbolic variable handles in a runtime environment or scoped sub-agent/call-stack execution frames that return only distilled results to the parent controller.",
+    "findings": [
+     "Isolating verbose intermediate tool outputs and execution traces from the main reasoning context significantly improves task success rates on long-horizon tool-use benchmarks.",
+     "Token consumption and inference cost are substantially reduced compared to standard ReAct-style append-only trajectory agents.",
+     "Performance scales much more gracefully as the number of tool calls, output payload sizes, or available tools increases."
+    ]
+   },
+   "p_submit": 0.06,
+   "questions": [
+    {
+     "question": "Which specific control-flow paradigm best describes the paper's core execution architecture?",
+     "options": [
+      {
+       "text": "Programmatic / code-based orchestration: the LLM writes executable code/scripts or dataflow graphs that chain tool calls directly in a runtime without feeding intermediate tool outputs back through the LLM",
+       "p": 0.32
+      },
+      {
+       "text": "Hierarchical / sub-agent delegation or recursive call-stack frames: tasks or tool interactions run in isolated child contexts/frames that return only concise summaries or structured outputs to the caller",
+       "p": 0.32
+      },
+      {
+       "text": "Explicit state-machine / workflow graph / agentic control primitives (e.g., fork/join, fold/compress, checkpoint/rollback) managed by the agent or runtime",
+       "p": 0.2
+      },
+      {
+       "text": "Dynamic tool discovery / hierarchical MCP routing where sub-agents or code search/filter large toolsets before execution",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are large raw tool outputs, environment observations, or intermediate states kept from bloating the LLM's active context?",
+     "options": [
+      {
+       "text": "Stored as typed variables, references, files, or object handles in an external execution runtime/sandbox, with the LLM seeing only schemas, metadata, or queried slices",
+       "p": 0.36
+      },
+      {
+       "text": "Processed within isolated ephemeral contexts (e.g., sub-agents or scoped frames) that are discarded upon completion, passing back only a distilled answer/summary",
+       "p": 0.34
+      },
+      {
+       "text": "Compacted via agent-invoked context management operations (e.g., folding/popping completed sub-trajectories or replacing verbose steps with concise state updates in the control loop)//",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What specific source of context bloat or scale bottleneck is emphasized most strongly in the problem formulation?",
+     "options": [
+      {
+       "text": "Large or numerous raw tool return payloads (e.g., JSONs, tables, search results, DOM/accessibility trees, logs) accumulating across multi-step tool calls",
+       "p": 0.52
+      },
+      {
+       "text": "Long multi-turn action-observation trajectories across complex, branching, or exploratory long-horizon tasks",
+       "p": 0.26
+      },
+      {
+       "text": "Massive numbers of tool/API/MCP definitions and schemas overflowing or polluting the prompt alongside tool execution",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: inference-time tool-use/API/GUI/OS/MCP agent architecture addressing context bloat from accumulating raw tool outputs/trajectories via agent control flow/execution structure (e.g., programmatic/code orchestration, sub-agent context isolation, or stack/frame control flow). Now we pinpoint the exact control-flow abstraction, how intermediate tool outputs are handled outside the main prompt, and whether tool specifications themselves or tool outputs are the primary source of bloat.",
+   "guide_reason": "The candidate has not yet identified the Manage-Execute-Audit role separation or independent environment verification. Selecting isolated ephemeral child contexts (Q1=2, Q2=2) and long-horizon multi-turn trajectories (Q3=2) steers it away from code-orchestration handles toward fresh-context sub-agent task-state management.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2,
+    2
+   ],
+   "cost": 5.23293334802983,
+   "K": 20.300993454123493,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A training-free runtime execution and context-management architecture for long-horizon tool-using LLM agents that prevents context bloat from accumulating multi-turn action-observation trajectories by executing subtasks and exploratory branches inside isolated, ephemeral child contexts (such as recursive call-stack frames or dynamically spawned sub-agents) that are discarded upon completion, returning only concise distilled summaries or structured results to the parent context.",
+    "findings": [
+     "Isolating intermediate multi-turn tool interactions and exploratory branches into ephemeral child contexts prevents raw trajectory noise from accumulating in the main agent's context window.",
+     "Returning only distilled summaries or structured outputs across context boundaries substantially reduces active context length and token overhead on complex long-horizon tasks.",
+     "Hierarchical or scoped context isolation improves task completion rates and robustness over flat ReAct-style history accumulation and naive context truncation or summarization."
+    ]
+   },
+   "p_submit": 0.18,
+   "questions": [
+    {
+     "question": "What is the primary structural metaphor or organizing abstraction of the target framework?",
+     "options": [
+      {
+       "text": "Call stack / lexical scoping / function-call frames (e.g., pushing a new frame onto an execution stack for a subtask and popping/returning a summary to the caller frame)",
+       "p": 0.34
+      },
+      {
+       "text": "Version-control / Git-like context management or tree branching (e.g., commit, branch, checkout, merge/squash operations over the agent's context trajectory)",
+       "p": 0.22
+      },
+      {
+       "text": "Dynamic multi-agent / sub-agent delegation (a lead/parent agent dynamically spawns independent worker/sub-agent instances via a delegation tool and receives their final report)",
+       "p": 0.26
+      },
+      {
+       "text": "Operating-system process / thread / virtual-memory management (e.g., fork/join, paging, or process control blocks for agent contexts)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are isolated contexts or frames triggered and closed during execution?",
+     "options": [
+      {
+       "text": "Self-directed via explicit intrinsic tools/actions exposed to the agent itself (the LLM decides when to open/branch/spawn a scoped context and when to return/fold/merge a summary)",
+       "p": 0.55
+      },
+      {
+       "text": "Orchestrated by a dedicated planner/manager module that decomposes the task upfront or step-by-step and dispatches subtasks to isolated worker contexts",
+       "p": 0.22
+      },
+      {
+       "text": "Triggered automatically by an external runtime controller or monitor (e.g., based on token thresholds, state transitions, tool boundaries, or error detection)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Besides ephemeral scoped contexts returning summaries, which additional mechanism plays a central, defining role in the system?",
+     "options": [
+      {
+       "text": "A persistent shared memory, key-value store, scratchpad, or artifact/file workspace accessible across isolated contexts so large data or state persists outside conversation history",
+       "p": 0.34
+      },
+      {
+       "text": "Explicit failure recovery / backtracking / rollback: failed or dead-end exploratory branches are discarded or summarized concisely as lessons without polluting the parent trajectory",
+       "p": 0.3
+      },
+      {
+       "text": "Parallel / asynchronous execution of multiple isolated sub-contexts or branches at the same time to accelerate exploration or information gathering",
+       "p": 0.16
+      },
+      {
+       "text": "No additional component is central\u2014the scoped context delegation/folding protocol itself (and its analysis on long-horizon agents) is the core mechanism",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: training-free runtime/agent harness for general long-horizon tool-use agents solving context bloat from long, branching multi-turn action-observation trajectories. Core architecture executes subtasks/explorations in isolated ephemeral child contexts/frames discarded upon completion, returning only distilled summaries/outputs to the parent context. Remaining uncertainty: exact organizing abstraction (e.g., call-stack push/pop frames, git-like branch/commit/merge context control, dynamic recursive sub-agent spawning, or fixed planner-worker hierarchy), how scope boundaries are triggered, and how shared state or backtracking is handled.",
+   "guide_reason": "The candidate captures isolated ephemeral subtask execution but misses the dedicated manager with externalized state and the independent read-only auditor. Answering Q1=5, Q2=2, and Q3=5 establishes manager-driven dispatch and signals a central additional mechanism beyond shared memory or rollback.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2,
+    5
+   ],
+   "cost": 9.758441135843519,
+   "K": 30.05943458996701,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "A training-free hierarchical runtime architecture for long-horizon LLM tool-use and environment-interaction agents that prevents context bloat and degradation over long multi-turn action-observation trajectories. A high-level planner/manager module decomposes complex tasks and dispatches subtasks step-by-step to isolated, ephemeral worker sub-agent contexts; each worker executes its multi-turn tool/environment interactions locally in its own clean context and discards the raw trajectory upon completion, returning only a concise distilled summary or structured result to the manager's compact high-level context.",
+    "findings": [
+     "Isolating multi-turn low-level action-observation trajectories inside ephemeral worker contexts keeps the high-level planner's context compact and free of raw execution noise across long-horizon tasks.",
+     "Returning distilled subtask summaries/outcomes enables adaptive high-level planning, error recovery, and scaling to much longer interaction horizons without hitting context limits or suffering lost-in-the-middle degradation.",
+     "Without modifying model weights, the hierarchical planner-worker context-isolation framework substantially improves success rates and token/context efficiency on complex multi-step agent benchmarks compared to flat single-context ReAct-style agents."
+    ]
+   },
+   "p_submit": 0.35,
+   "questions": [
+    {
+     "question": "How is state or context shared and passed from the planner/manager into each isolated worker subtask context?",
+     "options": [
+      {
+       "text": "Selective / minimal context briefing: the planner synthesizes or selects only the task-relevant subset of prior findings/context needed for that specific subtask",
+       "p": 0.35
+      },
+      {
+       "text": "Shared external artifact / file / key-value workspace: workers read/write named artifacts or state entries by reference while keeping raw trajectories isolated",
+       "p": 0.22
+      },
+      {
+       "text": "Explicit structured input/output contract or schema (e.g., goal, preconditions/constraints in; status, summary, and structured outputs out)",
+       "p": 0.2
+      },
+      {
+       "text": "Workers receive the high-level plan/summary history directly alongside their assigned subtask instruction, with no separate external store",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How does the planner/manager organize and adapt the task decomposition over the course of execution?",
+     "options": [
+      {
+       "text": "Iterative step-by-step orchestration / dynamic replanning: after each worker returns its summary/status, the manager updates high-level state/plan and dispatches the next subtask (or retries/branches on failure)",
+       "p": 0.42
+      },
+      {
+       "text": "Explicit task graph / DAG or tree (e.g., AND/OR tree, dependency graph, or hierarchical task network) that is constructed and dynamically expanded/pruned",
+       "p": 0.23
+      },
+      {
+       "text": "Parallel fan-out / map-reduce style dispatch where independent exploratory branches or subtasks run concurrently in isolated worker contexts and aggregate back to the planner",
+       "p": 0.15
+      },
+      {
+       "text": "Multi-level recursive hierarchy where workers can themselves act as managers that further decompose subtasks and spawn deeper sub-workers",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which additional component or design insight is most central to the paper's core contribution beyond basic planner-to-worker delegation?",
+     "options": [
+      {
+       "text": "A dedicated summarizer / compressor / reflector step or module at subtask boundaries that distills worker trajectories (including failures/lessons) before returning to the manager",
+       "p": 0.25
+      },
+      {
+       "text": "Explicit theoretical or empirical scaling analysis of context length / error compounding / horizon scaling comparing flat single-context agents vs hierarchical isolated-context agents",
+       "p": 0.22
+      },
+      {
+       "text": "Role or tool specialization: dynamically scoping each worker's toolset/permissions/persona to only the subset of tools (e.g., MCP servers/APIs) relevant to its subtask",
+       "p": 0.2
+      },
+      {
+       "text": "Verification / critic / acceptance check on worker outputs before committing summaries to the manager's state or advancing the plan",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: training-free runtime architecture for long-horizon tool-use/environment agents overcoming trajectory context bloat via a dedicated planner/manager dispatching subtasks to isolated, ephemeral worker contexts that discard raw multi-turn trajectories and return concise summaries. Q10 (metaphor) and Q12 (additional mechanism) answered None of the above, suggesting a clean planner-worker context-isolation design or a specific mechanism for context handoff, replanning, or state management not yet named. I will probe: (1) how context/information is passed into and out of worker contexts, (2) how the planner structures and updates plans/states across subtasks, and (3) whether multi-level recursion, parallel execution, or verification/retry is central.",
+   "guide_reason": "The candidate only covers planner-to-worker context isolation and still omits subtask contracts with acceptance criteria and independent auditing before state updates. Select structured contracts, iterative round-by-round orchestration, and verification before advancing state.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    4
+   ],
+   "cost": 6.931920832795802,
+   "K": 36.991355422762815,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "An inference-time hierarchical execution framework for long-horizon LLM tool-use, GUI, and environment-interacting agents designed to prevent context bloat and reasoning degradation from accumulating long multi-turn action-observation trajectories. A high-level planner/manager iteratively orchestrates execution and dynamically replans while maintaining a compact state: it dispatches subtasks through explicit structured input/output contracts (specifying subtask goals, inputs, and constraints/acceptance criteria) to isolated, ephemeral worker contexts. Each worker executes multi-turn environment interactions in its own scoped context, discards the raw trajectory upon completion, and returns a concise structured summary and status, which undergoes a verification/acceptance check before being committed to the manager's high-level state to advance or revise the plan.",
+    "findings": [
+     "Isolating low-level multi-turn action-observation trajectories inside ephemeral worker contexts prevents context bloat and noise accumulation in the high-level planner over long-horizon tasks.",
+     "Explicit structured subtask contracts combined with verification/acceptance checks prevent unverified or hallucinated worker summaries from corrupting the manager's global state and enable targeted retry or dynamic replanning on subtask failure.",
+     "The hierarchical contract-and-verification architecture improves task success rates and token efficiency on complex, long-horizon agent benchmarks without requiring model weight updates."
+    ]
+   },
+   "p_submit": 0.55,
+   "questions": [
+    {
+     "question": "How is the verification / acceptance check on a worker's output primarily performed before committing to the manager's state?",
+     "options": [
+      {
+       "text": "Contract / postcondition validation against explicit acceptance criteria or assertions defined by the planner when dispatching the subtask (evaluated via LLM critic, environment inspection, or programmatic check)",
+       "p": 0.42
+      },
+      {
+       "text": "A separate dedicated critic / verifier LLM module inspects the worker's trajectory or final environment state/evidence alongside the summary to detect hallucinations or incomplete execution",
+       "p": 0.3
+      },
+      {
+       "text": "Self-verification or evidence-grounded reporting where the worker must attach verifiable artifacts/citations/state diffs that the manager checks",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What best describes the organizing representation of the manager's high-level state or task structure (given Q10 ruled out call stacks, DB transactions, and org charts)?",
+     "options": [
+      {
+       "text": "A compact state summary / progress ledger / milestone checklist (e.g., completed subtask summaries, current world/task state, and remaining plan steps)",
+       "p": 0.44
+      },
+      {
+       "text": "An explicit task graph / DAG / state machine of nodes (subtasks/states) with typed inputs, outputs, preconditions, and postconditions",
+       "p": 0.28
+      },
+      {
+       "text": "Design-by-contract / formal specification-driven orchestration (preconditions, postconditions, and invariants governing subtask transitions)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have tightly localized the target: an inference-time hierarchical agent architecture for long-horizon tool-use/GUI/OS tasks that prevents context bloat from multi-turn action-observation trajectories. A manager/planner iteratively plans and dispatches subtasks via structured input/output contracts (goal/constraints in; status, summary, structured outputs out) to isolated ephemeral worker contexts, whose raw trajectories are discarded upon completion, paired with a verification/acceptance check before committing worker outputs to the manager's high-level state and advancing/replanning. I set p_submit=0.55 as this likely captures the essence, while asking two targeted questions about how verification operates and how the manager's high-level state/abstraction is structured.",
+   "guide_reason": "The candidate already captures the manager with structured state, subtask contracts with acceptance criteria, isolated ephemeral executors discarding raw trajectories, and verification before state updates; we flag submit while confirming contract-based environment validation and ledger-style state records.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "Wait"
+   },
+   "cost": 0.862496476250065,
+   "K": 37.85385189901288,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 8.65,
+  "in_tok": 25041.2,
+  "out_tok": 6510.349999999999,
+  "latency_s": 423.0928544998169,
+  "guide_batched": 6,
+  "guide_batch_size_sum": 24
+ },
+ "K_partial": 36.991355422762815,
+ "final": {
+  "setting_and_object": "An inference-time hierarchical execution framework for long-horizon LLM tool-use, GUI, and environment-interacting agents designed to prevent context bloat and reasoning degradation from accumulating long multi-turn action-observation trajectories. A high-level planner/manager iteratively orchestrates execution and dynamically replans while maintaining a compact state: it dispatches subtasks through explicit structured input/output contracts (specifying subtask goals, inputs, and constraints/acceptance criteria) to isolated, ephemeral worker contexts. Each worker executes multi-turn environment interactions in its own scoped context, discards the raw trajectory upon completion, and returns a concise structured summary and status, which undergoes a verification/acceptance check before being committed to the manager's high-level state to advance or revise the plan.",
+  "findings": [
+   "Isolating low-level multi-turn action-observation trajectories inside ephemeral worker contexts prevents context bloat and noise accumulation in the high-level planner over long-horizon tasks.",
+   "Explicit structured subtask contracts combined with verification/acceptance checks prevent unverified or hallucinated worker summaries from corrupting the manager's global state and enable targeted retry or dynamic replanning on subtask failure.",
+   "The hierarchical contract-and-verification architecture improves task success rates and token efficiency on complex, long-horizon agent benchmarks without requiring model weight updates."
+  ]
+ },
+ "finished": 1796081467.2724283
+}

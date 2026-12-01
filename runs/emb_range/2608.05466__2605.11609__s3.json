@@ -1,0 +1,1409 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2608.05466",
+ "context": "2605.11609",
+ "seed": 3,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796087332.8159432,
+ "status": "passed",
+ "K": 105.31958258089588,
+ "relation": 4,
+ "context_dropped": true,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Anti-Self-Distillation (AntiSD) for reasoning RL: diagnosing that on-policy self-distillation conditioned on privileged solution context equals conditional PMI per token\u2014rewarding shortcut tokens and penalizing deliberation tokens\u2014and flipping the objective to ascend student-teacher Jensen-Shannon divergence with an entropy gate.",
+    "findings": [
+     "Per-token self-distillation advantage equals conditional PMI between the next token and privileged context, structurally suppressing deliberation tokens while rewarding shortcut tokens.",
+     "Ascending student-teacher Jensen-Shannon divergence (AntiSD) yields a bounded deliberation bonus and linear shortcut penalty, outperforming and accelerating GRPO across math and code reasoning benchmarks.",
+     "Gains come from broader problem coverage (higher pass@k across k) rather than sharpening already-solved problems.",
+     "The privileged-context differential is essential: shaping student log-probabilities without a privileged teacher collapses rapidly."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.05
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.12
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.13
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.18
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.52
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and domain of the target paper B?",
+     "options": [
+      {
+       "text": "Text-only language models: reasoning, math, code, or general post-training / alignment / RL",
+       "p": 0.34
+      },
+      {
+       "text": "Text-only language models: pretraining, architecture, attention, compression, or inference efficiency",
+       "p": 0.2
+      },
+      {
+       "text": "Multimodal / vision-language / audio-language models (understanding or generation) or agents with GUI/web",
+       "p": 0.18
+      },
+      {
+       "text": "Visual generation, diffusion/flow models, 3D, video, or pure computer vision",
+       "p": 0.14
+      },
+      {
+       "text": "Robotics, embodied AI, world models, or classic/offline RL outside LLMs",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above (e.g., pure theory/optimization, tabular/graph/scientific ML, speech, security/privacy without the above focus, etc.)",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "What best describes the primary contribution type of the target paper B?",
+     "options": [
+      {
+       "text": "A new or modified training / fine-tuning / RL / distillation objective, algorithm, or data curation pipeline",
+       "p": 0.42
+      },
+      {
+       "text": "A new model architecture, layer, representation, tokenization, or KV-cache / decoding / inference-time method",
+       "p": 0.28
+      },
+      {
+       "text": "An empirical diagnosis, mechanistic/interpretability study, scaling law, or theoretical analysis without a primary new algorithm",
+       "p": 0.16
+      },
+      {
+       "text": "A new benchmark, dataset, evaluation protocol, or reward/judge environment",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "If B involves neural network models, where in the model lifecycle does its main mechanism or study primarily operate?",
+     "options": [
+      {
+       "text": "Post-training / RL / preference / self-improvement / fine-tuning / distillation of pretrained models",
+       "p": 0.38
+      },
+      {
+       "text": "Inference-time / test-time compute, decoding, routing, verification, or agentic execution",
+       "p": 0.24
+      },
+      {
+       "text": "Pretraining from scratch (architecture, optimizer, pretraining data, or scaling laws for pretraining runs) or representation learning",
+       "p": 0.22
+      },
+      {
+       "text": "Evaluation, probing, safety/red-teaming auditing, or mechanistic analysis of existing models",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Set initial candidate to Paper A in case B=A, with small p_submit=0.04 so rejection costs ~0.06 bits. Assign realistic prior to relation_p. Ask three orthogonal, broad questions covering primary modality/domain, contribution type, and training/inference stage of B.",
+   "guide_reason": "The target paper shares only the broad area of text-only LLM post-training/RL with context paper A, introducing a data synthesis pipeline for post-training coding/terminal LLM agents.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "cost": 6.73668566923747,
+   "K": 6.73668566923747,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "Post-training reinforcement learning for text-only reasoning language models (such as GRPO-style RL with verifiable rewards), introducing a modified policy optimization objective or advantage/rollout weighting mechanism to improve reasoning performance and training stability.",
+    "findings": [
+     "Modifying the RL post-training objective improves reasoning accuracy on math and code benchmarks over standard GRPO/PPO baselines.",
+     "The method mitigates common RLVR pathologies such as entropy collapse, length explosion, or inefficient credit assignment."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "Which post-training paradigm is at the core of the paper's proposed method?",
+     "options": [
+      {
+       "text": "Online/on-policy RL with verifiable, rule-based, or outcome/process rewards (e.g., RLVR, GRPO, PPO, REINFORCE variants without human preference pairs alone).",
+       "p": 0.42
+      },
+      {
+       "text": "Preference optimization or RLHF from pairwise/ranking feedback or general reward models (e.g., DPO, IPO, KTO, SimPO, reward-model RL).",
+       "p": 0.16
+      },
+      {
+       "text": "Supervised fine-tuning (SFT) objective modification or synthetic data generation / filtering / curation pipeline for SFT.",
+       "p": 0.15
+      },
+      {
+       "text": "Knowledge or reasoning distillation from a teacher model (on-policy or off-policy logits/trajectories, or self-distillation).",
+       "p": 0.12
+      },
+      {
+       "text": "Self-improvement, self-play, or label-free / unsupervised RL (e.g., majority-vote, consistency, or intrinsic rewards without ground-truth answers).",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What is the primary capability, problem, or task domain targeted by the paper?",
+     "options": [
+      {
+       "text": "Multi-step reasoning (math, code, logic, STEM) using chain-of-thought / long thinking traces.",
+       "p": 0.5
+      },
+      {
+       "text": "General instruction following, chat quality, or open-ended rubric/preference alignment.",
+       "p": 0.16
+      },
+      {
+       "text": "Safety, refusal, jailbreak robustness, unlearning, or truthfulness / hallucination / calibration.",
+       "p": 0.12
+      },
+      {
+       "text": "Multi-turn interaction, tool use, search/RAG, or agentic decision-making.",
+       "p": 0.1
+      },
+      {
+       "text": "Catastrophic forgetting, capability retention, model merging, or continual fine-tuning.",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "Where does the paper's defining algorithmic or pipeline innovation primarily reside?",
+     "options": [
+      {
+       "text": "The optimization objective, policy gradient estimator, advantage normalization/weighting, clipping, or KL/entropy regularization.",
+       "p": 0.3
+      },
+      {
+       "text": "Reward formulation, verifier design, process/step-level credit assignment, or rubric/critic scoring.",
+       "p": 0.2
+      },
+      {
+       "text": "Rollout generation, exploration, tree/branching search, off-policy replay, or response length / thinking budget control.",
+       "p": 0.2
+      },
+      {
+       "text": "Prompt/trajectory selection, difficulty curriculum, data filtering, or synthetic training data construction.",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: text-only LM post-training paper proposing a new/modified training/RL/distillation/data objective or pipeline. Next, narrow down three independent axes: (1) the specific post-training paradigm (RLVR, preference/DPO, SFT/data curation, distillation, self-play/unsupervised RL), (2) the target task/capability focus (reasoning/CoT, general chat/alignment, safety/factuality, multi-turn/agents, continual/forgetting), and (3) the technical locus of the core modification (objective/advantage/KL/clipping, reward/verifier/PRM, rollout/sampling/exploration/length, or data/curriculum).",
+   "guide_reason": "The core contribution is a recursive task/environment synthesis framework feeding both SFT and RL rather than any single objective listed in Q1, targeting multi-turn agentic terminal tasks via synthetic training data construction.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    4,
+    4
+   ],
+   "cost": 9.842780330607267,
+   "K": 16.579465999844736,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "A synthetic training data and environment construction pipeline for post-training language models on multi-turn tool-use and agentic tasks, generating verifiable multi-step tasks and filtering high-quality interaction trajectories for supervised fine-tuning and reinforcement learning.",
+    "findings": [
+     "Synthesizing realistic multi-turn environments, tools, and verifiable user tasks enables scalable agentic post-training without human annotation.",
+     "Filtering or selecting trajectories based on execution verification and task difficulty substantially improves multi-turn tool-use and agentic generalization.",
+     "Models trained on the curated synthetic trajectories match or outperform larger models on agentic and multi-turn benchmarks."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which specific sub-domain of multi-turn or agentic tasks is the primary focus of the paper?",
+     "options": [
+      {
+       "text": "General tool use / function calling / API interaction across diverse simulated tools or databases",
+       "p": 0.28
+      },
+      {
+       "text": "Software engineering, code repositories, terminal/bash execution, or debugging agents (e.g., SWE-bench style tasks) ",
+       "p": 0.22
+      },
+      {
+       "text": "Information seeking, web search, RAG, browsing, or deep research agents",
+       "p": 0.22
+      },
+      {
+       "text": "Multi-turn human-AI conversation, user simulation, clarification, or multi-turn instruction following without external tools",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the primary object synthesized, selected, or curated by the paper's pipeline?",
+     "options": [
+      {
+       "text": "Synthetic environments, databases, APIs/tools, or executable sandboxes together with tasks grounded in them",
+       "p": 0.3
+      },
+      {
+       "text": "Synthetic queries/tasks/prompts of controlled complexity (e.g., compositional, reverse-constructed, or difficulty-scaled tasks) over existing tools/corpora/repos",
+       "p": 0.28
+      },
+      {
+       "text": "Agent trajectories / rollouts via step-level filtering, tree search, critique/rewriting, or error-recovery augmentation",
+       "p": 0.22
+      },
+      {
+       "text": "Online or iterative curriculum / prompt-selection strategy during multi-turn RL or self-improvement",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are the curated tasks or trajectories ultimately used to train the model?",
+     "options": [
+      {
+       "text": "Supervised fine-tuning (SFT / behavior cloning / rejection-sampled SFT) as the primary training method",
+       "p": 0.3
+      },
+      {
+       "text": "A combined pipeline using both SFT (cold-start / distillation) and RL or preference optimization (e.g., DPO / GRPO / PPO) on the synthesized tasks/data",
+       "p": 0.34
+      },
+      {
+       "text": "Purely reinforcement learning (e.g., multi-turn RL with verifiable or programmatic environment rewards) using the synthesized tasks or curriculum",
+       "p": 0.22
+      },
+      {
+       "text": "Iterative self-play / co-evolution between a task/user/environment generator model and a solver agent model",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Target is a post-training data curation, synthetic data/environment construction, or trajectory selection/curriculum method for text-only LLMs in multi-turn interaction, tool use, search/RAG, or agentic tasks. Q4 ('post-training paradigm') returned None of the above, suggesting either a multi-stage SFT+RL pipeline, environment synthesis, or a specific data-centric framework rather than a standalone loss tweak. Next, narrow down: (1) exact task domain (tool/API, coding/SWE, search/research, multi-turn dialogue), (2) whether the core object is synthetic task/environment generation vs trajectory filtering/editing vs online curriculum, and (3) the core generative/selection mechanism.",
+   "guide_reason": "The pipeline synthesizes per-task executable Docker terminal sandboxes and tasks, and evaluates SFT and base-initialized PPO separately rather than as a sequential SFT-then-RL pipeline.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1,
+    5
+   ],
+   "cost": 8.0242272019448,
+   "K": 24.603693201789536,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A scalable synthetic environment and task generation pipeline for post-training software engineering and terminal/coding agents, which constructs executable repository sandboxes paired with grounded issue descriptions and unit-test verifiers to overcome the scarcity of real-world verifiable software engineering environments.",
+    "findings": [
+     "Automated synthesis of executable software repositories, tasks, and test suites enables scalable multi-turn agentic training without manual environment dockerization.",
+     "Grounding synthetic issues and patches in executable verification ensures high task validity and solvable difficulty for coding agents.",
+     "Models post-trained on the synthesized environments and trajectories achieve strong gains on real-world software engineering benchmarks like SWE-bench."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "How are the executable code repositories or sandbox environments primarily obtained or constructed?",
+     "options": [
+      {
+       "text": "Generated largely from scratch by LLMs (e.g., synthesizing whole multi-file codebases, apps, CLI tools, or Dockerized environments)",
+       "p": 0.28
+      },
+      {
+       "text": "Built from real open-source repositories (e.g., GitHub/PyPI packages) via automated environment/Docker setup and dependency installation",
+       "p": 0.42
+      },
+      {
+       "text": "Constructed by translating or composing modular tasks, algorithmic problems, or API specs into multi-file repository structures",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "How are the tasks (e.g., bugs, feature requests, or terminal tasks) and their verification tests created inside an environment?",
+     "options": [
+      {
+       "text": "Bug injection / forward mutation: corrupting or reverting working code so existing tests fail, then generating an issue description from the diff",
+       "p": 0.36
+      },
+      {
+       "text": "Forward task synthesis: prompting an agent/LLM to propose a new task/feature/issue, implement a reference solution or test suite, and verify execution",
+       "p": 0.28
+      },
+      {
+       "text": "Mining real commit histories, PRs, or issues and automatically synthesizing or repairing executable test harnesses",
+       "p": 0.18
+      },
+      {
+       "text": "Co-evolving / adversarial self-play between a task/bug-proposer agent and a solver agent within the sandbox",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are the synthesized environments and tasks used to train the target language model?",
+     "options": [
+      {
+       "text": "A two-stage pipeline combining supervised fine-tuning (SFT / rejection-sampled trajectories) followed by online reinforcement learning (RL with execution rewards)",
+       "p": 0.42
+      },
+      {
+       "text": "Evaluated across both SFT (distillation from teacher trajectories) and online RL as a general-purpose scalable training environment suite",
+       "p": 0.22
+      },
+      {
+       "text": "Co-training or self-play where the same model (or paired models) is trained both to create/break environments and to solve/fix tasks",
+       "p": 0.14
+      },
+      {
+       "text": "Iterative expert iteration / rejection-sampling fine-tuning or step-level / turn-level credit assignment rather than standard trajectory SFT or vanilla GRPO",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: post-training data/environment synthesis pipeline for multi-turn software engineering / coding / bash agents (SWE-bench style), synthesizing executable environments/sandboxes together with grounded tasks. Both Q4 and Q9 returned 'None of the above' regarding the training paradigm, possibly indicating combined SFT + RL, adversarial/self-play bug injection vs fixing, or environment-only benchmark/training gym used across multiple paradigms. Next questions pinpoint: (1) how repositories/environments are obtained or synthesized, (2) how tasks/issues and executable unit-test verifiers are constructed, and (3) what training paradigm uses these environments.",
+   "guide_reason": "Environments are recursively evolved from seed terminal tasks via solution-first rewrites rather than built from scratch, GitHub repos, or task-first generation, and the synthesized suite is evaluated across both SFT and online RL.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5,
+    2
+   ],
+   "cost": 8.531030639740445,
+   "K": 33.13472384152998,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "A scalable synthetic environment and task generation pipeline for training software engineering and terminal/coding agents, which automatically constructs executable sandboxes paired with verifiable multi-turn tasks to support both supervised fine-tuning (via distilled trajectories) and online reinforcement learning.",
+    "findings": [
+     "Automatically synthesizing diverse environments paired with verifiable tasks overcomes the scarcity and setup bottleneck of real-world software/terminal benchmarks.",
+     "Training open-weight language models via SFT trajectory distillation and online RL on the synthesized environment suite yields substantial gains on downstream agentic coding and terminal benchmarks.",
+     "Scaling environment diversity and task complexity improves multi-turn tool use, exploration, and generalization."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "What is the exact nature and execution mechanism of the environments or sandboxes produced by the pipeline?",
+     "options": [
+      {
+       "text": "Real containerized OS / Linux / bash / CLI terminal environments (e.g., Docker containers for system, file, build, or terminal tasks rather than purely repo patch tasks)",
+       "p": 0.28
+      },
+      {
+       "text": "Real executable multi-file software repositories (e.g., Python/codebases with test suites executed in isolated environments)",
+       "p": 0.3
+      },
+      {
+       "text": "LLM-simulated or learned world-model environments that predict tool/bash/test execution outputs without running real Docker containers",
+       "p": 0.22
+      },
+      {
+       "text": "Lightweight stateful Python/database/API tool sandboxes or interactive REPLs rather than full OS containers or code repositories",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "From what primary source or mechanism are the environments/sandboxes constructed?",
+     "options": [
+      {
+       "text": "Transforming existing standalone coding problems, functions, scripts, or tutorials into multi-file repos or interactive environments",
+       "p": 0.2
+      },
+      {
+       "text": "An agentic LLM builder that iteratively writes, executes, and verifies environment setup scripts / Dockerfiles / files inside an execution loop until valid",
+       "p": 0.28
+      },
+      {
+       "text": "Procedural, programmatic, or dependency-graph-driven synthesis (using templates, grammars, or compositional rules rather than free-form LLM repo authoring)",
+       "p": 0.16
+      },
+      {
+       "text": "Training or prompting an LLM on real execution trajectories/logs from existing repos/containers so the LLM itself acts as the executable environment",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "What is the key mechanism for creating verifiable tasks and reward/evaluation signals for these environments?",
+     "options": [
+      {
+       "text": "Programmatic or state-based outcome verification scripts checking system/file/container/output state after agent execution (e.g., terminal/OS state checks)",
+       "p": 0.26
+      },
+      {
+       "text": "Constructing a golden/target state or solution first, then working backward or diffing/corrupting state to create the initial broken environment and task prompt",
+       "p": 0.24
+      },
+      {
+       "text": "Compositional or evolutionary task generation where an agent iteratively proposes harder tasks/modifications and executable verification checks",
+       "p": 0.2
+      },
+      {
+       "text": "LLM-based judge, simulated test outcome, or rubric verification rather than executing deterministic unit tests in a container",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: post-training data/environment synthesis pipeline for software engineering, code-repo, or terminal/bash agents, producing executable sandboxes/environments + tasks, evaluated across both SFT (teacher trajectory distillation) and online RL as a scalable training environment suite. Both Q10 (how repos/sandboxes are obtained) and Q11 (how tasks/tests are created) answered None of the above, suggesting either non-standard seeds (e.g., transforming competitive-programming/single-file problems, package docs, or Dockerfiles), OS/CLI terminal containers rather than GitHub code repos, procedural/graph-based generation, or learned/LLM-simulated environments without Docker execution. Next questions cleanly partition sandbox nature, construction source, and task/verifier creation.",
+   "guide_reason": "The candidate still misses recursive solution-first task evolution from verified seed terminal tasks. We confirm real containerized Linux/CLI environments and programmatic state verification while rejecting non-seed environment sources.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    1
+   ],
+   "cost": 6.497774510569255,
+   "K": 39.63249835209924,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "A scalable automated pipeline for synthesizing executable containerized Linux/bash CLI terminal environments (Docker sandboxes), multi-turn terminal tasks, and programmatic post-execution container/file/system state verification scripts, providing a general-purpose training environment suite used for both SFT trajectory distillation and online reinforcement learning of terminal and software agents.",
+    "findings": [
+     "Automated synthesis of diverse, executable Docker/Linux terminal environments coupled with programmatic state-based outcome verifiers enables scalable reward and trajectory generation without human annotation.",
+     "Execution-based validation and solvability/verifier checks ensure environments build cleanly and verification scripts reliably distinguish correct completions from trivial or broken states.",
+     "Training language models via SFT distillation and online RL on the synthesized terminal environments yields substantial gains on terminal-use and software engineering agent benchmarks."
+    ]
+   },
+   "p_submit": 0.18,
+   "questions": [
+    {
+     "question": "How does the pipeline construct and validate each containerized Linux/CLI environment (e.g., Dockerfile and initial filesystem/system state)?",
+     "options": [
+      {
+       "text": "An autonomous builder/coding agent interactively executes bash/Docker build commands in a loop, debugging build errors and populating files/packages/services until the container runs",
+       "p": 0.34
+      },
+      {
+       "text": "Procedural or compositional assembly from modular components (e.g., OS base images, apt/CLI packages, manpages/command specs, synthetic filesystems, or state-transition graphs)",
+       "p": 0.24
+      },
+      {
+       "text": "LLM-driven synthesis conditioned on domain/topic taxonomies or persona/scenario specifications, generating environment setup scripts/Dockerfiles validated via one-shot or retry container builds",
+       "p": 0.22
+      },
+      {
+       "text": "Adapting or mutating existing terminal/OS benchmark tasks, trajectories, or open-source project/package setups into new parameterized container environments",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the core mechanism that ensures consistency and correctness between the task instruction, the initial container state, a reference solution, and the state-based verification script?",
+     "options": [
+      {
+       "text": "Co-generating a reference solution script alongside the setup and test script, verifying in Docker that the test FAILS on the initial container state and PASSES after executing the reference solution",
+       "p": 0.42
+      },
+      {
+       "text": "Starting from a target state or forward command execution trace in the container, recording the resulting state diff/artifacts to derive the verifier and phrasing the reverse/reproduction task",
+       "p": 0.16
+      },
+      {
+       "text": "Multi-agent / critic-solver verification where test agents attempt the task (and/or adversarial shortcuts) to filter out unsolvable, ambiguous, or reward-hackable tasks and verifiers",
+       "p": 0.22
+      },
+      {
+       "text": "Deterministic ground-truth generation from formal task templates, procedural generators, or simulator state machines so exact target states are known by construction",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Does the pipeline feature a distinctive organizing principle for scaling diversity, difficulty, or curriculum across synthesized terminal tasks?",
+     "options": [
+      {
+       "text": "Hierarchical / taxonomy-guided generation spanning terminal domains (e.g., system admin, DevOps, data processing, security, build/networking) with explicit complexity/difficulty control",
+       "p": 0.34
+      },
+      {
+       "text": "Iterative task evolution or compositional chaining where simpler verified terminal operations/tasks are progressively composed or complicated into harder multi-step tasks",
+       "p": 0.24
+      },
+      {
+       "text": "Model-in-the-loop difficulty filtering or adaptive curriculum based on pass@k / rollout solve rates of a reference agent",
+       "p": 0.2
+      },
+      {
+       "text": "No special taxonomy or evolutionary curriculum; focus is primarily on the end-to-end automated environment + verifier synthesis and validation protocol itself",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know the paper proposes a scalable synthetic training environment and data generation pipeline producing real containerized OS/Linux/bash/CLI terminal environments (e.g., Docker containers) paired with tasks and programmatic/state-based outcome verification scripts, used for both SFT distillation and online RL of coding/terminal agents (e.g., Terminal-Bench / SWE style). Since prior questions on environment source and task construction hit 'None of the above', we must pinpoint: (1) how the container environments are built and validated, (2) the exact mechanism generating tasks and state-verification scripts, and (3) any iterative agentic loop, curriculum, or quality/solvability filtering that defines the pipeline.",
+   "guide_reason": "The candidate still lacks recursive synthesis from verified seed tasks, solution-first extension via rewrite operators, and contract validity. Q1 and Q2 are None of the above because environments are neither interactively built nor parameterized and validation does not check initial-state test failure, while Q3=2 points to iterative task evolution across complexity.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    2
+   ],
+   "cost": 8.989054063984934,
+   "K": 48.62155241608417,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "A scalable synthetic environment and task generation pipeline for post-training terminal/CLI language agents (via both SFT trajectory distillation and online RL), which constructs containerized Linux/bash sandbox environments paired with programmatic state-based outcome verification scripts by iteratively evolving or compositionally chaining simpler verified terminal operations/tasks into progressively more complex multi-step tasks.",
+    "findings": [
+     "Synthesizing executable containerized terminal tasks through iterative evolution or compositional chaining yields controllable difficulty scaling and broad coverage of multi-turn CLI/system operations.",
+     "Programmatic outcome verification scripts checking post-execution container/file/system state provide reliable binary or structured reward signals for both trajectory filtering and online RL.",
+     "Training open models via SFT distillation and online RL on the synthesized terminal environment suite substantially improves performance on downstream terminal and software-engineering agent benchmarks (such as Terminal-Bench / SWE-bench)."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "What is the starting seed or base substrate from which the containerized Linux environments and initial tasks are derived?",
+     "options": [
+      {
+       "text": "A curated set of seed terminal tasks/environments (e.g., from existing terminal benchmarks or handcrafted templates) that are iteratively mutated/evolved into new tasks and containers",
+       "p": 0.3
+      },
+      {
+       "text": "Standard base OS/Linux Docker images (e.g., Ubuntu/Debian) populated via automated package installation (apt/pip/etc.) and scripted file/service setup driven by domain/topic taxonomies or command primitives",
+       "p": 0.25
+      },
+      {
+       "text": "Atomic CLI commands, man pages, Unix utilities, or shell tool specifications that are first turned into unit operations before being composed into shared container environments",
+       "p": 0.18
+      },
+      {
+       "text": "Real-world Q&A threads, tutorials, sysadmin logs, or documentation (e.g., StackOverflow, Linux guides, Dockerfiles) converted into executable container setups",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How does the iterative evolution or compositional chaining mechanism specifically construct harder multi-step terminal tasks and their verifiers?",
+     "options": [
+      {
+       "text": "Iterative instruction/environment evolution (Evol-Instruct style): an LLM/agent takes an existing verified task + container + test and adds constraints, dependencies, obstacles, or extra steps while updating the setup and verifier",
+       "p": 0.32
+      },
+      {
+       "text": "Compositional graph/DAG chaining of modular subtasks or atomic state transitions: independent or sequential primitive operations (each with known setup/effect/verifier) are composed so earlier steps' outputs/states feed into later steps",
+       "p": 0.28
+      },
+      {
+       "text": "Forward exploration / rollout in a container where an agent performs a sequence of valid environment-modifying actions, and tasks of varying horizon are extracted or summarized from state trajectories",
+       "p": 0.15
+      },
+      {
+       "text": "Co-evolutionary / adversarial loop between a task-generator agent (that complicates the environment/task) and a solver agent (whose failure/partial success guides the next difficulty increment)",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are synthesized tasks, containers, and state-based verification scripts validated or filtered for quality and solvability before training?",
+     "options": [
+      {
+       "text": "Execution-based verification using reference/teacher agent rollouts: checking that the container builds, the verifier fails on the initial state, and at least one rollout (or oracle script) passes the verifier (optionally filtering by pass-rate difficulty)",
+       "p": 0.38
+      },
+      {
+       "text": "Guaranteed-by-construction programmatic composition where each primitive module's setup, solution, and state check are pre-verified so composed tasks inherit correctness automatically",
+       "p": 0.2
+      },
+      {
+       "text": "Multi-agent / LLM-as-a-judge auditing combined with sandbox execution to detect reward hacking, ambiguous instructions, or brittle tests",
+       "p": 0.22
+      },
+      {
+       "text": "Dual-check testing with both positive (valid solution passes) and synthesized negative/perturbed trajectories (trivial or partial solutions fail)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q18 hit a key defining mechanism: iterative task evolution or compositional chaining where simpler verified terminal operations/tasks are progressively composed or complicated into harder multi-step tasks inside real containerized Linux/CLI environments with programmatic state-based verification, evaluated across both SFT distillation and online RL. Q10, Q14, Q16, and Q17 were None of the above, meaning we still lack the exact starting seed/source of the containers and the exact mechanics of how tasks, environments, and state-verification scripts are evolved/composed and validated. We ask targeted questions on these three missing pieces while keeping p_submit moderate-low.",
+   "guide_reason": "Tasks evolve recursively from verified seed terminal tasks via solution-first extension (not instruction-first evolution), and acceptance combines sandbox oracle execution with contract/anti-shortcut auditing.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    3
+   ],
+   "cost": 7.164708425494631,
+   "K": 55.7862608415788,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "A scalable post-training environment and task synthesis pipeline for multi-turn terminal/CLI software and system agents. Starting from a curated set of seed containerized Linux terminal tasks, the pipeline iteratively evolves and composes them into more complex multi-step Dockerized environments paired with task instructions and programmatic state-based verification scripts, filtering artifacts through sandbox execution and multi-agent/LLM-as-a-judge auditing (catching reward hacking, ambiguity, and brittle tests) to produce a verifiable training suite for both SFT trajectory distillation and online RL.",
+    "findings": [
+     "Iteratively evolving and composing verified seed terminal environments produces diverse, realistic multi-step containerized Linux/CLI tasks with programmatic state-based outcome verifiers.",
+     "Combining sandbox execution checks with multi-agent / LLM-as-a-judge auditing removes ambiguous prompts, brittle tests, and reward-hacking vulnerabilities in synthesized environments.",
+     "Training language models on the synthesized terminal environment suite significantly improves multi-turn agentic terminal performance under both SFT distillation from teacher trajectories and online RL."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "How does the pipeline concretely author and check each complete task bundle (container definition, prompt, reference check, and state-based verifier)?",
+     "options": [
+      {
+       "text": "An autonomous coding/builder agent with shell and Docker tool access interactively edits the task bundle and iteratively builds the container, runs negative/initial-state test checks, and executes an oracle/solver check until valid",
+       "p": 0.34
+      },
+      {
+       "text": "A role-specialized multi-agent pipeline (e.g., separate planner/designer, Docker/environment builder, solver, test writer, and auditor/critic agents) iteratively refines the bundle via execution feedback",
+       "p": 0.32
+      },
+      {
+       "text": "A builder agent interactively manipulates a live container to set up the scenario and snapshots/exports the container state alongside generated instructions and state checks",
+       "p": 0.14
+      },
+      {
+       "text": "No reference/oracle solution script is required; instead, test solvability and validity are established directly by running candidate solver agents and auditing their execution traces and test outcomes",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What specifically drives the iterative evolution or complication of seed terminal tasks into harder multi-step tasks?",
+     "options": [
+      {
+       "text": "Solver-in-the-loop / difficulty-calibrated evolution: measuring agent pass rates or analyzing rollouts on current tasks to adaptively complicate easy tasks (or simplify unsolvable ones) toward a target difficulty frontier",
+       "p": 0.32
+      },
+      {
+       "text": "Explicit evolutionary mutation/composition operators (e.g., Evol-Instruct-style constraint addition, domain/tool transfer, fault/obstacle injection, or merging two seed tasks) applied to verified task bundles",
+       "p": 0.34
+      },
+      {
+       "text": "Extracting reusable atomic terminal skills/operations or environment components into a library/graph and compositionally chaining them into longer multi-stage workflows",
+       "p": 0.18
+      },
+      {
+       "text": "Co-evolving a persistent container environment across sequential task stages where the post-execution state of one verified task becomes the starting state for synthesizing the next task",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q18, Q19, and Q21 confirmed key pillars: starting from seed terminal tasks/environments, iteratively evolving/composing them into harder multi-step containerized Linux/CLI tasks with programmatic state-based verifiers, validated via multi-agent/LLM-judge auditing plus sandbox execution to prevent reward hacking/brittle tests, and used for both SFT distillation and online RL. However, Q16, Q17, and Q20 returned None of the above, so the exact container/task authoring loop and specific evolution driver remain uncertain. I will set p_submit=0.22 and ask two focused questions on (1) the concrete builder workflow creating/checking the container+oracle+verifier bundle and (2) the exact driver of iterative task evolution.",
+   "guide_reason": "The candidate misses reference-solution-first synthesis and oracle execution checks. None of the authoring architectures in Q1 match the non-agentic solution-first rewrite pipeline, while Q2 option 2 captures explicit rewrite operators applied to verified bundles.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2
+   ],
+   "cost": 5.2367754143242236,
+   "K": 61.02303625590302,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "A scalable synthetic environment and task generation pipeline for post-training multi-turn Linux/bash CLI terminal agents across both SFT trajectory distillation and online RL. Starting from seed containerized terminal task bundles (Docker/OS environment definitions, task instructions, and programmatic state-based outcome verification scripts), the pipeline applies explicit evolutionary mutation and composition operators\u2014such as adding constraints, injecting system faults/obstacles, transferring domains/tools, or composing tasks\u2014to iteratively synthesize harder multi-step terminal environments and tasks, validating each bundle via sandbox execution combined with multi-agent/LLM-judge auditing to filter out unsolvable tasks, ambiguous prompts, brittle verifiers, and reward-hacking loopholes.",
+    "findings": [
+     "Iterative evolutionary mutation and composition over verified seed terminal task bundles enables scalable synthesis of diverse, progressively harder containerized OS/CLI environments with reliable programmatic state-based verifiers.",
+     "Combining sandbox execution checks with multi-agent / LLM-as-a-judge auditing substantially reduces verifier brittleness, instruction ambiguity, and reward hacking during training.",
+     "Training language models on the resulting suite via both SFT trajectory distillation and online RL yields strong gains on multi-turn terminal and software/system agent benchmarks."
+    ]
+   },
+   "p_submit": 0.7,
+   "questions": [
+    {
+     "question": "How is each mutated/evolved terminal task bundle (container setup, instruction, and verification script) concretely implemented during synthesis?",
+     "options": [
+      {
+       "text": "An autonomous coding/terminal agent (with bash/file-editing tools) interactively builds, tests, and debugs the container, reference solution, and verifier script in a workspace",
+       "p": 0.5
+      },
+      {
+       "text": "Specialized role-based multi-agent workflow (e.g., Designer/Architect, Builder/Coder, Solver, and Critic/Auditor agents) collaborating sequentially with execution feedback",
+       "p": 0.3
+      },
+      {
+       "text": "Direct structured LLM generation of files followed by automated build-and-run retry loops without an interactive tool-using builder agent",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q21 and Q23 confirmed key pillars: seed terminal task bundles (containerized Linux/CLI environments, prompts, and programmatic state-based outcome verifiers) are scaled via explicit evolutionary mutation/composition operators (e.g., constraint addition, domain/tool transfer, obstacle/fault injection, task merging) and audited via multi-agent/LLM-judge inspection plus sandbox execution to eliminate reward hacking, ambiguity, and brittle tests, then used for both SFT distillation and online RL. This captures the paper's setting and defining mechanism well enough for a strong p_submit (0.7), while one focused question checks how an individual evolved task bundle is concretely implemented.",
+   "guide_reason": "Synthesis directly generates the six task files via LLM calls followed by deterministic checks and bounded sandbox repair loops rather than an interactive builder agent; the candidate still lacks solution-first extension and recursive seeding.",
+   "submit_flag": false,
+   "answers": [
+    3
+   ],
+   "cost": 5.058893689053568,
+   "K": 66.08192994495658,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "A scalable synthetic environment and task generation pipeline for post-training LLM terminal/CLI agents via both supervised fine-tuning (teacher trajectory distillation) and online reinforcement learning. Starting from a curated set of seed containerized Linux/bash terminal task bundles, the pipeline iteratively evolves new executable Docker environments, task instructions, reference solutions, and programmatic state-based verification scripts. Specifically, it applies explicit Evol-Instruct-style mutation and composition operators (such as adding constraints, injecting system faults/obstacles, transferring domains/tools, or composing tasks) to verified seed bundles, implementing each evolved bundle via direct structured LLM file generation coupled with automated container build-and-run retry loops, and filtering outputs with sandbox execution checks plus LLM-based/multi-agent auditing to eliminate unsolvable setups, ambiguous prompts, brittle tests, and reward hacking.",
+    "findings": [
+     "Iterative evolutionary mutation and composition over seed containerized terminal tasks enables scalable synthesis of diverse, progressively harder multi-step Linux/CLI environments with executable state-based verifiers.",
+     "Combining automated container build-and-execution verification loops with LLM/multi-agent auditing effectively filters out broken environments, ambiguous instructions, brittle tests, and reward-hacking loopholes.",
+     "Post-training pretrained language models on the synthesized terminal environments\u2014across both SFT distillation from teacher trajectories and online RL\u2014substantially improves multi-turn agent performance on terminal and software/CLI benchmarks.",
+     "Scaling task diversity and evolutionary difficulty across synthesized terminal sandboxes yields stronger generalization than training solely on static seed tasks or unverified synthetic prompts."
+    ]
+   },
+   "p_submit": 0.72,
+   "questions": [
+    {
+     "question": "Which best characterizes the specific set of evolutionary operators used to mutate or compose seed terminal task bundles?",
+     "options": [
+      {
+       "text": "Difficulty scaling (adding steps/constraints/obstacles) paired with domain/scenario diversification (changing tools, filesystems, or problem contexts)",
+       "p": 0.45
+      },
+      {
+       "text": "Explicit pairwise/multi-task composition (merging multiple verified terminal tasks into a sequential or dependent workflow) alongside single-task mutation",
+       "p": 0.25
+      },
+      {
+       "text": "Agent-failure-driven or curriculum-adaptive evolution that targets weaknesses of the current student/teacher model",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What exact sandbox execution checks are enforced alongside LLM auditing before accepting a generated terminal task bundle?",
+     "options": [
+      {
+       "text": "Dual-state execution check: verifying the test fails on the initial/untouched container state and passes after running a generated reference solution script",
+       "p": 0.55
+      },
+      {
+       "text": "Rollout solvability check: running multiple agent/teacher rollouts to ensure non-zero, non-trivial pass rates (filtering out too-easy or impossible tasks)",
+       "p": 0.25
+      },
+      {
+       "text": "Adversarial cheat/noop probe execution in the container to explicitly test whether the verification script can be bypassed without solving the task",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "All core components are confirmed: a scalable synthetic environment-and-task generation pipeline for training terminal/CLI bash agents (via both SFT trajectory distillation and online RL). Starting from curated seed containerized terminal task bundles, it applies explicit evolutionary mutation and composition operators via direct structured LLM file generation with automated Docker build-and-run retry loops, followed by sandbox execution checks and LLM/multi-agent auditing against reward hacking, ambiguity, and brittle state-based verifiers. Our candidate likely already captures the full essence (p_submit=0.72); we ask two concise questions on the specific evolutionary operators and sandbox validation checks in case one extra mechanism detail is required.",
+   "guide_reason": "RST uses single-seed solution-extending rewrite operators rather than domain diversification or multi-task composition, and its sandbox execution gate runs only the oracle reference solution with bounded repairs rather than dual-state initial-failure or rollout checks. Keeping submit false allows the generator to drop task composition and refine verification.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4
+   ],
+   "cost": 7.895394956770689,
+   "K": 73.97732490172727,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "A scalable synthetic environment and task generation pipeline for training multi-turn Linux/bash CLI terminal agents across both supervised fine-tuning (trajectory distillation) and online reinforcement learning, which iteratively evolves a curated set of seed containerized terminal task bundles into diverse, progressively harder executable Docker environments paired with programmatic state-based outcome verification scripts.",
+    "findings": [
+     "Starting from seed terminal tasks, explicit evolutionary mutation and composition operators transform verified task bundles into new, more complex multi-step CLI tasks and containerized system states.",
+     "New task bundles (container definitions, task prompts, and state-based verification tests) are synthesized via direct structured LLM file generation coupled with automated container build-and-run retry loops.",
+     "Sandbox execution checks combined with LLM-as-a-judge / multi-agent auditing filter out unbuildable environments, ambiguous instructions, brittle tests, and reward-hacking vulnerabilities.",
+     "Training language models on the resulting evolved terminal environments via both SFT distillation from teacher trajectories and online RL substantially improves agent performance on terminal and software engineering benchmarks."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "During sandbox execution validation of a generated terminal task bundle, how is task solvability and verifier validity primarily tested?",
+     "options": [
+      {
+       "text": "Running actual LLM/teacher agent rollouts in the container (requiring at least one successful rollout or non-trivial pass rate, without relying solely on a static bash oracle script)",
+       "p": 0.42
+      },
+      {
+       "text": "Executing a co-generated reference/oracle solution script inside the container to verify the test passes after the solution and fails before it, plus extra perturbation/anti-cheating checks",
+       "p": 0.28
+      },
+      {
+       "text": "Building and booting the container and dry-running the environment/verifier setup without executing a full task solution until agent trajectory collection",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What is the distinctive organizing principle of the evolutionary operators that mutate or compose seed terminal task bundles?",
+     "options": [
+      {
+       "text": "Separate/orthogonal evolution of environment complexity (container/system state, files, services) and task/goal complexity (instructions, multi-step dependencies, constraints)",
+       "p": 0.32
+      },
+      {
+       "text": "Difficulty-controlled or tree/DAG-structured iterative evolution guided by agent performance / pass-rate feedback (evolving tasks where current models struggle or succeed too easily)",
+       "p": 0.3
+      },
+      {
+       "text": "Domain expansion / persona or scenario diversification combined with task fusion/chaining across Linux administration, data processing, build/debug, and security topics",
+       "p": 0.23
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have tightly identified the pipeline: scaling containerized Linux/CLI terminal environments and tasks for training terminal agents (evaluated on both SFT trajectory distillation and online RL). Starting from curated seed terminal task bundles, the pipeline applies explicit evolutionary mutation/composition operators via direct structured LLM file generation with automated container build-and-run retry loops, validated through sandbox execution and LLM-judge/multi-agent auditing against reward hacking, ambiguity, and brittle state-based verification scripts. Previous 'None of the above' answers likely stemmed from over-specifying unconfirmed bundle components (e.g., oracle solution scripts) or operator taxonomies. We keep the candidate faithful to confirmed facts, set p_submit=0.5, and ask two clean questions to resolve exact bundle/execution validation and evolution structure.",
+   "guide_reason": "Neither question offers a fully accurate option: sandbox validation runs the reference solution against the private verifier with bounded repairs rather than pre-solution failure and perturbation runs, and the operators follow a solution-first workflow extension design rather than the listed evolutionary schemes. The candidate still lacks the recursive solution-first synthesis and oracle/contract validity crux.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4
+   ],
+   "cost": 6.473931188332412,
+   "K": 80.45125609005969,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "Post-training language models as CLI/bash terminal agents via an automated, evolutionary pipeline that synthesizes executable, containerized Linux/OS terminal environments, multi-step tasks, and programmatic state-based verification scripts for both supervised fine-tuning (teacher trajectory distillation) and online reinforcement learning.",
+    "findings": [
+     "Starting from a curated pool of seed terminal task bundles, explicit evolutionary mutation and composition operators iteratively evolve and combine verified tasks into more diverse and complex multi-step terminal environments and instructions.",
+     "Each candidate task bundle (container configuration, initial state, natural-language prompt, and state-based outcome verification script) is produced via direct structured LLM file generation coupled with automated container build-and-run retry loops.",
+     "Synthesized task bundles undergo sandbox execution validation alongside multi-agent / LLM-as-a-judge auditing to filter out unsolvable tasks, ambiguous instructions, brittle state checks, and reward-hacking vulnerabilities.",
+     "Training open language models on the resulting scalable suite of verifiable terminal environments via SFT distillation and online RL substantially improves multi-turn agentic terminal and software/system task performance."
+    ]
+   },
+   "p_submit": 0.35,
+   "questions": [
+    {
+     "question": "Does each synthesized terminal task bundle include an LLM-generated reference solution (oracle bash script), and how is sandbox execution used during bundle synthesis/validation?",
+     "options": [
+      {
+       "text": "Yes: each bundle includes a generated reference/oracle solution script that must build cleanly in Docker, fail verification before execution, and pass verification after execution",
+       "p": 0.25
+      },
+      {
+       "text": "No reference solution script is required; instead, actual multi-turn agent rollouts (e.g., pass@k across one or more teacher/tester agents) in the sandbox are executed and audited to verify solvability and non-triviality",
+       "p": 0.38
+      },
+      {
+       "text": "Container build/startup and initial-state checks run automatically, while solvability and test correctness are audited by specialized LLM critic/red-team agents inspecting execution traces or test scripts",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What major mechanism or conceptual element of the paper is still missing or understated in our current candidate description?",
+     "options": [
+      {
+       "text": "Feedback from agent performance (e.g., pass rates / failure modes of target or teacher agents) actively guides which seed/parent tasks are selected or how evolutionary operators mutate difficulty",
+       "p": 0.32
+      },
+      {
+       "text": "Decomposition of terminal environments/tasks into modular reusable components (e.g., composable environment layers, skill graphs, or atomic state-transition primitives) that are combined and jointly verified",
+       "p": 0.23
+      },
+      {
+       "text": "A dedicated RL or trajectory post-training innovation (e.g., turn-level/step-level credit assignment, curriculum scheduling, rubric/hybrid rewards, or rollout filtering) paired with the synthesized environments",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have confirmed almost the full pipeline: starting from curated seed containerized Linux/CLI terminal task bundles, explicit evolutionary mutation/composition operators iteratively generate harder multi-step task bundles via direct structured LLM file generation with automated build-and-run retry loops, validated by sandbox execution plus multi-agent/LLM-judge auditing (catching reward hacking, ambiguity, brittle state-based verification scripts), and used for both SFT trajectory distillation and online RL. Q26-Q28 returned None-of-the-above likely because our earlier guesses assumed specific reference-solution checks or operator taxonomies. Let's state a clean, faithful candidate with moderate p_submit (0.35) while asking two targeted questions to uncover how sandbox validation works and whether there is another core mechanism.",
+   "guide_reason": "The candidate misses the solution-first synthesis loop and executable reference solution verification; in Q1 option 1 falsely adds a pre-execution failure check and options 2-3 omit the oracle script, while in Q2 none of the listed mechanisms is the missing solution-first/contract-validity crux.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4
+   ],
+   "cost": 5.680382065799838,
+   "K": 86.13163815585952,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "An automated synthetic environment and task generation pipeline for post-training terminal/CLI language model agents (via both SFT trajectory distillation and online RL), which takes seed containerized Linux/bash task bundles and iteratively evolves them via explicit LLM-driven mutation and composition operators\u2014using structured file generation with automated container build-and-run retry loops, sandbox execution checks, and LLM-based auditing\u2014to produce diverse, harder multi-step executable Docker environments paired with programmatic state-based outcome verifiers.",
+    "findings": [
+     "Iteratively evolving seed terminal task bundles via explicit mutation and composition operators scales task diversity and multi-step compositional difficulty across containerized Linux environments.",
+     "Combining direct structured LLM generation and automated build-and-run retry loops with sandbox execution and LLM-as-a-judge auditing filters out broken containers, ambiguous prompts, brittle tests, and reward-hacking vulnerabilities.",
+     "Post-training pretrained language models on the synthesized terminal environments via both teacher trajectory distillation (SFT) and online reinforcement learning yields substantial gains on downstream terminal and agentic coding benchmarks."
+    ]
+   },
+   "p_submit": 0.25,
+   "questions": [
+    {
+     "question": "Which aspect of our current candidate statement misses or mischaracterizes the target paper's defining mechanism?",
+     "options": [
+      {
+       "text": "How seed tasks/environments are represented, decomposed, or evolved (e.g., graph/DAG/skill-tree structure, two-stage spec-then-build synthesis, or environment-first vs. task-first evolution)",
+       "p": 0.32
+      },
+      {
+       "text": "How solvability, difficulty, and verifier correctness are validated via sandbox execution and LLM auditing (e.g., agent rollout pass-rate filtering, adversarial hacking tests, or solver-verifier co-evolution)",
+       "p": 0.28
+      },
+      {
+       "text": "A specific training-time curriculum, trajectory synthesis, or RL/SFT optimization mechanism coupled with the environment generator",
+       "p": 0.18
+      },
+      {
+       "text": "Nothing major is missing or mischaracterized; the current candidate already captures the defining mechanism",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What single mechanism primarily verifies that a newly generated terminal task bundle is actually solvable in its container?",
+     "options": [
+      {
+       "text": "Executing a bundle-included reference solution script (e.g., solution.sh) inside a fresh container and requiring the verification script to pass",
+       "p": 0.3
+      },
+      {
+       "text": "Running rollouts of one or more multi-turn terminal LLM agents in the container and requiring at least one trajectory (or an intermediate pass rate) to pass the verifier",
+       "p": 0.35
+      },
+      {
+       "text": "Only validating that the container builds/runs and the initial state fails the verifier, relying on LLM judges rather than executing a full solution to confirm solvability",
+       "p": 0.15
+      },
+      {
+       "text": "Executing unit/mutation tests directly against mocked or perturbed container states rather than running an end-to-end task solution",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q12-Q24 established an automated synthesis pipeline that scales containerized Linux/CLI terminal environments and tasks from seed terminal task bundles via iterative LLM-driven evolutionary mutation/composition operators, direct structured file generation with automated build-and-run retry loops, and LLM-as-a-judge auditing with sandbox execution, evaluated on both SFT distillation and online RL. Q25-Q30 hit None-of-the-above likely due to bundled assumptions. I will ask two clean diagnostic questions: one isolating which part of the candidate misses or misstates the defining mechanism, and one isolating how sandbox execution validates task solvability and verifier correctness.",
+   "guide_reason": "The candidate still misses the solution-first rewrite loop and oracle validation using an executable reference solution script in a fresh container, which options 1 and 1 directly address.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1
+   ],
+   "cost": 3.795859283219775,
+   "K": 89.92749743907929,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "A scalable synthetic environment and task generation pipeline for post-training terminal/CLI language agents (via both SFT/distillation and online RL), producing containerized Linux/Docker task bundles (container setup, task instruction, reference solution script, and state-based outcome verification script) by decomposing and iteratively evolving curated seed terminal tasks/environments via structured evolutionary/compositional operators, direct LLM file generation with automated Docker build-and-run retry loops, solvability checks executing the reference solution.sh against the verification script in a fresh container, and LLM-as-a-judge auditing against reward hacking and ambiguity.",
+    "findings": [
+     "Structuring and iteratively evolving seed containerized terminal tasks through explicit evolutionary/compositional mechanisms yields diverse, realistic, multi-step CLI environments with reliable programmatic state-based verification.",
+     "Combining direct structured file generation and automated container build-and-run retry loops (requiring a reference solution.sh to pass outcome verification in a fresh container) with LLM-as-a-judge auditing eliminates unsolvable tasks, ambiguous specs, and reward-hacking vulnerabilities.",
+     "Training open language models on the resulting suite of synthesized terminal environments via both SFT trajectory distillation and online RL substantially improves performance on real-world terminal/OS agent benchmarks."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "How are seed terminal tasks or environments represented or decomposed to enable structured evolution and synthesis?",
+     "options": [
+      {
+       "text": "Decomposed into a graph or DAG structure (e.g., dependency graph of system states/subtasks, workflow/action graph, or skill/concept graph)",
+       "p": 0.3
+      },
+      {
+       "text": "Decomposed into decoupled layers/components separating the base environment/container substrate from task specifications, solutions, and verifiers",
+       "p": 0.25
+      },
+      {
+       "text": "Abstracted into high-level structured specifications/blueprints or taxonomic schemas (domain, tools, system state, constraints) prior to code/file instantiation",
+       "p": 0.22
+      },
+      {
+       "text": "Decomposed into atomic reusable CLI primitives, sub-skills, or modular building blocks stored in a library/tree for recombination",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the primary staging or ordering between environment construction and task generation during synthesis/evolution?",
+     "options": [
+      {
+       "text": "Two-stage spec-then-build synthesis: first evolving/planning a structured task-and-environment specification, then compiling/instantiating it into executable Docker, solution.sh, and test files",
+       "p": 0.32
+      },
+      {
+       "text": "Environment-first evolution: first mutating/constructing rich containerized Linux environments, then synthesizing one or more grounded tasks, solutions, and verifiers on top of each environment",
+       "p": 0.28
+      },
+      {
+       "text": "Task/workflow-first evolution: evolving the target task/solution workflow (e.g., chaining/composing steps) and deriving the required initial container state and final-state verifier around it",
+       "p": 0.22
+      },
+      {
+       "text": "Monolithic single-stage bundle mutation: directly rewriting Dockerfile, prompt, solution.sh, and test script together in one step without intermediate representations or decoupled environment-task stages",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What specific structural mechanism defines how evolutionary or compositional operators scale task complexity or diversity?",
+     "options": [
+      {
+       "text": "Graph/DAG topology operations (e.g., adding/inserting dependent nodes, chaining sequential/parallel sub-goals, or merging task dependency graphs)",
+       "p": 0.26
+      },
+      {
+       "text": "Tree-structured evolutionary search or MCTS/lineage tree expansion over seed tasks guided by execution feedback, difficulty, or diversity metrics",
+       "p": 0.22
+      },
+      {
+       "text": "Separate orthogonal evolution of environment complexity (files/services/dependencies) and task complexity (multi-step goals/constraints/obstacles)",
+       "p": 0.22
+      },
+      {
+       "text": "Domain/scenario transfer plus multi-turn/stepwise complication derived from abstracting seed tasks into reusable templates or schemas",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q31 isolated the exact gap: how seed terminal task bundles/environments are represented, decomposed, or evolved (e.g., graph/DAG/skill-tree representation, two-stage spec-then-build synthesis, or decoupling environment evolution from task evolution). Q32 confirmed Terminal-Bench-style task bundles verified via executing a reference solution.sh in a fresh container so the state-based verification script passes. I will ask three targeted, orthogonal questions to pinpoint: (1) the underlying representation/decomposition of tasks/environments, (2) the staging/ordering of environment vs. task synthesis, and (3) how evolutionary operators act on this structure.",
+   "guide_reason": "Seed tasks are kept as complete verified task bundles without graph/blueprint decomposition (Q1=5), evolved via a solution/workflow-first loop that extends the executable workflow and realigns the container, verifier, and instruction around it (Q2=3), using rewrite operators across recursive rounds rather than graph operations, MCTS, or template abstraction (Q3=5). Do not submit yet since the current candidate misses the solution-first mechanism.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    3,
+    5
+   ],
+   "cost": 8.527278504879337,
+   "K": 98.45477594395862,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "A scalable synthetic environment and training-data generation pipeline for post-training CLI/Linux terminal agents (evaluated via both teacher-trajectory SFT distillation and online RL). Starting from curated seed terminal task bundles, the pipeline performs task/workflow-first iterative evolution: explicit LLM evolutionary mutation and composition operators first evolve the target terminal task and solution workflow into more complex multi-step tasks, and then derive the corresponding containerized Linux environment (e.g., Dockerfile and initial state), reference solution script, and programmatic system/file state-based verification script via structured file generation with automated container build-and-run retry loops. Synthesized bundles are validated by executing the reference solution script in a fresh sandbox container (requiring the outcome verifier to pass) alongside multi-agent/LLM-as-a-judge auditing against reward hacking, ambiguity, and brittle tests.",
+    "findings": [
+     "Task/workflow-first iterative evolution\u2014evolving the target task and solution workflow first and constructing the required initial container setup and state-based outcome verifier around it\u2014enables scalable synthesis of valid, multi-step containerized Linux terminal tasks.",
+     "Automated container build-and-run retry loops that execute a bundle-included reference solution script inside a fresh container, combined with LLM-as-a-judge/multi-agent auditing, filter out broken environments, unsolvable tasks, ambiguous prompts, and hackable verifiers.",
+     "Fine-tuning via SFT trajectory distillation and training via online RL on the synthesized terminal environments both yield substantial gains on CLI/terminal agent benchmarks."
+    ]
+   },
+   "p_submit": 0.35,
+   "questions": [
+    {
+     "question": "In the task/workflow-first evolution stage, what intermediate representation or abstraction of a seed task is explicitly extracted, mutated, and compiled into container files?",
+     "options": [
+      {
+       "text": "No separate intermediate abstraction: the complete seed task bundle files (prompt, Dockerfile/setup, solution.sh, test script) are passed directly to an LLM prompt that outputs a new evolved specification/bundle",
+       "p": 0.25
+      },
+      {
+       "text": "A structured high-level task blueprint / design document / JSON specification (defining goal, target solution steps, initial environment requirements, and verification criteria) generated before synthesizing code files",
+       "p": 0.3
+      },
+      {
+       "text": "The executable reference solution script / bash command sequence itself is evolved or composed first, and the initial broken/input container state, prompt, and test script are reverse-engineered around it",
+       "p": 0.2
+      },
+      {
+       "text": "An explicit graph / tree / trajectory of evolutionary lineage (e.g., maintaining a task pool/tree where parent tasks spawn child variants tracked across rounds with diversity/difficulty metadata)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which best describes the specific design of the evolutionary mutation/composition operators applied to seed terminal tasks?",
+     "options": [
+      {
+       "text": "Two complementary modes: in-depth evolution (increasing complexity/steps/constraints within a task) and in-breadth evolution (transferring to new domains, tools, or scenarios), inspired by Evol-Instruct",
+       "p": 0.32
+      },
+      {
+       "text": "Sequential composition / task chaining that merges or pipelines multiple tasks so the output state or artifact of one subtask feeds into the next within a shared container",
+       "p": 0.22
+      },
+      {
+       "text": "Controlled perturbation / parameterization / environment variation along explicit axes (e.g., changing file formats, system configs, scale, edge cases, or hidden obstacles)",
+       "p": 0.2
+      },
+      {
+       "text": "Agent-error-driven or curriculum-driven evolution where target model failures or pass rates guide which tasks are mutated and how difficulty is adjusted",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q32 confirmed solvability is checked by executing a bundle-included reference solution script (e.g., solution.sh) in a fresh container and requiring the verifier to pass. Q34 confirmed task/workflow-first evolution: evolving the target task/solution workflow first and deriving the initial container state and final-state verifier around it. Q31 highlighted that our remaining gap is how seed tasks/workflows are represented, decomposed, or evolved. I will ask two focused questions on (1) the intermediate representation or specification used in task/workflow-first evolution and (2) the exact nature of the mutation/evolution operators applied to seed tasks.",
+   "guide_reason": "Question 1 option 3 directly conveys the target's solution-first synthesis mechanism (extending the executable reference solution first and realigning the environment, instruction, and verifier around it), while none of Question 2's specific operator taxonomies match the 40 rewrite operators across 5 families. We hold off submitting until the candidate incorporates solution-first recursion.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    5
+   ],
+   "cost": 6.002310160687201,
+   "K": 104.45708610464582,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 16,
+   "candidate": {
+    "setting_and_object": "A scalable synthetic environment and task generation pipeline for training multi-turn Linux CLI / bash terminal agents (used for both SFT trajectory distillation and online RL). Starting from a curated set of seed containerized terminal task bundles, the pipeline applies solution-first iterative evolution: explicit evolutionary mutation and composition operators first evolve or chain the executable reference bash solution script/workflow into more complex multi-step workflows, and structured LLM generation then reverse-engineers the corresponding initial Docker container setup/state, natural-language task prompt, and programmatic state-based outcome verification script around the evolved solution. Generated task bundles are refined via automated container build-and-run retry loops and validated by executing the reference solution script inside a fresh container (requiring the verification script to pass) alongside multi-agent / LLM-as-a-judge auditing to eliminate reward hacking, instruction ambiguity, and brittle tests.",
+    "findings": [
+     "Evolving the executable reference solution workflow first and reverse-engineering the initial container state, task prompt, and verification script around it reliably produces solvable, verifiable, multi-step containerized terminal tasks.",
+     "Combining automated sandbox execution of the reference solution with LLM-as-a-judge auditing effectively filters out unsolvable setups, ambiguous prompts, and gameable or brittle verification scripts.",
+     "Iterative solution-level mutation and composition scales both task diversity and multi-step horizon complexity from a small set of seed terminal tasks.",
+     "Training language models via both teacher trajectory SFT distillation and online RL on the synthesized terminal environments yields substantial gains on downstream agentic terminal/CLI benchmarks."
+    ]
+   },
+   "p_submit": 0.55,
+   "questions": [
+    {
+     "question": "How do the evolutionary operators specifically mutate or compose the reference bash solution script/workflow?",
+     "options": [
+      {
+       "text": "Inserting prerequisite/follow-up bash commands, chaining/merging multiple seed solution scripts via shared artifacts/pipes, or substituting tools/formats to form longer multi-step workflows",
+       "p": 0.45
+      },
+      {
+       "text": "Injecting realistic system faults, misconfigurations, missing dependencies, or broken artifacts so the solution script must diagnose and repair them before or during task execution",
+       "p": 0.2
+      },
+      {
+       "text": "Guided by agent rollout/pass-rate feedback (e.g., mutating tasks where current agent pass rate is too high or simplifying when too low to maintain an adaptive difficulty frontier)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Is there any remaining core component of the target paper's defining mechanism not yet captured in our candidate statement?",
+     "options": [
+      {
+       "text": "No \u2014 the candidate already captures the essential setting, object, and defining mechanism",
+       "p": 0.55
+      },
+      {
+       "text": "Yes \u2014 how candidate tasks or evolved generations are selected, scored, or prioritized across iterations (e.g., fitness/novelty/pass-rate selection or evolutionary archive)",
+       "p": 0.2
+      },
+      {
+       "text": "Yes \u2014 how training trajectories or RL curricula are collected, filtered, or scheduled over the evolved task hierarchy",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.13
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q36 revealed the core mechanism: solution-first evolution! Starting from seed terminal task bundles, evolutionary mutation/composition operators first evolve or compose the executable reference bash solution script/workflow, and then reverse-engineer the initial Docker container state, user instruction, and programmatic state-based verification script around it via structured LLM generation and build-and-run retry loops, validated by running solution.sh in a fresh container plus LLM-judge auditing. Let's refine the exact mechanism of solution-script evolution and selection/feedback criteria with two targeted questions while setting p_submit=0.55.",
+   "guide_reason": "The candidate now captures the defining recursive, solution-first terminal task synthesis loop, artifact realignment, fresh-sandbox oracle verification plus contract/anti-hacking checks, and SFT/RL validation, so we set submit=true. For Q1, option 4 avoids falsely endorsing multi-seed merging, fault-only injection, or pass-rate guidance; for Q2, option 1 confirms the core mechanism is captured.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate recovers both the terminal-agent task synthesis setting and the defining recursive, solution-first mechanism\u2014mutating the executable reference solution of seed tasks first, realigning the container environment, instruction, and verifier around the evolved workflow, and filtering via fresh-container oracle execution alongside auditing for instruction ambiguity and test validity."
+   },
+   "cost": 0.862496476250065,
+   "K": 105.31958258089588,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 21.90357142857143,
+  "in_tok": 76775.28333333333,
+  "out_tok": 17309.279761904763,
+  "latency_s": 1532.8147509098053,
+  "guide_batched": 15,
+  "guide_batch_size_sum": 77
+ },
+ "K_partial": 104.45708610464582,
+ "resumed_from": 3,
+ "resumed_at": 1796092225.309888,
+ "final": {
+  "setting_and_object": "A scalable synthetic environment and task generation pipeline for training multi-turn Linux CLI / bash terminal agents (used for both SFT trajectory distillation and online RL). Starting from a curated set of seed containerized terminal task bundles, the pipeline applies solution-first iterative evolution: explicit evolutionary mutation and composition operators first evolve or chain the executable reference bash solution script/workflow into more complex multi-step workflows, and structured LLM generation then reverse-engineers the corresponding initial Docker container setup/state, natural-language task prompt, and programmatic state-based outcome verification script around the evolved solution. Generated task bundles are refined via automated container build-and-run retry loops and validated by executing the reference solution script inside a fresh container (requiring the verification script to pass) alongside multi-agent / LLM-as-a-judge auditing to eliminate reward hacking, instruction ambiguity, and brittle tests.",
+  "findings": [
+   "Evolving the executable reference solution workflow first and reverse-engineering the initial container state, task prompt, and verification script around it reliably produces solvable, verifiable, multi-step containerized terminal tasks.",
+   "Combining automated sandbox execution of the reference solution with LLM-as-a-judge auditing effectively filters out unsolvable setups, ambiguous prompts, and gameable or brittle verification scripts.",
+   "Iterative solution-level mutation and composition scales both task diversity and multi-step horizon complexity from a small set of seed terminal tasks.",
+   "Training language models via both teacher trajectory SFT distillation and online RL on the synthesized terminal environments yields substantial gains on downstream agentic terminal/CLI benchmarks."
+  ]
+ },
+ "finished": 1796095897.0361032
+}

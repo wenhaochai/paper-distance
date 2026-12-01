@@ -1,0 +1,2046 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2608.20492",
+ "context": "2606.29526",
+ "seed": 3,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796099288.8350651,
+ "status": "passed",
+ "K": 152.22539262771375,
+ "relation": 4,
+ "context_dropped": true,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Addressing training-inference probability mismatch in LLM reinforcement learning by formulating monotonic improvement of the deployed inference policy as the explicit RL objective, realized via a two-step algorithm: (1) sampler-referenced policy updates with truncated importance sampling anchored to the rollout policy, and (2) post-synchronization inference-gap estimation on validation rollouts that gates checkpoint acceptance and rolls back bad updates.",
+    "findings": [
+     "Optimizing monotonic inference policy improvement yields higher reasoning accuracy and prevents late-training collapse under high training-inference mismatch (such as FP8 rollouts).",
+     "Sampler-referenced updates and inference-gap-gated rollback address complementary failure modes and both are needed for best performance.",
+     "Gated rollback succeeds due to informative inference-gap signal rather than merely reducing update frequency, outperforming matched random rollback.",
+     "Factorizing the trainer-to-sampler ratio and truncating only the pre-update mismatch weight outperforms clipping the full ratio or using untruncated importance weights."
+    ]
+   },
+   "p_submit": 0.06,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.07
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.11
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.14
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.28
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.4
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and model family studied in the target paper?",
+     "options": [
+      {
+       "text": "Text-only Large Language Models (autoregressive or diffusion LLMs)",
+       "p": 0.48
+      },
+      {
+       "text": "Multimodal / Vision-Language Models (VLMs, omni-models, image-text)",
+       "p": 0.18
+      },
+      {
+       "text": "Visual generation or perception models (image/video diffusion, 3D, vision backbones)",
+       "p": 0.14
+      },
+      {
+       "text": "Embodied AI, robotics, VLA, or classic/continuous control RL agents",
+       "p": 0.08
+      },
+      {
+       "text": "General deep learning / neural networks (architecture, optimization, theory across domains)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "What best describes the primary type of contribution of the target paper?",
+     "options": [
+      {
+       "text": "A new training, fine-tuning, or alignment/RL algorithm, objective, or data pipeline",
+       "p": 0.42
+      },
+      {
+       "text": "An inference-time method (decoding, test-time scaling/compute, routing, quantization, KV-cache/systems)",
+       "p": 0.22
+      },
+      {
+       "text": "A new model architecture, attention/sequence mechanism, or representation module",
+       "p": 0.14
+      },
+      {
+       "text": "An empirical study, diagnostic/mechanistic analysis, scaling law, or theoretical result",
+       "p": 0.13
+      },
+      {
+       "text": "A new benchmark, evaluation framework, environment, or dataset",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    },
+    {
+     "question": "Which specific technical problem area is central to the target paper?",
+     "options": [
+      {
+       "text": "Reinforcement learning / post-training for reasoning, agents, or preference alignment",
+       "p": 0.34
+      },
+      {
+       "text": "Pre-training, continual learning, data curation/mixing, or optimizer design",
+       "p": 0.16
+      },
+      {
+       "text": "Efficiency, compression, quantization, speculative decoding, or distributed training/serving systems",
+       "p": 0.18
+      },
+      {
+       "text": "Test-time reasoning, search, verification, self-correction, or multi-agent collaboration",
+       "p": 0.14
+      },
+      {
+       "text": "Safety, robustness, hallucination, interpretability, or knowledge editing/unlearning",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 1: We set our initial candidate to Paper A in case B is A itself, with a small p_submit (0.06) costing <0.09 bits if rejected. We assign balanced prior probabilities to relation_p, favoring unrelated/broad-area as instructed. We ask three orthogonal, high-entropy broad questions covering modality/domain, contribution type, and lifecycle/methodological stage to rapidly narrow the space regardless of how B relates to A.",
+   "guide_reason": "The target paper introduces OraRL, an RL post-training algorithm for Video MLLMs, sharing only the broad post-training/RL research area with context paper A.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    2,
+    1,
+    1
+   ],
+   "cost": 7.20763190966697,
+   "K": 7.20763190966697,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "Reinforcement learning with verifiable rewards (RLVR, such as GRPO) for Vision-Language Models (VLMs) to enhance multimodal reasoning by modifying the RL training objective or visual-text rollout mechanism so the model actively grounds reasoning in visual evidence rather than relying solely on text priors.",
+    "findings": [
+     "Standard text-style RLVR applied to VLMs suffers from visual neglect or shortcut reasoning where models ignore fine-grained visual information.",
+     "Incorporating a visual-aware reward, counterfactual visual perturbation, or active visual perception step into group-relative policy optimization improves multimodal reasoning accuracy.",
+     "The proposed post-training method generalizes across visual math, chart, and general VLM benchmarks."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What is the primary task capability or target behavior addressed by the VLM post-training method?",
+     "options": [
+      {
+       "text": "Multimodal reasoning (e.g., visual math, science, spatial, logic, or general image/chart QA with CoT)",
+       "p": 0.42
+      },
+      {
+       "text": "Interactive multimodal agents, GUI/web navigation, or interleaved visual tool use (e.g., crop, zoom, code execution, search)",
+       "p": 0.22
+      },
+      {
+       "text": "Preference alignment, faithfulness, or reducing object/visual hallucinations",
+       "p": 0.16
+      },
+      {
+       "text": "Video understanding, temporal reasoning, or omni-modal (audio-visual) reasoning",
+       "p": 0.1
+      },
+      {
+       "text": "Unified multimodal understanding and image generation / editing",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "Which RL or post-training algorithmic paradigm forms the backbone of the method?",
+     "options": [
+      {
+       "text": "Online RL with verifiable/rule-based outcome rewards (e.g., GRPO, REINFORCE, RLOO, PPO without learned critic)",
+       "p": 0.48
+      },
+      {
+       "text": "Direct Preference Optimization (DPO) or offline/iterative preference learning over chosen-rejected pairs",
+       "p": 0.18
+      },
+      {
+       "text": "Step-level RL, Process Reward Models (PRM), or tree search / MCTS",
+       "p": 0.14
+      },
+      {
+       "text": "Self-play, self-rewarding, or RL from AI/VLM judge feedback without ground-truth answers",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Where does the paper's main defining technical mechanism primarily operate?",
+     "options": [
+      {
+       "text": "Modifying the RL objective, advantage estimation, token-level credit assignment, or KL/entropy regularization",
+       "p": 0.28
+      },
+      {
+       "text": "Manipulating visual inputs (e.g., masking, counterfactual perturbations, resolution/cropping) to enforce visual grounding or contrast",
+       "p": 0.24
+      },
+      {
+       "text": "Rollout generation, data filtering/curriculum, difficulty sampling, or multimodal synthetic data pipeline",
+       "p": 0.2
+      },
+      {
+       "text": "Enabling interleaved visual-text chain-of-thought (generating visual tokens, bounding boxes, sketches, or tool-based image edits during reasoning)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "The target paper introduces a new training, alignment, or RL algorithm/objective/data pipeline for Multimodal/Vision-Language Models (VLMs), specifically in RL/post-training for reasoning, agents, or preference alignment. Next, I will disambiguate: (1) the target multimodal task/capability, (2) the RL/optimization paradigm (e.g., RLVR/GRPO, DPO, step-level/PRM, interactive tool/visual actions), and (3) where the core algorithmic innovation resides (visual grounding/perception contrast, RL advantage/loss formulation, rollout/data curriculum, or interleaved visual-text CoT).",
+   "guide_reason": "The target focuses on video understanding and temporal perception using GRPO-style online RL with a modified objective and decoupled advantage estimator.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    1
+   ],
+   "cost": 6.261266399245648,
+   "K": 13.468898308912618,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "Post-training multimodal large language models for video and temporal reasoning using online reinforcement learning with verifiable rewards (GRPO-style), introducing a modified RL objective and advantage/token-level credit assignment mechanism that enforces visual-temporal grounding rather than relying on text-only priors.",
+    "findings": [
+     "Standard outcome-reward RL (GRPO) on video reasoning suffers from language-prior shortcutting or poor credit assignment across visual-temporal reasoning tokens.",
+     "Modifying the advantage estimation or token-level objective to contrast or weight visual/temporal dependence improves video reasoning accuracy.",
+     "The method outperforms standard SFT and vanilla GRPO across multiple video understanding and temporal reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "What is the specific modality setting of the target paper?",
+     "options": [
+      {
+       "text": "Video-language understanding and temporal video reasoning (without audio as a central focus)",
+       "p": 0.65
+      },
+      {
+       "text": "Omni-modal or audio-visual-language reasoning (jointly reasoning over audio, video, and text)",
+       "p": 0.22
+      },
+      {
+       "text": "Unified image and video reasoning where the method targets both static and dynamic visual inputs",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "What core pathology or limitation of standard GRPO / verifiable RL on this modality directly motivates the method?",
+     "options": [
+      {
+       "text": "Visual neglect / language-prior shortcutting (models solve or update using text priors without truly attending to or relying on the video/audio)",
+       "p": 0.35
+      },
+      {
+       "text": "Coarse outcome-level credit assignment (uniform sequence-level advantage fails to distinguish perception/grounding tokens from reasoning tokens or penalizes partially valid steps)",
+       "p": 0.28
+      },
+      {
+       "text": "Exploration collapse, entropy dynamics, KL drift, or reasoning length/overthinking issues during RL",
+       "p": 0.16
+      },
+      {
+       "text": "Vanishing gradients / uninformative advantages when rollout groups have uniform (all-correct or all-wrong) rewards or imbalanced difficulty",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How does the core technical mechanism modify the RL objective, advantage, or update?",
+     "options": [
+      {
+       "text": "Counterfactual / perturbed-input contrast (comparing log-probs, rewards, or rollouts between the original video/audio and a masked, shuffled, degraded, or absent multimedia input)",
+       "p": 0.34
+      },
+      {
+       "text": "Token-level or span-level credit assignment / reweighting (assigning different weights, advantages, or KL/entropy terms to specific tokens using attention, entropy, log-prob ratios, or step structure)",
+       "p": 0.3
+      },
+      {
+       "text": "Modified group advantage normalization, reward shaping, or rollout group construction (e.g., cross-sample/cross-view grouping, asymmetric clipping, or difficulty-aware scaling)",
+       "p": 0.2
+      },
+      {
+       "text": "Auxiliary self-supervised / temporal-consistency / grounding loss or KL reference modification integrated directly into the RL policy gradient objective",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "The paper proposes an online verifiable-reward RL algorithm (like GRPO) for video/temporal or omni-modal reasoning in VLMs, specifically modifying the RL objective, advantage estimation, token-level credit assignment, or KL/entropy regularization. Key questions now: (1) exact modality/task focus (video vs audio-visual/omni), (2) the core failure mode of standard GRPO being fixed (e.g., text/language-prior shortcutting vs temporal grounding vs entropy/length collapse vs zero-variance groups), and (3) the exact mathematical modification to the objective/advantage/credit assignment.",
+   "guide_reason": "The candidate focuses on language-prior shortcutting rather than injecting ground-truth annotations as oracle rollouts with decoupled group advantage estimation and sign-balanced pruning. Option 1 identifies the video-language setting, Q2 is None of the above, and Q3 Option 3 captures rollout group construction and modified group advantage estimation.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    3
+   ],
+   "cost": 6.646166350461925,
+   "K": 20.115064659374543,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "An online reinforcement learning post-training method with verifiable rewards (GRPO-based) for video-language models on video understanding and temporal reasoning tasks, introducing a modified rollout group construction, reward shaping, or group advantage formulation tailored to temporal video inputs.",
+    "findings": [
+     "Standard GRPO post-training on video-language tasks suffers from suboptimal group rollouts or reward/advantage signals that fail to capture fine-grained temporal video structure.",
+     "Modifying how rollout groups are constructed across video views/frames or how rewards and group advantages are computed substantially improves temporal reasoning and general video understanding benchmarks.",
+     "The proposed RL objective outperforms supervised fine-tuning and vanilla GRPO baselines on multiple video QA and temporal grounding benchmarks."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "Which specific component within Q9's scope is the central defining mechanism of the method?",
+     "options": [
+      {
+       "text": "Constructing RL rollout groups across varied visual inputs of the same video (e.g., different frame samplings, temporal crops, shuffled/masked frames, or resolutions)",
+       "p": 0.32
+      },
+      {
+       "text": "Verifiable reward shaping via auxiliary temporal or structural signals (e.g., temporal IoU/grounding reward, frame-selection reward, length/consistency reward, or Dense/sub-question rewards)",
+       "p": 0.28
+      },
+      {
+       "text": "Modifying group advantage calculation, normalization, clipping, or sample/difficulty weighting on standard same-video rollouts",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What is the primary motivation or limitation of standard video RL / GRPO that the paper directly addresses?",
+     "options": [
+      {
+       "text": "Coarse binary outcome rewards fail to verify whether reasoning is temporally grounded in the relevant video timestamps/segments (or allow shortcut guessing)",
+       "p": 0.26
+      },
+      {
+       "text": "Sensitivity or high compute cost of video frame sampling / token budget (e.g., fixed frame count misses key events or wastes compute on easy videos)",
+       "p": 0.22
+      },
+      {
+       "text": "Low rollout diversity, reward sparsity, or poor gradient signal in GRPO groups (e.g., homogeneous rollouts, imbalanced task difficulty, or noisy advantage variance)",
+       "p": 0.24
+      },
+      {
+       "text": "Poor generalization between thinking/CoT reasoning and direct answering, or overthinking/hallucination on perceptual vs. temporal tasks",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How are video inputs handled across the rollouts in a group during RL training?",
+     "options": [
+      {
+       "text": "All rollouts in a group receive the exact same fixed video frames and prompt (standard single-view group rollout)",
+       "p": 0.42
+      },
+      {
+       "text": "Different rollouts (or paired groups) receive perturbed, subsampled, re-ordered, or multi-granularity views of the video",
+       "p": 0.36
+      },
+      {
+       "text": "The model dynamically selects, zooms into, or requests video frames/segments during or across rollouts",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Video-language understanding and temporal video reasoning trained via online RL with verifiable outcome rewards (GRPO-like). Core mechanism modifies group advantage normalization, reward shaping, or rollout group construction. Q8 answered None of the above, so we must pinpoint both the exact motivation/failure mode and which specific mechanism within Q9's bucket defines the paper (e.g., cross-view/frame-rate rollout grouping, temporal grounding reward shaping, or advantage scaling/normalization).",
+   "guide_reason": "The candidate treats rollouts as standard on-policy rollouts and misses injecting ground-truth annotations as oracle rollouts, decoupled advantage estimation, and sign-balanced pruning.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    3,
+    1
+   ],
+   "cost": 6.121398631659516,
+   "K": 26.23646329103406,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "Post-training Vision-Language Models for video understanding and temporal reasoning via Group Relative Policy Optimization (GRPO) with verifiable rewards, introducing a modified group advantage estimation, reward shaping, or rollout group construction mechanism over fixed-video rollouts to overcome low rollout diversity, reward sparsity, or poor group gradient signals.",
+    "findings": [
+     "Standard GRPO on video reasoning suffers from vanishing or noisy group-relative advantages due to homogeneous rollouts, sparse verifiable rewards, or imbalanced question difficulty.",
+     "Modifying how rollout groups, rewards, or group-relative advantages are constructed and weighted restores informative policy gradients on challenging video tasks.",
+     "The proposed RL post-training improves accuracy on both temporal video reasoning and general video understanding benchmarks compared to standard SFT and vanilla GRPO."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "Which exact component of the GRPO pipeline contains the core algorithmic modification?",
+     "options": [
+      {
+       "text": "How rollouts in a group are generated, sampled, or assembled (e.g., diverse prompting/modes, replay buffer, cross-question/batch grouping, or tree/step branching)",
+       "p": 0.25
+      },
+      {
+       "text": "How scalar rewards are computed or shaped for each rollout (e.g., auxiliary dense/partial reward, diversity/novelty bonus, length/confidence penalty, or task-specific reward)",
+       "p": 0.28
+      },
+      {
+       "text": "How advantages or loss weights are computed from group rewards (e.g., modified baseline/std normalization, sample/group reweighting, filtering, or asymmetric/decoupled PPO clipping)",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.19
+      }
+     ]
+    },
+    {
+     "question": "What primary signal or quantity drives this modification to rewards, advantages, or rollout groups?",
+     "options": [
+      {
+       "text": "Group-level pass rate / accuracy / reward variance (e.g., all-correct/all-wrong groups, sample difficulty, or dynamic group filtering/scaling)",
+       "p": 0.24
+      },
+      {
+       "text": "Rollout diversity, trajectory similarity, response length, or reasoning mode (e.g., direct vs CoT responses, semantic/n-gram diversity, or overlong/short responses)",
+       "p": 0.24
+      },
+      {
+       "text": "Temporal or task-specific grounding signals (e.g., timestamp IoU, keyframe/event localization, sub-question decomposition, or multi-task video reward balancing)",
+       "p": 0.22
+      },
+      {
+       "text": "Model probability, confidence, entropy, or reference/ground-truth trajectory likelihood (e.g., injecting ground-truth/SFT rollouts or confidence-weighted rewards/advantages)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How is the method specifically tailored or connected to video understanding?",
+     "options": [
+      {
+       "text": "The RL modification itself is largely general-purpose (applicable to verifiable RL broadly) or adapts reasoning modes (e.g., thinking vs non-thinking), demonstrated/analyzed specifically on video reasoning",
+       "p": 0.3
+      },
+      {
+       "text": "It uses video-specific rewards or structured outputs (e.g., temporal grounding timestamps/IoU, event ordering, or spatio-temporal perception + reasoning rewards)",
+       "p": 0.3
+      },
+      {
+       "text": "It addresses heterogeneity across distinct video task types or temporal scales (e.g., balancing perception vs reasoning, MCQ vs open-ended, or short vs long video tasks)",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: online verifiable RL (GRPO-style) for video-language understanding and temporal reasoning. Rollouts in a group share the exact same fixed video frames and prompt. Motivation is low rollout diversity, reward sparsity, or poor gradient signal in GRPO groups (homogeneous rollouts, imbalanced difficulty, or noisy advantage variance). Mechanism modifies group advantage normalization, reward shaping, or rollout group construction. Since prior specific guesses in Q10 failed, we partition the mechanism space cleanly along three axes: (1) which exact RL component is modified, (2) what signal drives the modification, and (3) what video tasks/rewards or training stages are central.",
+   "guide_reason": "OraRL modifies how rollout groups are assembled (injecting ground-truth annotations as oracle rollouts and pruning) alongside decoupled advantage estimation, driven by oracle-policy reward gaps rather than model likelihoods, and is a general RL mechanism demonstrated on video MLLMs.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    1
+   ],
+   "cost": 6.647467443327105,
+   "K": 32.883930734361165,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "An online verifiable reinforcement learning (GRPO-style) post-training algorithm demonstrated on video-language reasoning models that modifies how rollouts within a group are generated, sampled, or assembled (such as mixing reasoning modes like thinking vs. non-thinking, branching rollouts, or assembling off-policy/diverse trajectories) on the same fixed video and prompt to overcome low rollout diversity and vanishing group gradient signals.",
+    "findings": [
+     "Standard GRPO on video reasoning suffers from homogeneous rollouts or all-zero/all-one group rewards, leading to sparse learning signals and poor exploration.",
+     "Constructing or sampling diverse rollout groups (e.g., across reasoning modes, decoding configurations, or branched/historical trajectories) restores non-zero advantage variance and improves credit assignment.",
+     "The modified rollout group construction significantly improves temporal video understanding and general multimodal video reasoning benchmarks over vanilla GRPO."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "How specifically are rollouts in a GRPO group generated, sampled, or assembled in the target method?",
+     "options": [
+      {
+       "text": "Mixing or jointly sampling different reasoning modes (e.g., thinking/chain-of-thought rollouts and non-thinking/direct-answer rollouts) within or across groups",
+       "p": 0.24
+      },
+      {
+       "text": "Tree-structured, prefix-sharing, or intermediate-step branching rollouts (forking multiple continuations from shared partial reasoning prefixes)",
+       "p": 0.22
+      },
+      {
+       "text": "Maintaining a replay buffer, historical cache, or off-policy/reference-model anchor rollouts to mix with on-policy rollouts in the group",
+       "p": 0.16
+      },
+      {
+       "text": "Multi-temperature, adaptive decoding, or logit/token perturbation sampling across rollouts in the group to induce output diversity",
+       "p": 0.12
+      },
+      {
+       "text": "Iterative self-refinement, hint/critique injection, or multi-turn conditioned rollouts when initial group rollouts fail or lack variance",
+       "p": 0.11
+      },
+      {
+       "text": "Cross-question / batch-level group assembly or dynamic rollout allocation (sampling extra rollouts or regrouping across the batch)",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Does the method explicitly involve dual/hybrid reasoning modes (e.g., thinking vs. non-thinking / fast vs. slow / adaptive CoT)?",
+     "options": [
+      {
+       "text": "Yes \u2014 the method explicitly trains, mixes, or adaptively switches between thinking (CoT) and non-thinking (direct/concise) modes during RL",
+       "p": 0.35
+      },
+      {
+       "text": "No \u2014 all rollouts follow standard reasoning/generation without an explicit thinking-vs-non-thinking dual-mode formulation",
+       "p": 0.58
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Alongside rollout generation/assembly, how does the RL update compute advantages or policy gradients across the modified rollouts?",
+     "options": [
+      {
+       "text": "Standard group-relative normalization (mean/std over the newly constructed/mixed group), possibly with importance-sampling correction if off-policy/perturbed",
+       "p": 0.35
+      },
+      {
+       "text": "Step-level, prefix-level, or node-level advantage/value aggregation along branched or segmented trajectories",
+       "p": 0.24
+      },
+      {
+       "text": "Cross-mode or decoupled/hierarchical normalization (e.g., comparing thinking vs. non-thinking rewards to decide when thinking helps, or separate/joint baselines)",
+       "p": 0.22
+      },
+      {
+       "text": "Pairwise preference / contrastive or rank-based weighting constructed from the diverse rollouts",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: online verifiable RL (GRPO-style) for video-language reasoning using fixed video frames and prompt per group (Q12). It addresses low rollout diversity, reward sparsity, or vanishing/poor group gradient signal (Q11). Crucially, the core mechanism is in how rollouts in a group are generated, sampled, or assembled (Q13), and the RL modification is general-purpose or adapts reasoning modes (e.g., thinking vs non-thinking), demonstrated on video reasoning (Q15). Next, we pinpoint the exact rollout generation/assembly mechanism, how reasoning modes or branching/sampling work, and how the GRPO objective/advantage handles these rollouts.",
+   "guide_reason": "OraRL injects ground-truth annotations into the group as oracle rollouts rather than any of Q1's rollout generation mechanisms, does not use dual thinking/non-thinking modes (Q2=2), and uses a decoupled advantage estimator with a separate policy-only baseline (Q3=3).",
+   "submit_flag": false,
+   "answers": [
+    7,
+    2,
+    3
+   ],
+   "cost": 6.688156537003081,
+   "K": 39.572087271364246,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "An online verifiable reinforcement learning (GRPO-style) post-training algorithm for video-language reasoning models that overcomes low rollout diversity and vanishing/noisy group signals\u2014while keeping the exact same video frames and prompt per sample\u2014by generating or partitioning rollouts into structured sub-groups and applying decoupled or hierarchical advantage normalization (combining subgroup-level and group-level baselines).",
+    "findings": [
+     "Standard GRPO on video reasoning suffers from homogeneous rollouts and degenerate or poorly scaled group advantages when all responses share a single flat baseline.",
+     "Generating or partitioning rollouts into distinct subsets and computing hierarchical or decoupled normalized advantages preserves informative gradient signals and prevents policy collapse.",
+     "Although formulated as a general verifiable-RL rollout and advantage estimation mechanism, it yields consistent gains across temporal and general video reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "What induces variation across rollouts or defines the sub-groups/subsets used in the decoupled/hierarchical normalization?",
+     "options": [
+      {
+       "text": "Different decoding hyperparameters across rollouts/sub-groups (e.g., multiple sampling temperatures, top-p/top-k, or entropy/logit scaling)",
+       "p": 0.28
+      },
+      {
+       "text": "Partitioning generated rollouts by outcome/reward or correctness (e.g., positive vs. negative subsets, or reward-tier/rank clusters)",
+       "p": 0.22
+      },
+      {
+       "text": "Sampling from multiple policies or parameter states (e.g., current vs. reference/EMA/old policy, parameter noise, or multiple adapters/heads)",
+       "p": 0.16
+      },
+      {
+       "text": "Oversampling a larger pool of rollouts and subsampling/clustering a balanced or diverse group (e.g., semantic/length/answer clustering)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "How does the decoupled or hierarchical normalization compute the advantage of each rollout?",
+     "options": [
+      {
+       "text": "Combines intra-subgroup advantage (normalized within each subgroup) and inter-subgroup / global group advantage (comparing subgroup means or global mean)",
+       "p": 0.36
+      },
+      {
+       "text": "Normalizes each subgroup independently using only its own subgroup mean/std (decoupled per-subgroup baselines) before aggregating gradients",
+       "p": 0.22
+      },
+      {
+       "text": "Decouples positive and negative advantages (e.g., separate normalization, weighting, or baselines for above-mean/correct vs. below-mean/incorrect rollouts)",
+       "p": 0.18
+      },
+      {
+       "text": "Normalizes across two axes such as sample-level (within-question) and batch-level (across different questions in the minibatch)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "During rollout generation for a single prompt and video, how does the sampling procedure differ from standard i.i.d. single-policy single-temperature rollout generation?",
+     "options": [
+      {
+       "text": "Rollouts are still sampled independently in parallel from the current policy, but under varied sampling settings (e.g., temperature schedule/grid or logit perturbation)",
+       "p": 0.3
+      },
+      {
+       "text": "Rollouts are generated sequentially, iteratively, or conditionally on earlier rollouts in the group (e.g., repulsive/diverse decoding or adaptive resampling when all fail/succeed)",
+       "p": 0.22
+      },
+      {
+       "text": "More than G candidate rollouts (or multi-batch rollouts) are sampled standardly i.i.d., then filtered, grouped, or re-assembled before policy update",
+       "p": 0.22
+      },
+      {
+       "text": "Rollouts are sampled from a mixture of models/policies or injected with representation/feature/token perturbations during generation",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Video-language verifiable RL (GRPO-style) addressing low rollout diversity, reward sparsity, or poor group gradient signals. All rollouts for an instance receive the exact same video frames and prompt, without thinking-vs-non-thinking modes. Yet rollouts are generated/sampled/assembled in a modified way AND use decoupled/hierarchical normalization (separate/joint baselines across sub-groups or subsets). Likely candidates: multi-temperature/decoding-hyperparameter sub-groups, multi-policy/perturbed-weight rollouts, positive-vs-negative subset decoupled normalization, or two-stage/oversampled rollout selection. Let's pinpoint (1) what differentiates or partitions the rollouts, (2) the exact decoupled/hierarchical baseline/advantage formula, and (3) how rollout diversity is induced.",
+   "guide_reason": "The candidate frames decoupled normalization around policy rollout subgroups rather than injecting the ground-truth annotation as an oracle rollout alongside CoT-free policy rollouts with sign-balanced pruning.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5
+   ],
+   "cost": 8.665719147883326,
+   "K": 48.237806419247576,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "An online verifiable reinforcement learning post-training algorithm (built on GRPO) for video-language models on video understanding and temporal reasoning tasks, which modifies how rollout groups are structured/assembled for a fixed video-prompt input and applies a decoupled or hierarchical group advantage normalization to overcome low rollout diversity, reward sparsity, and noisy gradient signals.",
+    "findings": [
+     "Standard GRPO on video reasoning suffers from homogeneous rollouts, sparse or imbalanced rewards, and degraded group advantage signals.",
+     "Structuring rollouts and decoupling or hierarchically normalizing advantages across rollout subsets stabilizes policy optimization without requiring learned value critics or multi-view video perturbations.",
+     "The resulting general-purpose verifiable RL improvement yields consistent gains across temporal and general video reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "How are the rollouts associated with a prompt generated or collected to form the training group?",
+     "options": [
+      {
+       "text": "Standard independent full-trajectory sampling from the current policy, followed by post-hoc filtering, resampling, sub-grouping, or batch-level re-grouping",
+       "p": 0.25
+      },
+      {
+       "text": "Branching, prefix-sharing, or multi-stage/iterative generation where trajectories share prefixes, intermediate steps, or self-correction/refinement rounds",
+       "p": 0.27
+      },
+      {
+       "text": "Mixing rollouts from multiple sources, policies, or training steps (e.g., replay buffer/historical rollouts, teacher/reference/old policy, or ground-truth/guided trajectories)",
+       "p": 0.24
+      },
+      {
+       "text": "Modifying token decoding/exploration across rollouts or sub-groups (e.g., diverse temperatures/top-p, logit/attention perturbation, entropy/diversity-guided decoding, or Gumbel/beam sampling)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "In the decoupled or hierarchical advantage normalization (Q18), what defines the subsets, levels, or groups across which normalization occurs?",
+     "options": [
+      {
+       "text": "Correct/positive rollouts vs. incorrect/negative rollouts (or distinct reward/outcome tiers)",
+       "p": 0.24
+      },
+      {
+       "text": "Local prompt-level group statistics vs. global/batch-level or cross-prompt statistics (e.g., hierarchical prompt-and-batch normalization)",
+       "p": 0.24
+      },
+      {
+       "text": "Trajectory tree branches, shared prefixes, reasoning steps/segments, or multi-turn stages (e.g., hierarchical step/branch vs. trajectory-level normalization)",
+       "p": 0.25
+      },
+      {
+       "text": "Rollout provenance or generation source/hyperparameter (e.g., on-policy vs. off-policy/replay/guided, or distinct exploration/sampling sub-groups)",
+       "p": 0.19
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What rewards are used to compute the decoupled/hierarchical advantages?",
+     "options": [
+      {
+       "text": "Only standard rule-based verifiable outcome rewards (e.g., answer accuracy and optional format reward), with no extra reward terms",
+       "p": 0.45
+      },
+      {
+       "text": "Verifiable outcome rewards combined with an intrinsic/unsupervised signal from the model or rollouts (e.g., confidence/likelihood, entropy, length, or inter-rollout similarity/diversity)",
+       "p": 0.28
+      },
+      {
+       "text": "Verifiable outcome rewards combined with step-level, Monte-Carlo prefix value, or intermediate sub-goal/temporal grounding rewards",
+       "p": 0.19
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Previous questions missed what defines the rollout assembly/generation (Q13) and the decoupled/hierarchical normalization (Q18), while Q12 confirmed all rollouts in a group receive the exact same video frames and prompt, and Q17 ruled out thinking-vs-non-thinking modes. Because prior 'None of the above' options are hidden, I must partition the exact structural space cleanly: (1) whether rollouts for a prompt are generated independently in full vs branched/staged vs mixed across training steps/policies/batches, (2) what defines the partition/hierarchy in Q18's normalization, and (3) what concrete signal enters the reward/advantage.",
+   "guide_reason": "OraRL mixes on-policy rollouts with injected ground-truth oracle rollouts, decouples advantage estimation by rollout provenance (policy vs. oracle), and uses only standard verifiable task outcome rewards.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    4,
+    1
+   ],
+   "cost": 5.680826040273535,
+   "K": 53.91863245952111,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "Post-training video-language models for temporal video reasoning using verifiable outcome-reward reinforcement learning (GRPO), introducing a mixed-source rollout assembly mechanism paired with source-decoupled/hierarchical advantage normalization across on-policy and auxiliary/off-policy rollouts.",
+    "findings": [
+     "Standard on-policy GRPO for video reasoning suffers from homogeneous rollouts, sparse rewards, and vanishing or noisy group-relative gradient signals.",
+     "Combining on-policy rollouts with auxiliary rollouts from distinct policies, historical steps, or guided sources enriches group diversity and rescues informative training signals.",
+     "Normalizing advantages in a decoupled or hierarchical manner based on rollout provenance prevents distribution/reward-scale bias between on-policy and auxiliary trajectories while using only standard verifiable outcome rewards.",
+     "The resulting RL algorithm substantially improves video understanding and temporal reasoning performance across benchmarks compared to standard GRPO."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "What specific sources of rollouts are mixed together to form the training group for a prompt?",
+     "options": [
+      {
+       "text": "On-policy rollouts from the current policy mixed with historical/past rollouts from earlier training steps or a replay buffer of the same training run",
+       "p": 0.3
+      },
+      {
+       "text": "On-policy rollouts mixed with rollouts from an external/stronger teacher model, SFT/reference checkpoint, or heterogeneous model family",
+       "p": 0.25
+      },
+      {
+       "text": "On-policy rollouts mixed with hint-conditioned, ground-truth-guided, or privileged-information rollouts generated by the model itself",
+       "p": 0.2
+      },
+      {
+       "text": "Rollouts from multiple distinct policies trained simultaneously (e.g., an ensemble/population of peers, EMA/target policy, or distinct checkpoints)",
+       "p": 0.13
+      },
+      {
+       "text": "On-policy rollouts mixed with pre-collected offline dataset / ground-truth CoT demonstrations",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "How does the decoupled or provenance-based advantage normalization (Q18, Q23) compute advantages across the different rollout sources?",
+     "options": [
+      {
+       "text": "Each rollout source/sub-group normalizes rewards using its own within-source mean and std independently, before combining gradients",
+       "p": 0.24
+      },
+      {
+       "text": "Advantages are computed for one source relative to the other source's baseline (e.g., comparing on-policy against off-policy/reference mean, or vice versa) rather than a single pooled group mean",
+       "p": 0.24
+      },
+      {
+       "text": "Two-level / hierarchical normalization: combining within-source normalized advantages and cross-source (between-group or global) advantage/offset terms",
+       "p": 0.22
+      },
+      {
+       "text": "Pooled/joint mean baseline with source-specific variance scaling, reweighting, or sign/clipping masks (e.g., keeping only positive off-policy advantages)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "When and how are auxiliary/non-current-policy rollouts included and updated in the RL objective?",
+     "options": [
+      {
+       "text": "Mixed unconditionally for every training prompt in a fixed or scheduled ratio, using importance-sampling ratios (with clipping/shaping) on off-policy rollouts",
+       "p": 0.3
+      },
+      {
+       "text": "Injected conditionally only when on-policy rollouts fail or lack variance (e.g., all-wrong / zero-variance groups or low pass rate)",
+       "p": 0.28
+      },
+      {
+       "text": "Auxiliary rollouts are used only to compute baselines/advantages or select training samples, while policy gradients are taken only on on-policy rollouts (or vice versa without standard IS ratio)",
+       "p": 0.18
+      },
+      {
+       "text": "Mixed unconditionally for every prompt, updating off-policy rollouts via an SFT/NLL or unclipped/reweighted policy-gradient term",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Video-LLM verifiable RL (GRPO-style, standard accuracy/format rewards only, same fixed video frames & prompt per group, general-purpose RL mechanism demonstrated on video reasoning). Rollouts for a prompt mix multiple sources/policies/steps (Q22), and advantages use decoupled/hierarchical normalization grouped by rollout provenance/source (Q18, Q23) to address low diversity/sparse or homogeneous group signals (Q11). Next, pinpoint: (1) exact rollout sources being mixed, (2) exact decoupled/source-aware advantage normalization formula, and (3) how off-policy/mixed-source policy updates (importance weights, clipping, or conditional triggering) are handled.",
+   "guide_reason": "The candidate has mixed-source rollouts and provenance-decoupled normalization, but has not identified raw non-CoT ground-truth annotations as oracle rollouts, advantage inversion, or sign-balanced pruning. We reject CoT demonstrations in Q1, confirm evaluating against the other source's baseline rather than a pooled mean in Q2, and select None of the above in Q3.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    2,
+    5
+   ],
+   "cost": 9.498609162048067,
+   "K": 63.41724162156918,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "A reinforcement learning post-training method for video-language models on temporal video reasoning using verifiable outcome rewards, which mixes rollouts from distinct policy sources on the same video-prompt input and computes cross-source relative advantages (evaluating one source against the other source's reward baseline) rather than standard single-group GRPO normalization.",
+    "findings": [
+     "Standard single-source GRPO suffers from homogeneous rollouts, sparse learning signals, or poor baseline estimation on video reasoning tasks.",
+     "Computing advantages relative to a complementary policy source provides a more informative baseline and stronger gradient signal using only standard rule-based outcome rewards.",
+     "The resulting post-trained video-language model achieves stronger temporal reasoning and general video understanding performance than standard GRPO."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What is the exact nature of the multiple rollout sources/policies associated with a prompt?",
+     "options": [
+      {
+       "text": "The current policy paired with a frozen initial/reference/SFT policy or pre-computed offline reference rollouts",
+       "p": 0.22
+      },
+      {
+       "text": "Two distinct co-trained or asymmetrically updated policies (e.g., explorer vs. exploiter, dual actors, or fast policy vs. EMA/slow target policy)",
+       "p": 0.28
+      },
+      {
+       "text": "Current policy rollouts paired with rollouts from a different-capacity or different-architecture model (e.g., smaller/draft VLM, text-only LLM, or peer VLM ensemble)",
+       "p": 0.16
+      },
+      {
+       "text": "Multiple policy variants created via weight/activation perturbation, LoRA adapters/checkpoints, or checkpoint averaging/soups",
+       "p": 0.12
+      },
+      {
+       "text": "Rollouts from multiple rollout stages/iterations of the RL loop (e.g., stale/asynchronous rollout workers vs. fresh rollouts, or multi-turn/self-refinement stages)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How is the cross-source advantage (Q26) mathematically formulated?",
+     "options": [
+      {
+       "text": "Each rollout from source A has its reward compared against the mean (and optionally std) of source B's rewards on the same prompt, while source B is either not updated or symmetrically compared against source A",
+       "p": 0.35
+      },
+      {
+       "text": "Both within-source advantage (relative to own source's group mean) and cross-source advantage (difference between source means or relative to the other source) are combined hierarchically or additively",
+       "p": 0.3
+      },
+      {
+       "text": "Pairwise or preference-style reward differences are formed between rollouts from one source and rollouts from the other source",
+       "p": 0.15
+      },
+      {
+       "text": "One source acts purely as a deterministic/single-rollout or multi-rollout value baseline subtracted from the other source's rewards (REINFORCE/GRPO with external-source baseline)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are rollouts from the different sources used in the policy gradient loss update?",
+     "options": [
+      {
+       "text": "Only on-policy rollouts from the primary trained policy receive policy gradient updates; the other source's rollouts are only used to compute the baseline/advantage without direct gradient updates on them",
+       "p": 0.32
+      },
+      {
+       "text": "Rollouts from all mixed sources contribute to updating the single target policy (e.g., via off-policy importance sampling ratios, clipping, or positive-only/SFT-like weighting on non-current rollouts)",
+       "p": 0.3
+      },
+      {
+       "text": "Two separate policies (or policy heads/adapters) are each updated on their own respective rollouts using distinct objectives or cross-source advantages",
+       "p": 0.22
+      },
+      {
+       "text": "Which source's rollouts are updated (or how they are weighted) switches dynamically per prompt/step based on group reward statistics (e.g., only when on-policy mean is zero or below the other source)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q22, Q23, Q24, and Q26 establish the core structure: for the same fixed video and prompt, rollouts come from multiple sources/policies using standard verifiable rewards, and advantages for one source are computed relative to the other source's baseline rather than a single pooled group mean. However, Q25 (exact rollout sources) and Q27 (how sources enter the gradient update) hit 'None of the above'. We must partition the space of rollout sources, cross-source baseline/normalization formulas, and gradient update rules broadly and cleanly to pinpoint the exact mechanism.",
+   "guide_reason": "The candidate thinks the second rollout source is another model policy rather than injected ground-truth annotations (oracle rollouts), and misses sign-balanced pruning. Policy rollouts use an oracle-free own-source baseline modulated by the cross-source oracle-policy gap, and both sources update the target policy.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    2,
+    2
+   ],
+   "cost": 6.839802630807372,
+   "K": 70.25704425237656,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "Online verifiable reinforcement learning (GRPO-style post-training) for video-language understanding and temporal video reasoning, introducing a multi-source rollout mixing and hierarchical within-source plus cross-source advantage estimation framework.",
+    "findings": [
+     "For each prompt and fixed video input, the training group mixes on-policy rollouts with rollouts from additional provenance sources or past training steps, overcoming low rollout diversity and poor group gradient signals in standard GRPO.",
+     "Using only rule-based verifiable outcome rewards, advantages are computed by combining a within-source advantage (normalized relative to each source's own group mean) and a cross-source advantage (capturing the reward gap relative to the other source).",
+     "Rollouts from all mixed sources jointly update the single target video-language policy via off-policy-aware policy gradient updates, improving temporal reasoning and video understanding benchmarks."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which broad macro-category describes the provenance of the multiple rollout sources mixed for a prompt?",
+     "options": [
+      {
+       "text": "Past states/rollouts from the SAME RL training run (e.g., previous epochs, sliding window of past steps, EMA/lagging checkpoints, or async stale workers, with no external model or pre-RL dataset)",
+       "p": 0.3
+      },
+      {
+       "text": "A static pre-RL offline trajectory dataset (human/synthetic/SFT CoT traces) or frozen initial reference checkpoint mixed with current on-policy rollouts",
+       "p": 0.2
+      },
+      {
+       "text": "An external/distinct model or multiple heterogeneous/peer models (e.g., stronger teacher, distilled/auxiliary model, quantized/draft model, or co-evolving peer policies)",
+       "p": 0.18
+      },
+      {
+       "text": "Conditioning- or guidance-varied rollouts from the current policy (e.g., answer/hint/rationale-guided generation vs. unguided generation, evaluated on the original prompt)",
+       "p": 0.12
+      },
+      {
+       "text": "Hyperparameter- or decoding-varied sub-groups from the current policy (e.g., distinct temperatures, top-p/k configs, greedy vs. stochastic, or length budgets)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are the within-source and cross-source advantage components mathematically structured and combined?",
+     "options": [
+      {
+       "text": "Additive/weighted sum of a within-source normalized term (e.g., (r - mu_own)/sigma_own) and a cross-source gap or cross-baseline term (e.g., mu_own - mu_other, mu_own - mu_all, or r - mu_other)",
+       "p": 0.42
+      },
+      {
+       "text": "Asymmetric across sources: one source receives a cross-source or combined advantage while another source uses only within-source (or only cross-source) advantage",
+       "p": 0.2
+      },
+      {
+       "text": "Multiplicative, gated, or two-stage hierarchical scaling (e.g., scaling/gating within-source advantage by cross-source performance gap or normalizing across source-level statistics)",
+       "p": 0.2
+      },
+      {
+       "text": "Pairwise relative reward differences between individual rollouts across sources combined with intra-source comparisons",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are rollouts from the mixed sources weighted in the policy gradient loss for the target policy?",
+     "options": [
+      {
+       "text": "Importance sampling ratios pi_theta / pi_source (token- or sequence-level) with PPO/GRPO-style symmetric or asymmetric clipping across all rollouts",
+       "p": 0.36
+      },
+      {
+       "text": "Stabilized/reshaped off-policy weighting on non-current rollouts (e.g., truncated/one-sided IS weights, detached/shaped policy ratios, or positive-advantage SFT-like log-likelihood terms)",
+       "p": 0.26
+      },
+      {
+       "text": "Source-level adaptive loss weights, curriculum/annealing schedules, or conditional masking (e.g., filtering by positive advantage or group reward variance)",
+       "p": 0.2
+      },
+      {
+       "text": "Uniform standard GRPO policy gradient form without explicit cross-source importance-ratio correction beyond standard old-policy clipping",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What specific problem in Video-LLM GRPO primarily motivates mixing these rollout sources in the paper?",
+     "options": [
+      {
+       "text": "High computational cost of video rollout generation \u2014 reusing past/off-policy rollouts boosts sample efficiency and effective group size per training step",
+       "p": 0.3
+      },
+      {
+       "text": "Zero-variance / sparse-reward rollout groups and insufficient exploration \u2014 mixing diverse/guided/stronger or historical rollouts rescues vanishing gradients on hard or easy videos",
+       "p": 0.38
+      },
+      {
+       "text": "Training instability, entropy/diversity collapse, or off-policy distribution shift when naively pooling multi-source rollouts under a single group baseline",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q22, Q23, Q26, Q29, Q30 establish the core mechanism: for each prompt/video, rollouts from multiple sources/policies/steps are mixed to update a single target policy using only verifiable outcome rewards, with advantages combining both within-source (relative to own source mean) and cross-source (between-source) components. Since narrower source guesses in Q25/Q28 hit None of the above, Q31 uses exhaustive macro-categories for rollout provenance, while Q32, Q33, and Q34 pin down the exact advantage equation, off-policy loss weighting, and video-RL motivation.",
+   "guide_reason": "The candidate captures multi-source group mixing and decoupled within/cross-source advantages, but has not yet identified ground-truth non-CoT annotations as the injected oracle rollout or sign-balanced rollout pruning. Eliminating historical/CoT/teacher/guided sources in Q1 and confirming asymmetric cross-source vs combined advantages in Q2 points directly to singleton ground-truth oracle rollouts.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    2,
+    5,
+    4
+   ],
+   "cost": 12.331655727137045,
+   "K": 82.5886999795136,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "A reinforcement learning post-training method (built on GRPO with verifiable accuracy and format rewards) for Video-LLMs on video understanding and temporal reasoning, which mixes rollouts from multiple generation sources for the same video prompt and updates the target policy using an asymmetric hierarchical advantage estimation.",
+    "findings": [
+     "Standard GRPO on video reasoning suffers from low rollout diversity, sparse rewards, or weak gradient signal within homogeneous rollout groups.",
+     "Mixing rollouts from distinct provenance sources and computing asymmetric within-source and cross-source advantages improves credit assignment and exploration.",
+     "Updating the single target policy across all mixed rollout sources consistently improves temporal and general video reasoning benchmarks over standard GRPO."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "What fundamentally differentiates how rollouts in one source are produced compared to another source for the same video?",
+     "options": [
+      {
+       "text": "Different model parameters or weights generate them (e.g., distinct checkpoints/steps, reference/base/EMA/perturbed weights, quantized/draft actor, or peer/co-trained policy)",
+       "p": 0.28
+      },
+      {
+       "text": "Different input text, prefix, or conditioning tokens (e.g., partial reasoning prefixes, hints/rubrics/captions, question reformulations/MCQ-vs-freeform, or system instructions)",
+       "p": 0.28
+      },
+      {
+       "text": "Same exact current policy weights and same exact input prompt, but different decoding/sampling hyperparameters or logit transformations (e.g., greedy/low-temp vs. high-temp, top-p/k, or logit/attention perturbation)",
+       "p": 0.24
+      },
+      {
+       "text": "A single homogeneous rollout batch is generated first, then partitioned post-hoc into sub-groups (e.g., by correctness, length, confidence/entropy, or reasoning pattern) or mixed across different prompts",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "How many distinct rollout sources are mixed per prompt, and when are their rollouts generated?",
+     "options": [
+      {
+       "text": "Exactly 2 sources, with all rollouts freshly generated during the current training step/iteration",
+       "p": 0.44
+      },
+      {
+       "text": "Exactly 2 sources, combining freshly generated current-step rollouts with rollouts generated in earlier RL steps or pre-collected offline",
+       "p": 0.28
+      },
+      {
+       "text": "3 or more sources, with all rollouts freshly generated during the current training step/iteration",
+       "p": 0.12
+      },
+      {
+       "text": "3 or more sources, including rollouts from multiple earlier RL steps or offline/historical pools",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "In the asymmetric advantage formulation (Q29, Q32), how are within-source and cross-source statistics combined?",
+     "options": [
+      {
+       "text": "One source uses standard within-source GRPO normalization, while another source adds (or scales by) a cross-source term based on the difference or comparison between the sources' mean rewards",
+       "p": 0.36
+      },
+      {
+       "text": "One source uses within-source normalization, while another source normalizes its rewards directly against the first source's (or pooled group's) mean/std baseline combined with its own",
+       "p": 0.26
+      },
+      {
+       "text": "All rollouts get a within-source advantage, and only a subset (e.g., one source, or only positive/winning rollouts) additionally receives a group-level/cross-source advantage bonus or gating",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How does the policy gradient objective aggregate and weight the losses across the mixed rollout sources?",
+     "options": [
+      {
+       "text": "A unified PPO/GRPO surrogate loss over the combined group where every rollout uses its own behavior/generation probability in the importance ratio (with standard or asymmetric clipping)",
+       "p": 0.3
+      },
+      {
+       "text": "Separate per-source policy gradient / RL loss terms added together with fixed or scheduled scalar coefficients (e.g., L_total = L_source1 + lambda * L_source2)",
+       "p": 0.28
+      },
+      {
+       "text": "Adaptive/dynamic weighting or gating across sources based on batch/group reward statistics (e.g., source accuracy gap, zero-variance/all-wrong fallback, entropy, or KL)",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q22-Q32 establish a verifiable Video-LLM GRPO method that mixes rollouts from multiple sources per prompt, updates a single target policy on all sources, and uses an asymmetric hierarchical advantage combining within-source and cross-source terms. However, Q25/Q28/Q31/Q33/Q34 returned None of the above, meaning the exact distinction between rollout sources and loss weighting was missed. We use strict logical partitions across: (1) what fundamentally differentiates the sources (weights/model vs. input/prefix conditioning vs. decoding/sampling vs. post-hoc/cross-sample partitioning), (2) source cardinality and temporal freshness (2 vs. >=3 sources; fresh current-step vs. historical/offline), (3) mathematical form of the asymmetric cross-source advantage, and (4) how the policy gradient loss handles the sources.",
+   "guide_reason": "OraRL mixes freshly sampled on-policy rollouts with pre-collected offline ground-truth annotations injected as oracle rollouts (not model-generated), using an oracle-free policy baseline plus oracle-policy reward-gap modulation rather than within-source normalization on both sources.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2,
+    4,
+    3
+   ],
+   "cost": 10.597543837864446,
+   "K": 93.18624381737806,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "A verifiable-reward reinforcement learning (GRPO-style) post-training algorithm for Video-LLMs on video understanding and temporal reasoning that mixes two rollout sources per video prompt\u2014fresh on-policy rollouts and historical/offline rollouts\u2014using an asymmetric hierarchical advantage estimation (combining within-source and cross-source reward baselines) and dynamic reward-statistic-based gating/weighting across the two sources in the policy gradient objective.",
+    "findings": [
+     "Mixing current on-policy rollouts with historical or offline rollouts overcomes low rollout diversity and vanishing gradients (e.g., all-wrong or homogeneous groups) in standard Video-LLM GRPO.",
+     "Computing asymmetric decoupled advantages that combine within-source normalization with cross-source baseline comparison provides informative credit assignment even when one source lacks reward variance.",
+     "Dynamically weighting or gating the two rollout sources based on group reward/accuracy statistics stabilizes off-policy integration and prevents stale or suboptimal rollouts from degrading the policy as on-policy performance improves."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "What is the exact origin of the second (non-current-step) rollout source mixed with current on-policy rollouts for a prompt?",
+     "options": [
+      {
+       "text": "Historical rollouts from earlier RL training steps/epochs of the same evolving policy stored in a per-prompt memory/replay buffer (e.g., previous epoch's rollouts, recent window, or high-reward/correct historical trajectories)",
+       "p": 0.35
+      },
+      {
+       "text": "Offline pre-collected rollouts generated once before RL training by a stronger external teacher/proprietary model or synthetic reasoning distillation pipeline",
+       "p": 0.22
+      },
+      {
+       "text": "Offline pre-collected rollouts generated once before RL training by the initial/reference/base SFT VLM itself (serving as a fixed anchor/baseline rollout set)",
+       "p": 0.18
+      },
+      {
+       "text": "Rollouts generated by an EMA / lagged target policy or checkpoint saved periodically during RL training",
+       "p": 0.1
+      },
+      {
+       "text": "Pre-existing ground-truth / human-annotated or curated CoT demonstrations from an offline SFT dataset",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "In the asymmetric advantage formulation (Q29, Q32), how are advantages assigned to the two sources (on-policy vs. offline/historical)?",
+     "options": [
+      {
+       "text": "On-policy rollouts receive standard within-source group-normalized advantage, while offline/historical rollouts receive a combined (within-source + cross-source) advantage",
+       "p": 0.3
+      },
+      {
+       "text": "On-policy rollouts receive a combined (within-source + cross-source) advantage, while offline/historical rollouts receive only within-source group-normalized advantage",
+       "p": 0.25
+      },
+      {
+       "text": "On-policy rollouts receive a combined (within-source + cross-source) advantage, while offline/historical rollouts receive only a cross-source advantage (measured relative to the on-policy baseline)",
+       "p": 0.18
+      },
+      {
+       "text": "On-policy rollouts receive standard within-source advantage, while offline/historical rollouts receive only a cross-source advantage (measured relative to the on-policy baseline)",
+       "p": 0.12
+      },
+      {
+       "text": "Which source receives cross-source vs. within-source advantage switches dynamically depending on whether on-policy variance is zero (e.g., all-wrong/all-right)",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What specific statistic or condition drives the adaptive/dynamic weighting or gating across the two rollout sources in the loss (Q38)?",
+     "options": [
+      {
+       "text": "The mean reward / pass-rate gap or ratio between the two sources (e.g., downweighting or gating out offline/historical rollouts as on-policy mean reward catches up to or exceeds the second source)",
+       "p": 0.36
+      },
+      {
+       "text": "On-policy reward mean or variance alone (e.g., activating/upweighting the second source primarily on hard prompts where on-policy pass rate is zero or low, or variance vanishes)",
+       "p": 0.28
+      },
+      {
+       "text": "Policy divergence, likelihood ratio, or entropy of the rollouts under the current policy (e.g., KL/perplexity/IS-ratio gating or entropy-based balancing)",
+       "p": 0.16
+      },
+      {
+       "text": "Training step schedule combined with batch-level reward variance or effective sample ratio",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How is the cross-source advantage signal mathematically constructed and combined with the within-source advantage?",
+     "options": [
+      {
+       "text": "A weighted sum (convex/linear combination) of the rollout's within-source normalized advantage and a group-level mean reward difference between the two sources (e.g., mu_A - mu_B)",
+       "p": 0.28
+      },
+      {
+       "text": "A weighted sum of the rollout's within-source normalized advantage and the rollout's individual reward normalized against the OTHER source's (or pooled) mean and standard deviation",
+       "p": 0.28
+      },
+      {
+       "text": "Two-stage / hierarchical normalization: first normalizing or centering within a source, then scaling/shifting by cross-source or pooled statistics (or vice versa)",
+       "p": 0.18
+      },
+      {
+       "text": "Multiplicative modulation or clipping/rectification (e.g., gating within-source advantage by whether the rollout or source beats the other source's mean)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q36 confirms there are exactly 2 rollout sources per prompt: current-step on-policy rollouts and a second source from earlier RL steps or pre-collected offline. Q38 reveals adaptive/dynamic weighting or gating across the two sources based on group/batch statistics, alongside an asymmetric within-source + cross-source advantage formulation (Q29, Q32). Next, I will pinpoint: (1) the exact origin of the second rollout source, (2) which source gets the combined vs single advantage, (3) the mathematical structure of the cross-source + within-source advantage, and (4) the exact signal/condition driving the dynamic loss weighting/gating.",
+   "guide_reason": "The candidate still assumes historical or offline model rollouts rather than injecting non-CoT ground-truth annotations as oracle rollouts. We reject CoT demonstrations in Q1 while pointing to the oracle-policy gap, asymmetric decoupled advantages, and multiplicative directional gain.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    3,
+    1,
+    4
+   ],
+   "cost": 10.402684742049532,
+   "K": 103.58892855942759,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "A reinforcement learning post-training method for Vision-Language Models on video understanding and temporal video reasoning, building on verifiable outcome-reward GRPO. For each video prompt (using identical video frames and prompt across rollouts), training mixes two rollout sources: freshly sampled current-policy rollouts and pre-collected offline or historical rollouts. Rather than pooling all rollouts into a single group baseline, the method introduces an asymmetric provenance-aware advantage and adaptive source weighting: on-policy rollouts receive a combined within-source and cross-source advantage (modulated or rectified via cross-source comparison), while offline/historical rollouts receive only a cross-source advantage measured relative to the on-policy mean reward, and losses across sources are dynamically gated/weighted by the pass-rate/mean-reward gap between the two sources.",
+    "findings": [
+     "Standard GRPO on video reasoning suffers from sparse or zero-variance group rewards on hard prompts, while naive pooling of offline/historical and on-policy rollouts distorts advantages when source pass rates differ.",
+     "Assigning offline/historical rollouts purely a cross-source advantage relative to the on-policy baseline provides strong guidance when on-policy rollouts fail without requiring within-source offline variance.",
+     "Combining within-source and cross-source signals via multiplicative modulation or rectification preserves fine-grained relative ranking among on-policy rollouts while encouraging them to surpass the second source.",
+     "Dynamically downweighting or gating out the offline/historical source based on the inter-source mean-reward gap prevents stale or off-policy trajectories from constraining the policy once on-policy capability catches up."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "What is the lifecycle of the second (non-current-step) rollout source across RL training?",
+     "options": [
+      {
+       "text": "Static pre-collected offline trajectories constructed prior to the RL loop and kept fixed throughout RL training",
+       "p": 0.42
+      },
+      {
+       "text": "A dynamic buffer initialized with pre-collected offline trajectories before RL and updated/augmented with new rollouts during RL steps",
+       "p": 0.22
+      },
+      {
+       "text": "A purely online historical buffer/cache populated only during RL training from earlier RL steps/epochs (with no pre-collected offline trajectories at step 0) ",
+       "p": 0.3
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What model/process generates the trajectories in the second rollout source, and how are their rewards filtered?",
+     "options": [
+      {
+       "text": "Verified-correct / high-reward (or curated) reasoning trajectories from an external/stronger teacher model or human/synthetic annotation",
+       "p": 0.3
+      },
+      {
+       "text": "Verified-correct / high-reward trajectories generated by the target model itself (e.g., base/SFT checkpoint offline or past RL checkpoints/steps filtered by correctness/reward) ",
+       "p": 0.26
+      },
+      {
+       "text": "Unfiltered / mixed-reward rollouts (containing both correct and incorrect trajectories) generated by the target model itself",
+       "p": 0.2
+      },
+      {
+       "text": "Unfiltered / mixed-reward rollouts generated by an external/different model",
+       "p": 0.1
+      },
+      {
+       "text": "A hybrid combining external/teacher/annotated trajectories with self-generated target-model trajectories",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "How are the within-source and cross-source terms specifically formulated in the asymmetric modulated/rectified advantage (Q40, Q42)?",
+     "options": [
+      {
+       "text": "Multiplicative modulation/gating of the on-policy within-source advantage by a cross-source factor or mask (with no additive cross-source term on on-policy rollouts) ",
+       "p": 0.3
+      },
+      {
+       "text": "Additive or interpolated combination of within-source and cross-source terms on on-policy rollouts, where the cross-source signal (for on-policy and/or offline rollouts) uses clipping/rectification/thresholding against the other source's mean",
+       "p": 0.4
+      },
+      {
+       "text": "Nonlinear selection/clipping directly between within-source and cross-source advantage values (e.g., min, max, or sign-based piecewise replacement rather than addition or pure multiplication) ",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How is the policy gradient loss formulated at the token/sequence probability level for the second-source rollouts?",
+     "options": [
+      {
+       "text": "Off-policy importance sampling dividing by the original behavior/generator policy probability pi_behav (with standard, asymmetric, or unclipped ratio clipping) ",
+       "p": 0.34
+      },
+      {
+       "text": "Ratio against the current step's rollout policy pi_old or a self-shaped probability factor (e.g., pi/(pi + gamma)), without dividing by the original generator's pi_behav",
+       "p": 0.32
+      },
+      {
+       "text": "Direct advantage-weighted log-likelihood / SFT-style gradient (log pi_theta weighted by cross-source advantage and dynamic source weight, with no probability ratio) ",
+       "p": 0.26
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q40-Q42 revealed the core algorithmic structure: per prompt, current on-policy rollouts are paired with a second offline/historical rollout source. On-policy rollouts receive a combined within-source and cross-source advantage via multiplicative modulation or clipping/rectification, whereas second-source rollouts receive only a cross-source advantage relative to the on-policy baseline. Furthermore, source contributions in the loss are dynamically weighted/gated by the mean-reward/pass-rate gap between sources (phasing out the second source as on-policy performance catches up). Q39 eliminated our prior guesses on the second source's exact origin, so Q43-Q44 cleanly partition its lifecycle, producer, and filtering, while Q45-Q46 pin down the exact advantage rectification and off-policy loss ratio.",
+   "guide_reason": "The candidate still assumes offline/historical trajectories rather than static non-CoT ground-truth annotations injected as oracle rollouts, and lacks sign-balanced pruning. We clarify that the second source is fixed prior to RL, is not reasoning or model-generated trajectories, and multiplicatively modulates oracle-free policy advantages.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    6,
+    1,
+    4
+   ],
+   "cost": 10.811548473708175,
+   "K": 114.40047703313576,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "A hybrid off-policy and on-policy reinforcement learning framework (building on GRPO with rule-based verifiable outcome rewards) for video-language temporal reasoning, which pairs freshly sampled on-policy rollouts with static pre-collected offline trajectories on the same video-prompt inputs, using asymmetric cross-source advantage estimation and reward-gap-driven adaptive source modulation.",
+    "findings": [
+     "Mixing static pre-collected offline trajectories with online rollouts mitigates reward sparsity and low intra-group diversity when pure on-policy GRPO fails to explore effective video reasoning paths.",
+     "Computing offline advantages purely relative to the on-policy reward baseline while multiplicatively modulating on-policy within-source advantages by a cross-source factor aligns credit assignment across heterogeneous rollout sources.",
+     "Dynamically adjusting the contribution of offline versus on-policy rollouts based on their mean-reward/pass-rate gap automatically phases out offline guidance once on-policy competence catches up.",
+     "Applied to video-language models on temporal and general video reasoning benchmarks, the method consistently outperforms standard GRPO and naive SFT-then-RL pipelines."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Regardless of reward filtering, how are the static pre-collected offline trajectories (second source) originally generated or obtained prior to RL?",
+     "options": [
+      {
+       "text": "Sampled from a stronger external teacher model (e.g., larger proprietary/open VLM or text reasoning LLM)",
+       "p": 0.25
+      },
+      {
+       "text": "Sampled from the same base/initial VLM (or its cold-start SFT checkpoint) using standard video+prompt inputs prior to RL",
+       "p": 0.22
+      },
+      {
+       "text": "Generated using privileged auxiliary information during offline synthesis (e.g., ground-truth answers/hints, captions/subtitles, or denser video frames) that is removed during RL",
+       "p": 0.25
+      },
+      {
+       "text": "Constructed via multi-step search/tree rollout, iterative self-correction/refinement, or curated from existing CoT SFT annotations",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How do the multiplicative cross-source modulation on on-policy within-source advantages (Q45) and the reward-gap adaptive source weighting (Q41) relate mathematically?",
+     "options": [
+      {
+       "text": "They are unified: a dynamic coefficient based on the on-policy vs. offline mean-reward gap/ratio directly scales on-policy within-source advantages while a complementary/decaying weight scales offline cross-source advantages",
+       "p": 0.34
+      },
+      {
+       "text": "Separate mechanisms: on-policy within-source advantages are gated/masked by whether rollouts (or on-policy mean) beat/trail the offline baseline, while an additional loss weight balances the two sources",
+       "p": 0.26
+      },
+      {
+       "text": "On-policy within-source advantages are scaled by a cross-source variance/std or difficulty factor combining both sources, while offline rollouts are gated out once on-policy mean exceeds offline mean",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "In the policy gradient update for the static offline trajectories, how are token/sequence probabilities or importance ratios formulated?",
+     "options": [
+      {
+       "text": "Behavior-free policy shaping / regularized probability function of pi_theta alone (e.g., pi_theta / (pi_theta + gamma) or detached pi_theta weighting, without dividing by an offline generator policy)",
+       "p": 0.28
+      },
+      {
+       "text": "Ratio computed against the current step's pre-update policy pi_old or initial reference policy pi_ref evaluated on the offline trajectory tokens (e.g., pi_theta / pi_old or pi_theta / pi_ref)",
+       "p": 0.28
+      },
+      {
+       "text": "Sequence-level (or length-normalized geometric-mean) importance ratio rather than per-token probability ratio",
+       "p": 0.16
+      },
+      {
+       "text": "Token-selective masking or entropy/confidence-gated ratio (e.g., unclipped/asymmetric clipping or updating only high-entropy/pivotal tokens on offline rollouts)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "Which primary narrative or failure mode frames the motivation for combining static offline trajectories with on-policy GRPO in this paper?",
+     "options": [
+      {
+       "text": "Resolving zero-advantage / all-wrong exploration deadlocks on hard video reasoning prompts where on-policy rollouts receive uniform zero reward",
+       "p": 0.3
+      },
+      {
+       "text": "Harmonizing offline imitation/SFT and online RL into a unified curriculum that avoids SFT overfitting/entropy collapse while guiding early RL",
+       "p": 0.26
+      },
+      {
+       "text": "Mitigating visual ungroundedness / text-shortcut guessing or reasoning degradation under pure outcome-reward video RL",
+       "p": 0.2
+      },
+      {
+       "text": "Improving rollout computational efficiency in video RL by avoiding large numbers of expensive online video-LLM generations per step",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: Video-LLM temporal reasoning post-training via verifiable outcome-reward RL (GRPO-style) mixing 2 sources per prompt on fixed video frames: current on-policy rollouts and static pre-collected offline trajectories fixed throughout RL. Advantages are asymmetric: offline trajectories get cross-source advantage relative to the on-policy baseline, while on-policy rollouts have within-source advantage multiplicatively modulated/gated by a cross-source factor, alongside adaptive cross-source weighting driven by the mean-reward/pass-rate gap. Q44 and Q46 returned None of the above, so we now pinpoint: (1) exact origin of the offline trajectories, (2) exact cross-source multiplicative/weighting math, (3) exact probability/ratio formulation for offline trajectories, and (4) core motivating framing.",
+   "guide_reason": "The candidate captures pairing on-policy rollouts with a static reference source and cross-source advantage modulation, but has not yet identified the static trajectory as the direct ground-truth task annotation or sign-balanced rollout pruning. Selecting None of the above on Q1-Q4 steers the generator away from synthetic/teacher CoT trajectories and inaccurate advantage/ratio assumptions.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    4,
+    5,
+    5
+   ],
+   "cost": 11.64208818318658,
+   "K": 126.04256521632234,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 16,
+   "candidate": {
+    "setting_and_object": "A general-purpose reinforcement learning post-training algorithm demonstrated on Video-LLMs for video-language understanding and temporal reasoning, augmenting verifiable-reward GRPO by mixing freshly sampled on-policy rollouts with static pre-collected offline trajectories for the same video and prompt.",
+    "findings": [
+     "Replaces standard pooled group normalization with an asymmetric provenance-aware advantage: on-policy rollouts use within-source advantage multiplicatively modulated by a cross-source factor, while static offline trajectories use only a cross-source advantage measured relative to the on-policy baseline.",
+     "Applies adaptive dynamic weighting/gating across the on-policy and offline rollout sources in the policy gradient loss based on the reward/pass-rate gap between the two sources, gradually reducing reliance on offline guidance as on-policy performance catches up.",
+     "Uses only standard rule-based verifiable outcome rewards without auxiliary learned reward models or dual thinking/non-thinking modes.",
+     "Improves rollout signal quality, exploration on sparse-reward video reasoning tasks, and overall video understanding benchmark accuracy over standard GRPO."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "Which category describes how the static pre-collected offline trajectories (second source) are obtained prior to RL training?",
+     "options": [
+      {
+       "text": "Curated CoT / SFT training dataset annotations (e.g., cold-start SFT trajectories, human/GPT/teacher-annotated CoT traces from a reasoning dataset)",
+       "p": 0.25
+      },
+      {
+       "text": "Trajectories generated by an external stronger/larger VLM or reasoning LLM teacher on the RL training prompts",
+       "p": 0.18
+      },
+      {
+       "text": "Trajectories sampled offline from the initial/base/SFT model itself (e.g., via multi-sample pass@k, rejection sampling, caption/hint assistance, or temperature sweep)",
+       "p": 0.18
+      },
+      {
+       "text": "Trajectories synthesized via offline search, iterative self-refinement/critique, MCTS, or multi-agent collaboration",
+       "p": 0.14
+      },
+      {
+       "text": "Ground-truth dataset answers or template-formatted responses without model-generated multi-step reasoning traces",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How do the token or sequence probabilities of the static offline trajectories enter the policy gradient loss?",
+     "options": [
+      {
+       "text": "Unnormalized probability ratio (treating behavior prob as 1, i.e., pi_theta) or shaped/regularized ratio such as pi_theta / (pi_theta + gamma) (policy shaping / LUFFY-style)",
+       "p": 0.28
+      },
+      {
+       "text": "Importance ratio pi_theta / pi_behav using stored generation log-probabilities of the offline source (with clipping, truncation, or self-normalization)",
+       "p": 0.16
+      },
+      {
+       "text": "Standard PPO/GRPO ratio pi_theta / pi_theta_old (evaluating current-step old policy on offline tokens) or standard log-likelihood gradient log pi_theta",
+       "p": 0.18
+      },
+      {
+       "text": "Ratio relative to the frozen initial/reference policy pi_theta / pi_ref",
+       "p": 0.12
+      },
+      {
+       "text": "Token-selective weighting or masking (e.g., weighting tokens by entropy, confidence, perplexity, or KL divergence) multiplying log pi_theta or probability ratios",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are the on-policy modulated advantage A_on and the offline cross-source advantage A_off specifically defined from on-policy rewards r_on (mean mu_on) and offline rewards r_off (mean mu_off)?",
+     "options": [
+      {
+       "text": "A_on scales standard within-group advantage (r_on - mu_on)/sigma_on by a group-level factor of (mu_on, mu_off), while A_off is proportional to (r_off - mu_on) (possibly rectified/normalized)",
+       "p": 0.3
+      },
+      {
+       "text": "A_on modulates each individual rollout's within-group advantage based on comparing that rollout's r_on to mu_off (or r_off), while A_off compares r_off to mu_on",
+       "p": 0.22
+      },
+      {
+       "text": "Regime/indicator switching: A_off activates primarily when on-policy rollouts fail or have zero variance (mu_on = 0 or mu_on < mu_off), while A_on dominates otherwise",
+       "p": 0.2
+      },
+      {
+       "text": "A_on scales (r_on - mu_on) using a cross-source or pooled variance/spread factor involving r_off, while A_off measures (r_off - mu_on) normalized by spread",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "Which overarching problem framing best captures the paper's core motivation?",
+     "options": [
+      {
+       "text": "Unifying cold-start SFT / offline CoT supervision with online RL into a single stage to avoid forgetting, entropy collapse, or distribution shift of sequential SFT-then-RL",
+       "p": 0.24
+      },
+      {
+       "text": "Overcoming zero-reward / vanishing-gradient exploration bottlenecks on hard samples where on-policy rollouts all fail, without capping the policy at the offline teacher/data ceiling",
+       "p": 0.3
+      },
+      {
+       "text": "Preventing visual ungroundedness, hallucinated reasoning, or superficial shortcut exploitation during video RL",
+       "p": 0.16
+      },
+      {
+       "text": "Improving sample/compute efficiency of expensive video rollout generation during GRPO",
+       "p": 0.12
+      },
+      {
+       "text": "Mitigating off-policy distribution mismatch when learning from external/offline reasoning trajectories",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q40-Q45 confirmed a two-source GRPO framework for Video-LLMs combining current on-policy rollouts with static pre-collected offline trajectories: on-policy within-source advantages are multiplicatively modulated by a cross-source factor, offline trajectories receive a cross-source advantage relative to the on-policy baseline, and source weighting adapts to the reward gap. Q47-Q50 hit NOTA, indicating non-standard formulations for offline trajectory provenance, off-policy probability/ratio shaping, exact advantage equations, and motivation. We ask four clean partition questions to pin down these remaining core mechanisms.",
+   "guide_reason": "The candidate still frames the second source as generic offline trajectories rather than ground-truth annotations injected as CoT-free oracle rollouts, and omits advantage inversion and sign-balanced pruning. Q1=5 and Q4=4 directly point to CoT-free ground-truth annotations and rollout compute efficiency, while Q2=6 and Q3=5 reject unverified/overclaiming probability-ratio and isotropic scaling formulas.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    6,
+    5,
+    4
+   ],
+   "cost": 12.33511042976519,
+   "K": 138.37767564608754,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 17,
+   "candidate": {
+    "setting_and_object": "A compute- and sample-efficient reinforcement learning post-training method (built on GRPO with verifiable rewards) for video-language reasoning models that mitigates expensive video rollout generation and sparse/zero-variance group signals by combining a small or standard group of on-policy rollouts with static pre-collected template-formatted ground-truth dataset responses (without model-generated reasoning traces), using asymmetric provenance-aware advantage modulation and reward-gap-driven gating.",
+    "findings": [
+     "Augmenting on-policy video rollouts with static template-formatted ground-truth answers provides reliable directional learning signals when on-policy rollouts fail or have low diversity, without requiring costly teacher CoT distillation or large rollout groups.",
+     "An asymmetric cross-source advantage formulation multiplicatively modulates within-source on-policy advantages while assigning offline responses a cross-source advantage relative to the on-policy baseline.",
+     "Adaptive weighting/gating based on the reward gap between on-policy and offline responses naturally phases out reliance on non-reasoning offline answers as on-policy reasoning rollouts catch up to or exceed offline rewards.",
+     "Significantly improves video reasoning accuracy and rollout compute efficiency compared to standard GRPO."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "How are the static template-formatted offline trajectory/trajectories per video prompt constructed and rewarded (Q51)?",
+     "options": [
+      {
+       "text": "A single ground-truth answer response per prompt (without `<think>` trace) that receives lower total reward than a fully formatted correct on-policy rollout (e.g., accuracy reward only with zero format reward, or a discounted scalar < max on-policy reward)",
+       "p": 0.42
+      },
+      {
+       "text": "A single ground-truth answer response per prompt that receives the full maximum outcome reward (equal to the reward of a correct on-policy rollout)",
+       "p": 0.25
+      },
+      {
+       "text": "Multiple candidate template responses per prompt spanning both correct and incorrect answers (e.g., all multiple-choice options formatted as responses, yielding 0 < mu_off < 1)",
+       "p": 0.21
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How do the static offline response(s) enter the policy gradient loss computation (resolving Q46, Q49, Q52)?",
+     "options": [
+      {
+       "text": "Mixture / smoothed / regularized importance ratio on `(x, y_off)`, such as `pi_theta / ((1 - alpha) pi_old + alpha q_off)` or `pi_theta / (pi_old + eps)` or self-weighted `pi_theta^gamma * log pi_theta`, preventing off-policy ratio explosion",
+       "p": 0.3
+      },
+      {
+       "text": "Prefix-conditioned / grafted evaluation: evaluating `pi_theta` of the offline ground-truth answer conditioned on on-policy generated `<think>` reasoning prefixes `(x, z_on)` rather than on `x` alone",
+       "p": 0.22
+      },
+      {
+       "text": "Selective token masking or non-standard sequence normalization on `(x, y_off)` (e.g., computing log-prob or PPO/ref ratio strictly on answer-content tokens while masking template/format tokens, or sum/length-reweighted NLL)",
+       "p": 0.22
+      },
+      {
+       "text": "Contrastive, margin, or divergence-based objective pairing offline and on-policy log-probabilities (e.g., DPO/margin log-ratio or KL to reward-weighted target distribution)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "What is the structure of the multiplicative cross-source factor that modulates the on-policy within-source advantage A_on (Q45)?",
+     "options": [
+      {
+       "text": "A group-level scalar function of the source reward statistics (e.g., `mu_on` vs. `mu_off` and/or `sigma`) that scales all on-policy within-source advantages in the prompt group by the same factor",
+       "p": 0.44
+      },
+      {
+       "text": "A per-rollout factor or mask that depends on each individual on-policy rollout's reward `r_on,i` (or sign of `A_on,i`) relative to `r_off` / `mu_off` (e.g., asymmetric scaling/gating of positive vs. negative on-policy advantages)",
+       "p": 0.34
+      },
+      {
+       "text": "A factor involving policy likelihoods, importance ratios, entropy, or response length alongside the reward statistics",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the method primarily realize sample/compute efficiency in video GRPO (Q54)?",
+     "options": [
+      {
+       "text": "Enabling effective GRPO training with very small on-policy rollout group sizes per video (e.g., G=1 to 4 instead of 8-16), directly cutting per-step video rollout generation cost",
+       "p": 0.5
+      },
+      {
+       "text": "Using standard rollout group sizes, but achieving faster convergence in fewer RL steps/samples while avoiding any expensive SFT/CoT cold-start distillation stage",
+       "p": 0.3
+      },
+      {
+       "text": "Dynamically skipping or reducing on-policy rollout generation on prompts based on reward/confidence statistics",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q51 and Q54 are major breakthroughs: the method improves sample/compute efficiency of expensive video rollout generation during GRPO by augmenting on-policy rollouts with static template-formatted ground-truth dataset responses (without model-generated CoT traces). This explains how offline trajectories avoid teacher CoT distillation cost and why on-policy reward (which can earn format+accuracy reward or higher pass rate) catches up to or exceeds the offline baseline (Q41). Next we pin down: (1) whether offline responses are single GT (with partial/no format reward vs full reward) or multiple MC options, (2) how offline probabilities enter the loss (resolving Q46/49/52), (3) the multiplicative factor on A_on, and (4) small-group G vs step efficiency.",
+   "guide_reason": "The candidate captures oracle ground-truth injection and decoupled reward-gap advantage modulation, but still assumes CoT on-policy rollouts with discounted offline rewards and omits CoT-free sign-balanced rollout pruning. Answering Q1=2, Q2=5, Q3=2, and Q4=4 clarifies full-reward CoT-free oracle rollouts, directional gain modulation, and post-generation pruning.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    5,
+    2,
+    4
+   ],
+   "cost": 9.525788886738852,
+   "K": 147.90346453282638,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 18,
+   "candidate": {
+    "setting_and_object": "A sample- and compute-efficient online reinforcement learning framework (built on GRPO with verifiable outcome rewards) for video-language temporal reasoning, which augments each prompt's group of standard on-policy reasoning rollouts with a single static ground-truth answer response (without multi-step reasoning traces) assigned maximum reward, coupled with provenance-decoupled asymmetric advantage modulation and reward-gap-adaptive loss weighting.",
+    "findings": [
+     "Pairing on-policy video reasoning rollouts with a single static ground-truth response provides an informative learning signal relative to the on-policy baseline, overcoming sparse/homogeneous group rewards in video GRPO.",
+     "Asymmetric decoupled advantage estimation multiplicatively modulates each on-policy rollout's within-source advantage relative to the ground-truth reward while assigning the ground-truth response a cross-source advantage relative to the on-policy mean.",
+     "Adaptive weighting driven by the reward/pass-rate gap between the ground-truth response and on-policy rollouts automatically phases out offline supervision as the policy masters each prompt.",
+     "The method substantially improves training sample and compute efficiency on video understanding and temporal reasoning benchmarks compared to standard GRPO."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "Given that the offline trajectory is a single static ground-truth answer without a reasoning trace (Q51, Q55), how do its probabilities enter the policy gradient loss?",
+     "options": [
+      {
+       "text": "Grafting/appending the ground-truth answer onto on-policy generated reasoning prefixes (`<think>...</think>`) and updating answer-token probabilities conditioned on those prefixes",
+       "p": 0.25
+      },
+      {
+       "text": "Direct negative log-likelihood / SFT-style cross-entropy on `log pi_theta(y_gt | x)` (optionally answer-token-masked or length-normalized) weighted by A_off / the reward-gap gate, with no pi_old/pi_ref ratio",
+       "p": 0.22
+      },
+      {
+       "text": "Probability-weighted / self-damped log-likelihood on `y_gt | x` (e.g., `sg(pi_theta^alpha) * log pi_theta`, linear `pi_theta` / DFT, or focal `(1 - pi_theta)^gamma * log pi_theta`) without pi_old or pi_ref",
+       "p": 0.2
+      },
+      {
+       "text": "PPO/GRPO-style importance ratio `pi_theta / pi_old` or `pi_theta / pi_ref` (with or without clipping) computed via a forward pass directly on `y_gt | x`",
+       "p": 0.15
+      },
+      {
+       "text": "Pairwise contrastive / margin / DPO-style log-probability comparison between `y_gt` and the on-policy rollouts",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How does the per-rollout cross-source factor multiplicatively modulate each on-policy rollout's within-source advantage `A_on,i` (Q45, Q57)?",
+     "options": [
+      {
+       "text": "Gates/zeros out positive within-source advantages (`A_on,i > 0`) whenever `r_on,i < r_off` (e.g., preventing format-only or suboptimal wrong answers from getting positive reinforcement)",
+       "p": 0.32
+      },
+      {
+       "text": "Amplifies positive/correct on-policy advantages (`A_on,i > 0`) relative to negative ones, or downweights/masks negative `A_on,i < 0` based on the gap to `r_off`",
+       "p": 0.25
+      },
+      {
+       "text": "Amplifies negative/failed on-policy advantages (`A_on,i < 0`) based on `r_off - r_on,i` while leaving correct rollouts (`r_on,i = r_off`) unscaled (factor = 1)",
+       "p": 0.18
+      },
+      {
+       "text": "Applies a smooth continuous per-rollout factor depending on `(r_on,i, r_off, mu_on)` that rescales both positive and negative `A_on,i` without hard 0/1 gating",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How is the target improvement in sample/compute efficiency for video GRPO (Q54) specifically realized and demonstrated?",
+     "options": [
+      {
+       "text": "Salvaging zero-variance / all-wrong rollout groups so expensive video rollouts are not wasted (avoiding rollout resampling/rejection and converging in fewer RL steps)",
+       "p": 0.34
+      },
+      {
+       "text": "Enabling strong performance with very small on-policy rollout group sizes `G` per video prompt (e.g., 2-4 rollouts instead of 8-16)",
+       "p": 0.22
+      },
+      {
+       "text": "Shortening generated response/CoT token lengths during rollouts (reducing decoding compute/latency while improving or preserving accuracy)",
+       "p": 0.16
+      },
+      {
+       "text": "Training with fewer video frames / lower visual token budget per rollout during RL, or far fewer training samples/epochs overall",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know the method targets sample/compute-efficient GRPO for video-language reasoning (Q7, Q54) by pairing on-policy rollouts with a single static ground-truth answer response per prompt (without a reasoning trace) that receives maximum outcome reward (Q43, Q51, Q55). On-policy within-source advantages are multiplicatively modulated per rollout relative to the ground-truth reward (Q45, Q57), while the ground-truth response gets a cross-source advantage relative to the on-policy mean and is dynamically gated by the source reward gap (Q40, Q41). Only Q56 came after discovering Q51. Next we resolve: (1) how the ground-truth response enters the policy gradient loss, (2) the exact per-rollout modulation on A_on, and (3) how compute/sample efficiency is realized.",
+   "guide_reason": "The candidate recovers the central organizing mechanism of injecting a non-CoT ground-truth annotation as a max-reward rollout into each on-policy GRPO group with a policy-only decoupled baseline and oracle-policy reward-gap modulation; for the remaining micro-level questions, none of the concrete options fully match the gold summary.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate accurately captures the setting of sample-efficient GRPO post-training for video MLLMs and recovers the defining mechanism of injecting ground-truth responses into on-policy rollout groups paired with an oracle-free decoupled baseline and oracle-policy reward-gap advantage modulation, omitting only the secondary sign-balanced pruning detail."
+   },
+   "cost": 4.321928094887363,
+   "K": 152.22539262771375,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 23.24523809523809,
+  "in_tok": 100326.79047619048,
+  "out_tok": 25081.47619047619,
+  "latency_s": 2455.9051599502563,
+  "guide_batched": 18,
+  "guide_batch_size_sum": 93,
+  "errors": 1
+ },
+ "K_partial": 147.90346453282638,
+ "final": {
+  "setting_and_object": "A sample- and compute-efficient online reinforcement learning framework (built on GRPO with verifiable outcome rewards) for video-language temporal reasoning, which augments each prompt's group of standard on-policy reasoning rollouts with a single static ground-truth answer response (without multi-step reasoning traces) assigned maximum reward, coupled with provenance-decoupled asymmetric advantage modulation and reward-gap-adaptive loss weighting.",
+  "findings": [
+   "Pairing on-policy video reasoning rollouts with a single static ground-truth response provides an informative learning signal relative to the on-policy baseline, overcoming sparse/homogeneous group rewards in video GRPO.",
+   "Asymmetric decoupled advantage estimation multiplicatively modulates each on-policy rollout's within-source advantage relative to the ground-truth reward while assigning the ground-truth response a cross-source advantage relative to the on-policy mean.",
+   "Adaptive weighting driven by the reward/pass-rate gap between the ground-truth response and on-policy rollouts automatically phases out offline supervision as the policy masters each prompt.",
+   "The method substantially improves training sample and compute efficiency on video understanding and temporal reasoning benchmarks compared to standard GRPO."
+  ]
+ },
+ "finished": 1796106920.7163365
+}

@@ -316,6 +316,33 @@ F['fig-relq'] = {'title': T('Relation answers for 1,226 paper pairs', '1,226 对
                              'marks': [{'type': 'line', 'color': INK, 'width': 1.0, 'alpha': 0.5, 'pts': [[-0.6, 0.5], [2.6, 0.5]]}] + am}]}
 print('relq', kept, [round(r1[g]['auc_relation'], 2) for g in grp], [round(r1[g]['auc_cosine'], 2) for g in grp])
 
+# 10d. Q11b: conditional cost over the full cosine range (data/emb_range_eval.json, scripts/emb_range_eval.py)
+ER = json.load(open(f'{ROOT}/data/emb_range_eval.json'))
+PR = ER['pairs']; m1 = ER['main']['P1']
+def er_pts(kept):
+    return [[r['cos'], round(math.exp(r['ln_ratio']), 3)] for r in PR if r['kept'] == kept]
+sp = [[round(math.exp(r['halves'][k][0]), 3), round(math.exp(r['halves'][k][1]), 3), r['kept']] for r in PR for k in ('1v2', '1v3', '2v3')]
+xs = [r['cos'] for r in PR]; ys = [r['ln_ratio'] for r in PR]; n = len(xs); mx = sum(xs) / n; my = sum(ys) / n
+b1 = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs); b0 = my - b1 * mx
+fit = [[x, round(math.exp(b0 + b1 * x), 3)] for x in (0.3, 0.8)]
+r_sh = ER['main']['P3']['pooled']['one_seed_r']
+F['fig-embrange'] = {'title': T('Conditional cost over the cosine range', '整个余弦范围上的条件代价'),
+    'quantity': [T('K(B | A) / K(B)', 'K(B | A) / K(B)'), T('Ratio in seed t', '种子 t 的比值')],
+    'xlabel': T('Left: cosine(A, B); right: ratio in seed s', '左：余弦相似度(A, B)；右：种子 s 的比值'), 'cols': 2, 'height': 240,
+    'legend': [[T('A kept', '保留 A'), BLUE, 'dot'], [T('A dropped', '删除 A'), GREY, 'dot']],
+    'panels': [{'xlim': [0.25, 0.85], 'ylim': [0.55, 1.8], 'ylog': True, 'yticks': ticks([0.6, 0.8, 1, 1.25, 1.6]), 'xticks': ticks([0.3, 0.4, 0.5, 0.6, 0.7, 0.8]),
+                'label': T(f"Slope {m1['slope_pooled_per_0.1cos']:+.2f} per 0.1 cosine", f"斜率每 0.1 余弦 {m1['slope_pooled_per_0.1cos']:+.2f}"),
+                'marks': [{'type': 'line', 'color': INK, 'width': 1.0, 'alpha': 0.5, 'pts': [[0.25, 1], [0.85, 1]]},
+                          {'type': 'line', 'color': INK, 'width': 1.5, 'alpha': 1.0, 'pts': fit},
+                          {'type': 'dots', 'color': GREY, 'r': 4.5, 'pts': er_pts(False)},
+                          {'type': 'dots', 'color': BLUE, 'r': 4.5, 'pts': er_pts(True)}]},
+               {'xlim': [0.25, 4], 'ylim': [0.25, 4], 'xlog': True, 'ylog': True, 'yticks': ticks([0.25, 0.5, 1, 2, 4]), 'xticks': ticks([0.25, 0.5, 1, 2, 4]),
+                'label': T(f"Split-half r {r_sh:+.2f}", f"两半相关 r {r_sh:+.2f}"),
+                'marks': [{'type': 'line', 'color': INK, 'width': 1.0, 'alpha': 0.5, 'pts': [[0.25, 0.25], [4, 4]]},
+                          {'type': 'dots', 'color': GREY, 'r': 3, 'pts': [[a, b] for a, b, k in sp if not k]},
+                          {'type': 'dots', 'color': BLUE, 'r': 3, 'pts': [[a, b] for a, b, k in sp if k]}]}]}
+print('embrange', m1['slope_pooled_per_0.1cos'], r_sh, min(min(a, b) for a, b, _ in sp), max(max(a, b) for a, b, _ in sp))
+
 # 11. the original Priced Guidance scaffold on Carbon (all roles), test87, against the paper's five models (data/test87_eval.json)
 T87 = json.load(open(f'{ROOT}/data/test87_eval.json'))
 MODELS = [('carbon', 'Carbon'), ('opus', 'Opus 5'), ('fable', 'Fable 5.1'), ('astra', 'Astra'), ('glm', 'GLM 5.3'), ('sol', 'Sol')]
@@ -353,7 +380,7 @@ def summ(xs, planned):
     done = [x for x in xs if x['status'] != 'running']
     t0 = min(x['started'] for x in xs); t1 = max([x.get('finished') or x['started'] for x in done] or [time.time()])
     return {'games': f'{len(done)} of {planned}', 'passed': sum(x['status'] == 'passed' for x in done),
-            'calls': sum(x['stats'].get('calls', 0) for x in xs), 'start': iso(t0), 'end': iso(t1) if len(done) >= planned else None, 'last': iso(t1)}
+            'calls': round(sum(x['stats'].get('calls', 0) for x in xs)), 'start': iso(t0), 'end': iso(t1) if len(done) >= planned else None, 'last': iso(t1)}
 
 
 def orig_row(pack='test87', planned=87):
@@ -401,14 +428,16 @@ REC = [
          **{**orig_row(), 'end': '2026-11-30T12:25'}, figs=['fig-orig'], state='Done'),
     dict(name=T('Relation-only screen, 1,226 pairs', '只问关系的筛查，1,226 对论文'), proto=T('Guide answers the fixed relation question only', 'guide 只回答固定的关系问题'),
          games='2452 of 2452', passed='', calls=2452, start='2026-11-30T19:15', end='2026-11-30T20:20', figs=['fig-relq'], state='Done'),
+    dict(name=T('Cost over the full cosine range, 8 papers', '整个余弦范围上的代价，8 篇论文'), proto=T('Fixed relation question, batched guide', '固定的关系问题，合并 guide 调用'),
+         **summ(rowset('emb_range'), 144), figs=['fig-embrange'], state='Done'),
 ]
-EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/06a6e4d/{}'   # the public export commit (scripts/export_public.py)
+EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/ebaf0a7/{}'   # the public export commit (scripts/export_public.py)
 CODE = [('scripts/memo_batch.py', 'data/memo/scores.csv'), ('scripts/kpg.py', 'runs/val1'), ('scripts/kpg2.py', 'runs/val2'),
         ('scripts/kpg3.py', 'runs/val3'), ('scripts/kpg3.py', 'runs/bench_kpg3'), ('scripts/kpg4.py', 'runs/bench_kpg4'),
         ('scripts/kpg2.py', 'runs/heldout_kpg2'), ('scripts/kpg3.py', 'runs/heldout_kpg3'), ('scripts/knoise.py', 'runs/bench_kpg3'),
         ('scripts/guide_batch.py', 'runs/bench_kpg3_gb'), ('scripts/kpg3.py', 'runs/novelty'),
         ('scripts/priced_guidance_carbon.patch', None), ('scripts/orig_batch.py', 'data/test87_eval.json'),
-        ('scripts/relq.py', 'runs/relq')]
+        ('scripts/relq.py', 'runs/relq'), ('scripts/emb_range_eval.py', 'runs/emb_range')]
 for r, (code, data) in zip(REC, CODE if os.environ.get('KYD_CODE_LINKS') else []):   # set once the repo is public
     r['code'] = ([[T('Code', '代码'), EXPORT.format('blob', code)],
                   *([[T('Data', '数据'), EXPORT.format('blob' if '.' in data.split('/')[-1] else 'tree', data)]] if data else [])] if code else

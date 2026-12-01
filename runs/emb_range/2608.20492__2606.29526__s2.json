@@ -1,0 +1,1281 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2608.20492",
+ "context": "2606.29526",
+ "seed": 2,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796095943.4608607,
+ "status": "passed",
+ "K": 93.07409949413237,
+ "relation": 4,
+ "context_dropped": true,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Addressing training-inference mismatch in LLM reinforcement learning (where separate training and rollout engines assign different probabilities to trajectories even with synchronized weights), the paper proposes Monotonic Inference Policy Improvement (MIPI) and its two-step algorithm MIPU: (1) a sampler-referenced policy update using truncated importance sampling anchored at the rollout policy while clipping the training-side update ratio, and (2) an inference-gap-gated acceptance step that estimates the post-update inference gap on validation rollouts and rolls back trainer, optimizer, and inference engine if the proxy falls below an annealed tolerance.",
+    "findings": [
+     "Optimizing for monotonic improvement of the deployed inference policy via sampler-referenced updates and gap-gated rollback yields higher accuracy and prevents late-training collapse under severe mismatch (e.g., FP8 rollouts).",
+     "Candidate update quality (Step 1) and gap-gated rollback (Step 2) address distinct failure modes and are both necessary for best performance.",
+     "The benefit of rollback comes from the structured post-update inference-gap signal rather than simply rejecting updates at random.",
+     "Factorizing the trainer-to-sampler ratio and truncating only the pre-update mismatch weight outperforms clipping or leaving unbounded the full ratio."
+    ]
+   },
+   "p_submit": 0.1,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.1
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.12
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.13
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.15
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.5
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and model family studied in the target paper?",
+     "options": [
+      {
+       "text": "Text / code autoregressive Large Language Models (including reasoning LLMs and LLM agents)",
+       "p": 0.48
+      },
+      {
+       "text": "Multimodal / Vision-Language Models (VLMs, omni-models, image-text or video-text)",
+       "p": 0.18
+      },
+      {
+       "text": "Generative vision / audio / 3D / video models (diffusion, flow matching, autoregressive visual generation)",
+       "p": 0.14
+      },
+      {
+       "text": "Robotics, embodied AI, world models, or classic RL / control policies",
+       "p": 0.07
+      },
+      {
+       "text": "General deep learning / neural network theory, optimization, or architectures not tied to a single modality",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What is the primary type of contribution of the target paper?",
+     "options": [
+      {
+       "text": "A new training, post-training, or alignment algorithm / loss / optimization method",
+       "p": 0.34
+      },
+      {
+       "text": "A new inference-time method, decoding / test-time compute strategy, or serving / compression system",
+       "p": 0.22
+      },
+      {
+       "text": "A new model architecture, representation, module, or parameterization",
+       "p": 0.16
+      },
+      {
+       "text": "A benchmark, dataset, evaluation framework, or empirical / mechanistic study of model behavior",
+       "p": 0.16
+      },
+      {
+       "text": "A theoretical analysis / formal impossibility or convergence guarantee as the central result",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "Which specific topic area best matches the target paper's core problem?",
+     "options": [
+      {
+       "text": "RL post-training, preference optimization, or verifiable-reward reasoning (e.g., GRPO/PPO/DPO)",
+       "p": 0.25
+      },
+      {
+       "text": "Test-time scaling, search, verification, self-correction, or multi-turn agentic tool use / memory",
+       "p": 0.18
+      },
+      {
+       "text": "Efficiency, quantization, sparsity, KV-cache / long-context attention, distillation, or systems",
+       "p": 0.18
+      },
+      {
+       "text": "Pretraining data curation, scaling laws, optimizer dynamics, or continual learning",
+       "p": 0.12
+      },
+      {
+       "text": "Safety, alignment, hallucination, interpretability, or steering / unlearning",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 1. Set candidate to Paper A so that if B is A itself, the guide can immediately accept. Set p_submit near the prior of B=A (~0.10). Ask orthogonal broad questions covering modality/domain, primary contribution type, and stage of the ML pipeline, ensuring high entropy reduction regardless of the relation to Paper A.",
+   "guide_reason": "Target shares only the broad RL post-training area with MIPI, targeting sample-efficient RL post-training for video MLLMs rather than training-inference engine mismatch.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    2,
+    1,
+    1
+   ],
+   "cost": 8.919293224468053,
+   "K": 8.919293224468053,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "A reinforcement learning with verifiable rewards (RLVR / GRPO-style) post-training algorithm for Vision-Language Models (VLMs) that modifies reward/advantage estimation or visual grounding during reasoning rollouts to prevent language-prior shortcuts and improve multimodal reasoning.",
+    "findings": [
+     "Standard RL post-training on VLMs suffers from weak visual grounding or suboptimal credit assignment across multimodal reasoning steps.",
+     "Modifying the RL objective or advantage signal with modality-aware or step-aware feedback substantially improves visual reasoning benchmarks.",
+     "The method outperforms standard GRPO/DPO baselines without requiring costly human annotations."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "Which optimization framework is the target method primarily built upon or modifying?",
+     "options": [
+      {
+       "text": "Online RL with verifiable or rule-based rewards (RLVR, e.g., GRPO, REINFORCE, PPO without a learned neural reward model)",
+       "p": 0.55
+      },
+      {
+       "text": "Offline or iterative direct preference optimization (e.g., DPO, SimPO, KTO, contrastive preference losses)",
+       "p": 0.22
+      },
+      {
+       "text": "RL or search guided by a learned reward model, critic, or process reward model (PRM)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary task setting or capability targeted in the multimodal model?",
+     "options": [
+      {
+       "text": "Multimodal/visual chain-of-thought reasoning on static images (e.g., visual math, science, logic, chart/diagram QA)",
+       "p": 0.42
+      },
+      {
+       "text": "Interleaved visual reasoning, tool use, or active perception (e.g., cropping, zooming, drawing, GUI/agentic actions)",
+       "p": 0.18
+      },
+      {
+       "text": "Mitigating visual hallucination, improving visual faithfulness/grounding, or general VLM alignment",
+       "p": 0.16
+      },
+      {
+       "text": "Video understanding, temporal grounding, or audio-visual / omni-modal reasoning",
+       "p": 0.12
+      },
+      {
+       "text": "Unified multimodal understanding and visual generation (or autoregressive/diffusion image generation)",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What core problem or failure mode does the method primarily diagnose and address?",
+     "options": [
+      {
+       "text": "Text/language-prior bias or visual neglect (solving or reasoning without genuinely attending to or relying on visual evidence)",
+       "p": 0.3
+      },
+      {
+       "text": "Coarse or noisy credit assignment / advantage estimation (e.g., trajectory-level outcome reward failing to distinguish good/bad tokens, steps, or Perception vs. Reasoning)",
+       "p": 0.28
+      },
+      {
+       "text": "Poor exploration, low rollout diversity, entropy collapse, or sample inefficiency (e.g., zero-variance groups, hard/easy prompt imbalance)",
+       "p": 0.22
+      },
+      {
+       "text": "Reward hacking, length bias, overthinking, or unfaithful chain-of-thought rationales",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Where does the core algorithmic mechanism primarily intervene?",
+     "options": [
+      {
+       "text": "Input/context manipulation or counterfactual comparison (e.g., masking/perturbing/removing images or visual tokens to measure visual reliance or create pairs)",
+       "p": 0.25
+      },
+      {
+       "text": "Reward shaping or dense/step/token-level advantage redistribution (modifying rewards or advantages before the policy update)",
+       "p": 0.3
+      },
+      {
+       "text": "Policy optimization objective itself (e.g., modified clipping, importance sampling, KL/entropy regularization, or token-wise loss reweighting)",
+       "p": 0.22
+      },
+      {
+       "text": "Rollout generation, tree/group sampling strategy, or curriculum/data filtering during training",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "The paper proposes a post-training/alignment algorithm in RL or preference optimization (e.g., GRPO/RLVR/DPO) for Vision-Language / Multimodal Models. To isolate the exact mechanism efficiently, I will query four orthogonal dimensions: (1) exact RL/preference framework, (2) target multimodal capability or task setting, (3) core failure mode or bottleneck addressed, and (4) the specific algorithmic component modified.",
+   "guide_reason": "OraRL builds on online RLVR (GRPO) for video understanding and grounding to address sample inefficiency, intervening via oracle rollout injection, decoupled group-level advantage estimation, and sign-balanced rollout pruning rather than the mechanisms listed in Q4.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    4,
+    3,
+    5
+   ],
+   "cost": 9.764170495910902,
+   "K": 18.683463720378953,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "An online RLVR post-training method (built on GRPO-style group-relative policy optimization) for video-language or omni-modal reasoning models that overcomes poor exploration, zero-variance rollout groups, and sample inefficiency by modifying how video inputs or rollout trajectories are sampled and contrasted during RL training.",
+    "findings": [
+     "Standard GRPO on video reasoning tasks suffers from severe sample inefficiency, low rollout diversity, or vanishing group reward variance on hard or long-video queries.",
+     "Introducing targeted variation or adaptive sampling over video frames/inputs or guided rollouts restores informative reward variance and exploration.",
+     "The proposed RLVR method consistently outperforms vanilla GRPO and SFT baselines across video reasoning and temporal grounding benchmarks."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which specific multimodal video/omni-modal setting is the primary focus of the paper?",
+     "options": [
+      {
+       "text": "General video reasoning / VideoQA (short or long video multiple-choice and open-ended QA)",
+       "p": 0.42
+      },
+      {
+       "text": "Temporal video grounding / moment retrieval / dense event localization (predicting timestamps/intervals)",
+       "p": 0.22
+      },
+      {
+       "text": "Active / agentic / multi-turn video reasoning (iteratively selecting frames, clips, or zooming in over turns)",
+       "p": 0.16
+      },
+      {
+       "text": "Audio-visual or omni-modal (video + audio + text) reasoning",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What exact mechanism is introduced to fix exploration, rollout diversity, or sample inefficiency?",
+     "options": [
+      {
+       "text": "Varying or resampling the visual/video input across rollouts (e.g., different frame rates, frame subsets, clip crops, or visual perturbations per rollout)",
+       "p": 0.24
+      },
+      {
+       "text": "Injecting hints, partial solutions, ground-truth prefixes, critique/reflection, or off-policy/SFT trajectories when rollouts fail (e.g., all-wrong groups)",
+       "p": 0.2
+      },
+      {
+       "text": "Modifying the RL policy update / objective itself (e.g., entropy control, clipping, advantage normalization, token weighting, or reference/KL term)",
+       "p": 0.16
+      },
+      {
+       "text": "Adaptive rollout budget, dynamic group size, two-stage/tree branching rollouts, or difficulty-based prompt filtering/curriculum",
+       "p": 0.16
+      },
+      {
+       "text": "Multi-stage training or self-play / data synthesis (e.g., generating synthetic QA/timestamps, cold-start SFT design, or iterative RL)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which specific bottleneck of RLVR (like GRPO) is most central to the paper's motivation?",
+     "options": [
+      {
+       "text": "Zero-advantage / uninformative rollout groups (all rollouts in a group are all-wrong or all-correct, yielding zero gradient)",
+       "p": 0.34
+      },
+      {
+       "text": "High computational/memory cost of generating multiple long rollouts over heavy video frame tokens (computational sample inefficiency)",
+       "p": 0.24
+      },
+      {
+       "text": "Entropy collapse, overconfident premature convergence, or superficial text-shortcut reasoning ignoring visual evidence",
+       "p": 0.24
+      },
+      {
+       "text": "Sparse binary verifiable rewards failing to credit partial temporal/visual progress",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: online RL with verifiable/rule-based rewards (RLVR, e.g. GRPO) for video understanding, temporal grounding, or audio-visual/omni-modal reasoning, addressing poor exploration, low rollout diversity, entropy collapse, or sample inefficiency. Since Q7 returned None of the above and prior option texts are hidden, I must cover non-standard and standard intervention loci evenly (e.g., visual frame/clip sampling, rollout conditioning/hints/guidance, multi-turn/agentic frame zooming, curriculum/filtering, off-policy/SFT mixing, or parameter/gradient updates) while narrowing the exact video task and exploration failure mode.",
+   "guide_reason": "All offered specific task regimes, mechanisms, and bottleneck formulations miss unified no-CoT video perception and unconditional oracle-rollout injection with decoupled advantages.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    6,
+    5
+   ],
+   "cost": 10.390549416190616,
+   "K": 29.07401313656957,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "An online RLVR post-training method for video or omni-modal language models that overcomes poor exploration, low rollout diversity, or sample inefficiency during reasoning training.",
+    "findings": [
+     "Identifies exploration collapse or sample inefficiency when applying standard RLVR (such as GRPO) to video or omni-modal reasoning tasks.",
+     "Introduces a modified RL post-training mechanism that improves rollout exploration and learning signal efficiency.",
+     "Outperforms standard GRPO and SFT baselines across video or omni-modal understanding and reasoning benchmarks."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which specific task setting within video or omni-modal reasoning is the primary focus?",
+     "options": [
+      {
+       "text": "General video understanding and video reasoning QA (single-turn text chain-of-thought over video frames)",
+       "p": 0.28
+      },
+      {
+       "text": "Active / multi-turn / agentic video reasoning (iteratively selecting, zooming, seeking, or sampling frames/clips during rollout)",
+       "p": 0.25
+      },
+      {
+       "text": "Temporal video grounding, dense event localization, or timestamp prediction",
+       "p": 0.16
+      },
+      {
+       "text": "Audio-visual or omni-modal (video + audio + text, or pure audio-language) reasoning",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.13
+      }
+     ]
+    },
+    {
+     "question": "At what primary level does the core algorithmic modification operate?",
+     "options": [
+      {
+       "text": "Loss function, policy gradient weighting, clipping, entropy/KL regularization, or advantage computation",
+       "p": 0.3
+      },
+      {
+       "text": "Rollout generation process (e.g., tree/branching search, multi-policy/temperature sampling, hint/prefix injection, replay/off-policy mixing)",
+       "p": 0.28
+      },
+      {
+       "text": "Visual/multimodal input manipulation (e.g., frame sampling/masking/augmentation, multi-scale views, visual perturbations across rollouts)",
+       "p": 0.2
+      },
+      {
+       "text": "Parameter/gradient space or training schedule (e.g., selective layer/modality updates, parameter interpolation, curriculum/data synthesis)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What specific failure mode in Q6 is the central motivation of the paper?",
+     "options": [
+      {
+       "text": "Entropy collapse or premature convergence to repetitive/narrow reasoning trajectories or policies",
+       "p": 0.3
+      },
+      {
+       "text": "Sparse or all-zero / all-one rewards in a rollout group causing vanishing gradients or wasted samples",
+       "p": 0.25
+      },
+      {
+       "text": "High computational / memory / token cost of generating multiple long video rollouts (sample or compute inefficiency)",
+       "p": 0.2
+      },
+      {
+       "text": "Under-exploration of visual/temporal evidence (e.g., ignoring frames/audio, text-prior shortcutting, poor visual search)",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: RLVR post-training algorithm/optimization for video, temporal grounding, or audio-visual/omni-modal models addressing poor exploration, low rollout diversity, entropy collapse, or sample inefficiency. Since prior Q7-Q10 hit None-of-the-above, I need clean binary/partitioning questions covering exact task domain, pipeline stage modified, and whether exploration happens in visual/temporal input space, action/tool space, or policy/optimization space.",
+   "guide_reason": "The candidate does not yet know about injecting ground-truth annotations as oracle rollouts or decoupled advantages. Pointing to off-policy rollout mixing (Q2=2) and expensive CoT video rollout sample/compute inefficiency (Q3=3) while rejecting narrow task options (Q1=5) steers toward OraRL.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2,
+    3
+   ],
+   "cost": 7.130992179897632,
+   "K": 36.2050053164672,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "Online reinforcement learning with verifiable rewards (RLVR, such as GRPO) for video Vision-Language Models, introducing a compute- and memory-efficient rollout generation mechanism that reduces the token and prefill/decoding overhead of sampling multiple long video reasoning rollouts per prompt.",
+    "findings": [
+     "Standard group-based RLVR for video VLMs incurs prohibitive memory and compute costs due to processing high-token video inputs across multiple long reasoning rollouts.",
+     "Modifying the rollout generation process drastically cuts training compute and memory while preserving or improving exploration and reasoning accuracy on video benchmarks."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "How does the rollout generation mechanism primarily reduce compute, memory, or token cost during video RLVR?",
+     "options": [
+      {
+       "text": "Reducing, subsampling, pruning, or varying the visual tokens / video frames / resolution used across rollouts",
+       "p": 0.35
+      },
+      {
+       "text": "Tree-structured / branching rollouts or shared prefix / KV-cache sharing across the group of rollouts",
+       "p": 0.22
+      },
+      {
+       "text": "Using a smaller/faster draft policy, quantized/speculative decoding, or replaying/reusing off-policy rollouts",
+       "p": 0.16
+      },
+      {
+       "text": "Adaptive number of rollouts per prompt, early termination / pruning of unpromising rollouts, or short-horizon rollouts",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are the policy gradient / advantage calculation or training pass coupled with the efficient rollout process?",
+     "options": [
+      {
+       "text": "Standard GRPO/RLVR policy update on the generated rollouts (possibly with mismatched or re-evaluated visual inputs during the update pass)",
+       "p": 0.3
+      },
+      {
+       "text": "Step-level, branch-level, or process-level credit assignment / advantage estimation over a rollout tree or segments",
+       "p": 0.24
+      },
+      {
+       "text": "Importance sampling, off-policy correction, or weighted group advantage accounting for modified rollout distributions",
+       "p": 0.22
+      },
+      {
+       "text": "Jointly optimizing a frame/token selector or budget policy alongside the reasoning policy via RL rewards",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which video or multimodal capability is the primary evaluation focus of the paper?",
+     "options": [
+      {
+       "text": "General video QA and video reasoning benchmarks (e.g., Video-MME, MVBench, TempCompass, NExT-QA)",
+       "p": 0.45
+      },
+      {
+       "text": "Long-form / hour-long video understanding or needle-in-a-haystack video retrieval/reasoning",
+       "p": 0.22
+      },
+      {
+       "text": "Audio-visual / omni-modal reasoning (jointly processing video, audio, and text)",
+       "p": 0.15
+      },
+      {
+       "text": "Fine-grained temporal action localization, dense captioning, or spatio-temporal grounding",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q12 and Q13 reveal the exact pain point and intervention locus: online RLVR (such as GRPO) for video/omni-modal models suffers from severe compute, memory, and token overhead when generating multiple rollouts per video, and the paper modifies the rollout generation process itself to address this cost. Key possibilities are: (1) varying/compressing/subsampling video frames or visual tokens during rollouts, (2) tree-structured or shared-prefix rollout generation, (3) speculative/draft/off-policy rollout reuse, or (4) adaptive group sizing / early rollout termination. I will pinpoint the exact rollout mechanism, how training/advantages adapt to it, and the exact task setting.",
+   "guide_reason": "None of the concrete options capture ground-truth oracle rollout injection, no-CoT responses with sign-balanced pruning, the decoupled advantage estimator against advantage inversion, or the multi-task video-perception and spatial-intelligence benchmark scope.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5
+   ],
+   "cost": 10.009727632249684,
+   "K": 46.214732948716886,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "An efficient online RL with verifiable rewards (RLVR, such as GRPO) post-training method for video/multimodal large language models that modifies the rollout generation process to drastically reduce the computational, memory, or token cost of generating multiple group rollouts over long/high-token video inputs.",
+    "findings": [
+     "Standard group-based RLVR (like GRPO) on video VLMs suffers from severe rollout generation bottlenecks due to repeated processing of massive visual token sequences across multiple sampled trajectories.",
+     "Modifying the rollout generation strategy cuts rollout compute/memory overhead substantially while preserving policy gradient quality and exploration.",
+     "Achieves comparable or superior video reasoning and understanding accuracy with significantly lower RL training wall-clock time and GPU memory."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which primary dimension of cost is reduced during the rollout generation process?",
+     "options": [
+      {
+       "text": "Visual/multimodal input representation cost during rollouts (e.g., fewer frames, lower resolution, visual token pruning/compression/selection, or text-only/caption proxy rollouts)",
+       "p": 0.34
+      },
+      {
+       "text": "Number or length of generated text trajectories (e.g., adaptive group size G, early stopping/pruning rollouts, tree/shared-prefix branching, or concise CoT)",
+       "p": 0.26
+      },
+      {
+       "text": "Per-step model inference cost via model/precision/decoding approximation (e.g., speculative decoding, quantized rollouts, smaller draft/proxy model, layer skipping)",
+       "p": 0.18
+      },
+      {
+       "text": "Infra/system-level execution or reuse (e.g., KV-cache sharing/offloading, asynchronous/disaggregated rollout engine, rollout replay buffer, batch scheduling)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Is the rollout generation process multi-stage / coarse-to-fine / adaptive per sample, or uniform across all rollouts?",
+     "options": [
+      {
+       "text": "Multi-stage, coarse-to-fine, or progressive (e.g., cheap/sparse/short initial stage followed by selective refinement, zoom-in, or full-cost evaluation)",
+       "p": 0.35
+      },
+      {
+       "text": "Adaptive per prompt or per rollout based on difficulty, uncertainty, reward variance, or intermediate confidence",
+       "p": 0.28
+      },
+      {
+       "text": "Mixed / heterogeneous within each rollout group (e.g., combining rollouts under different views, frame budgets, models, or off-policy/replay trajectories)",
+       "p": 0.2
+      },
+      {
+       "text": "Uniform modification applied equally to every rollout in the batch/group",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What specific modality and task setup is the primary focus of the paper?",
+     "options": [
+      {
+       "text": "General video QA and video reasoning benchmarks (e.g., Video-MME, MVBench, LongVideoBench, VideoMMMU)",
+       "p": 0.36
+      },
+      {
+       "text": "Omni-modal / audio-visual / speech-video understanding and reasoning",
+       "p": 0.18
+      },
+      {
+       "text": "Active / agentic / tool-augmented video perception (model iteratively selects frames, timestamps, or clips during rollout)",
+       "p": 0.2
+      },
+      {
+       "text": "Streaming / online video, embodied/GUI/navigation video, or video generation/world-model RL",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Online RLVR (e.g., GRPO) post-training for video/omni-modal VLMs, operating at the rollout generation process to address high computational/memory/token cost of generating multiple video rollouts. Prior specific guesses returned None of the above, likely due to narrow options. We now use broad, clean partitions across: (1) WHICH cost dimension of video rollout generation is directly reduced (visual input tokens/frames vs text output tokens/rollout count vs model/precision/draft acceleration vs system/KV-cache/scheduling), (2) the core mechanism type, and (3) the specific video/omni-modal task family.",
+   "guide_reason": "OraRL eliminates CoT and prunes rollouts per group (reducing trajectory length and count), mixes an injected ground-truth oracle rollout with on-policy rollouts in each group, and targets unified video perception tasks not listed in Q3.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    3,
+    5
+   ],
+   "cost": 7.631216008995954,
+   "K": 53.84594895771284,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "An online RLVR (GRPO-style) post-training algorithm for video and multimodal language models that reduces rollout text-generation compute by constructing mixed, heterogeneous rollout groups\u2014such as combining thinking (long Chain-of-Thought) and non-thinking (short/direct) trajectories or mixing fresh on-policy rollouts with reused/draft trajectories within each group.",
+    "findings": [
+     "Constructing heterogeneous rollout groups substantially reduces the number or length of generated text tokens required per RLVR step on video/multimodal inputs.",
+     "Combining diverse rollout types within each group preserves or improves group reward variance and exploration compared to uniform long-CoT group sampling.",
+     "The method achieves superior or comparable video/multimodal reasoning accuracy at significantly lower training wall-clock time and token cost."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What primarily makes the trajectories within each rollout group heterogeneous in order to reduce generated text trajectories or tokens?",
+     "options": [
+      {
+       "text": "Mixing thinking (long Chain-of-Thought) rollouts and non-thinking / direct-answer / short rollouts (or varying reasoning-length modes/budgets) within the same group",
+       "p": 0.28
+      },
+      {
+       "text": "Mixing fewer newly generated on-policy rollouts with reused historical / replay-buffer / off-policy or ground-truth/SFT trajectories in each group",
+       "p": 0.24
+      },
+      {
+       "text": "Mixing rollouts generated by a smaller/faster draft or auxiliary model with rollouts from the larger target policy model",
+       "p": 0.14
+      },
+      {
+       "text": "Generating rollouts with heterogeneous lengths via partial/early stopping, truncated rollouts, or unequal depth/branching budgets across group members",
+       "p": 0.14
+      },
+      {
+       "text": "Mixing rollouts generated under different visual/temporal/modality inputs (e.g., text-only/caption/sparse-frame vs. full-video) that yield different trajectory costs",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the RLVR training objective handle the heterogeneous rollout group during advantage or gradient computation?",
+     "options": [
+      {
+       "text": "Standard or normalized group-relative advantage across the combined group (optionally with a length penalty, mode bonus, or importance-sampling ratio correction for off-policy/draft rollouts)\\",
+       "p": 0.32
+      },
+      {
+       "text": "Separate or decoupled advantage / baseline estimation per subgroup or rollout type, or asymmetric gradient updates (e.g., updating only on selected/on-policy trajectories while using all for baseline)\\",
+       "p": 0.26
+      },
+      {
+       "text": "A dynamic router, gate, or adaptive allocation rule adjusts the ratio/number of each rollout type per prompt based on difficulty, reward, or uncertainty",
+       "p": 0.22
+      },
+      {
+       "text": "Self-distillation, cross-rollout bootstrapping, or prefix/hint conditioning from one subgroup of rollouts to guide the other",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Why did previous specific video task options miss\u2014what best characterizes the paper's actual modality and benchmark scope?",
+     "options": [
+      {
+       "text": "General multimodal reasoning evaluated broadly across BOTH image and video benchmarks (MLLMs in general, not exclusively video-only tasks)\\",
+       "p": 0.28
+      },
+      {
+       "text": "Embodied AI, VLA / robotics, GUI / computer-use agents, or autonomous driving / egocentric action-reasoning videos",
+       "p": 0.18
+      },
+      {
+       "text": "Audio-visual, speech/audio-language, or true omni-modal (video + audio + speech + text) reasoning benchmarks",
+       "p": 0.18
+      },
+      {
+       "text": "Domain-specific or specialized video tasks (e.g., anomaly/event detection, medical/surgical, sports, video captioning/summarization, or AIGC/video reward modeling)\\",
+       "p": 0.18
+      },
+      {
+       "text": "General video QA / reasoning benchmarks broadly (e.g., Video-MME, MVBench, LongVideoBench, VideoMMMU) without restricting to a single narrow subtask",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: RLVR (e.g., GRPO) post-training for video/omni-modal VLMs, motivated by high compute/token cost of generating multiple long rollouts. Crucially, Q17+Q18 reveal the rollout process reduces the number or length of generated text trajectories via mixed/heterogeneous rollouts within each group. Key hypotheses for heterogeneous group rollouts that cut text generation cost: (1) mixing long CoT/thinking and short/no-thinking/direct rollouts in one group, (2) mixing fewer new on-policy rollouts with cached/replay/off-policy or reference trajectories, (3) mixing rollouts from a small/fast draft policy and the main policy, or (4) shared-prefix/tree/early-terminated rollouts of varying lengths. We ask three orthogonal questions to pinpoint heterogeneity, RL update, and modality/task scope.",
+   "guide_reason": "Each rollout group mixes on-policy rollouts with the ground-truth annotation as an oracle rollout using a decoupled advantage estimator across a unified video perception suite.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2,
+    6
+   ],
+   "cost": 7.690109698049524,
+   "K": 61.53605865576237,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "An efficient online RL with verifiable rewards (RLVR / GRPO-style) post-training algorithm for multimodal video or omni-modal models that reduces the high computational cost of generating full on-policy rollout groups by mixing a small number of newly sampled on-policy rollouts with reused historical/replay or off-policy trajectories within each group, using decoupled baseline/advantage estimation and asymmetric gradient updates.",
+    "findings": [
+     "Generating large groups of long rollouts per prompt in multimodal/video RLVR causes severe rollout compute overhead.",
+     "Constructing heterogeneous rollout groups by combining fewer fresh on-policy rollouts with reused replay-buffer or reference trajectories preserves reward variance and exploration signal at much lower sampling cost.",
+     "Decoupling baseline/advantage calculation or asymmetrically applying policy gradient updates across on-policy and reused trajectories stabilizes training and outperforms standard GRPO under equal compute budgets."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "Where do the non-freshly-sampled trajectories mixed into each rollout group primarily come from?",
+     "options": [
+      {
+       "text": "Historical rollouts of the same prompt stored from earlier training epochs or steps (per-prompt replay cache / buffer)",
+       "p": 0.42
+      },
+      {
+       "text": "Ground-truth / offline SFT / distilled teacher reasoning trajectories paired with the training prompt",
+       "p": 0.2
+      },
+      {
+       "text": "Trajectories generated by a cheaper/faster model, quantized/pruned policy, or short/direct-answer mode",
+       "p": 0.16
+      },
+      {
+       "text": "Historical rollouts retrieved across different prompts or within the current mini-batch",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are advantages and policy-gradient updates computed across the fresh on-policy vs. mixed-in trajectories?",
+     "options": [
+      {
+       "text": "Both contribute to group reward statistics (mean/std baseline), but policy gradients are computed ONLY on the fresh on-policy trajectories",
+       "p": 0.34
+      },
+      {
+       "text": "Both receive gradient updates, with separate/decoupled group normalization or distinct loss weights/clipping for on-policy vs. off-policy/replay trajectories",
+       "p": 0.34
+      },
+      {
+       "text": "Both use a shared group baseline and both receive RL updates corrected via token/sequence importance-sampling ratios (with clipping or filtering)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "Which domain or task within Q5 ('Video understanding, temporal grounding, or audio-visual / omni-modal reasoning') is the actual focus of the paper?",
+     "options": [
+      {
+       "text": "Audio-visual, speech/audio, or omni-modal understanding/reasoning (e.g., AVQA, emotion/affective computing, omni-LLMs with audio+video)",
+       "p": 0.28
+      },
+      {
+       "text": "Embodied AI, VLA / robotics, autonomous driving, egocentric navigation, or GUI/screen-recording agents",
+       "p": 0.24
+      },
+      {
+       "text": "Fine-grained video perception: anomaly detection, action recognition/anticipation, tracking/segmentation, or dense video captioning",
+       "p": 0.18
+      },
+      {
+       "text": "Generative video reward modeling, video quality/alignment evaluation, or world-model / video generation reasoning",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q20 and Q21 revealed the core mechanism: reducing rollout generation cost in RLVR (GRPO-style) by forming heterogeneous groups that mix fewer newly generated on-policy rollouts with reused historical/replay, off-policy, or ground-truth trajectories, coupled with decoupled advantage/baseline estimation or asymmetric gradient updates. Meanwhile, Q8/11/16/19/22 all hit None of the above despite Q5 confirming 'Video understanding, temporal grounding, or audio-visual / omni-modal reasoning'. We must now pinpoint: (1) the exact nature and selection rule of the mixed-in trajectories, (2) the exact advantage/loss formulation, and (3) the true task/modality setting within Q5.",
+   "guide_reason": "The candidate still assumes historical replay trajectories rather than ground-truth oracle rollouts. Selecting ground-truth trajectories, updates on both trajectory types with decoupled normalization, and fine-grained video perception (tracking/segmentation) directly reveals OraRL.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2,
+    3
+   ],
+   "cost": 6.472546865461871,
+   "K": 68.00860552122424,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "An efficient RLVR (GRPO-style) post-training method for vision-language models on fine-grained video perception tasks that reduces the high computational cost of generating many long video reasoning rollouts by constructing heterogeneous rollout groups mixing fewer newly sampled on-policy rollouts with paired offline ground-truth or distilled teacher reasoning trajectories, and optimizing both via decoupled advantage estimation or distinct on-policy/off-policy policy-gradient weighting and clipping.",
+    "findings": [
+     "Replaces part of the expensive on-policy video rollout group with paired offline ground-truth or teacher trajectories to substantially reduce generated text trajectories and rollout compute.",
+     "Applies separate or decoupled advantage/loss treatment (distinct normalization, clipping, or weighting) to fresh on-policy rollouts versus offline ground-truth/teacher trajectories during policy updates.",
+     "Improves fine-grained video perception accuracy and sample/compute efficiency compared to standard SFT and standard full-group on-policy GRPO."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "Which specific fine-grained video perception task from Q25 is the primary focus of the paper?",
+     "options": [
+      {
+       "text": "Video anomaly detection / localization / understanding",
+       "p": 0.25
+      },
+      {
+       "text": "Referring video object segmentation (RVOS) or visual object / spatio-temporal tracking",
+       "p": 0.25
+      },
+      {
+       "text": "Fine-grained action recognition, action anticipation, or action quality assessment / temporal action detection",
+       "p": 0.22
+      },
+      {
+       "text": "Dense video captioning, event captioning, or detailed video description",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What exactly are the offline / ground-truth trajectories mixed into the rollout group, and how many are used relative to fresh on-policy rollouts?",
+     "options": [
+      {
+       "text": "One or a few offline distilled CoT / teacher reasoning traces per prompt mixed with a reduced number of fresh on-policy CoT rollouts",
+       "p": 0.38
+      },
+      {
+       "text": "Direct ground-truth answers (short / non-thinking trajectories without CoT) mixed with fresh on-policy thinking / CoT rollouts (or fast/slow dual-mode rollouts)",
+       "p": 0.22
+      },
+      {
+       "text": "Pre-collected offline dataset of diverse positive/negative candidate reasoning traces (e.g., from stronger/multiple teachers or prior offline sampling) sampled per step to fill part of group G",
+       "p": 0.22
+      },
+      {
+       "text": "Ground-truth structured perception outputs (e.g., dense captions, event lists, boxes/masks/timestamps) converted into synthetic trajectories alongside fewer on-policy rollouts",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are the policy-gradient objective and advantage/weights specifically formulated across the fresh on-policy rollouts and the offline/GT trajectories?",
+     "options": [
+      {
+       "text": "Mixed-policy GRPO (e.g., LUFFY / off-policy GRPO style): importance-sampled / reshaped clipping on offline trajectories combined with on-policy PPO/GRPO loss, with decoupled or shaped advantages",
+       "p": 0.36
+      },
+      {
+       "text": "Joint SFT / cross-entropy (or positive-advantage NLL) loss on ground-truth/teacher trajectories combined with group-normalized RLVR loss computed solely among the fewer on-policy rollouts",
+       "p": 0.32
+      },
+      {
+       "text": "Separate intra-subgroup advantage normalization (normalizing on-policy rewards and offline rewards separately, or computing relative margin between on-policy and offline rewards) in a unified policy gradient",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q23-Q25 narrowed the target dramatically: fine-grained video perception (anomaly detection, action recognition/anticipation, tracking/segmentation, or dense captioning) trained via RLVR (GRPO-style) that reduces rollout generation cost by mixing fewer fresh on-policy rollouts with paired ground-truth / offline SFT / teacher trajectories, updating on both using decoupled advantage/normalization or distinct loss weights/clipping. Next, we pinpoint: (1) the exact fine-grained video perception task, (2) the exact form of the mixed-in offline/GT trajectories and how they save rollout generation cost, and (3) the exact mathematical formulation of the decoupled loss/advantage across on-policy and offline trajectories.",
+   "guide_reason": "The candidate still conflates direct non-CoT oracle annotations with teacher CoT traces and omits advantage inversion and sign-balanced pruning. The paper spans unified video perception and spatial tasks, injects direct non-CoT ground-truth annotations alongside non-CoT policy rollouts, and computes an oracle-free policy baseline plus oracle-policy reward gap in a unified policy gradient.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    3
+   ],
+   "cost": 9.40800661326716,
+   "K": 77.4166121344914,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "An efficient RLVR post-training method (modifying GRPO) for fine-grained video perception in Vision-Language Models that reduces rollout generation cost by forming hybrid rollout groups combining a small number of freshly sampled on-policy trajectories with multiple pre-existing offline trajectories per prompt, using separate intra-subgroup advantage normalization within a unified policy-gradient update.",
+    "findings": [
+     "Replaces expensive large-group on-policy video rollout generation with smaller on-policy subgroups augmented by an offline trajectory subgroup paired with each training prompt.",
+     "Applies separate intra-subgroup reward/advantage normalization for the on-policy rollouts and the offline trajectories so scale/distribution mismatches do not skew gradients, updating the policy on both subgroups in a unified objective.",
+     "Substantially lowers generated text trajectory and compute overhead during video RLVR while preserving exploration and outperforming standard GRPO and SFT baselines on fine-grained video perception benchmarks."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "How is the offline subgroup of trajectories per prompt constructed so that offline rewards/advantages can be normalized?",
+     "options": [
+      {
+       "text": "Pre-sampled offline rollouts generated once prior to RL training (from the initial/reference VLM or teacher models) and stored as a static offline pool",
+       "p": 0.34
+      },
+      {
+       "text": "Constructed positive and negative / perturbed ground-truth or synthetic reasoning-answer variants with varied verifiable rewards",
+       "p": 0.22
+      },
+      {
+       "text": "Direct-answer (non-CoT / short) trajectories paired with reasoning (CoT) trajectories, where the two subgroups are reasoning vs. direct/short responses",
+       "p": 0.16
+      },
+      {
+       "text": "Multi-turn or multi-granularity offline SFT/distilled trajectories sampled from diverse prompt templates or task formulations for the same video",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "Which specific fine-grained video perception setting best matches the paper's focus (given Q25 passed and Q26 failed)?",
+     "options": [
+      {
+       "text": "Temporal action localization / detection, action segmentation, or step/procedure localization in untrimmed videos",
+       "p": 0.24
+      },
+      {
+       "text": "Broad multi-task fine-grained video perception across multiple tasks (rather than one single specialized task)",
+       "p": 0.24
+      },
+      {
+       "text": "Domain-specific fine-grained video perception: autonomous driving, surgical/medical video, sports analytics, or human/facial/emotion/gesture analysis",
+       "p": 0.22
+      },
+      {
+       "text": "Video forensics/deepfake/AIGC detection, video quality assessment, video counting, or video text/OCR perception",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "In Q28, which exact advantage and importance-weighting design defines the unified policy gradient across on-policy and offline trajectories?",
+     "options": [
+      {
+       "text": "Standard GRPO intra-group z-score normalization computed independently within the on-policy subgroup and within the offline subgroup, combined with importance sampling / clipping on offline trajectories",
+       "p": 0.38
+      },
+      {
+       "text": "Relative margin / cross-group comparison between on-policy rewards and offline reference rewards (e.g., rewarding on-policy rollouts for beating the offline baseline while applying SFT/NLL or positive-advantage updates on offline targets)",
+       "p": 0.3
+      },
+      {
+       "text": "Unclipped or token-level reweighted policy gradient without reference-KL penalty, normalizing advantages separately per subgroup",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q28 reveals separate intra-subgroup advantage normalization for on-policy and offline rewards in a unified policy gradient. Having non-zero variance in the offline subgroup implies multiple offline trajectories per prompt (e.g., pre-generated offline rollouts from a base/teacher VLM, or constructed positive/negative GT variants), explaining why single-GT options in Q27 failed. Q25 confirmed fine-grained video perception while Q26 rejected standard single tasks, pointing to either temporal action localization/segmentation, multi-task fine-grained perception, or specialized domains (e.g., driving, medical, emotion, deepfake, counting, OCR). We ask 3 targeted questions to pin down the exact task, offline subgroup construction, and off-policy gradient handling.",
+   "guide_reason": "The candidate wrongly assumes a multi-sample offline subgroup with intra-subgroup normalization; instead, a single ground-truth annotation is injected as an oracle rollout with an oracle-free policy baseline, oracle-policy gap gain modulation, and sign-balanced pruning across multi-task video perception.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2,
+    4
+   ],
+   "cost": 7.531030639740447,
+   "K": 84.94764277423185,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "An efficient RLVR (GRPO-style) post-training algorithm for video vision-language models targeting broad multi-task fine-grained video perception, which reduces rollout generation cost by combining a reduced number of freshly sampled on-policy rollouts per prompt with prompt-paired offline/ground-truth or teacher trajectories in a unified policy-gradient update.",
+    "findings": [
+     "Replaces part of the expensive on-policy video rollout group with offline prompt-paired trajectories, cutting rollout generation compute and token cost while maintaining exploration signal.",
+     "Applies decoupled subgroup advantage estimation or relative reward margin calculation across fresh on-policy rollouts and offline trajectories so both contribute effectively to policy updates.",
+     "Improves sample and compute efficiency as well as accuracy across diverse fine-grained video perception tasks compared to standard GRPO and SFT baselines."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "What best describes the offline / prompt-paired trajectories mixed with fresh on-policy rollouts for each training prompt?",
+     "options": [
+      {
+       "text": "Multiple offline rollouts pre-generated once before RL (from the initial/reference policy or teacher model) and cached per prompt",
+       "p": 0.25
+      },
+      {
+       "text": "Offline positive and negative (or preference/chosen-rejected or perturbed-GT) trajectory pairs per prompt providing built-in reward variance",
+       "p": 0.22
+      },
+      {
+       "text": "Direct / concise ground-truth target answers (without CoT, or format-only templates) paired against on-policy rollouts",
+       "p": 0.2
+      },
+      {
+       "text": "Diverse offline trajectories from multiple teachers, prompts/tasks, or data augmentations / synthetic perception annotations",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "How are the advantage and policy-gradient weighting formulated for the offline vs. on-policy trajectories?",
+     "options": [
+      {
+       "text": "On-policy rewards are standardized within the on-policy subgroup, while offline trajectory advantages use a relative margin against on-policy rewards (or fixed positive target advantage)",
+       "p": 0.26
+      },
+      {
+       "text": "Each subgroup's rewards are standardized within its own subgroup (or batch-wise), combined via asymmetric/decoupled PPO clipping or distinct scalar loss weights without standard IS ratios",
+       "p": 0.26
+      },
+      {
+       "text": "Both subgroups use decoupled normalization, and offline trajectories are weighted/gated dynamically by policy probability, entropy, KL, or on-policy pass rate",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.24
+      }
+     ]
+    },
+    {
+     "question": "What characterizes the 'broad multi-task fine-grained video perception' setting and tasks studied in the paper?",
+     "options": [
+      {
+       "text": "Spatiotemporal / structured perception tasks (combining temporal grounding, object tracking/referring/boxes, action/event localization, and fine-grained video QA)",
+       "p": 0.34
+      },
+      {
+       "text": "General video perception vs. video reasoning (explicitly contrasting or bridging low-level visual perception tasks with high-level CoT reasoning on video benchmarks)",
+       "p": 0.28
+      },
+      {
+       "text": "Streaming, long-form, or high-frame-rate dense video perception across multiple granularities (frame, clip, and full-video level)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: VLM RLVR (GRPO-style) for broad multi-task fine-grained video perception, motivated by high rollout generation cost. It reduces generated trajectories per prompt by mixing fewer fresh on-policy rollouts with prompt-paired offline/ground-truth/teacher trajectories, using separate subgroup normalization or relative margin between on-policy and offline rewards, updating on both. Since Q27, Q29, Q31 hit None-of-the-above, we broadly partition: (1) what constitutes the offline trajectory subgroup, (2) how advantages and off-policy ratios/weights are computed, and (3) what characterizes the fine-grained video perception setting.",
+   "guide_reason": "The candidate still hedges on the offline trajectory source and advantage mechanism; selecting concise no-CoT ground-truth target answers, oracle-free policy standardization with relative margin, and spatiotemporal perception tasks directly specifies OraRL.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    1
+   ],
+   "cost": 5.942032148763092,
+   "K": 90.88967492299494,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "An efficient RL post-training (RLVR / GRPO-based) framework for Video-LLMs on multi-task fine-grained spatiotemporal video perception (covering temporal grounding, object tracking/referring bounding boxes, action/event localization, and fine-grained video QA) that reduces the high rollout generation and token cost of standard GRPO by pairing a reduced set of freshly sampled on-policy rollouts with concise, CoT-free ground-truth target answer trajectories in a unified policy-gradient update with decoupled advantage estimation.",
+    "findings": [
+     "Standardizes verifiable rewards within the freshly generated on-policy rollout subgroup while assigning the direct ground-truth trajectory an advantage based on its margin relative to the on-policy rewards (providing a positive learning signal especially when on-policy exploration underperforms or collapses).",
+     "Eliminates the need for expensive offline CoT distillation and large rollout groups or long reasoning traces while preserving exploration on structured spatiotemporal perception tasks.",
+     "Substantially reduces rollout generation token/compute overhead compared to standard GRPO while improving accuracy across diverse fine-grained video perception and grounding benchmarks."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "How do the on-policy rollouts relate to Chain-of-Thought (CoT), and how does the method concretely reduce text rollout cost?",
+     "options": [
+      {
+       "text": "On-policy rollouts generate CoT (`<think>...</think>` + answer) with a smaller group size G, while the paired direct GT answer has no CoT (or empty think tag), avoiding costly CoT annotation and cutting rollout count/length",
+       "p": 0.36
+      },
+      {
+       "text": "Both on-policy rollouts and the paired GT trajectory are concise / CoT-free (no `<think>` reasoning trace, or adaptive thinking), using a small on-policy rollout group supplemented by the GT answer so RLVR works efficiently on perception without long CoT",
+       "p": 0.32
+      },
+      {
+       "text": "On-policy rollouts mix thinking (CoT) and non-thinking (direct) modes or learn adaptive thinking switching by comparing on-policy CoT rollouts against the concise GT / non-CoT trajectory",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the exact advantage and policy-gradient weighting formula for the direct ground-truth (offline) trajectory?",
+     "options": [
+      {
+       "text": "Advantage is proportional to `(r_GT - mean(r_on))` (or `(1 - mean(r_on))` / normalized margin vs. on-policy mean & std), so the GT update automatically scales down as on-policy rollouts achieve high reward, weighted by `pi_theta` (or clipped self-importance ratio)",
+       "p": 0.45
+      },
+      {
+       "text": "Advantage for the GT trajectory is a fixed positive constant (e.g., +1) gated or triggered mainly when all/most on-policy rollouts fail (zero or low on-policy reward), acting as a fallback off-policy/SFT anchor inside GRPO",
+       "p": 0.23
+      },
+      {
+       "text": "Multiple synthetic/perturbed offline trajectories (e.g., GT positive + corrupted/negative direct answers) or batch-level offline answers are compared against on-policy rewards",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "How is the off-policy distribution mismatch of the direct ground-truth trajectory handled in the policy-gradient ratio (since it was not sampled from `pi_old`)?",
+     "options": [
+      {
+       "text": "Uses `pi_theta(y_GT|x)` directly (like weighted log-likelihood / REINFORCE with `pi_sg` stop-gradient denominator so ratio is 1, or token-level `pi_theta` shaping) without an external behavior policy",
+       "p": 0.38
+      },
+      {
+       "text": "Uses `pi_theta(y_GT|x) / pi_old(y_GT|x)` (or `pi_theta / max(pi_old, eps)` / clipped PPO-style ratio treating `pi_old` or a fixed reference/uniform prior as the denominator)",
+       "p": 0.34
+      },
+      {
+       "text": "Uses sequence-level or token-level probability gating / focal-style weighting (e.g., `pi_theta^alpha` or `(1 - pi_theta)` or clipping high-probability tokens to prevent overfitting to GT)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q32-Q34 pinned down the core components: broad multi-task spatiotemporal structured video perception (temporal grounding, object tracking/boxes, event localization, fine-grained video QA), mixing fresh on-policy rollouts with direct/concise ground-truth target answers (without CoT), and computing standardized intra-group advantages for on-policy rollouts alongside a relative-margin/positive advantage for the direct GT trajectory in a unified policy gradient. Before submitting with high probability, we clarify three remaining specifics: (1) whether on-policy rollouts use CoT vs. direct outputs and how rollout cost is specifically cut, (2) the exact offline GT advantage and probability-weighting formula, and (3) how multi-task spatiotemporal rewards are structured.",
+   "guide_reason": "The candidate recovers injecting CoT-free ground-truth annotations into on-policy video-MLLM RL groups with decoupled on-policy standardization and oracle-policy reward-gap advantages; Q1=4 also points toward sign-balanced pruning if needed.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate accurately recovers the setting of efficient GRPO-based RL post-training for Video-MLLMs and the defining mechanism of injecting ground-truth trajectories directly into the policy-gradient group alongside on-policy rollouts using decoupled advantage estimation\u2014normalizing on-policy rewards separately while computing the ground-truth advantage from its reward margin over the on-policy group\u2014differing only by omitting finer details like directional policy gain modulation and sign-balanced pruning."
+   },
+   "cost": 2.1844245711374275,
+   "K": 93.07409949413237,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 15.403571428571425,
+  "in_tok": 47766.13452380952,
+  "out_tok": 14386.823809523807,
+  "latency_s": 1229.597265958786,
+  "guide_batched": 12,
+  "guide_batch_size_sum": 68
+ },
+ "K_partial": 90.88967492299494,
+ "final": {
+  "setting_and_object": "An efficient RL post-training (RLVR / GRPO-based) framework for Video-LLMs on multi-task fine-grained spatiotemporal video perception (covering temporal grounding, object tracking/referring bounding boxes, action/event localization, and fine-grained video QA) that reduces the high rollout generation and token cost of standard GRPO by pairing a reduced set of freshly sampled on-policy rollouts with concise, CoT-free ground-truth target answer trajectories in a unified policy-gradient update with decoupled advantage estimation.",
+  "findings": [
+   "Standardizes verifiable rewards within the freshly generated on-policy rollout subgroup while assigning the direct ground-truth trajectory an advantage based on its margin relative to the on-policy rewards (providing a positive learning signal especially when on-policy exploration underperforms or collapses).",
+   "Eliminates the need for expensive offline CoT distillation and large rollout groups or long reasoning traces while preserving exploration on structured spatiotemporal perception tasks.",
+   "Substantially reduces rollout generation token/compute overhead compared to standard GRPO while improving accuracy across diverse fine-grained video perception and grounding benchmarks."
+  ]
+ },
+ "finished": 1796099839.4251602
+}

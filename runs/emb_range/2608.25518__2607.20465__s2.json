@@ -1,0 +1,2733 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2608.25518",
+ "context": "2607.20465",
+ "seed": 2,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796111179.0258057,
+ "status": "passed",
+ "K": 245.63160195038148,
+ "relation": 5,
+ "context_dropped": true,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "DataPrep-Bench, a unified downstream-grounded benchmark evaluating LLMs on training-data preparation across two tracks: (1) Data Construction, converting raw domain documents into SFT data scored by downstream fine-tuned model performance, with a skill-guided agent baseline (Data-Construction-Skill); and (2) Data Quality Evaluation, scoring dataset-level quality metrics by correlation with downstream fine-tuning utility, introducing Distributional Alignment Score (DAS) based on negative MMD to an in-domain proxy dataset.",
+    "findings": [
+     "Adding LLM-synthesized domain SFT data frequently degrades downstream performance below the general instruction-only baseline.",
+     "Distributional Alignment Score (DAS), a training-free MMD-to-proxy metric, is the most reliable predictor of downstream training utility across domains.",
+     "No single data construction method family dominates across all domains; skill-guided agents excel in knowledge-extraction-dense domains like Finance and Law.",
+     "Existing per-sample quality and diversity metrics are domain-narrow and often flip correlation sign across settings."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.08
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.08
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.09
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.15
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.6
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and broad model family studied in the target paper?",
+     "options": [
+      {
+       "text": "Text-only Large Language Models (LLMs) or language agents",
+       "p": 0.48
+      },
+      {
+       "text": "Multimodal / Vision-Language Models (VLMs, image/video understanding or generation + text natively or jointly)','2D/3D visual generation",
+       "p": 0.24
+      },
+      {
+       "text": "Pure computer vision, 3D/4D reconstruction, or visual diffusion/flow generation (without LLM/VLM focus as main subject natively, or pure image/video/3D models)',' Embodied AI / Robotics / VLA",
+       "p": 0.16
+      },
+      {
+       "text": "Speech, audio, time-series, tabular, graph, or scientific/biological domain models (proteins, molecules, weather, PDEs)','Other",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "What is the primary type of contribution of the target paper?",
+     "options": [
+      {
+       "text": "A new training, fine-tuning, RL/post-training, or data curation/selection/synthesis algorithm or framework",
+       "p": 0.34
+      },
+      {
+       "text": "A new model architecture, attention/representation mechanism, or inference-time decoding/efficiency/compression/routing method",
+       "p": 0.32
+      },
+      {
+       "text": "A new benchmark, dataset, evaluation suite, or empirical/mechanistic study/analysis paper",
+       "p": 0.22
+      },
+      {
+       "text": "A new agentic workflow, tool-use system, memory system, or multi-agent framework",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    },
+    {
+     "question": "If the paper concerns LLMs, VLMs, or deep learning methods, where in the lifecycle does the core mechanism primarily operate?",
+     "options": [
+      {
+       "text": "Pre-training or data preparation / filtering / synthetic data generation / data attribution",
+       "p": 0.2
+      },
+      {
+       "text": "Post-training: SFT, RL (RLHF/RLVR/GRPO/PPO), preference optimization, alignment, or safety/unlearning",
+       "p": 0.24
+      },
+      {
+       "text": "Inference-time: test-time compute/reasoning, decoding, KV-cache/quantization/sparsity, RAG/memory, or agent execution",
+       "p": 0.28
+      },
+      {
+       "text": "Architecture design, representation learning, multimodal fusion/generation, or evaluation/benchmarking",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 1. Paper A is DataPrep-Bench (benchmarking LLMs for training data preparation and quality evaluation, introducing Data-Construction-Skill and Distributional Alignment Score via MMD). Since A might be B with modest prior (~10%), our initial candidate summarizes A, with low p_submit (0.05). We ask orthogonal broad questions covering primary modality/area, contribution type, and core technical domain to rapidly narrow down B regardless of relation_p.",
+   "guide_reason": "The candidate describes DataPrep-Bench for text LLM SFT data, which is unrelated to scaling multimodal 3D world models via game-engine RL post-training and trajectory traces. We steer toward multimodal 2D/3D generation, training/data frameworks, and RLHF/RLVR post-training.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2,
+    1,
+    2
+   ],
+   "cost": 6.485146902241507,
+   "K": 6.485146902241507,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "A reinforcement learning with verifiable rewards (RLVR / GRPO) post-training framework for Vision-Language Models (VLMs) that improves multimodal visual reasoning by addressing credit assignment or visual grounding during chain-of-thought rollouts.",
+    "findings": [
+     "Standard text-style RL post-training on VLMs suffers from poor visual grounding or shortcut reasoning that ignores image evidence.",
+     "Modifying the rollout, reward, or advantage estimation mechanism improves accuracy on multimodal reasoning and visual understanding benchmarks.",
+     "The method outperforms supervised fine-tuning and vanilla GRPO baselines."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "What is the specific model type and output modality of the primary system being post-trained?",
+     "options": [
+      {
+       "text": "Vision-Language Model (VLM) producing text outputs for image or video understanding / visual reasoning",
+       "p": 0.48
+      },
+      {
+       "text": "2D image or video generative model (diffusion, flow matching, or autoregressive visual generator) producing pixels/latents from text or multimodal prompts",
+       "p": 0.24
+      },
+      {
+       "text": "Unified multimodal model capable of both visual understanding (text output) and visual generation/editing (image/video output), or interleaved text-image reasoning",
+       "p": 0.16
+      },
+      {
+       "text": "3D asset, scene, or multi-view generative model",
+       "p": 0.04
+      },
+      {
+       "text": "Vision-Language-Action (VLA) or embodied multimodal agent",
+       "p": 0.04
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "Which post-training algorithmic paradigm best describes the core method?",
+     "options": [
+      {
+       "text": "Online Reinforcement Learning (e.g., GRPO, PPO, REINFORCE, RLVR, flow/diffusion RL, or tree/rollout-based RL)','reward modeling for online RL",
+       "p": 0.52
+      },
+      {
+       "text": "Offline preference optimization or alignment without online rollouts (e.g., DPO, SimPO, KTO, contrastive preference learning)','reward-free alignment",
+       "p": 0.16
+      },
+      {
+       "text": "Supervised fine-tuning (SFT) driven by a novel data synthesis, curation, filtering, or self-improvement / distillation pipeline",
+       "p": 0.16
+      },
+      {
+       "text": "Safety alignment, machine unlearning, red-teaming defense, or concept erasure",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What primary capability, failure mode, or bottleneck does the method directly target?",
+     "options": [
+      {
+       "text": "Complex visual/multimodal reasoning (math, spatial, chart, video, or multi-step chain-of-thought reasoning, including visual CoT / tool use / cropping / thinking with images natively)','visual grounding during reasoning",
+       "p": 0.38
+      },
+      {
+       "text": "RL optimization pathology: reward hacking, sparse/noisy rewards, credit assignment across tokens/steps/timesteps, rollout collapse/diversity, or compute efficiency of RL",
+       "p": 0.22
+      },
+      {
+       "text": "Hallucination reduction, factual faithfulness, or calibration/abstention on multimodal inputs",
+       "p": 0.12
+      },
+      {
+       "text": "Visual generation quality, compositional prompt following, physics/motion plausibility, aesthetics, or human preference in generated images/videos/3D",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know the paper proposes a post-training algorithm/framework (SFT, RL, preference optimization, alignment, safety, or data synthesis) for multimodal/vision-language models or 2D/3D visual generation. Next, we should pinpoint: (1) the exact model architecture and task direction (VLM understanding/reasoning vs visual generation vs unified multimodal), (2) the exact post-training paradigm (online RL/RLVR/GRPO vs DPO/preference vs SFT/data synthesis vs safety/unlearning), and (3) the main bottleneck or target capability addressed.",
+   "guide_reason": "The core model generates 3D game assets/scenes and is post-trained with offline reward-weighted KL-regularized RL (none of the listed online RL, reward-free preference, or SFT paradigms) to align physics plausibility and human acceptance.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5,
+    4
+   ],
+   "cost": 10.776143137576977,
+   "K": 17.261290039818483,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "A post-training alignment framework for 3D generative models (such as native 3D latent diffusion/flow-matching, autoregressive mesh/scene generators, or multi-view 3D generators) that optimizes visual quality, prompt alignment, geometric/physical plausibility, or human preference using multi-view rendered or physical feedback.",
+    "findings": [
+     "Introduces a specialized post-training objective tailored to 3D representations that overcomes credit assignment, differentiability, or multi-view consistency challenges.",
+     "Leverages automated evaluation signals (such as VLM/2D reward models over rendered views or physics simulation) to align 3D generation without large-scale manual 3D annotations.",
+     "Significantly improves prompt fidelity, geometric integrity, visual aesthetics, or physical plausibility compared to pretrained 3D baselines and standard fine-tuning."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "What is the specific 3D representation and generative backbone being post-trained?",
+     "options": [
+      {
+       "text": "Native 3D latent diffusion or flow-matching model (e.g., structured 3D latents / VecSet / sparse voxels / 3DGS / triplanes generating 3D assets directly, like TRELLIS / Clay / CraftsMan style)",
+       "p": 0.36
+      },
+      {
+       "text": "Autoregressive or VLM/LLM-based token generator producing 3D meshes, CAD/CSG code, procedural programs, or 3D scene layouts",
+       "p": 0.22
+      },
+      {
+       "text": "Multi-view image/video diffusion or flow model paired with reconstruction (or multi-view generation itself)",
+       "p": 0.18
+      },
+      {
+       "text": "2D diffusion Score Distillation Sampling (SDS) / optimization-based 3D generation pipeline",
+       "p": 0.08
+      },
+      {
+       "text": "4D / dynamic / articulated 3D asset or scene generator",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How does the post-training algorithm compute gradients or update the 3D generative model?",
+     "options": [
+      {
+       "text": "Direct differentiable reward backpropagation through rendering and/or generation steps (e.g., ReFL / DRaFT / AlignProp style gradient backprop from 2D/3D differentiable rewards)",
+       "p": 0.22
+      },
+      {
+       "text": "Policy gradient / online RL over denoising/flow trajectories or autoregressive tokens (e.g., Flow-GRPO / DDPO / GRPO / PPO / REINFORCE)",
+       "p": 0.22
+      },
+      {
+       "text": "Pairwise or listwise preference optimization without online RL rollouts or with iterative rounds (e.g., DPO / Diffusion-DPO / Flow-DPO / KTO / ORPO / SPO)",
+       "p": 0.2
+      },
+      {
+       "text": "Rejection sampling, Best-of-N curation, or iterative self-improvement / supervised fine-tuning (SFT) on filtered or edited generations",
+       "p": 0.13
+      },
+      {
+       "text": "Distribution matching, distillation, adversarial post-training, or consistency/rectified-flow trajectory distillation with reward guidance",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the primary source of reward, preference, or supervision signal driving the post-training?",
+     "options": [
+      {
+       "text": "2D image aesthetics/preference reward models or Vision-Language Models (VLMs) evaluating multi-view 2D renderings of the 3D output",
+       "p": 0.36
+      },
+      {
+       "text": "Physics simulation, structural/stability analysis, collision/contact checking, or manufacturability/printability evaluators",
+       "p": 0.22
+      },
+      {
+       "text": "Native 3D geometric/topological metrics, 3D reward models, or ground-truth 3D / multi-view geometric consistency signals",
+       "p": 0.18
+      },
+      {
+       "text": "Human preference annotations collected directly on 3D assets/scenes (or a learned 3D-specific preference model trained on them)",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.11
+      }
+     ]
+    },
+    {
+     "question": "What specific 3D task and target quality dimension is the main focus of the paper?",
+     "options": [
+      {
+       "text": "Text-to-3D or Image-to-3D single object generation: improving visual aesthetics, texture/geometry fidelity, or compositional prompt alignment",
+       "p": 0.38
+      },
+      {
+       "text": "Physically plausible 3D objects or scenes: gravity stability, collision-free placement, articulation, simulation readiness, or 3D printability",
+       "p": 0.24
+      },
+      {
+       "text": "Artist-quality 3D mesh topology / CAD / part-level structured 3D asset generation",
+       "p": 0.16
+      },
+      {
+       "text": "3D indoor/outdoor scene synthesis, spatial layout, or multi-object compositional scene generation",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: post-training algorithm/framework for a 3D asset, scene, or multi-view generative model targeting generation quality, prompt following, physics plausibility, aesthetics, or preference. Note Q5 returned None of the above (previous options hidden in prompt), so we must test the exact 3D model representation, the exact optimization/update mechanism broadly, the source of feedback/supervision, and the specific 3D task/property optimized.",
+   "guide_reason": "The candidate misses agentic game development traces and human-engine verification; the multimodal Mixture-of-Transformers backbone, offline reward-weighted KL-regularized training, and fused human+engine reward are not among the concrete options.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    6,
+    5,
+    5
+   ],
+   "cost": 13.39025198395765,
+   "K": 30.651542023776134,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A post-training framework for 3D asset, scene, or multi-view generative models that improves generation quality, prompt alignment, physical plausibility, or human preference.",
+    "findings": [
+     "Introduces a post-training optimization or data-curation pipeline tailored to 3D generative representations.",
+     "Addresses geometric, physical, or compositional artifacts that remain after standard pre-training.",
+     "Demonstrates substantial improvements in 3D visual fidelity, structural validity, and alignment with input specifications."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "What is the exact representation generated by the 3D/multi-view model and its backbone architecture?",
+     "options": [
+      {
+       "text": "Native 3D latent diffusion or rectified flow generating 3D latents/voxels/triplanes/octrees/Gaussians/fields (e.g., Trellis, Clay/VecSet, 3D DiT/flow matching) decoded to meshes/3DGS/radiance fields",
+       "p": 0.28
+      },
+      {
+       "text": "Autoregressive transformer / LLM / VLM generating discrete 3D tokens directly for meshes (vertices/faces, e.g., MeshXL/EdgeRunner), point clouds, or serialized 3D structures",
+       "p": 0.2
+      },
+      {
+       "text": "Symbolic, procedural, or code-based 3D generation via an LLM/VLM (e.g., CAD scripts/B-Rep, Blender Python, scene graphs/layouts, URDF/articulated objects, blocks/Minecraft, shaders/CSG)",
+       "p": 0.2
+      },
+      {
+       "text": "Multi-view image or camera-controlled video diffusion/autoregressive model (generating posed 2D views or 3D-consistent video, optionally with a feed-forward 3DGS/mesh reconstructor)",
+       "p": 0.17
+      },
+      {
+       "text": "Optimization-based SDS / score distillation or hybrid 2D-to-3D lifting pipeline",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the core algorithmic mechanism of the post-training method?",
+     "options": [
+      {
+       "text": "Online reinforcement learning with policy gradients (e.g., GRPO, PPO, REINFORCE, flow-GRPO/DDPO-style trajectory/denoising-step or token-level RL)",
+       "p": 0.3
+      },
+      {
+       "text": "Offline or iterative preference optimization / contrastive alignment from paired or ranked outputs (e.g., DPO, Flow-DPO, Diffusion-DPO, KTO, SimPO, ORPO)",
+       "p": 0.24
+      },
+      {
+       "text": "Supervised fine-tuning (SFT), rejection sampling / best-of-N self-improvement, or synthetic/curated post-training dataset construction",
+       "p": 0.18
+      },
+      {
+       "text": "Direct differentiable reward backpropagation (ReFL/DRaFT/AlignProp), guidance/classifier-style alignment, or distribution matching / distillation",
+       "p": 0.15
+      },
+      {
+       "text": "Safety alignment, concept erasure / unlearning, or memorization/copyright mitigation in 3D generation",
+       "p": 0.04
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    },
+    {
+     "question": "Where does the primary supervision, reward, or preference signal in post-training come from?",
+     "options": [
+      {
+       "text": "2D rendered views evaluated by 2D vision/VLM models, 2D human preference reward models (e.g., HPSv2, ImageReward, PickScore, CLIP), or 2D geometric/depth/normal estimators",
+       "p": 0.28
+      },
+      {
+       "text": "Physics simulation, structural stability / collision / manufacturability / 3D geometric topology verifiers, or code execution / compilation feedback",
+       "p": 0.25
+      },
+      {
+       "text": "Native 3D reward/critic models, 3D geometric similarity metrics (Chamfer/IoU/F-score against ground-truth or reconstructed 3D), or human 3D annotations/preferences",
+       "p": 0.22
+      },
+      {
+       "text": "Self-supervised / intrinsic model signals (e.g., multi-view consistency, cycle consistency between 3D generation and reconstruction/captioning, or teacher-student distillation)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    },
+    {
+     "question": "What is the primary input conditioning and specific target quality/capability of the 3D generative task?",
+     "options": [
+      {
+       "text": "Single-image or multi-image to 3D asset generation (focusing on 3D geometry fidelity, texture quality, occlusion hallucination, or faithfulness to input image)",
+       "p": 0.28
+      },
+      {
+       "text": "Text-to-3D object/asset generation (focusing on prompt following, aesthetics, fine geometry/topology, or human preference)",
+       "p": 0.26
+      },
+      {
+       "text": "3D indoor/outdoor scene layout or compositional multi-object scene generation (focusing on spatial relations, non-collision, physical support/plausibility, or functional arrangement)",
+       "p": 0.22
+      },
+      {
+       "text": "Physical manufacturability / printability, physical stability under gravity, or articulated/kinematic/interactive 3D object generation",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q1-Q4 and Q6 establish: a post-training algorithm/framework (SFT, RL, preference optimization, alignment, or data curation/synthesis for post-training) for a 3D asset, scene, or multi-view generative model, targeting generation quality, prompt following, physics/plausibility, aesthetics, or preference. Prior specific guesses hit None of the above, likely due to narrow options or missing representations (e.g., procedural/code-based 3D like Blender/CAD, autoregressive mesh/point/scene-graph LLMs, native 3D diffusion/flow like Trellis/Clay, or multi-view diffusion). I will ask broad, mutually exclusive, near-exhaustive questions covering representation, post-training mechanism, supervision source, and task.",
+   "guide_reason": "The candidate is generic 3D post-training and misses the agentic game-development loop (AWoMo/UWDP) and Human-Engine Verification (RLHEV). None of the offered representations, algorithms, or single-source rewards capture the multimodal Mixture-of-Transformers and offline human-engine reward-weighted training.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    6,
+    5,
+    5
+   ],
+   "cost": 13.772868005544115,
+   "K": 44.42441002932025,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "A post-training framework for 3D asset, scene, or multi-view generative models (such as 3D-native diffusion/flow models or VLM/LLM-based 3D/scene/CAD generators) that improves visual/geometric quality, prompt alignment, physical plausibility, or human preference.",
+    "findings": [
+     "Post-training substantially improves 3D generation fidelity, structural plausibility, and alignment with conditioning inputs over base pre-trained 3D models.",
+     "The proposed training signal and optimization strategy avoid mode collapse and reward hacking while scaling efficiently without prohibitive 3D annotation costs."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "Which broad model architecture family is being post-trained?",
+     "options": [
+      {
+       "text": "Continuous diffusion, flow-matching, or score-based generative model (operating in latent, pixel/voxel, point, or 3D parameter space)",
+       "p": 0.42
+      },
+      {
+       "text": "Autoregressive Transformer, LLM, or VLM generating discrete tokens, 3D coordinates/meshes, CAD/Blender/procedural code, or scene layouts",
+       "p": 0.38
+      },
+      {
+       "text": "Feed-forward regression/reconstruction network (e.g., LRM, ViT-based 3D predictor) or per-scene optimization pipeline",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary output representation produced by the generative system?",
+     "options": [
+      {
+       "text": "3D object/asset geometry & appearance: meshes, SDF/occupancy/latents (e.g. VecSet/octree), point clouds, or 3D Gaussian Splatting / NeRF",
+       "p": 0.44
+      },
+      {
+       "text": "Symbolic, programmatic, or structured 3D: CAD commands, Blender/Python scripts, URDF/articulated assets, or 3D scene graphs/layouts",
+       "p": 0.26
+      },
+      {
+       "text": "Multi-view images, camera-controlled videos, panoramic/world views, or dynamic 4D sequences",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "At a high level, how are model weights updated during this post-training stage?",
+     "options": [
+      {
+       "text": "Online reinforcement learning or policy gradient over rollouts/trajectories (e.g., GRPO, PPO, REINFORCE, RLVR, diffusion-RL)",
+       "p": 0.36
+      },
+      {
+       "text": "Offline preference optimization or contrastive alignment on paired/ranked outputs (e.g., DPO, SimPO, KTO, Flow-DPO)",
+       "p": 0.26
+      },
+      {
+       "text": "Supervised fine-tuning (SFT), rejection-sampling/self-improvement, distillation, or direct differentiable reward/loss backpropagation",
+       "p": 0.3
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary source of supervision, reward, or data curation signal used for post-training?",
+     "options": [
+      {
+       "text": "2D/multimodal foundation models (e.g., VLM judges, 2D reward/aesthetic/CLIP models, or 2D image/video diffusion priors evaluated on renders)",
+       "p": 0.36
+      },
+      {
+       "text": "Deterministic/programmatic verifiers, physics simulators, geometric/topology checks, code execution, or ground-truth 3D/rendering metrics",
+       "p": 0.32
+      },
+      {
+       "text": "Human preference annotations, curated high-quality 3D artist datasets, or learned 3D-native reward models trained on human feedback",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Previous narrow guesses hit None of the above, and we only know: post-training framework for a 3D asset, scene, or multi-view generative model (connected to multimodal/VLM or 2D/3D visual generation) targeting generation quality, prompt following, physics/motion plausibility, aesthetics, or preference. I must use broad, mutually-exclusive partitions across architecture family, 3D output format, post-training optimization class, and supervision signal to cleanly bisect the hypothesis space.",
+   "guide_reason": "The candidate lacks the core RLHEV mechanism (offline reward-weighted, KL-regularized policy training fusing hard/dense game-engine verification with human developer accept/reject) and multimodal world-model trace protocol.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "cost": 14.589924328794014,
+   "K": 59.01433435811426,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "A post-training framework for multimodal/3D visual generation models (potentially VLM-based programmatic/CAD/scene-graph 3D generation or neural 3D world/asset generation) that improves visual quality, prompt following, physical plausibility, or human preference alignment.",
+    "findings": [
+     "Introduces a specialized post-training mechanism tailored to the structural and multi-view nature of 3D generation.",
+     "substantially improves visual fidelity, structural plausibility, and prompt alignment over pretrained baselines."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "How is the 3D asset, scene, or multi-view output represented when produced by the model?",
+     "options": [
+      {
+       "text": "Symbolic, programmatic, or structured text/code representation (e.g., CAD/B-Rep, Blender/Python scripts, Three.js, scene graphs, URDF, SVG, or XML/JSON layouts) generated by an LLM/VLM",
+       "p": 0.3
+      },
+      {
+       "text": "Explicit 3D geometric or volumetric primitives (e.g., meshes, point clouds, 3D Gaussians, voxels, SDFs, triplanes, or implicit neural fields/NeRFs) or latent codes decoded directly into them",
+       "p": 0.3
+      },
+      {
+       "text": "2D pixel or latent multi-view images, panoramas, depth/normal/point maps, or camera-controlled video/world-model frames",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "During the proposed post-training method, what actually gets modified or trained?",
+     "options": [
+      {
+       "text": "The parameters (full weights or adapters like LoRA) of the 3D/multimodal generator itself are updated via gradient-based optimization on a training/RL/preference loss",
+       "p": 0.45
+      },
+      {
+       "text": "A separate model or module is trained (e.g., a 3D reward model/critic, prompt rewriter/planner, refiner, decoder, or control/adapter module) while the core generator is kept frozen or guided at inference",
+       "p": 0.2
+      },
+      {
+       "text": "Model weights are modified without standard iterative gradient descent on a post-training loss (e.g., model merging/soup, closed-form/analytic editing, pruning, quantization, or direct weight interpolation) or no weights are updated (inference-time search/scaling framed as post-training alignment follow-up, or pure dataset curation evaluated via standard SFT/RL where the algorithm IS the data/preference construction pipeline itself rather than a new update rule!)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Where does the primary novelty of the target paper reside?",
+     "options": [
+      {
+       "text": "A new reinforcement learning, preference optimization, or fine-tuning objective / rollout / credit-assignment formulation",
+       "p": 0.35
+      },
+      {
+       "text": "A new automated data synthesis, trajectory/preference curation, or self-improvement/bootstrapping pipeline for post-training",
+       "p": 0.25
+      },
+      {
+       "text": "A new reward model, verifier, physical/geometric simulator feedback loop, or evaluation-driven alignment signal",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Twelve consecutive 'None of the above' answers indicate a fundamental mismatch in our framing of '3D generative model post-training' (e.g., perhaps the model generates executable 3D code/CAD/Blender scripts via a VLM/LLM, or does weight-space merging/editing/distillation rather than standard weight updates, or focuses on data curation/reward modeling, or 4D/world models/embodied simulation). Notice Q1 selected BOTH VLM and 2D/3D visual generation. To avoid narrow partitions, I will ask three broad, near-exhaustive diagnostic questions covering: (1) symbolic/code/CAD vs neural/continuous 3D vs world/video-based 3D, (2) whether base generator weights are updated via gradient descent vs frozen/merged/external module, and (3) whether the core contribution is an optimization loss, a data/rollout pipeline, or a reward/verifier/benchmark.",
+   "guide_reason": "The candidate is still generic about 3D post-training. The model outputs multimodal representations across text, images, meshes, 3DGS, and game-engine scenes (Q1=4), updates generator weights via offline RL policy optimization (Q2=1), and centers on a new human-engine verifier and simulator feedback loop (Q3=3).",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    3
+   ],
+   "cost": 5.903468257306371,
+   "K": 64.91780261542063,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "A post-training alignment framework for 3D asset, scene, or multi-view generative models that updates the generator's weights using a novel 3D-aware reward model, geometric/physical verifier, or simulator feedback loop to improve visual, geometric, compositional, or physical plausibility.",
+    "findings": [
+     "Introduces a specialized 3D reward model, verifier, or physics/geometry simulation feedback signal tailored to 3D generation failure modes.",
+     "Applies gradient-based post-training (such as preference learning or reinforcement learning) to update the 3D or multimodal generator parameters.",
+     "Substantially improves 3D structural fidelity, physical plausibility, prompt adherence, or human preference over pretrained 3D generative baselines."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Within Q21, which category best describes the primary reward, verifier, or feedback signal introduced by the paper?",
+     "options": [
+      {
+       "text": "A learned 3D or multi-view reward/preference model (trained on human preferences, 3D quality annotations, or VLM judgments) that scores generated 3D assets, scenes, or multi-view renders",
+       "p": 0.35
+      },
+      {
+       "text": "A physics engine, structural mechanics solver, robotic simulator, or non-learned geometric/manufacturing verifier (e.g., stability, collision, kinematics, 3D printability, water-tightness, executability) providing verifiable feedback",
+       "p": 0.35
+      },
+      {
+       "text": "An off-the-shelf or prompted Vision-Language Model (VLM) / visual foundation model pipeline acting directly as a zero-shot judge, critic, or dense spatial/compositional verifier on rendered views",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the generative model represent and produce the 3D asset, scene, or multi-view output?",
+     "options": [
+      {
+       "text": "Direct continuous or tokenized 3D / visual generation (e.g., 3D Gaussians, NeRF/triplanes, meshes/SDFs, point clouds, voxels, or multi-view / video images decoded or reconstructed into 3D content) via a diffusion, flow, or autoregressive 3D generator",
+       "p": 0.42
+      },
+      {
+       "text": "Programmatic, symbolic, or structured 3D generation via an LLM/VLM (e.g., CAD/CSG code, Blender/Python scripts, scene graphs/layouts, URDF/articulated specs, Minecraft/voxel blocks, or procedural shaders/assets rendered to 3D/images for feedback or training natively with vision-language models",
+       "p": 0.38
+      },
+      {
+       "text": "Unified multimodal foundation model that jointly processes text/images and directly emits native 3D or multi-view tokens alongside language",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What specific 3D property or downstream capability is the primary target of this reward/verifier signal?",
+     "options": [
+      {
+       "text": "Physical plausibility, stability, gravity/contact dynamics, articulation/kinematics, or functional/sim-ready/printable validity of 3D objects or scenes",
+       "p": 0.36
+      },
+      {
+       "text": "3D visual aesthetics, multi-view geometric consistency, texture/surface fidelity, and semantic text/image-to-3D alignment matching human preference",
+       "p": 0.34
+      },
+      {
+       "text": "3D spatial layout, multi-object compositional scene arrangement, scale/orientation, and relational prompt following",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which broad optimization family is used to update the generator parameters from the reward/verifier signal?",
+     "options": [
+      {
+       "text": "Online reinforcement learning / policy gradient (e.g., PPO, GRPO, REINFORCE, or diffusion/flow RL policy optimization using scalar or dense rewards from on-policy rollouts/generations",
+       "p": 0.38
+      },
+      {
+       "text": "Offline or iterative preference optimization / contrastive alignment (e.g., DPO, SimPO, KTO, ranking loss) or reward-filtered / rejection-sampled supervised fine-tuning (SFT / RFT",
+       "p": 0.34
+      },
+      {
+       "text": "Direct differentiable reward backpropagation (e.g., ReFL / DRaFT / AlignProp / differentiable rendering or differentiable physics/geometry loss backpropagated into the generator",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We do not see the rejected options of Q5 and Q7-Q19, so many standard 3D representations (meshes, 3DGS, multi-view diffusion) or standard RL algorithms (DPO, GRPO, PPO) might have been poorly phrased or excluded\u2014for instance, the generator might output executable 3D code/CAD/Blender scripts/scene graphs via a VLM, or articulated URDFs, or use a physical simulator / specialized 3D reward model. Q20 confirms gradient updates to the generator's weights/adapters, and Q21 confirms the core novelty is a new reward model, verifier, physical/geometric simulator feedback loop, or evaluation-driven alignment signal. We now cleanly partition: (1) nature of the alignment/feedback signal in Q21, (2) whether the generator outputs neural/explicit 3D primitives vs symbolic/programmatic/scene-layout representations, (3) target property optimized, and (4) optimization loss class.",
+   "guide_reason": "The candidate misses the agentic game-development data engine (AWoMo/UWDP) and RLHEV's fusion of human developer acceptance with hard game-engine verification. Every specific option either omits the human-plus-engine hybrid signal, narrows the multimodal Mixture-of-Transformers architecture, or misstates the offline reward-weighted KL-regularized optimization.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "cost": 13.068621321303251,
+   "K": 77.98642393672388,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "A post-training framework for 3D asset, scene, or multi-view generative models that updates the generator's parameters via gradient-based optimization driven by a novel reward model, verifier, physical/geometric simulator feedback loop, or evaluation-driven alignment signal.",
+    "findings": [
+     "Introduces a specialized 3D-aware reward, verification, or simulation-based alignment signal tailored to 3D generation quality, prompt fidelity, physical/geometric plausibility, or human preference.",
+     "Updates the 3D/multimodal generative backbone weights directly during post-training using this evaluation-driven signal, substantially improving output fidelity and alignment over pretrained baselines."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "How is the generated 3D asset, scene, or multi-view output primarily represented by the generator?",
+     "options": [
+      {
+       "text": "Symbolic, programmatic, or structured text/code representation (e.g., Blender/Python scripts, CAD/CSG programs, scene graph/layout JSON/parameters, or voxel/block building commands generated by an LLM/VLM)",
+       "p": 0.32
+      },
+      {
+       "text": "Explicit or latent 3D geometric/neural representation (e.g., 3D meshes, 3D Gaussian Splatting, point clouds, SDF/occupancy/voxels, triplanes/NeRF, or native 3D latent tokens decoded to geometry)",
+       "p": 0.38
+      },
+      {
+       "text": "2D multi-view images, panoramic/world video frames, or 2.5D depth/normal/PBR maps (without directly emitting explicit 3D geometry or symbolic code)",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the fundamental nature of the novel reward, verifier, simulator, or evaluation signal (from Q21)?",
+     "options": [
+      {
+       "text": "Primarily a learned neural reward/critic model or VLM-based judge/evaluator (e.g., trained 3D/multi-view preference or quality reward model, or structured VLM rubric/verification)",
+       "p": 0.38
+      },
+      {
+       "text": "Primarily a non-learned programmatic, geometric, rendering, or physical simulator/solver signal (e.g., physics engine stability/collision, code execution, epipolar/depth consistency, or structural/printability check)",
+       "p": 0.3
+      },
+      {
+       "text": "A hybrid signal explicitly combining both a learned VLM/neural evaluator and a non-learned physics/geometric/programmatic/rendering verifier",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which broad gradient-based post-training optimization family updates the generator's parameters?",
+     "options": [
+      {
+       "text": "Online reinforcement learning / policy gradient (e.g., GRPO, PPO, REINFORCE, RLOO, or diffusion/flow policy gradient like DDPO/Flow-GRPO)",
+       "p": 0.36
+      },
+      {
+       "text": "Pairwise or listwise preference optimization (e.g., DPO, SimPO, KTO, ORPO, or diffusion/flow-DPO contrasting preferred vs dispreferred generations)",
+       "p": 0.26
+      },
+      {
+       "text": "Direct differentiable reward backpropagation (e.g., ReFL/DRaFT backpropagating gradients through a differentiable renderer/reward) OR iterative rejection-sampled / filtered SFT (best-of-N self-training)",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the primary generation scope of the system being post-trained?",
+     "options": [
+      {
+       "text": "Single-object 3D asset, shape, CAD model, or avatar generation",
+       "p": 0.42
+      },
+      {
+       "text": "Multi-object 3D scene synthesis, indoor/outdoor layout, or interactive/embodied 3D environment generation",
+       "p": 0.3
+      },
+      {
+       "text": "Multi-view image/video synthesis, novel view synthesis, or camera-controlled 3D world generation",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Previous questions likely hit None-of-the-above due to overly narrow or non-exhaustive options. Confirmed facts: post-training a 3D asset, scene, or multi-view generative model (updating generator weights via gradient-based optimization) to improve visual quality, prompt following, physics, or human preference, where the core novelty is a new reward model, verifier, simulator feedback loop, or evaluation-driven alignment signal. I will now use clean, broad, nearly exhaustive partitions across four orthogonal axes: (1) output modality/representation (symbolic/code/layout vs explicit 3D geometry/fields vs multi-view 2D/video), (2) reward/verifier type (learned neural/VLM vs programmatic/physics/geometric vs hybrid), (3) optimization loss family (online RL vs preference DPO-style vs differentiable reward/RS-SFT), and (4) task scope (single asset/CAD vs multi-object scene vs multi-view/world).",
+   "guide_reason": "The candidate is still generic and lacks game-engine + human verification (RLHEV), offline reward-weighted KL-regularized training, and the UWDP trajectory protocol. Q4 option 2 steers it toward interactive/embodied 3D environment generation, while Q1-Q3 require None of the above because the output is multimodal across engine/geometry/image/text heads, the reward fuses human acceptance with engine checks (not VLM), and optimization is offline reward-weighted policy training.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    4,
+    2
+   ],
+   "cost": 12.361105638298133,
+   "K": 90.34752957502201,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "Post-training a multimodal/vision-language or 3D scene generative model for multi-object 3D scene synthesis, spatial layout, or interactive embodied 3D environment generation by updating the generator's parameters using a novel reward model, verifier, or physical/geometric simulator feedback signal.",
+    "findings": [
+     "Introduces a structured reward, verification, or simulation-based evaluation signal tailored to multi-object 3D scenes (capturing spatial/physical plausibility, layout constraints, and prompt alignment).",
+     "Updates the 3D scene generator parameters via gradient-based post-training driven by this feedback loop.",
+     "Substantially improves compositional prompt following, physical/spatial plausibility, and overall 3D scene generation quality over pretrained and SFT baselines."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "How does the generator represent and output the 3D scene or environment?",
+     "options": [
+      {
+       "text": "Structured text, code, or symbolic scene specification (e.g., JSON/XML scene graphs, bounding boxes/poses of retrieved or generated assets, Python/Blender/USD/URDF scripts) generated autoregressively by an LLM/VLM",
+       "p": 0.5
+      },
+      {
+       "text": "Continuous 3D scene or layout parameters (e.g., object poses/boxes, scene latents, 3D Gaussians, voxels, SDFs, or meshes) generated via a diffusion, flow-matching, or continuous transformer model",
+       "p": 0.25
+      },
+      {
+       "text": "Multi-view images, panoramas, depth/pointmaps, or video frames of a 3D scene (optionally lifted/reconstructed to 3D)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What primarily computes the novel reward, verifier, or feedback signal (from Q21) on a generated 3D scene?",
+     "options": [
+      {
+       "text": "Programmatic/geometric/physical checks or simulation (e.g., collision/interpenetration, gravity/stability in a physics engine, floor/wall bounds, navigability, or embodied agent task execution)",
+       "p": 0.28
+      },
+      {
+       "text": "Vision-Language Model (VLM) or LLM judging/critiquing rendered views (and/or scene state) of the generated 3D scene (e.g., rubric, VQA, pairwise preference, or visual-spatial verification)",
+       "p": 0.28
+      },
+      {
+       "text": "A hybrid combining BOTH programmatic/physical/geometric checks (or simulator feedback) AND VLM/visual-semantic evaluation of rendered views",
+       "p": 0.28
+      },
+      {
+       "text": "A dedicated learned 3D scene reward/critic network trained on human or synthetic 3D scene annotations/preferences",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which post-training optimization algorithm is used to update the generator's parameters using this signal?",
+     "options": [
+      {
+       "text": "Online policy-gradient RL with group-relative or critic-free baselines (e.g., GRPO, RLOO, REINFORCE, or Diffusion-GRPO/Flow-GRPO)",
+       "p": 0.35
+      },
+      {
+       "text": "Actor-critic online RL (e.g., PPO) or step-level/turn-level RL",
+       "p": 0.12
+      },
+      {
+       "text": "Offline or iterative preference optimization on paired/ranked scenes (e.g., DPO, Iterative DPO, SimPO, KTO, ORPO)",
+       "p": 0.22
+      },
+      {
+       "text": "Rejection-sampling fine-tuning / self-improvement SFT (generating scenes, filtering/refining with the verifier/simulator, and supervised fine-tuning on accepted/repaired outputs)",
+       "p": 0.16
+      },
+      {
+       "text": "Direct backpropagation through a differentiable reward, differentiable renderer, or differentiable physics/geometry loss",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What specific type of 3D scene or environment generation problem is the primary focus?",
+     "options": [
+      {
+       "text": "Indoor 3D room/house layout and furniture/object arrangement from text, floorplans, or images",
+       "p": 0.35
+      },
+      {
+       "text": "Interactive or embodied simulation environments for robotics / embodied AI (e.g., articulated objects, manipulation tabletops, navigable habitats, MuJoCo/Isaac/Habitat/Thor scenes)",
+       "p": 0.25
+      },
+      {
+       "text": "General open-vocabulary 3D scene / compositional multi-object 3D world generation (e.g., Blender/procedural 3D scenes, outdoor/urban/driving scenes, or arbitrary text-to-3D scenes)",
+       "p": 0.3
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q29 confirmed the scope is multi-object 3D scene synthesis, indoor/outdoor layout, or interactive/embodied 3D environment generation. Combined with Q1 (VLM/multimodal), Q20 (gradient updates on generator parameters), and Q21 (novel reward/verifier/simulator/evaluation alignment signal), the paper likely post-trains an LLM/VLM or 3D scene generator to synthesize 3D scenes/layouts/programs using feedback from physical/geometric simulation, VLM verification, or embodied interaction. Prior 'None of the above' answers likely arose from asset-centric options or bundled clauses. I will now cleanly partition: (1) scene output format/model backbone, (2) nature of the scene reward/verifier signal, (3) exact post-training optimization method, and (4) scene domain and target properties.",
+   "guide_reason": "The candidate misses agentic game-development traces (UWDP) and RLHEV's fusion of hard game-engine gates/rewards with human developer accept/reject trained via offline reward-weighted policy optimization; none of the specific options in Q1-Q4 fully match.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5,
+    6,
+    4
+   ],
+   "cost": 13.96071491498369,
+   "K": 104.3082444900057,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "A post-training alignment framework for multi-object 3D scene, layout, or interactive environment generation models that updates the generator's parameters using a novel reward model, verifier, or physical/geometric simulator feedback signal.",
+    "findings": [
+     "Directly optimizing the 3D scene/environment generator with structured physical, geometric, and semantic feedback substantially improves scene plausibility and compositional prompt adherence.",
+     "The proposed reward/verification signal outperforms standard supervised fine-tuning and naive VLM-only baselines on 3D scene synthesis benchmarks."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "How is the 3D scene/environment generator parameterized and what kind of output does its network directly emit before any downstream rendering or execution?",
+     "options": [
+      {
+       "text": "An autoregressive LLM or VLM emitting discrete text, structured specifications (JSON/XML/URDF/USD/scene graph), or executable code/scripts (e.g., Python/Blender) that construct the 3D scene",
+       "p": 0.48
+      },
+      {
+       "text": "A diffusion, flow-matching, or continuous generative network directly emitting continuous 3D coordinates/bounding boxes, latent 3D representations, Gaussians/meshes/voxels, or multi-view images/video",
+       "p": 0.4
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which clause of Q29 best matches the specific 3D scene or environment generation setting?",
+     "options": [
+      {
+       "text": "Indoor 3D room/furniture layout or static multi-object 3D scene arrangement and synthesis",
+       "p": 0.4
+      },
+      {
+       "text": "Interactive, articulated, or embodied 3D environment generation (e.g., for robotics, embodied agents, manipulation/navigation, or interactive simulation)",
+       "p": 0.35
+      },
+      {
+       "text": "Outdoor, urban, autonomous driving, or open-world/terrain 3D scene generation",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which clause or combination in Q21 best describes the primary reward, verifier, or feedback signal?",
+     "options": [
+      {
+       "text": "Primarily a learned neural reward model or VLM-based judge/critic evaluating rendered views or scene representations",
+       "p": 0.32
+      },
+      {
+       "text": "Primarily a programmatic/analytic verifier, geometric constraint checker, or physics/embodied simulator feedback loop",
+       "p": 0.3
+      },
+      {
+       "text": "A composite/hybrid signal combining both physical/geometric/programmatic verification AND VLM/neural semantic or visual evaluation",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are gradients computed from the reward/verifier/feedback signal to update the generator's parameters (Q20)?",
+     "options": [
+      {
+       "text": "Online reinforcement learning / policy gradient on sampled scenes (e.g., GRPO, PPO, REINFORCE, RLOO, or RLVR-style updates)",
+       "p": 0.42
+      },
+      {
+       "text": "Preference optimization on paired/ranked scenes (e.g., DPO, IPO, KTO, SimPO) or iterative rejection-sampled supervised fine-tuning (Best-of-N / SFT)",
+       "p": 0.34
+      },
+      {
+       "text": "Direct backpropagation of differentiable gradients through a differentiable reward model, renderer, or differentiable physics/geometry loss",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Previous narrow guesses hit None-of-the-above. Now we strictly partition the exact confirmed clauses from Q20, Q21, and Q29 into mutually exclusive, near-exhaustive splits: (1) discrete token/code/layout LLM/VLM vs continuous diffusion/flow generator, (2) exact sub-clause of Q29 (indoor layout vs interactive/embodied simulation vs outdoor/world), (3) exact sub-clause of Q21 (learned reward/VLM critic vs physics/programmatic verifier vs hybrid), and (4) optimization paradigm (online RL policy gradient vs preference/SFT vs differentiable reward backprop).",
+   "guide_reason": "The candidate omits game-engine plus human developer accept/reject fusion (RLHEV) and UWDP development traces. Option 2 on Q2 matches interactive/embodied simulation environments, while the architecture, human+engine reward, and offline reward-weighted KL-regularized optimization match None of the above.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    2,
+    4,
+    4
+   ],
+   "cost": 11.246469397317567,
+   "K": 115.55471388732327,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "A post-training framework for interactive, articulated, or embodied 3D environment generation models that updates the generator's parameters via gradient-based optimization using feedback from a novel verifier, simulator, or evaluation-driven reward signal.",
+    "findings": [
+     "Post-training with interactive, physical, or task-driven verification feedback substantially improves the physical plausibility, functionality, and prompt alignment of generated 3D environments.",
+     "Updating the generator's weights directly from the closed-loop evaluation signal outperforms zero-shot generation and inference-time-only filtering.",
+     "Generated interactive 3D scenes better support downstream embodied interaction, navigation, or manipulation."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "What does the generator network directly output to represent the interactive/embodied 3D environment?",
+     "options": [
+      {
+       "text": "Symbolic or structured text/tokens (e.g., scene graphs, layout parameters, procedural/simulator code, URDF/MJCF/USD, or asset placement scripts) generated by an LLM/VLM",
+       "p": 0.3
+      },
+      {
+       "text": "Explicit 3D geometric primitives or neural 3D representations (e.g., 3D Gaussians, meshes, voxels, point clouds, SDFs/NeRFs, or articulated 3D parts)",
+       "p": 0.25
+      },
+      {
+       "text": "Action-conditioned or camera-controlled multi-view images/video frames or 3D-consistent latent states (i.e., an interactive 3D/video world model)",
+       "p": 0.27
+      },
+      {
+       "text": "A hybrid pipeline where an LLM/VLM plans/generates structure and a 2D/3D visual generator synthesizes geometry/textures, with one or both post-trained",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What primarily produces the novel reward, verifier, or feedback signal (from Q21) used to score or critique generated 3D environments?",
+     "options": [
+      {
+       "text": "An embodied agent, robot policy, motion planner, or pathfinder actively interacting with, navigating, or attempting tasks inside the generated environment",
+       "p": 0.28
+      },
+      {
+       "text": "A physics, collision, kinematics, or rendering engine checking physical stability, non-penetration, articulation validity, or geometric consistency (without a task policy)",
+       "p": 0.24
+      },
+      {
+       "text": "A Vision-Language Model (VLM) or learned multimodal reward/verifier model evaluating rendered views, videos, or trajectories of the environment",
+       "p": 0.24
+      },
+      {
+       "text": "A composite/multi-stage reward combining simulator/geometric checks with VLM/semantic or agent-interaction evaluation",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which mathematical optimization paradigm best describes the gradient update applied to the generator's parameters?",
+     "options": [
+      {
+       "text": "Online or offline Reinforcement Learning / policy gradients (e.g., GRPO, PPO, REINFORCE, RLOO, or diffusion/flow policy gradient)",
+       "p": 0.32
+      },
+      {
+       "text": "Pairwise or listwise preference optimization without explicit RL rollouts (e.g., DPO, Iterative DPO, KTO, SimPO, or ranking loss on winning vs. losing environments)",
+       "p": 0.25
+      },
+      {
+       "text": "Supervised fine-tuning (SFT) / rejection-sampled self-training / expert iteration on verified, repaired, or high-reward generated environments",
+       "p": 0.2
+      },
+      {
+       "text": "Direct backpropagation of gradients through a differentiable reward model, differentiable renderer, or differentiable physics/verifier",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which specific interactive or embodied 3D setting is the primary target of the paper?",
+     "options": [
+      {
+       "text": "Robotic manipulation or household/tabletop simulation environments (e.g., interactive scenes with articulated objects, receptacles, or robot tasks)",
+       "p": 0.3
+      },
+      {
+       "text": "Navigable/explorable 3D worlds or indoor/outdoor scenes for embodied navigation, camera/action exploration, or interactive world modeling",
+       "p": 0.3
+      },
+      {
+       "text": "Autonomous driving or traffic/street-scene 3D simulation environments",
+       "p": 0.14
+      },
+      {
+       "text": "Single articulated/interactive 3D objects or dynamic 4D physical scenes (focusing on part mobility, physics, or object-level interaction)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: post-training a 3D/multimodal generator for interactive, articulated, or embodied 3D environment generation by updating generator parameters via gradient-based optimization driven by a novel reward, verifier, simulator feedback loop, or evaluation-driven signal. Many previous questions hit 'None of the above', likely due to overly specific or non-exhaustive options, or hybrid mechanisms. I will ask 4 broad, near-exhaustive, mutually exclusive partitioning questions covering: (1) generator representation/model type, (2) source of the environment evaluation/feedback signal, (3) gradient optimization family, and (4) specific interactive/embodied 3D setting.",
+   "guide_reason": "Candidate lacks agentic game development, UWDP traces, and human-engine verification (RLHEV). We confirm offline RL policy optimization while rejecting single-representation outputs, VLM/agent-only rewards, and non-game exploration framing.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    1,
+    5
+   ],
+   "cost": 12.589924328794014,
+   "K": 128.1446382161173,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "A reinforcement learning post-training framework for interactive, articulated, or embodied 3D environment generation, where the parameters of a multimodal or 3D scene generator are optimized via policy gradients using feedback from a novel physical, geometric, execution, or vision-language reward and verification pipeline.",
+    "findings": [
+     "Optimizing the 3D environment generator directly with RL feedback substantially improves physical plausibility, spatial coherence, and prompt faithfulness over supervised or training-free baselines.",
+     "Closed-loop verification of generated 3D environments provides dense or verifiable reward signals that resolve geometric, kinematic, or compositional failures.",
+     "The post-trained generator produces interactive 3D environments ready for downstream navigation, embodied interaction, or simulation."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What is the fundamental output representation emitted by the generator whose parameters are updated during RL post-training?",
+     "options": [
+      {
+       "text": "Symbolic text, executable code/scripts, or structured scene specifications (e.g., Python/Blender/Three.js code, JSON/XML scene graphs, URDF/MJCF/USD, or procedural parameters) generated token-by-token by an LLM/VLM",
+       "p": 0.36
+      },
+      {
+       "text": "Direct 3D geometric or volumetric representations (e.g., 3D Gaussians, meshes, voxels, SDFs, point clouds, or native 3D latent tokens decoded directly into 3D geometry)",
+       "p": 0.24
+      },
+      {
+       "text": "Multi-view images, panoramas, depth/point maps, or camera/action-conditioned video frames (from a visual diffusion/flow or autoregressive world model, optionally lifted to 3D)",
+       "p": 0.24
+      },
+      {
+       "text": "A hybrid representation where the trained model jointly or sequentially outputs both symbolic/layout structure and neural visual/3D geometry",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "Which specific RL optimization paradigm from Q40 updates the generator's parameters?",
+     "options": [
+      {
+       "text": "Autoregressive token-level GRPO, RLOO, or critic-free group/baseline REINFORCE over discrete output tokens",
+       "p": 0.42
+      },
+      {
+       "text": "Diffusion or flow-matching policy gradients (e.g., Flow-GRPO, DDPO, step-wise denoising RL, or ODE/SDE rollout policy optimization)",
+       "p": 0.3
+      },
+      {
+       "text": "PPO or actor-critic RL using a learned value/critic network",
+       "p": 0.15
+      },
+      {
+       "text": "Offline RL, reward-weighted regression, or GFlowNet / trajectory-balance optimization",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What evaluates a generated 3D environment to compute the novel reward or verification signal during RL post-training?",
+     "options": [
+      {
+       "text": "Execution in a physics engine, rendering/game engine, or embodied simulator alone (measuring compilation, physical stability, collisions, kinematics, or an embodied/RL agent's interaction/navigation success)",
+       "p": 0.24
+      },
+      {
+       "text": "Visual or geometric scoring of rendered views/3D outputs using a VLM, learned reward model, or multi-view/3D consistency metrics alone (without running physics or agent rollouts)",
+       "p": 0.24
+      },
+      {
+       "text": "A multi-component reward combining BOTH engine/physics/execution/agent verification AND VLM or visual/semantic alignment scoring",
+       "p": 0.36
+      },
+      {
+       "text": "Analytic/rule-based geometric, spatial-constraint, or graph verification computed directly on the scene representation without physics simulation or VLM scoring",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "In Q35, what makes the generated 3D environments interactive, articulated, or embodied?",
+     "options": [
+      {
+       "text": "Camera-navigable / explorable 3D visual worlds allowing free-viewpoint movement or trajectory exploration with 3D spatial consistency",
+       "p": 0.28
+      },
+      {
+       "text": "Embodied AI or robotics simulation environments designed for physical object placement, scene layout, manipulation, navigation, or robot policy training",
+       "p": 0.32
+      },
+      {
+       "text": "Articulated 3D objects or part-level interactive scenes focused on movable joints, kinematic mechanisms, and functional part motion",
+       "p": 0.16
+      },
+      {
+       "text": "Code-driven interactive 3D scenes, playable games, or web/graphics environments (e.g., Three.js, Blender/Unity/Minecraft, or user-interactive 3D apps)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: gradient-based online/offline RL post-training (Q20, Q40) of a 3D/multimodal generator (Q1, Q4) for interactive, articulated, or embodied 3D environment generation (Q29, Q35), driven by a novel reward, verifier, or simulator feedback signal (Q21) targeting generation quality, prompt alignment, or physical plausibility (Q6). Prior None-of-the-above answers likely stemmed from overly narrow options or multi-component rewards split across mutually exclusive choices. We now cleanly partition: (1) generator output modality, (2) RL update family (separating token-level GRPO from diffusion/flow RL), (3) reward/verifier composition (explicitly including hybrid simulator+VLM rewards), and (4) the exact interactive/embodied 3D setting.",
+   "guide_reason": "The generator is a multimodal Mixture-of-Transformers outputting both scene programs/engine formats and 3D/visual geometry, optimized via offline reward-weighted RL in playable game-engine environments; the reward combines engine checks with human developer review rather than VLM scoring.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    5,
+    4
+   ],
+   "cost": 13.73519758757806,
+   "K": 141.87983580369536,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "Post-training a generative model that produces code-driven interactive 3D scenes, playable games, or web/graphics environments via a hybrid representation combining symbolic/programmatic scene code with neural visual or 3D geometric outputs, trained using offline RL, reward-weighted regression, or GFlowNet optimization guided by an execution- and interaction-aware verification/reward signal.",
+    "findings": [
+     "Combining symbolic code/layout generation with neural visual/3D representations enables coherent, interactive 3D environments and playable scenes.",
+     "Post-training the hybrid generator with offline RL / reward-weighted / trajectory-balance optimization driven by interactive verification substantially improves visual quality, spatial plausibility, and runtime interactivity."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Within Q45, which specific code-driven interactive 3D environment or graphics platform is the primary target?",
+     "options": [
+      {
+       "text": "Web-based interactive 3D scenes, apps, or playable 3D games (e.g., Three.js, WebGL, React Three Fiber, Babylon.js, HTML/JS)",
+       "p": 0.34
+      },
+      {
+       "text": "Blender (Python / Geometry Nodes) or procedural DCC scripts for interactive/articulated 3D scenes",
+       "p": 0.22
+      },
+      {
+       "text": "Game engines such as Unity, Unreal Engine, Godot, or Roblox (C#/C++/GDScript/Lua + 3D assets)",
+       "p": 0.18
+      },
+      {
+       "text": "Minecraft, voxel worlds, or block-based interactive 3D environments",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "In the hybrid representation of Q42, what are the symbolic and neural visual/3D components produced by the generator?",
+     "options": [
+      {
+       "text": "Executable scene/game/layout code (or scene graph) paired with neural 3D object assets (meshes, 3D Gaussians, SDFs, or textures)",
+       "p": 0.34
+      },
+      {
+       "text": "Interleaved visual planning/preview images (2D/multi-view renders or depth/layout maps) and executable 3D scene/game code in a unified multimodal model",
+       "p": 0.28
+      },
+      {
+       "text": "Discrete/continuous neural 3D geometry tokens (e.g., point clouds, primitives, meshes) jointly emitted with symbolic programmatic/kinematic/interaction rules",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "Which specific algorithm within Q43 updates the generator's parameters during post-training?",
+     "options": [
+      {
+       "text": "Reward-Weighted Regression (RWR), Advantage-Weighted Regression (AWR), or reward-filtered/weighted supervised fine-tuning on offline rollouts",
+       "p": 0.34
+      },
+      {
+       "text": "GFlowNet, trajectory balance, detailed balance, or sub-trajectory balance optimization",
+       "p": 0.22
+      },
+      {
+       "text": "Value-based or actor-critic offline RL (e.g., Q-learning, IQL, CQL, TD-critic, or step-level advantage estimation on offline trajectories)",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "How is the novel reward, verifier, or evaluation-driven signal (Q21) computed on a generated code-driven interactive 3D environment?",
+     "options": [
+      {
+       "text": "Automated interactive playtesting / runtime execution where a headless browser, engine, or agent triggers inputs/actions and evaluates dynamic state/visual changes",
+       "p": 0.32
+      },
+      {
+       "text": "A multi-dimensional evaluation benchmark or composite verifier combining code/runtime execution checks, programmatic 3D scene-state/spatial checks, and visual/VLM grading",
+       "p": 0.28
+      },
+      {
+       "text": "A learned reward or critic model trained on human preferences, arena battles, or curated quality/playability annotations of 3D interactive scenes",
+       "p": 0.18
+      },
+      {
+       "text": "Self-supervised reconstruction / render-and-compare / cycle-consistency against reference images, videos, or 3D ground truth",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 12 narrowed the target substantially: the system generates code-driven interactive 3D scenes, playable games, or web/graphics environments (Q45) using a hybrid representation combining symbolic/layout/code structure and neural visual/3D geometry (Q42), and updates generator parameters via offline RL, reward-weighted regression, or GFlowNet/trajectory-balance optimization (Q43) driven by a novel reward/verifier/evaluation signal (Q21). Next we pinpoint: (1) the exact code/3D environment domain, (2) what the symbolic and neural 3D components are in the hybrid generator, (3) which exact offline RL/RWR/GFlowNet algorithm is used, and (4) how the reward/verifier evaluates these interactive code-driven 3D environments.",
+   "guide_reason": "The candidate identifies interactive 3D scenes and offline reward-weighted RL on a hybrid generator, but misses the agentic game-development loop, typed trajectory protocol traces, and RLHEV fusing hard/dense game-engine checks with human developer accept/reject signals.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    1,
+    5
+   ],
+   "cost": 8.674757920094267,
+   "K": 150.55459372378962,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "A post-training framework for interactive 3D game-engine scene and game generation, where a hybrid multimodal generator produces executable game-engine code/layouts alongside neural 3D object assets and is aligned via offline reward-weighted or reward-filtered fine-tuning driven by a multi-faceted execution, physics, playability, and visual-semantic verification signal.",
+    "findings": [
+     "Combining executable game-engine feedback with multimodal semantic and geometric verification provides reliable reward signals for open-ended interactive 3D generation.",
+     "Offline reward-weighted or iterative reward-filtered fine-tuning updates the hybrid code-and-3D generator to improve visual quality, physical plausibility, and prompt adherence.",
+     "Jointly aligning symbolic scene/game logic and neural 3D asset synthesis outperforms unaligned prompting and single-modality post-training baselines."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "How is the primary reward, verifier, or evaluation-driven alignment signal (from Q21) obtained for a generated game-engine 3D scene/game?",
+     "options": [
+      {
+       "text": "A composite multi-dimensional verifier combining game-engine compilation/runtime & physics/collision checks with VLM visual/video evaluation of rendered scenes",
+       "p": 0.26
+      },
+      {
+       "text": "An automated player, exploration, or playtesting agent interacting with the generated scene/game inside the engine to verify playability, mechanics, and visual-interactive outcomes",
+       "p": 0.22
+      },
+      {
+       "text": "A specifically trained neural reward or critic model (trained on human preferences, curated quality labels, or user interaction data) scoring generated scenes/assets/code",
+       "p": 0.18
+      },
+      {
+       "text": "Direct human playtesting, user engagement/telemetry signals (e.g., playtime, edits, retention, ratings), or human-in-the-loop preference feedback",
+       "p": 0.12
+      },
+      {
+       "text": "Programmatic symbolic/geometric engine verification (API/execution validity, spatial/collision constraints, asset-layout consistency) without a VLM or learned reward model",
+       "p": 0.08
+      },
+      {
+       "text": "Self-evaluation / self-rewarding by the multimodal generator itself or cycle-consistency (e.g., reconstructing the prompt/spec from the rendered environment cleanly via captioning/QA) ",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    },
+    {
+     "question": "How is the hybrid generator (producing executable game-engine code/layout + neural 3D assets) architected, and which model parameters are updated during post-training?",
+     "options": [
+      {
+       "text": "A unified autoregressive or discrete-token multimodal transformer that natively outputs interleaved code/layout tokens and tokenized 3D asset/mesh representations, updated end-to-end",
+       "p": 0.28
+      },
+      {
+       "text": "An LLM/VLM planner/coder coupled with a 3D diffusion/flow-matching asset generator, where primarily the LLM/VLM code-and-layout generator is updated via RWR/filtered SFT",
+       "p": 0.26
+      },
+      {
+       "text": "An LLM/VLM planner/coder coupled with a 3D asset generator, where both the symbolic planner/coder and the 3D asset generator (or a joint adapter) are updated during post-training",
+       "p": 0.18
+      },
+      {
+       "text": "A unified model combining autoregressive text/code generation with continuous diffusion/flow-matching heads for 3D geometry/textures, updated jointly",
+       "p": 0.12
+      },
+      {
+       "text": "A 3D asset generator is updated via RWR/filtered SFT to fit and harmonize with engine-executed scene layouts/code produced by an LLM/VLM",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What specific kind of interactive 3D game-engine output is the primary focus of the target paper?",
+     "options": [
+      {
+       "text": "Playable 3D games with executable gameplay mechanics, player controls, interactive rules/objectives, and 3D assets",
+       "p": 0.34
+      },
+      {
+       "text": "Interactive 3D scenes/worlds with spatial layouts, physical properties/collisions, lighting, and interactable or articulated 3D objects (focusing on world/scene assembly rather than full game rules & win conditions) ",
+       "p": 0.34
+      },
+      {
+       "text": "Multi-turn interactive or conversational 3D scene editing and iterative world building inside a game engine",
+       "p": 0.14
+      },
+      {
+       "text": "3D character/object rigging, animation, shader/VFX, or behavioral scripting paired with 3D asset synthesis inside a game engine",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    },
+    {
+     "question": "Which specific offline RL / reward-weighted optimization formulation (from Q48) updates the generator's parameters?",
+     "options": [
+      {
+       "text": "Iterative Rejection Sampling / Reward-Filtered SFT (ReST / RAFT / Best-of-N filtering: sampling rollouts, filtering/selecting high-reward trajectories, and training with standard unweighted SFT loss, possibly over multiple rounds) ",
+       "p": 0.36
+      },
+      {
+       "text": "Continuous Reward-Weighted or Advantage-Weighted Regression (weighting the training loss of generated trajectories/tokens/denoising steps by a continuous function of scalar reward or advantage, such as R or exp(R/beta)) ",
+       "p": 0.36
+      },
+      {
+       "text": "Step-level or hierarchical credit-assigned RWR / filtered SFT that assigns separate rewards or weights to different stages/components (e.g., layout/code steps vs 3D asset steps) ",
+       "p": 0.19
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: post-training a hybrid multimodal/3D generator that outputs executable game-engine code/scene graphs (Unity/Unreal/Godot/Roblox) paired with neural 3D object assets, updating generator weights via offline Reward-Weighted Regression (RWR), AWR, or reward-filtered SFT, where the core novelty is a reward model, verifier, simulator feedback loop, or evaluation-driven signal. Since Q49 hit None-of-the-above, we must carefully partition how the reward/verifier signal is computed (trained reward model vs automated playtesting agent vs engine physics+VLM composite rubric vs human/user telemetry vs programmatic verification), alongside the hybrid model architecture, game-engine task scope, and exact RWR/ReST objective.",
+   "guide_reason": "The candidate still misses human developer accept/reject fused with engine checks (RLHEV) and the iterative editing trace protocol (UWDP); selecting multi-turn interactive game-engine editing and continuous reward-weighted regression steers it toward those mechanisms.",
+   "submit_flag": false,
+   "answers": [
+    7,
+    6,
+    3,
+    2
+   ],
+   "cost": 11.457366179816187,
+   "K": 162.0119599036058,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "An offline RL post-training framework for multi-turn conversational 3D scene editing and iterative world building inside a game engine, where a hybrid multimodal generator outputs both executable scene/game scripts (or layout graphs) and neural 3D object assets, and its parameters are updated via continuous Reward-Weighted or Advantage-Weighted Regression (RWR/AWR) driven by a multi-turn evaluation/alignment reward signal.",
+    "findings": [
+     "Training on multi-turn 3D world-building trajectories with continuous reward- or advantage-weighted regression updates both symbolic code/layout generation and neural 3D asset synthesis without unstable online policy-gradient rollouts.",
+     "Evaluating iterative 3D scene edits across turns via feedback grounded in the resulting game-engine scene states substantially improves instruction following, spatial/physical plausibility, and cross-turn consistency.",
+     "Reward-weighted offline post-training outperforms standard supervised fine-tuning and prompt-only agentic baselines on multi-turn interactive 3D world creation inside game engines."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "What is the primary source of the scalar reward or evaluation signal (from Q21) used to weight multi-turn 3D world-building trajectories during RWR/AWR post-training?",
+     "options": [
+      {
+       "text": "Implicit or explicit feedback from real human users/creators in multi-turn editing sessions (e.g., user edits, keeping vs undoing/deleting generated objects/code, follow-up turns, retention, or ratings in logged interactions)",
+       "p": 0.3
+      },
+      {
+       "text": "A composite automated pipeline combining game-engine execution/physics/scene-state checks with multimodal VLM/visual critique (including before-and-after scene edit comparison across turns)",
+       "p": 0.3
+      },
+      {
+       "text": "Automated playtesting or simulated agent interaction inside the game engine (e.g., an embodied/game agent navigating, testing, or interacting with the generated 3D environment to produce rewards)",
+       "p": 0.14
+      },
+      {
+       "text": "Purely programmatic, engine-internal, or reference-comparison verification (script execution, scene-graph/geometric diffs against target scenes, or physics stability, without a VLM judge or live user telemetry)",
+       "p": 0.1
+      },
+      {
+       "text": "A learned multimodal reward/critic model or VLM judge scoring rendered views and dialogue/code directly without game-engine physics/playtest checks or implicit user telemetry",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How is the hybrid generator (producing executable game-engine code/layout plus neural 3D object assets) parameterized and updated?",
+     "options": [
+      {
+       "text": "A unified autoregressive transformer that tokenizes 3D geometry/assets together with text and executable game-engine code into a single discrete token sequence updated end-to-end",
+       "p": 0.32
+      },
+      {
+       "text": "A unified hybrid autoregressive + diffusion/flow-matching architecture (autoregressive over text/code/scene structure and continuous diffusion/flow over 3D asset latents within one multimodal model)",
+       "p": 0.32
+      },
+      {
+       "text": "A coupled multi-model pipeline pairing a VLM/LLM code-and-layout generator with a neural 3D asset generator, with RWR/AWR post-training updating weights/adapters in the pipeline",
+       "p": 0.2
+      },
+      {
+       "text": "A structured scene-graph / continuous-parameter network that decodes symbolic layout/code parameters and continuous 3D primitives/surfaces without discrete 3D tokens or diffusion/flow",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How does the continuous RWR/AWR optimization (Q53) compute weights and assign credit across multi-turn 3D scene-editing trajectories?",
+     "options": [
+      {
+       "text": "Reward-Weighted Regression (RWR) weighting supervised generation losses (token NLL and/or diffusion/flow loss) directly by a function of scalar turn/episode reward without training a separate value/Q critic",
+       "p": 0.32
+      },
+      {
+       "text": "Advantage-Weighted Regression (AWR) using a learned state-value critic V(s) (or state baseline) over multi-turn 3D scene/dialogue states to compute per-turn advantages",
+       "p": 0.3
+      },
+      {
+       "text": "Offline actor-critic (IQL / AWAC style) jointly training explicit Q(s,a) and V(s) critics on offline multi-turn rollouts and weighting policy updates by exp((Q - V)/beta)",
+       "p": 0.16
+      },
+      {
+       "text": "Decomposed or fine-grained reward weighting that assigns distinct scalar weights to different modalities (code vs 3D assets) or individual scene objects/edits within a turn",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which concrete game-engine platform and 3D object representation is the primary environment studied in the paper?",
+     "options": [
+      {
+       "text": "Roblox ecosystem (Luau/Lua scripts or API commands paired with generated 3D meshes and/or constructive solid geometry parts)",
+       "p": 0.38
+      },
+      {
+       "text": "Unity ecosystem (C# scripts / scene hierarchies paired with generated 3D meshes, prefabs, textures, or 3D Gaussians)",
+       "p": 0.24
+      },
+      {
+       "text": "Unreal Engine or Godot ecosystem (C++/Blueprints/Python or GDScript paired with generated 3D meshes/assets)",
+       "p": 0.16
+      },
+      {
+       "text": "An engine-agnostic / multi-engine scene-graph or scripting DSL paired with neural 3D meshes, SDFs, or 3D Gaussians",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: post-training a hybrid multimodal generator for multi-turn interactive/conversational 3D scene editing and iterative world building inside a game engine (Unity/Unreal/Godot/Roblox). The generator outputs both executable game-engine/layout code and neural 3D object assets. Its parameters are updated offline via continuous Reward-Weighted or Advantage-Weighted Regression (RWR/AWR), and the core novelty lies in the reward/verifier/alignment signal. Eight prior reward questions hit None-of-the-above, likely because the signal comes from implicit multi-turn creator telemetry, a composite engine+VLM delta verifier, or simulated playtesting. We ask 4 orthogonal questions covering reward source, hybrid architecture, RWR/AWR credit assignment, and engine/asset setting.",
+   "guide_reason": "The candidate is close on game-engine iterative editing and offline RWR, but still omits the central RLHEV fusion of hard game-engine verification with human developer accept/reject decisions and the trajectory-trace data-engine framing for world models. We reject single-source/VLM reward options in Q1 and narrow architecture options in Q2, while confirming critic-free RWR in Q3 and Unity as the primary studied game-engine environment in Q4.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    1,
+    2
+   ],
+   "cost": 11.064462839821521,
+   "K": 173.07642274342732,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 16,
+   "candidate": {
+    "setting_and_object": "A post-training framework for multi-turn conversational 3D scene editing and iterative world building in the Unity game engine, where a hybrid generative system outputs executable Unity C# scripts and scene hierarchies alongside neural 3D object assets (such as textured meshes, prefabs, or 3D Gaussians), and its parameters are updated via continuous Reward-Weighted Regression (RWR) driven by a multi-modal scene verification/reward signal without training a value critic.",
+    "findings": [
+     "Weighting supervised token and/or 3D diffusion/flow generation losses continuously by turn- or trajectory-level scalar rewards aligns multi-turn Unity scene generation without critic instability.",
+     "Combining executable Unity scene/code generation with neural 3D asset synthesis enables coherent iterative 3D world building across multi-turn user instructions.",
+     "Evaluation-driven reward signals capturing both engine/spatial validity and visual-semantic alignment substantially improve multi-turn 3D scene editing quality and prompt adherence."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "How is the hybrid generator (producing Unity C# scripts/scene hierarchies and neural 3D assets) structured, and which model parameters are updated during RWR post-training?",
+     "options": [
+      {
+       "text": "Multi-model system where BOTH a code/layout LLM/VLM AND a separate neural 3D/texture generator (diffusion/flow/autoregressive) have parameters updated via RWR",
+       "p": 0.42
+      },
+      {
+       "text": "Single unified multimodal backbone network outputting both Unity code/hierarchy tokens and neural 3D tokens or continuous 3D diffusion/flow latents",
+       "p": 0.28
+      },
+      {
+       "text": "Multi-model/agentic system where ONLY the LLM/VLM(s) generating Unity C#/scene layouts and tool calls are updated via RWR, while neural 3D asset generators remain frozen",
+       "p": 0.16
+      },
+      {
+       "text": "Multi-model system where ONLY the neural 3D/visual generator or cross-modal adapter is updated via RWR, while the C#/layout LLM/VLM remains frozen",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "Which category accurately captures the source of the scalar reward/verification signal used to weight trajectories in RWR?",
+     "options": [
+      {
+       "text": "Composite automated verifier combining Unity engine/compiler/physics/spatial checks WITH frozen VLM/vision-encoder scoring on rendered views (no newly trained reward network, no human-in-loop reward, no gameplay agent rollout logs, no 2D diffusion target-image matching )",
+       "p": 0.28
+      },
+      {
+       "text": "Includes a newly trained parametric reward or verifier model specifically trained in this work to score 3D scenes, edits, or trajectories (alone or combined with Unity engine checks )",
+       "p": 0.24
+      },
+      {
+       "text": "Direct human feedback or implicit user-interaction signals from multi-turn editing sessions (e.g., user ratings, choices, object/code retention, undo/delete, or subsequent user edits, without a newly trained reward model )",
+       "p": 0.18
+      },
+      {
+       "text": "Visual/geometric matching against either a 2D image/video generative model's edited target view OR a ground-truth 3D reference scene (alone or with engine checks, without a newly trained reward model )",
+       "p": 0.14
+      },
+      {
+       "text": "Embodied, navigation, or gameplay agent rollouts interacting inside the generated Unity scene to measure playability/solvability (alone or with engine/VLM checks, without a newly trained reward model )",
+       "p": 0.06
+      },
+      {
+       "text": "Purely frozen VLM/LLM-as-a-judge or rubric scoring on renders/code without Unity physics/spatial simulator reward terms or a newly trained reward model",
+       "p": 0.04
+      },
+      {
+       "text": "Purely deterministic Unity engine, compiler, geometric, or physics simulation metrics without any VLM/neural evaluator or newly trained reward model",
+       "p": 0.03
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    },
+    {
+     "question": "What is the primary neural 3D asset representation generated and instantiated alongside Unity C# scripts and scene hierarchies?",
+     "options": [
+      {
+       "text": "Textured 3D polygonal meshes / Unity prefabs (generated via neural 3D mesh and/or texture generation models and assembled/configured in Unity via C# )",
+       "p": 0.58
+      },
+      {
+       "text": "3D Gaussian Splatting (3DGS) assets or radiance splats integrated with Unity scene hierarchies/colliders/scripts",
+       "p": 0.18
+      },
+      {
+       "text": "Procedural/parametric C# mesh geometry paired with neural PBR textures, materials, or shaders",
+       "p": 0.12
+      },
+      {
+       "text": "Implicit neural fields (SDFs, NeRFs, or triplanes) converted or rendered inside Unity",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "How are the multi-turn Unity editing rollouts collected and structured for RWR post-training?",
+     "options": [
+      {
+       "text": "Iterative/multi-round self-improvement: the generator rolls out multi-turn editing trajectories on prompted tasks, rewards are scored, and RWR updates the model over one or more rollout-training rounds",
+       "p": 0.36
+      },
+      {
+       "text": "Offline RWR on logged trajectories from real human users interactively building/editing 3D scenes across multiple turns in Unity",
+       "p": 0.24
+      },
+      {
+       "text": "Branching / tree-structured / best-of-N candidate rollouts per editing turn in Unity, weighting candidate branches by their evaluated rewards",
+       "p": 0.2
+      },
+      {
+       "text": "Single-round offline rollout dataset synthesized once using a simulated user/planner LLM without iterative policy re-collection or tree branching",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have pinned down the setting (multi-turn interactive/conversational 3D scene editing and iterative world building in Unity, producing C# scripts/scene hierarchies paired with neural 3D assets) and the optimization algorithm (continuous Reward-Weighted Regression directly weighting token NLL and/or diffusion/flow losses by scalar turn/episode rewards without a critic). Earlier questions on the hybrid generator architecture and the novel reward/verifier signal hit None of the above, likely due to composite designs or unconsidered sources (e.g., joint multi-model RWR, composite engine+VLM rewards, trained 3D reward models, implicit user-edit signals, or 2D generative visual targets). We ask four exhaustive partition questions to resolve both cleanly.",
+   "guide_reason": "The candidate is close on iterative Unity world building and offline RWR, but still lacks the unified MoT backbone, multi-representation heads (both meshes and 3DGS), and RLHEV's fusion of Unity engine checks with human developer accept/reject on logged developer trajectories.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    8,
+    5,
+    2
+   ],
+   "cost": 13.042328680537342,
+   "K": 186.11875142396465,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 17,
+   "candidate": {
+    "setting_and_object": "Post-training a single unified multimodal generative backbone for multi-turn conversational 3D scene editing and world building in Unity, where the model jointly outputs Unity C# scripts/scene hierarchies and neural 3D representations, optimized via offline continuous Reward-Weighted Regression (RWR) on logged multi-turn interaction trajectories from real human users.",
+    "findings": [
+     "Derives a continuous scalar reward/alignment signal from logged multi-turn human-in-the-loop Unity world-building sessions to weight token and 3D generation losses directly via RWR without a separate value critic.",
+     "Jointly aligns symbolic Unity scene hierarchy/C# code generation and neural 3D asset synthesis within a single unified multimodal model.",
+     "Offline RWR on real-user multi-turn Unity trajectories substantially improves visual/3D scene quality, prompt adherence, and user preference over supervised fine-tuning alone."
+    ]
+   },
+   "p_submit": 0.06,
+   "questions": [
+    {
+     "question": "In the logged real-user multi-turn Unity trajectories (Q61), how is the novel scalar reward or alignment signal (Q21) primarily derived?",
+     "options": [
+      {
+       "text": "Implicit user interaction telemetry and scene-state retention/diff signals (e.g., whether generated objects/scripts are kept, modified, deleted/undone, or built upon in subsequent Unity scene states, or session engagement/export)",
+       "p": 0.42
+      },
+      {
+       "text": "Inferring reward from the user's subsequent natural-language follow-up prompts, conversational sentiment, re-prompting/retry behavior, or explicit thumbs-up/down ratings in the chat interface",
+       "p": 0.18
+      },
+      {
+       "text": "A learned reward model or VLM/LLM judge trained to predict human preference or evaluate rendered Unity viewport states, scene diffs, and C# execution logs on the logged user trajectories",
+       "p": 0.18
+      },
+      {
+       "text": "Combining Unity engine execution/compilation checks and 3D spatial/physical constraint verification (e.g., collision, grounding, hierarchy validity) on the logged trajectories",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the single unified multimodal backbone (Q58) represent and generate the neural 3D component alongside Unity C# scripts and scene hierarchies?",
+     "options": [
+      {
+       "text": "Transfusion / dual-objective autoregressive + continuous diffusion/flow-matching transformer generating discrete text/code tokens and continuous 3D latent vectors (e.g., VecSet / triplane / 3D VAE latents decoded to meshes/fields/Gaussians)",
+       "p": 0.34
+      },
+      {
+       "text": "Purely discrete-token autoregressive multimodal transformer outputting interleaved text/code tokens and quantized 3D VQ/mesh/geometry/texture tokens",
+       "p": 0.28
+      },
+      {
+       "text": "Unified multimodal model outputting Unity code/layout tokens alongside multi-view 2D/RGB-D/PBR image tokens or latents that reconstruct 3D assets/textures",
+       "p": 0.14
+      },
+      {
+       "text": "Unified model outputting Unity scene/C# tokens alongside neural shader/material/texture maps or continuous neural fields / SDF / procedural geometry parameters",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "At what granularity does the reward-weighted regression (RWR) assign scalar rewards and weight the training loss in a multi-turn Unity session?",
+     "options": [
+      {
+       "text": "Per-turn (or per-action/step) scalar reward weighting the loss of each assistant generation turn independently or with discounted future session outcomes",
+       "p": 0.45
+      },
+      {
+       "text": "Fine-grained object-level, component-level, or token/span-level credit assignment weighting specific generated Unity entities, scripts, or 3D assets differently within a turn",
+       "p": 0.25
+      },
+      {
+       "text": "Single episode/session-level scalar reward applied uniformly across all assistant turns in a multi-turn trajectory",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q57, Q58, and Q61 pinned down the exact setting: a single unified multimodal backbone that outputs both Unity C# scripts/scene hierarchies and neural 3D representations for multi-turn interactive 3D scene building/editing in Unity, post-trained via offline continuous Reward-Weighted Regression (RWR) on logged trajectories from real human users. The critical missing piece (the core novelty per Q21) is how the scalar reward/evaluation signal is derived from these logged real-user Unity sessions, alongside the exact neural 3D representation inside the unified backbone.",
+   "guide_reason": "The candidate captures offline RWR on logged Unity trajectories with a unified multimodal model, but still misses RLHEV's fusion of hard game-engine checks with explicit developer accept/reject review. Rejecting pure-human and pure-engine reward options directs the generator to combine them.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    1
+   ],
+   "cost": 7.136665388312826,
+   "K": 193.25541681227747,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 18,
+   "candidate": {
+    "setting_and_object": "Post-training a single unified multimodal generative model that outputs both executable Unity C# scripts/scene hierarchies and neural 3D representations for multi-turn conversational 3D scene editing and interactive world building, using offline continuous Reward-Weighted Regression (RWR) on logged real-user multi-turn Unity interaction trajectories.",
+    "findings": [
+     "A unified multimodal backbone jointly generates symbolic Unity scene hierarchies/C# code and neural 3D assets across multi-turn user editing sessions.",
+     "A novel per-turn scalar reward and evaluation signal scores logged multi-turn real-user Unity trajectories without requiring an online RL critic.",
+     "Continuous Reward-Weighted Regression (RWR) directly weights per-turn supervised token and/or 3D generation losses by scalar rewards, substantially improving visual quality, prompt adherence, and interactive 3D world-building performance."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "How is the novel per-turn scalar reward signal (Q21, Q64) computed on logged real-user multi-turn Unity trajectories?",
+     "options": [
+      {
+       "text": "Implicit user-behavior / hindsight signals from subsequent session turns and scene-state diffs (e.g., whether generated objects/scripts persist without being deleted, undone, manually fixed, or re-prompted)",
+       "p": 0.25
+      },
+      {
+       "text": "A composite / multi-faceted reward combining multiple signals (e.g., implicit user retention/behavior, Unity engine compilation/execution checks, and/or VLM/visual quality scores)",
+       "p": 0.28
+      },
+      {
+       "text": "A learned multimodal reward model or prompted VLM/LLM judge scoring before/after Unity viewport renders, scene graphs, code, and user conversation",
+       "p": 0.18
+      },
+      {
+       "text": "Direct Unity engine execution, compilation, spatial/geometric layout, or physics simulation verification metrics alone",
+       "p": 0.1
+      },
+      {
+       "text": "Explicit user feedback signals (ratings, thumbs up/down, pairwise selections, or targeted human annotations) collected on turns",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the single unified multimodal backbone (Q58) represent and generate the neural 3D component alongside Unity C# scripts and scene hierarchies?",
+     "options": [
+      {
+       "text": "Continuous 3D latent vectors generated via a diffusion or flow-matching objective interleaved with autoregressive text/code tokens (e.g., Transfusion / MoT style)",
+       "p": 0.3
+      },
+      {
+       "text": "Discrete quantized 3D tokens (e.g., VQ-VAE tokens for 3D shapes, meshes, SDFs, triplanes, or 3D Gaussians) generated autoregressively in the unified token stream",
+       "p": 0.25
+      },
+      {
+       "text": "Autoregressive sequence of raw/quantized mesh vertices and faces or parametric/procedural 3D geometry tokens alongside C# code",
+       "p": 0.13
+      },
+      {
+       "text": "2D visual/multi-view/UV-texture/depth tokens or diffusion latents generated by the unified backbone and mapped/reconstructed onto Unity 3D objects or scenes",
+       "p": 0.14
+      },
+      {
+       "text": "Feedforward/direct regression heads or latent tokens decoding directly into 3D Gaussian Splatting or neural field primitives",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the key conceptual mechanism or insight that makes the paper's reward/alignment signal novel (Q21)?",
+     "options": [
+      {
+       "text": "Leveraging hindsight from how the human user and Unity scene evolve in subsequent turns (e.g., survival/persistence of edits, user conversational reactions, or distance to final scene)",
+       "p": 0.3
+      },
+      {
+       "text": "Replaying/executing turns inside the Unity runtime/simulator to ground rewards in actual engine feedback (compilation, spatial collisions/physics, and rendered views)",
+       "p": 0.22
+      },
+      {
+       "text": "Modality-specific or decomposed credit assignment that distinctly evaluates/weights symbolic Unity code/layout actions versus neural 3D asset generation",
+       "p": 0.18
+      },
+      {
+       "text": "Training a specialized 3D/scene preference or verification model on human-annotated or counterfactual scene-editing comparisons",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have pinned down the core setting and algorithm: a single unified multimodal backbone generating both Unity C# scripts/scene hierarchies and neural 3D representations for multi-turn interactive 3D world building, post-trained via offline continuous Reward-Weighted Regression (RWR) with per-turn scalar rewards on logged real-user multi-turn Unity trajectories. The main missing pieces are (1) the exact nature and computation of the novel per-turn reward/alignment signal (Q21/Q62) and (2) how the unified multimodal backbone represents and generates the neural 3D component alongside Unity code/hierarchies (Q58/Q63). We partition both spaces cleanly to avoid narrow exclusions.",
+   "guide_reason": "The candidate is close on offline reward-weighted post-training over logged Unity developer trajectories with a unified multimodal model, but does not yet state RLHEV (hard game-engine gates + fused engine and human accept/reject reward) or UWDP development traces as a world-model data engine. Q1=2 confirms a composite reward and Q3=5 rules out hindsight-only or engine-replay-only mechanisms.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    6,
+    5
+   ],
+   "cost": 7.613251727989191,
+   "K": 200.86866854026667,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 19,
+   "candidate": {
+    "setting_and_object": "A post-training alignment framework for a unified multimodal 3D world-building model operating inside the Unity game engine across multi-turn interactive user editing sessions. A single unified multimodal backbone jointly generates symbolic Unity scene hierarchies and executable C# scripts alongside neural 3D object representations (tokens or continuous diffusion/flow latents). To align the generator without costly manual annotations or unstable online RL critics, the method collects real-user multi-turn interactive Unity editing trajectories and updates the unified generator via offline per-turn continuous Reward-Weighted Regression (RWR), weighting token and 3D generation losses by a composite per-turn reward combining implicit user interaction/retention signals, Unity engine compilation and execution validity checks, and multimodal visual/semantic quality evaluation on rendered scene states.",
+    "findings": [
+     "Weighting supervised symbolic token and neural 3D generation losses via critic-free per-turn Reward-Weighted Regression on logged real-user Unity sessions substantially improves multi-turn 3D scene editing and world-building quality.",
+     "Combining multiple complementary per-turn feedback sources\u2014such as implicit user retention/edit behavior, Unity runtime/compiler verification, and visual-semantic alignment\u2014outperforms single-source rewards and prevents reward hacking.",
+     "Jointly post-training both executable Unity code/layout generation and neural 3D asset synthesis within a single unified multimodal backbone improves cross-modal spatial, functional, and visual coherence across iterative turns."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "Which specific signals are combined to form the composite per-turn scalar reward (Q65) on logged real-user Unity trajectories?",
+     "options": [
+      {
+       "text": "Three-way combination of (1) implicit user behavior/retention in Unity (e.g., keeping, deleting, undoing, or editing generated content), (2) Unity compiler/engine/scene execution checks, and (3) VLM or visual-semantic evaluation of rendered views",
+       "p": 0.34
+      },
+      {
+       "text": "Implicit user interaction/retention signals from the Unity session combined with Unity engine compilation/runtime/scene validity checks (without a VLM visual judge in the reward)$",
+       "p": 0.16
+      },
+      {
+       "text": "Implicit user interaction/retention signals from the Unity session combined with VLM/visual/prompt-alignment scores on rendered views (without engine compiler/runtime checks in the reward)$",
+       "p": 0.12
+      },
+      {
+       "text": "Unity engine execution/runtime/physics checks combined with automated VLM/visual rubric evaluation on rendered views (without using user behavior signals in the reward itself)$",
+       "p": 0.16
+      },
+      {
+       "text": "A learned multimodal reward model predicting human preference/quality combined with deterministic Unity compiler/scene checks",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the central conceptual principle behind the paper's novel composite reward/alignment signal (Q21, Q65)?",
+     "options": [
+      {
+       "text": "Harnessing natural in-the-wild supervision from production/logged multi-turn user-editor interactions\u2014converting implicit user edit/keep/undo actions, conversational follow-ups, and engine telemetry into dense per-turn rewards",
+       "p": 0.34
+      },
+      {
+       "text": "Execution-grounded multimodal verification\u2014instantiating each turn's generated code and 3D assets inside the live Unity runtime to verify functional execution, spatial/physical plausibility, and rendered visual fidelity",
+       "p": 0.24
+      },
+      {
+       "text": "Debiasing or calibrating noisy implicit user feedback using automated engine/VLM verifiers (accounting for confounders like turn complexity or user edits) to obtain reliable per-turn RWR weights",
+       "p": 0.15
+      },
+      {
+       "text": "Structured rubric decomposition\u2014scoring multi-turn 3D world-building steps along orthogonal programmatic, geometric/spatial, and aesthetic/semantic rubric dimensions",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "In the single unified multimodal backbone (Q58), what specific neural 3D/visual representation is generated alongside Unity C# scripts and scene hierarchies?",
+     "options": [
+      {
+       "text": "Continuous 3D latent vectors trained with a diffusion or flow-matching objective inside a unified autoregressive + diffusion/flow transformer (Transfusion / Mixture-of-Transformers style) and decoded into textured 3D meshes via a 3D VAE",
+       "p": 0.3
+      },
+      {
+       "text": "2D visual generation latents/tokens (e.g., PBR textures/materials, reference views, skyboxes, or sprites) generated natively by the unified model and mapped or lifted onto 3D Unity assets/prefabs",
+       "p": 0.18
+      },
+      {
+       "text": "Discrete quantized 3D VQ-VAE tokens representing voxels, sparse octrees, point clouds, or part-level 3D primitives",
+       "p": 0.16
+      },
+      {
+       "text": "Spatial environment maps such as 3D terrain heightmaps, splatmaps, and lighting/material fields paired with Unity scene hierarchies and C# code",
+       "p": 0.12
+      },
+      {
+       "text": "Articulated/rigged 3D representations (part hierarchies, joints/skeletons, or animation trajectories) paired with neural geometry",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: post-training a single unified multimodal backbone for multi-turn conversational 3D scene editing and world building in Unity, outputting hybrid executable Unity C# scripts/scene hierarchies alongside neural 3D tokens or continuous 3D diffusion/flow latents. Parameters are updated via offline per-turn continuous Reward-Weighted Regression (RWR) on logged real-user multi-turn Unity trajectories without a critic, using a composite multi-faceted per-turn reward. Remaining gaps: (1) exact signals combined in the composite reward, (2) core conceptual insight behind this reward/verifier design, and (3) exact neural 3D representation/head in the unified model.",
+   "guide_reason": "The candidate inaccurately relies on implicit user retention and VLM reward signals instead of explicit human developer accept/reject review fused with hard-gated game-engine checks (RLHEV), and misses the UWDP/AWoMo trajectory data engine framing. None of the offered options capture the explicit developer review + engine gating reward or the multi-head output space spanning text, images, meshes, 3D Gaussians, and cross-engine representations.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    6
+   ],
+   "cost": 9.074582879541971,
+   "K": 209.94325141980863,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 20,
+   "candidate": {
+    "setting_and_object": "Post-training a unified multimodal generative model for multi-turn interactive 3D scene editing and conversational world-building in Unity\u2014which jointly outputs executable Unity C# scripts/scene hierarchies alongside neural 3D assets\u2014using offline continuous Reward-Weighted Regression (RWR) on logged real-user multi-turn trajectories guided by a novel composite per-turn alignment reward.",
+    "findings": [
+     "A single unified multimodal backbone generating both symbolic Unity scene/script code and neural 3D representations can be effectively aligned post-training via critic-free continuous Reward-Weighted Regression on offline real-user interaction logs.",
+     "Designing a composite per-turn scalar reward that integrates multi-faceted verification and quality feedback across interactive editing turns resolves credit assignment in long-horizon 3D world building without requiring a learned value critic.",
+     "Offline RWR post-training substantially improves visual/3D asset fidelity, code/scene executability, compositional prompt following, and multi-turn user alignment in interactive Unity scene generation compared to supervised fine-tuning."
+    ]
+   },
+   "p_submit": 0.2,
+   "questions": [
+    {
+     "question": "In Q58 ('neural 3D tokens or continuous 3D diffusion/flow latents'), which branch describes how the unified multimodal backbone outputs the neural 3D component?",
+     "options": [
+      {
+       "text": "Discrete neural 3D/visual tokens predicted autoregressively (or via masked token prediction) in the same sequence/vocabulary space as text and Unity code tokens",
+       "p": 0.42
+      },
+      {
+       "text": "Continuous 3D diffusion or flow-matching latents generated via a diffusion/flow head or Mixture-of-Transformers/transfusion-style continuous-plus-discrete architecture",
+       "p": 0.48
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "In Q57 ('paired with generated 3D meshes, prefabs, textures, or 3D Gaussians'), which 3D asset modality is primarily generated by the neural 3D component?",
+     "options": [
+      {
+       "text": "3D meshes (geometry/vertices/faces, optionally with textures/materials) or neural SDF/shape latents decoded into Unity meshes/prefabs",
+       "p": 0.45
+      },
+      {
+       "text": "3D Gaussian Splats (3DGS) rendered or instantiated inside the Unity scene",
+       "p": 0.25
+      },
+      {
+       "text": "PBR textures, materials, or 2D/multi-view visual textures applied to Unity primitives/prefabs/terrains",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "In Q21 ('A new reward model, verifier, physical/geometric simulator feedback loop, or evaluation-driven alignment signal'), where does the core novelty of the composite per-turn reward lie?",
+     "options": [
+      {
+       "text": "A learned neural reward model or VLM-based critic/judge specifically trained or structured to score multi-turn 3D Unity edits",
+       "p": 0.3
+      },
+      {
+       "text": "Unity engine / physical / geometric simulation and execution verifiers (e.g., C# compilation, runtime execution, collision/physics/spatial layout checks, rendered view verification)",
+       "p": 0.35
+      },
+      {
+       "text": "Implicit or explicit human user feedback signals extracted from the logged real-user multi-turn Unity editing trajectories (e.g., user edits, undo/keep/delete actions, session continuation, acceptance)",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Does the composite per-turn scalar reward (Q65) include signals derived directly from the real human user's subsequent behavior/actions in the logged Unity trajectory?",
+     "options": [
+      {
+       "text": "Yes \u2014 implicit or explicit user interaction signals from the logged session (such as keeping vs. reverting/modifying generated objects/scripts, follow-up prompts, or task completion) are a key component of the composite reward",
+       "p": 0.55
+      },
+      {
+       "text": "No \u2014 the logged human trajectories provide prompts/states/rollouts, while the composite reward is computed purely by automated evaluators/simulators/reward models without using subsequent user behavior as reward",
+       "p": 0.37
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have pinned down nearly the full system: a single unified multimodal backbone generating both Unity C# scripts/scene hierarchies and neural 3D assets (tokens or continuous diffusion/flow latents), post-trained via offline continuous Reward-Weighted Regression (RWR) without a separate critic on logged multi-turn real-user interactive 3D world-building trajectories in Unity, using a novel per-turn composite scalar reward. Previous detailed guesses hit 'None of the above', so we now directly partition the confirmed multi-clause answers (Q21, Q57, Q58, Q65) to isolate the exact 3D asset representation, the exact nature of the reward/verifier/simulator signal, and the specific components of the composite per-turn reward.",
+   "guide_reason": "The candidate is close on interactive Unity world-building with offline reward-weighted training on user logs, but does not yet state hard game-engine gating fused with human developer acceptance (RLHEV) or verifiable development-loop traces. Q4 confirms human acceptance signals are in the composite reward while Q3 rejects single-source novelty so the generator can connect human and engine verification.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    4,
+    4,
+    1
+   ],
+   "cost": 11.150208855799514,
+   "K": 221.09346027560815,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 21,
+   "candidate": {
+    "setting_and_object": "Post-training a single unified multimodal generative model for multi-turn interactive 3D world building and scene editing in Unity\u2014jointly generating executable Unity C# scripts/scene hierarchies and neural 3D assets\u2014using offline continuous Reward-Weighted Regression (RWR) on logged real-user multi-turn interaction trajectories.",
+    "findings": [
+     "Introduces a composite per-turn scalar reward derived from real human users' subsequent in-session behavior (such as retaining vs. reverting or editing generated Unity objects and scripts across turns) combined with automated verification signals.",
+     "Updates the unified code-and-3D generator directly via critic-free continuous Reward-Weighted Regression, weighting per-turn supervised generation losses across both symbolic Unity code/layout and neural 3D outputs.",
+     "Enables scalable alignment and iterative improvement from natural multi-turn user world-building logs without requiring manual human preference annotations or online RL rollouts.",
+     "Substantially improves multi-turn prompt adherence, execution stability, scene coherence, and user retention in interactive Unity 3D scene generation."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "Besides logged human user interaction signals (Q74), what other signal(s) are combined into the composite per-turn scalar reward (Q65)?",
+     "options": [
+      {
+       "text": "Unity engine / compiler / runtime execution or spatial-physics checks ONLY (combined with user interaction signals, without an LLM/VLM judge or learned reward model)",
+       "p": 0.25
+      },
+      {
+       "text": "LLM / VLM judge or learned multimodal reward model scoring prompt alignment, conversation, or rendered scene visuals ONLY (combined with user interaction signals, without Unity engine checks)",
+       "p": 0.2
+      },
+      {
+       "text": "BOTH Unity engine compilation/runtime/scene verification checks AND an LLM/VLM judge (or learned reward model) alongside the user interaction signals",
+       "p": 0.3
+      },
+      {
+       "text": "Only multiple distinct user-session behavioral/feedback signals combined together (e.g., explicit ratings + implicit scene-edit persistence + follow-up/session engagement, with no engine checks or VLM judge)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How is the user interaction component (Q74) specifically extracted per turn from the logged multi-turn Unity session?",
+     "options": [
+      {
+       "text": "Scene-state / code diffing and survival analysis: measuring whether generated Unity objects, assets, transforms, or C# scripts persist (are kept vs. deleted, undone, or heavily modified) in later turns or the final scene",
+       "p": 0.28
+      },
+      {
+       "text": "Conversational / explicit user feedback signals: explicit thumbs-up/down ratings and/or classifying the user's follow-up prompt (e.g., acceptance/progression vs. complaint, retry, or error correction)",
+       "p": 0.2
+      },
+      {
+       "text": "Both Unity scene-state/code persistence (whether generated objects/scripts survive vs. get reverted/deleted/edited) AND conversational/explicit user feedback signals (ratings or follow-up prompt intent)",
+       "p": 0.32
+      },
+      {
+       "text": "Macro session engagement metrics only (such as session continuation, entering Play mode, exporting/saving the project, or session duration) without scene-state diffing or follow-up text classification",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the single unified multimodal backbone (Q58) jointly generate Unity C#/scene hierarchies and the neural 3D component?",
+     "options": [
+      {
+       "text": "Hybrid autoregressive + continuous diffusion/flow transformer (Transfusion-style): generates discrete text/Unity code/hierarchy tokens autoregressively and continuous 3D asset latents (decoded into textured 3D meshes/Gaussians/SDFs) via diffusion or flow matching",
+       "p": 0.32
+      },
+      {
+       "text": "Unified autoregressive discrete-token transformer: generates interleaved text/Unity code/hierarchy tokens and discrete quantized 3D/visual tokens that decode into multiple Unity asset types (e.g., 3D meshes plus textures/materials)",
+       "p": 0.22
+      },
+      {
+       "text": "Unified VLM/LLM backbone coupled end-to-end via continuous conditioning tokens/queries to neural 3D asset generator head(s) producing multiple Unity asset modalities (meshes, textures/materials, prefabs, or terrains)",
+       "p": 0.22
+      },
+      {
+       "text": "Generates Unity C# scripts/scene hierarchies/procedural geometry together with neural 2D/multi-view images, textures, materials, or heightmaps that are applied/lifted inside Unity",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "What is the central conceptual contribution or defining mechanism of the paper's reward/alignment framework (Q21)?",
+     "options": [
+      {
+       "text": "A real-world deployment data flywheel / human-in-the-loop post-training loop that converts unlabelled organic multi-turn user interaction traces and automated checks into dense per-turn rewards for iterative offline RWR",
+       "p": 0.32
+      },
+      {
+       "text": "Training a dedicated multimodal / 3D-scene Reward Model or Verifier (supervised on logged user behavior, rendered views, and/or Unity states) that predicts per-turn scalar rewards for offline RWR",
+       "p": 0.24
+      },
+      {
+       "text": "Execution-grounded / state-diff credit assignment inside the Unity engine: replaying/verifying multi-turn scene and script states in the simulator to isolate each turn's functional and visual contribution",
+       "p": 0.2
+      },
+      {
+       "text": "Cross-modal alignment between symbolic Unity C#/layout code and generated neural 3D geometry so code logic, spatial placement, and 3D object assets remain physically and semantically consistent",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q74 confirmed that implicit/explicit human user interaction signals from logged multi-turn Unity sessions (e.g., keeping vs. reverting/modifying generated objects/scripts, follow-ups) are a key component of the composite per-turn reward. Previous None-of-the-above answers on single-component questions (Q71-Q73) suggest combinations (e.g., multiple reward sources and/or hybrid autoregressive + continuous 3D latent or multi-asset generation). Next 4 questions cleanly partition: (1) the non-user components of the composite reward, (2) how user interaction signals are extracted per turn, (3) how the unified multimodal backbone generates the neural 3D assets alongside Unity code/hierarchies, and (4) the central conceptual mechanism of the reward/alignment framework.",
+   "guide_reason": "The candidate is close on offline reward-weighted post-training over interactive Unity development traces, and confirming Unity engine checks alongside human feedback moves it directly toward RLHEV, though it still needs explicit engine gating/accept-reject fusion rather than implicit session survival.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    5,
+    5
+   ],
+   "cost": 10.805896805931587,
+   "K": 231.89935708153973,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 22,
+   "candidate": {
+    "setting_and_object": "An offline reinforcement learning post-training framework using continuous per-turn Reward-Weighted Regression (RWR) to align a single unified multimodal generative model for multi-turn interactive 3D world-building and scene editing inside Unity (jointly generating executable Unity C# scripts/scene hierarchies and neural 3D assets) directly from logged real-user multi-turn interaction sessions.",
+    "findings": [
+     "Replaces expensive human annotation and VLM/LLM reward judges with a deterministic composite per-turn scalar reward computed directly from logged multi-turn Unity sessions by combining Unity engine verification (compilation, runtime execution, and spatial/physics checks) with implicit/explicit real-user interaction signals (such as retaining vs. reverting/editing generated scene elements and scripts).",
+     "Applies continuous Reward-Weighted Regression (RWR) per turn without training a separate critic/value network, directly weighting the unified backbone's supervised generation losses (token negative log-likelihood and/or continuous 3D diffusion/flow losses) by a function of the composite turn reward.",
+     "Demonstrates that post-training on real-world multi-turn user trajectories significantly improves executable code reliability, 3D spatial/geometric plausibility, asset quality, and multi-turn user retention in interactive Unity scene generation compared to supervised fine-tuning alone."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "Within Q75, which specific Unity engine checks are included in the composite per-turn reward?",
+     "options": [
+      {
+       "text": "BOTH code/script execution validity (C# compilation, error-free runtime/Editor execution, valid API/asset references) AND 3D spatial/physics checks (e.g., collision/interpenetration, ground/gravity stability, layout bounds)",
+       "p": 0.38
+      },
+      {
+       "text": "C# compilation and Unity Editor/runtime script execution validity ONLY (zero compiler errors, no runtime exceptions or broken scene/prefab references, without spatial-physics checks)",
+       "p": 0.25
+      },
+      {
+       "text": "3D spatial, geometric, or physics simulation checks ONLY (e.g., collision/overlap, gravity/support stability, raycasts, or Play-Mode physics)",
+       "p": 0.14
+      },
+      {
+       "text": "Rendering, frame-rate/performance budget, or shader/material/asset pipeline build checks (without spatial-physics checks)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Within Q74, how is the human user interaction signal primarily measured from the logged multi-turn Unity session?",
+     "options": [
+      {
+       "text": "Scene-state / code persistence via diffing: measuring whether objects, transforms, assets, or C# scripts generated at turn t survive in later turns or the final saved Unity scene vs. being deleted, undone, or overwritten",
+       "p": 0.3
+      },
+      {
+       "text": "Multi-signal implicit Unity Editor telemetry combining several user behaviors (e.g., undo/delete actions, manual inspector/transform edits, entering Play Mode, saving/exporting, prompt retries, or dwell time)",
+       "p": 0.28
+      },
+      {
+       "text": "Explicit in-editor user feedback actions (e.g., accept/apply vs. reject/discard UI buttons, or thumbs-up/down ratings), alone or combined with implicit session signals",
+       "p": 0.16
+      },
+      {
+       "text": "Conversational / session-level outcome metrics (e.g., dialogue continuation, absence of corrective follow-up complaints, or session completion) without fine-grained Unity Editor or scene-diff tracking",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "How does the paper's reward/RWR framework structure or combine the engine checks and user interaction signals to achieve its core alignment novelty (Q21)?",
+     "options": [
+      {
+       "text": "Gated or hierarchical composition where deterministic Unity engine/spatial validity gates or multiplies user-interaction rewards so broken/non-compiling generations cannot receive positive weight",
+       "p": 0.26
+      },
+      {
+       "text": "Modality- or component-aware credit assignment that weights Unity code/hierarchy losses and neural 3D asset losses separately (or at sub-turn object/script granularity) according to which parts succeeded/persisted",
+       "p": 0.2
+      },
+      {
+       "text": "Temporal credit assignment combining immediate per-turn Unity engine checks with discounted future turn/session user-retention or final-scene survival outcomes",
+       "p": 0.18
+      },
+      {
+       "text": "Iterative online-to-offline deployment flywheel (repeatedly deploying the assistant to Unity users, scoring logged multi-turn sessions via engine + user signals, and running RWR updates across rounds)",
+       "p": 0.14
+      },
+      {
+       "text": "Direct weighted sum of immediate per-turn engine checks and next-turn user behavior (possibly baseline-centered) without gating, component splitting, or multi-round flywheel emphasis",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How does the single unified multimodal backbone (Q58) architecturally emit and represent the neural 3D/visual component alongside Unity C# scripts and scene hierarchies?",
+     "options": [
+      {
+       "text": "Unified Transformer outputting autoregressive text/Unity code tokens plus continuous conditioning/latent query embeddings decoded by a jointly trained 3D generative/diffusion/VAE head into 3D assets",
+       "p": 0.25
+      },
+      {
+       "text": "Shared Mixture-of-Transformers / Transfusion-style backbone jointly performing autoregressive token prediction for Unity code/layout and diffusion/flow matching for multiple 3D asset modalities (e.g., geometry + textures/materials)",
+       "p": 0.22
+      },
+      {
+       "text": "Unified autoregressive sequence model emitting both Unity code/hierarchy tokens and serialized geometric/procedural tokens (e.g., quantized mesh vertices/faces, SDF/voxel codes, shader graphs, or terrain parameters)",
+       "p": 0.16
+      },
+      {
+       "text": "Unified multimodal model generating Unity code/layout tokens alongside 2D/multi-view visual representations (e.g., textures, multi-view images, depth/normal maps, or skyboxes) that instantiate or lift into 3D Unity assets",
+       "p": 0.12
+      },
+      {
+       "text": "Unified model combining BOTH discrete 3D tokens AND continuous 3D diffusion/flow latents alongside Unity code/hierarchy tokens",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q74 and Q75 revealed the composite per-turn reward combines ONLY logged real-user Unity interaction signals and deterministic Unity engine/compiler/runtime or spatial-physics checks (no VLM/LLM judge or learned reward model), used in continuous per-turn RWR on real-user multi-turn Unity editing trajectories. Meanwhile, Q71/Q72/Q77 ruled out simple single-branch assumptions about the unified multimodal backbone's 3D output. Turn 22 asks four orthogonal questions to pinpoint: (1) which Unity engine/spatial checks are used, (2) which logged user-interaction signals are extracted, (3) the structural formula/novelty of combining them for RWR credit assignment, and (4) how the unified backbone represents and emits the neural 3D component alongside Unity C#/scene hierarchies.",
+   "guide_reason": "The candidate does not yet capture hard gating on engine checks before applying reward weights or explicit developer accept/reject decisions, so submitting now is premature. Selecting explicit accept/reject feedback (Q2=3) and engine-gated reward composition (Q3=1), while rejecting C#-compilation-specific checks (Q1=5) and unsupported diffusion claims (Q4=6), directly delivers the RLHEV mechanism.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    3,
+    1,
+    6
+   ],
+   "cost": 10.088388679067,
+   "K": 241.98774576060674,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 23,
+   "candidate": {
+    "setting_and_object": "An offline post-training framework using per-turn Reward-Weighted Regression (RWR) on logged real-user multi-turn interactive 3D world-building trajectories in Unity, aligning a unified multimodal generator that produces executable Unity C# scripts/scene hierarchies alongside generated 3D scene assets.",
+    "findings": [
+     "Introduces a gated composite per-turn reward combining deterministic Unity engine/spatial execution validity checks with in-editor human user feedback (explicit accept/reject or ratings plus session signals), gating user rewards so broken or invalid engine generations never receive positive training weight.",
+     "Trains the generator directly on logged multi-turn human-in-the-loop Unity editing trajectories via critic-free continuous Reward-Weighted Regression (RWR) without requiring an LLM/VLM judge or separate learned reward/value network.",
+     "Significantly improves both deterministic engine/execution validity and alignment with human creative preferences in multi-turn interactive 3D scene generation and editing."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "What exact deterministic Unity engine/editor checks are used to gate or multiply the user feedback reward in the composite per-turn reward (Q75, Q81)?",
+     "options": [
+      {
+       "text": "Unity Editor tool/action/API execution success and absence of Unity console/compiler/runtime exceptions when applying the generated edit to the live scene",
+       "p": 0.38
+      },
+      {
+       "text": "3D spatial/geometric layout and physics checks in Unity (e.g., collision/interpenetration-free placement, ground/support contact, bounds, or navmesh playability) ONLY, without script compilation",
+       "p": 0.22
+      },
+      {
+       "text": "Both C#/editor execution success (no compile/runtime errors) AND 3D spatial/physical scene checks (e.g., collision, bounds, grounding, or asset integrity)",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Why did specific questions on the neural 3D output of the unified backbone (Q71, Q72, Q82) return 'None of the above' despite Q47, Q57, and Q58?",
+     "options": [
+      {
+       "text": "The trained unified VLM/LLM backbone takes multimodal Unity scene views/states as input and outputs text/code/tool-calls that invoke or parameterize neural 3D/texture asset generators (or asset retrieval) in the Unity pipeline, rather than directly decoding raw 3D geometry weights itself",
+       "p": 0.35
+      },
+      {
+       "text": "The unified backbone natively generates BOTH discrete tokens (code/scene-graph + quantized 3D/image tokens) AND continuous diffusion/flow latents, or generates multi-view 2D/PBR/depth images reconstructed into 3D assets",
+       "p": 0.25
+      },
+      {
+       "text": "The unified backbone generates procedural/parametric 3D geometry (e.g., CSG, SDFs, shaders, heightmaps/terrains, voxels, or point clouds) alongside Unity C#/scene hierarchies rather than single-modality meshes/3DGS alone",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "In Q80, what exact combination of explicit and implicit human user signals from the logged Unity editor sessions enters the per-turn reward?",
+     "options": [
+      {
+       "text": "Explicit UI accept/keep vs. reject/undo/revert actions on proposed edits ONLY (binary or categorical user acceptance)",
+       "p": 0.24
+      },
+      {
+       "text": "Explicit user thumbs-up/down or star ratings combined with implicit behavioral signals (e.g., whether generated assets/code survive into later turns, undo/delete rate, edit persistence, or session continuation)",
+       "p": 0.42
+      },
+      {
+       "text": "Explicit accept/apply vs. reject/undo UI actions combined with implicit downstream persistence/retention or manual user modification distance across subsequent turns",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How is the per-turn scalar reward transformed into a loss weight in the continuous Reward-Weighted Regression (RWR) objective (Q53, Q56, Q64)?",
+     "options": [
+      {
+       "text": "Exponential reward/advantage weighting exp((R - b) / beta) or exp(R / beta) (optionally clipped/normalized across batch or baseline-subtracted)",
+       "p": 0.46
+      },
+      {
+       "text": "Direct non-negative linear, piecewise, or power scaling of the gated scalar reward w = max(0, f(R)) multiplying the per-turn generation loss",
+       "p": 0.26
+      },
+      {
+       "text": "Discounted cumulative return across future turns in the user session (G_t = sum gamma^k r_{t+k}) passed through an exponential or monotonic RWR weight function",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q80 and Q81 revealed a major piece of the core mechanism: explicit in-editor user feedback actions (possibly combined with implicit session signals) are combined with deterministic Unity engine checks via gated/multiplicative composition so invalid/broken generations cannot receive positive RWR weight. Two critical mysteries remain where prior narrow options hit None-of-the-above: (1) which exact deterministic Unity engine/editor checks gate the reward (Q79), and (2) how the unified multimodal model handles the neural 3D asset component alongside Unity C#/hierarchy outputs (Q58 vs Q71/Q72/Q82). We also check the exact user feedback signals and RWR weighting formula using broad, clean partitions.",
+   "guide_reason": "The candidate already captures the core RLHEV + AWoMo mechanism: offline reward-weighted post-training of a unified multimodal Unity scene/asset generator on logged human-in-the-loop multi-turn editing trajectories using hard engine/spatial checks to gate explicit human accept/reject feedback without an MLLM training judge. For the questions, human feedback is binary accept/reject only, while exact engine gates, modality heads, and KL-regularized RWR details do not match the specific narrow options.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate recovers the core setting and defining mechanism by proposing offline reward-weighted post-training of an interactive 3D world/scene-program generator on logged multi-turn game-engine editing trajectories using a composite reward that gates human accept/reject feedback on deterministic engine validity checks rather than VLM/LLM judges, differing only on secondary details like omitting the named trace-protocol formalization."
+   },
+   "cost": 3.643856189774725,
+   "K": 245.63160195038148,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 28.028571428571432,
+  "in_tok": 136493.42857142858,
+  "out_tok": 32627.473809523806,
+  "latency_s": 2206.73073387146,
+  "guide_batched": 23,
+  "guide_batch_size_sum": 142
+ },
+ "K_partial": 241.98774576060674,
+ "final": {
+  "setting_and_object": "An offline post-training framework using per-turn Reward-Weighted Regression (RWR) on logged real-user multi-turn interactive 3D world-building trajectories in Unity, aligning a unified multimodal generator that produces executable Unity C# scripts/scene hierarchies alongside generated 3D scene assets.",
+  "findings": [
+   "Introduces a gated composite per-turn reward combining deterministic Unity engine/spatial execution validity checks with in-editor human user feedback (explicit accept/reject or ratings plus session signals), gating user rewards so broken or invalid engine generations never receive positive training weight.",
+   "Trains the generator directly on logged multi-turn human-in-the-loop Unity editing trajectories via critic-free continuous Reward-Weighted Regression (RWR) without requiring an LLM/VLM judge or separate learned reward/value network.",
+   "Significantly improves both deterministic engine/execution validity and alignment with human creative preferences in multi-turn interactive 3D scene generation and editing."
+  ]
+ },
+ "finished": 1796118113.6276913
+}

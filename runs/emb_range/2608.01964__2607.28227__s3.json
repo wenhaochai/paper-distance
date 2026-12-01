@@ -1,0 +1,1816 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2608.01964",
+ "context": "2607.28227",
+ "seed": 3,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796082793.6887977,
+ "status": "passed",
+ "K": 131.10670459347307,
+ "relation": 3,
+ "context_dropped": false,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "A real-world-centric foundation GUI agent spanning mobile, computer, browser, and search, featuring a unified GUI+CLI action space with batched multi-action turns, trained via an agent-driven task/data flywheel, step-level action RL, and verifier-guided long-horizon online RL across real physical devices and concurrent environments.",
+    "findings": [
+     "Achieves state-of-the-art performance on real-device and simulated mobile and computer-use benchmarks at moderate model scale.",
+     "Interleaving bash CLI with GUI actions and batching primitives substantially shortens long-horizon computer-use trajectories.",
+     "Online RL induces emergent cross-modal verification (CLI to execute, GUI to inspect) and reduces false-stop errors.",
+     "Step-level action RL corrects repetitive action loops and improves long-tail primitive execution while reducing reasoning tokens."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.06
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.08
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.12
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.18
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.56
+      }
+     ]
+    },
+    {
+     "question": "What is the primary domain and modality of the target paper?",
+     "options": [
+      {
+       "text": "Interactive agents (GUI, web, computer/CLI, tool-use, coding, or software engineering agents)",
+       "p": 0.26
+      },
+      {
+       "text": "Text-only LLMs (reasoning, math, general language modeling, alignment, or text generation)",
+       "p": 0.26
+      },
+      {
+       "text": "Multimodal understanding or generation (vision-language, image, video, audio, or 3D, excluding interactive GUI/embodied agents)",
+       "p": 0.22
+      },
+      {
+       "text": "Embodied AI, robotics, world models for control, or autonomous driving",
+       "p": 0.1
+      },
+      {
+       "text": "AI for science, tabular/time-series/graphs, speech-only, or general ML theory independent of modality",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Where in the deep-learning stack does the core technical contribution primarily reside?",
+     "options": [
+      {
+       "text": "Post-training, reinforcement learning, preference optimization, or synthetic data/flywheel for training",
+       "p": 0.3
+      },
+      {
+       "text": "Inference-time algorithms, test-time compute/search, prompting, memory, or agentic harness/scaffolding",
+       "p": 0.2
+      },
+      {
+       "text": "Model architecture, attention/state-space mechanisms, tokenization, or pre-training objective",
+       "p": 0.2
+      },
+      {
+       "text": "Systems efficiency, quantization, pruning, distillation, speculative decoding, or distributed training/serving",
+       "p": 0.12
+      },
+      {
+       "text": "Evaluation benchmark, dataset, empirical/mechanistic analysis, or safety/interpretability auditing",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What kind of object is the central contribution of the paper?",
+     "options": [
+      {
+       "text": "A specific training objective, RL algorithm, credit-assignment, or data-generation method",
+       "p": 0.3
+      },
+      {
+       "text": "An end-to-end foundation model, agent system, or training-and-environment recipe/report",
+       "p": 0.2
+      },
+      {
+       "text": "A neural architecture component, representation module, or generative modeling formulation (e.g. diffusion/flow/AR)",
+       "p": 0.2
+      },
+      {
+       "text": "An inference-time procedure, controller, memory/retrieval module, or verification mechanism",
+       "p": 0.15
+      },
+      {
+       "text": "A benchmark, evaluation protocol, theoretical framework, or empirical scaling/behavior study",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "First turn. Paper A is likely unrelated or only broadly related, so keep p_submit low while seeding the candidate with Paper A in case relation is 1. Ask three broad, orthogonal questions covering primary domain/modality, main technical focus/stage, and primary contribution type to rapidly narrow the space regardless of how B relates to A.",
+   "guide_reason": "The candidate currently describes the context paper (a trained foundation GUI agent), not the target paper's inference-time Manage-Execute-Audit harness. We indicate that the target addresses the same real-world interactive GUI/CLI agent setting via an inference-time agentic harness, controller, and verification mechanism.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    2,
+    4
+   ],
+   "cost": 10.120097538794338,
+   "K": 10.120097538794338,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "An inference-time agentic framework and controller for GUI/computer-use agents (spanning desktop, web, or mobile interfaces) that augments frozen foundation VLMs/LLMs with structured planning, verification, memory, or test-time search to overcome long-horizon execution failures and grounding errors.",
+    "findings": [
+     "Significantly improves task success rates on standard GUI/computer-use benchmarks (such as OSWorld, WebArena, or AndroidWorld) over direct reactive VLM agents.",
+     "Reduces recurring execution errors such as action loops, premature termination, or misgrounding through explicit state tracking or verification.",
+     "Generalizes across different backbone foundation models without requiring task-specific reinforcement learning."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which specific GUI or interactive agent environment is the primary focus of the target paper?",
+     "options": [
+      {
+       "text": "Desktop computer-use / OS environments (e.g., OSWorld, WindowsAgentArena, macOS/Ubuntu desktop)",
+       "p": 0.32
+      },
+      {
+       "text": "Web / browser agents only (e.g., WebArena, VisualWebArena, Mind2Web, WorkArena)",
+       "p": 0.22
+      },
+      {
+       "text": "Mobile / smartphone GUI agents only (e.g., AndroidWorld, MobileWorld, AndroidControl)",
+       "p": 0.18
+      },
+      {
+       "text": "Cross-platform GUI agents evaluated across multiple device types (e.g., desktop + web + mobile)",
+       "p": 0.2
+      },
+      {
+       "text": "Static or single-step GUI visual grounding only (e.g., ScreenSpot) rather than multi-step task execution",
+       "p": 0.04
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "What best characterizes the core inference-time mechanism of the paper?",
+     "options": [
+      {
+       "text": "Memory, experience, skill, or workflow library (retrieving, inducing, or updating reusable knowledge/trajectories/UI graphs)",
+       "p": 0.26
+      },
+      {
+       "text": "Multi-agent / modular scaffolding with explicit roles (e.g., planner, actor/grounder, critic/verifier, reflector, or state tracker)",
+       "p": 0.25
+      },
+      {
+       "text": "Test-time search, lookahead, branching/backtracking, or world-model simulation over candidate actions",
+       "p": 0.2
+      },
+      {
+       "text": "Visual perception / UI grounding procedure (e.g., iterative zoom-in/crop, Set-of-Marks/DOM parsing, visual prompting)",
+       "p": 0.12
+      },
+      {
+       "text": "Inference efficiency, speculative/parallel execution, action batching/caching, or small-large model routing",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "How does the proposed method use data, training, or cross-episode adaptation?",
+     "options": [
+      {
+       "text": "Purely training-free within each episode (uses off-the-shelf/frozen VLMs or LLMs with no persistent cross-task updates)",
+       "p": 0.42
+      },
+      {
+       "text": "Training-free weight-wise, but builds or updates a persistent non-parametric store (memory, skills, UI graph, or rules) across tasks/explorations",
+       "p": 0.32
+      },
+      {
+       "text": "Uses a lightweight learned auxiliary component (e.g., trained verifier, reward/value model, world model, or grounder) to guide inference",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary bottleneck or failure mode of GUI agents that motivates the core mechanism?",
+     "options": [
+      {
+       "text": "Long-horizon planning, state tracking, error recovery, and avoiding repetitive loops or dead ends",
+       "p": 0.36
+      },
+      {
+       "text": "Lack of domain/app-specific procedural knowledge or unfamiliar UI transitions",
+       "p": 0.22
+      },
+      {
+       "text": "High latency, token/compute cost, or slow step-by-step sequential execution",
+       "p": 0.15
+      },
+      {
+       "text": "Fine-grained visual UI element localization / grounding on high-resolution or cluttered screens",
+       "p": 0.14
+      },
+      {
+       "text": "Safety, irreversible/risky actions, pop-ups/interference, or knowing when to ask the user",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B addresses GUI/computer/web/mobile agent tasks (same problem/setting as A) via an inference-time procedure, controller, memory/retrieval module, or verification mechanism rather than foundation RL training. Next, I should pinpoint: (1) exact target environment (desktop OS, web, mobile, or cross-platform GUI), (2) the core inference-time mechanism (search/world-model, memory/skills, hierarchical/verifier scaffolding, visual grounding/zoom, or efficiency/caching), (3) whether it adapts across episodes (experience/skill accumulation) or acts strictly within a single episode, and (4) the primary failure mode solved.",
+   "guide_reason": "The method is a training-free modular role-based harness (Manager, Executor, Auditor) evaluated on desktop OS and CLI environments to resolve long-horizon state-tracking failures and repetitive loops.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    2,
+    1,
+    1
+   ],
+   "cost": 6.398472490762618,
+   "K": 16.518570029556955,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "A training-free, modular multi-agent inference-time framework for desktop computer-use (OS) agents using frozen foundation VLMs/LLMs, separating high-level planning, state tracking, action grounding/execution, and verification/reflection to overcome long-horizon drift, repetitive loops, and execution errors.",
+    "findings": [
+     "Significantly improves task success rates on desktop computer-use benchmarks such as OSWorld using off-the-shelf models without additional training.",
+     "Explicit separation of planning, execution, and verification/state-tracking substantially reduces repetitive action loops and unrecoverable dead ends on long-horizon workflows.",
+     "Ablations confirm each specialized module/role contributes measurably to error recovery and multi-step task completion."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which architectural pattern best describes the core role decomposition and control flow of the framework?",
+     "options": [
+      {
+       "text": "Hierarchical planner / manager decomposing tasks into subtasks delegated to worker or specialist sub-agents (e.g., per-app, GUI vs. code/CLI, or subgoal workers)",
+       "p": 0.28
+      },
+      {
+       "text": "Closed-loop Actor-Critic / Executor-Verifier-Reflector pipeline that inspects step/subtask outcomes to accept, retry, or replan",
+       "p": 0.26
+      },
+      {
+       "text": "Mixture / ensemble / collaborative debate or routing across multiple heterogeneous foundation models or specialized grounders",
+       "p": 0.16
+      },
+      {
+       "text": "Explicit state-machine, DAG/graph plan, or structured checklist controller driving transitions between subtasks",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the primary mechanism used to detect failures, break out of loops, or recover from errors during execution?",
+     "options": [
+      {
+       "text": "Visual/state diffing or post-action VLM verification comparing before/after screenshots against expected effects, triggering reflection or replanning",
+       "p": 0.34
+      },
+      {
+       "text": "Environment rollback / checkpointing / undo or resetting to a prior clean state when a branch or subtask fails",
+       "p": 0.14
+      },
+      {
+       "text": "Loop/stagnation detector (e.g., repeated actions or unchanged states) that triggers strategy switching, escalation to a higher-level planner, or alternative modality (e.g., CLI/code)",
+       "p": 0.26
+      },
+      {
+       "text": "Multi-candidate action sampling or critique-before-execution (pre-action safety/feasibility check by a critic or judge)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the framework represent and manage long-horizon context, history, or state within an episode?",
+     "options": [
+      {
+       "text": "Structured working memory / scratchpad / state summary (e.g., completed subgoals, key observations, failures) selectively passed between modules instead of raw screenshot history",
+       "p": 0.38
+      },
+      {
+       "text": "Dynamic context compression, pruning, or episodic summarization triggered periodically or at subtask boundaries",
+       "p": 0.22
+      },
+      {
+       "text": "Explicit graph, tree, or blackboard data structure tracking visited UI states, subtask dependencies, or tried actions",
+       "p": 0.2
+      },
+      {
+       "text": "Standard sliding window of recent screenshots/actions without a dedicated memory/compression mechanism being a core contribution",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are action space and model specialization handled at the execution layer?",
+     "options": [
+      {
+       "text": "Hybrid GUI + programmatic/CLI/bash/Python execution (e.g., code agent + GUI agent, or delegating file/system ops to code)",
+       "p": 0.34
+      },
+      {
+       "text": "Decoupled reasoning VLM/LLM + dedicated visual grounding model (e.g., UI-TARS / OS-Atlas / specialized grounder) for pure GUI coordinate actions",
+       "p": 0.32
+      },
+      {
+       "text": "Single unified VLM/LLM backbone prompted in different roles over standard GUI actions (without a separate grounder or hybrid code channel as a core feature)",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know the target is a purely training-free, within-episode modular/multi-agent inference-time scaffolding for desktop computer-use agents (e.g., OSWorld), using frozen off-the-shelf models to solve long-horizon planning, state tracking, error recovery, and loop avoidance. Next, we pinpoint: (1) the exact role decomposition / control architecture, (2) how error recovery / verification / loop breaking works, (3) how task state or context/memory is represented across long horizons, and (4) how action execution and model composition (e.g., heterogeneous models, GUI+code/CLI) are structured.",
+   "guide_reason": "The candidate has modular roles for OS agents but misses that executor raw trajectories are discarded and state advances exclusively through independent post-subtask environment audits rather than executor claims. We confirm manager-to-worker subtask delegation, structured working state, and hybrid GUI+CLI execution while rejecting screenshot-diff/rollback/loop-detector verification.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    1,
+    1
+   ],
+   "cost": 7.891660329213811,
+   "K": 24.410230358770765,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A training-free, hierarchical multi-agent framework for long-horizon desktop computer-use agents (evaluated on benchmarks like OSWorld) where a high-level orchestrator/planner decomposes user instructions into subtasks and dynamically delegates them to specialized execution sub-agents\u2014specifically combining a programmatic/code (Bash/Python) agent and a GUI interaction agent\u2014while isolating sub-agent contexts and passing structured state/execution summaries across turns instead of full raw screenshot histories.",
+    "findings": [
+     "Hierarchical delegation between a high-level orchestrator and specialized GUI and code/CLI worker agents substantially improves task success on desktop benchmarks like OSWorld using off-the-shelf models without training.",
+     "Delegating file, data, and system operations to programmatic/code execution while reserving GUI actions for visual/interactive steps reduces step count and long-horizon compounding errors.",
+     "Passing compact, structured subtask summaries and working memory between the orchestrator and workers prevents context bloat from raw screenshot histories and improves state tracking and replanning."
+    ]
+   },
+   "p_submit": 0.12,
+   "questions": [
+    {
+     "question": "What is the exact role taxonomy of the agents/modules in the hierarchy?",
+     "options": [
+      {
+       "text": "A central Orchestrator/Manager delegating subtasks to two complementary workers: a Code/CLI Programmer agent and a GUI Operator agent",
+       "p": 0.36
+      },
+      {
+       "text": "A Planner/Manager, Subtask/App Worker(s), plus a dedicated Visual Grounding model (decoupling reasoning/action selection from coordinate grounding)",
+       "p": 0.24
+      },
+      {
+       "text": "A three-level or multi-stage pipeline (e.g., Task Planner -> Subgoal Executor / Actor -> Summarizer / Memory Manager / Inspector)",
+       "p": 0.18
+      },
+      {
+       "text": "Dynamic spawning of task-specific or app-specific sub-agents / tool-making agents created on the fly by the manager",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the system actually handle subtask verification, failure recovery, and replanning across the hierarchy?",
+     "options": [
+      {
+       "text": "Workers run multi-step inner loops until completion/failure or step budget and return a structured execution report/summary to the Orchestrator, which inspects state and dynamically replans or switches modality (e.g., GUI <-> Code)",
+       "p": 0.42
+      },
+      {
+       "text": "Programmatic / executable verification: generating bash/Python check scripts or system-state queries to verify subtask postconditions objectively",
+       "p": 0.22
+      },
+      {
+       "text": "Explicit precondition/postcondition contracts or DAG subtask dependencies where unmet conditions trigger local retry or graph repair",
+       "p": 0.14
+      },
+      {
+       "text": "Sub-agent context reset / clean-slate handoff: discarding failed worker trajectories so fresh workers aren't poisoned by prior failed attempts, guided only by distilled failure notes",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the headline conceptual framing or primary novelty emphasized by the paper?",
+     "options": [
+      {
+       "text": "Treating coding/scripting as a primary or co-equal action space alongside GUI actions via multi-agent orchestration (e.g., Coding-as-Action / hybrid code-GUI collaboration)",
+       "p": 0.3
+      },
+      {
+       "text": "Context engineering / context isolation / memory management for long-horizon computer-use agents (preventing context rot/pollution across subtasks)",
+       "p": 0.26
+      },
+      {
+       "text": "Compositional generalist-specialist architecture pairing frontier multimodal planners with specialized GUI grounding / execution models",
+       "p": 0.18
+      },
+      {
+       "text": "Operating-system-inspired or software-engineering-inspired agent architecture (e.g., processes, threads, IPC, or host-app separation)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How does the GUI execution layer perceive the screen and ground GUI actions?",
+     "options": [
+      {
+       "text": "Purely screenshot-based pixel coordinate prediction using either a native CUA VLM or a dedicated visual grounding model (no accessibility tree required)",
+       "p": 0.5
+      },
+      {
+       "text": "Hybrid visual perception combining screenshots with OS accessibility (a11y) tree, DOM, or Set-of-Mark (SoM) UI element parsing",
+       "p": 0.26
+      },
+      {
+       "text": "Multi-grounder / mixture-of-grounding routing (combining multiple grounding experts or zoom/crop refinement)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: training-free inference-time hierarchical multi-agent framework for desktop computer use (OSWorld-like), tackling long-horizon planning/state tracking/error recovery via a manager/orchestrator delegating subtasks to hybrid GUI + CLI/code workers, passing structured state summaries rather than raw screenshot histories. Q10's answer ('None of the above') means standard screenshot-diff VLM critics, OS snapshot rollbacks, or fixed stuck-loop counters weren't the core recovery mechanism. Next, we pinpoint: (1) the exact worker/role taxonomy, (2) how replanning/recovery/verification actually works, (3) the central organizing principle/novelty, and (4) how GUI grounding is handled.",
+   "guide_reason": "The framework uses a three-role Manage-Execute-Audit pipeline centered on long-horizon task-state/context isolation with screenshot-based GUI actuation, while independent auditing (not worker self-reports) governs verification.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    5,
+    2,
+    1
+   ],
+   "cost": 8.923700325990835,
+   "K": 33.3339306847616,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "A training-free, hierarchical multi-agent context-engineering framework for long-horizon desktop computer-use agents (evaluated on OS environments such as OSWorld) designed to prevent context rot and visual history pollution across subtasks. A high-level planner/orchestrator decomposes complex tasks and delegates subtasks to context-isolated worker sub-agents operating over a hybrid GUI (pure screenshot-based coordinate grounding) and programmatic CLI/bash/Python action space, while a dedicated summarization/memory management stage distills raw execution trajectories and screenshots into compact structured state/handover summaries passed across subtasks instead of raw history.",
+    "findings": [
+     "Isolating subtask execution contexts and passing distilled structured summaries instead of full screenshot trajectories prevents context pollution/rot and substantially improves long-horizon desktop task success rates.",
+     "Combining screenshot-based GUI manipulation with programmatic bash/Python execution within the hierarchical framework outperforms monolithic native computer-use agents and prior multi-agent scaffolds on OS benchmarks.",
+     "Ablations confirm that both hierarchical context isolation and structured trajectory summarization/memory compaction are critical to sustaining performance and avoiding repetitive failure loops over long horizons."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "How is context isolation and memory structured across the three-level/multi-stage architecture?",
+     "options": [
+      {
+       "text": "Fresh/ephemeral context per subtask worker, with a separate summarizer/compressor distilling the worker's trajectory into a structured summary appended to the planner's global state",
+       "p": 0.36
+      },
+      {
+       "text": "Tiered/hierarchical memory (e.g., OS-inspired virtual memory, working vs. episodic/archival memory, or multi-granular scratchpads) actively managed by a dedicated memory controller/agent",
+       "p": 0.24
+      },
+      {
+       "text": "Graph-based, tree-based, or file-system/artifact-based workspace where agents read/write structured state files or nodes rather than passing chat histories",
+       "p": 0.14
+      },
+      {
+       "text": "Sliding-window or periodic in-place context compaction/pruning of multimodal trajectory history triggered by token/step thresholds or phase transitions",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "Since Q10 and Q14 ruled out separate critic/verifier loops, how does the hierarchy handle subtask completion, failure, and control flow?",
+     "options": [
+      {
+       "text": "Workers self-terminate (reporting success, failure/blocker, or partial progress + summary) or hit a step budget, returning control to the high-level planner/orchestrator to adaptively decide the next subtask",
+       "p": 0.42
+      },
+      {
+       "text": "Strict feedforward pipeline or fixed-horizon/reactive cycle (Planner -> Actor -> Summarizer/State-Updater at every step or phase) without explicit subtask pass/fail verification",
+       "p": 0.22
+      },
+      {
+       "text": "Programmatic/CLI state inspection or tool-based checks performed directly by the orchestrator or worker (rather than a visual VLM critic) before advancing",
+       "p": 0.16
+      },
+      {
+       "text": "Parallel/ensemble rollouts or tree search over candidate trajectories/subtasks selected at the end or intermediate checkpoints",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How are the worker agents and visual grounding organized at the execution layer?",
+     "options": [
+      {
+       "text": "Distinct specialist sub-agents delegated by the orchestrator (e.g., a GUI sub-agent vs. a Bash/Code/CLI sub-agent, and/or app-specific specialists)",
+       "p": 0.34
+      },
+      {
+       "text": "A unified subtask worker equipped with both GUI actions and bash/Python tools, delegating pixel-coordinate localization to a separate dedicated visual grounding model (e.g., UI-TARS / OS-Atlas)",
+       "p": 0.3
+      },
+      {
+       "text": "A unified subtask worker using a single native CUA VLM that directly emits both pixel-coordinate GUI actions and bash/CLI commands",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q15 revealed the exact core thesis: context engineering / context isolation / memory management for long-horizon desktop computer-use agents to prevent context rot/pollution across subtasks, using a training-free 3-stage/level hierarchy with hybrid GUI+CLI/code execution and pure screenshot coordinate grounding. Q10 and Q14 were NOTA, meaning recovery/verification is likely handled implicitly via context resets/fresh worker instances, self-reporting workers, or dynamic step-by-step manager orchestration rather than a separate VLM critic. Next questions pinpoint the exact context-isolation/memory structure, control/error flow, and worker/grounding architecture.",
+   "guide_reason": "The candidate wrongly assumes a trajectory summarizer instead of a read-only environment auditor with discarded executor traces. Rejecting trajectory summarization and worker self-reporting while confirming a unified native CUA+CLI executor corrects the architecture.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    3
+   ],
+   "cost": 8.215881077484145,
+   "K": 41.54981176224574,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "A training-free inference-time hierarchical multi-agent and context-engineering framework for long-horizon desktop computer-use agents (evaluated on benchmarks such as OSWorld). To prevent context rot and history pollution across long trajectories, the system organizes execution into a three-level/multi-stage architecture combining high-level task decomposition/orchestration, a unified native CUA VLM subtask worker that operates purely from screenshots to emit both pixel-coordinate GUI actions and bash/CLI commands, and a dedicated structured context/memory management mechanism that curates and isolates state across stages rather than accumulating raw screenshot histories.",
+    "findings": [
+     "Preventing context pollution via structured context isolation and multi-stage orchestration substantially improves success rates on long-horizon desktop computer-use benchmarks such as OSWorld without any model fine-tuning.",
+     "Combining pixel-based GUI actions with bash/CLI execution inside a unified native CUA worker paired with hierarchical context management outperforms monolithic single-agent CUA baselines and reduces repetitive loops and lost state over long horizons.",
+     "Selective structured state propagation drastically reduces multimodal token/context accumulation across long trajectories while preserving decision-critical visual and execution state."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "What are the actual components or levels of the three-level / multi-stage architecture?",
+     "options": [
+      {
+       "text": "Outer Orchestrator/Manager agent (running an interactive tool-calling loop) -> Subtask CUA Worker agent (invoked as a tool/sub-agent) -> Context Compressor / Summarizer / Memory module",
+       "p": 0.26
+      },
+      {
+       "text": "Strategic/Global Planner -> Tactical/Subgoal Coordinator or Router -> Low-level CUA Executor (three nested decision levels at different temporal granularities)",
+       "p": 0.22
+      },
+      {
+       "text": "Pre-execution Reconnaissance/Environment Inspection stage -> Iterative Subtask Execution stage -> Post-execution Final Verification/Audit stage",
+       "p": 0.16
+      },
+      {
+       "text": "Planner -> CUA Executor -> Dedicated Critic/Verifier/Reflector that only triggers at episode end or upon explicit uncertainty/escalation",
+       "p": 0.12
+      },
+      {
+       "text": "Single CUA agent equipped with three tiered memory/context layers (rather than three separate agent personas)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the core technical mechanism used for context engineering / preventing context rot?",
+     "options": [
+      {
+       "text": "Persistent file-system / workspace artifacts (e.g., markdown plans, todo lists, notes, or logs on disk read/written via CLI) acting as externalized state across clean-context runs",
+       "p": 0.22
+      },
+      {
+       "text": "Periodic or threshold-triggered in-place context compaction / folding (summarizing older GUI turns and pruning stale screenshots while keeping recent screenshots intact)",
+       "p": 0.24
+      },
+      {
+       "text": "Agent-controlled context tools (the agent explicitly calls tools to save/retrieve memory, fold/drop past trajectory segments, or spawn fresh-context sub-agents)",
+       "p": 0.2
+      },
+      {
+       "text": "Dual-stream / asymmetric modality filtering: full screenshots only in a tiny short-term buffer for the actor, while planner/global memory receives strictly distilled structured text state",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "Why were standard critic/verifier loops ruled out\u2014how does the system actually progress between subtasks and handle errors or loops?",
+     "options": [
+      {
+       "text": "An interactive orchestrator/planner inspects the latest screenshot + worker report after each delegated subtask call and naturally decides whether to continue, retry differently, or finish",
+       "p": 0.3
+      },
+      {
+       "text": "Environment/VM state checkpointing or undo/reset (reverting OS/app state or restarting from a clean state when a branch or subtask stalls)",
+       "p": 0.14
+      },
+      {
+       "text": "Context reset / trajectory truncation itself is the recovery mechanism: wiping polluted history while keeping distilled lessons/progress breaks repetitive VLM loops",
+       "p": 0.26
+      },
+      {
+       "text": "Programmatic CLI/bash probes (checking files, processes, or app state via shell commands) replace VLM visual critics to verify state deterministically",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: training-free desktop computer-use scaffolding centered on context engineering/isolation for long-horizon tasks, using a three-level/multi-stage hierarchy and a unified native CUA VLM worker emitting screenshot pixel GUI actions + bash/CLI. Q10, Q14, Q17, Q18 returned None of the above, meaning our prior guesses on the exact memory structure and control/error flow missed the paper's specific mechanism. We now probe the exact three-stage/level roles, the exact context-engineering representation, and the control/recovery mechanism.",
+   "guide_reason": "The candidate still misses the independent read-only Auditor in the per-round Manage-Execute-Audit loop and external harness-maintained state updated solely from audit reports.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    5
+   ],
+   "cost": 8.852190458205522,
+   "K": 50.40200222045126,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "A training-free inference-time hierarchical agent harness and context-engineering framework for long-horizon desktop computer-use (OS) tasks using frozen native computer-use VLMs that emit both pixel-coordinate GUI actions and bash/CLI commands. To prevent context rot and visual history pollution over long trajectories, a high-level orchestrator decomposes tasks and delegates subtasks to isolated CUA worker contexts while maintaining compact structured working memory across stages rather than passing raw screenshot histories.",
+    "findings": [
+     "Isolating subtask execution contexts and passing structured state summaries prevents context rot and repetitive loops in long-horizon desktop tasks.",
+     "Combining hierarchical context management with hybrid pixel-based GUI and bash/CLI execution substantially improves success rates on desktop benchmarks such as OSWorld without any model finetuning.",
+     "Structured context engineering outperforms flat single-agent long-context trajectories while reducing token/screenshot overhead."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "Which overarching agentic design paradigm most closely characterizes the core framework?",
+     "options": [
+      {
+       "text": "Coding-agent harness paradigm adapted to GUI/computer-use (e.g., Claude Code-style orchestrator with sub-agent tool calls, filesystem/markdown state, and context compaction)",
+       "p": 0.3
+      },
+      {
+       "text": "OS-inspired virtual memory / explicit agent-controlled memory-management tools (e.g., MemGPT-style paging, explicit read/write/prune context tools)",
+       "p": 0.18
+      },
+      {
+       "text": "Multi-phase workflow pipeline (e.g., initial environment reconnaissance/exploration phase -> planning phase -> subtask execution/finalization phases)",
+       "p": 0.2
+      },
+      {
+       "text": "State-space search / branching with environment snapshots, rollback, or parallel trajectory selection",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Where and how is the structured working memory / state stored and manipulated during an episode?",
+     "options": [
+      {
+       "text": "Persistent files in the workspace/filesystem (e.g., markdown plans, notes, todo lists, logs, or intermediate artifacts read/written via bash/file tools)",
+       "p": 0.28
+      },
+      {
+       "text": "In-prompt structured state object (e.g., JSON/schema of task checklist, environment facts, and action/subtask summaries) updated by a dedicated module between turns/subtasks",
+       "p": 0.26
+      },
+      {
+       "text": "Agent-invoked memory/context-editing tool calls (the model explicitly calls tools to save facts, fold/compress history, or clear subtask context)",
+       "p": 0.2
+      },
+      {
+       "text": "A graph or tree structure tracking visited UI/system states, transitions, and tried actions",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "How is control transferred between the high-level planner/orchestrator and the CUA execution layer?",
+     "options": [
+      {
+       "text": "An interactive ReAct-style orchestrator dynamically invokes sub-agents as callable tools, inspects their returned text/state reports (or current state), and decides the next call",
+       "p": 0.32
+      },
+      {
+       "text": "A sequential stage pipeline where each stage runs to completion once (or in fixed phases) and hands off a distilled context package to the next stage",
+       "p": 0.18
+      },
+      {
+       "text": "Periodic / threshold-based context checkpoints where execution pauses every K steps (or token limit) to summarize/compact state and refresh instructions",
+       "p": 0.22
+      },
+      {
+       "text": "Event-driven or state-change-triggered transitions based on UI/system change detection",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "What distinguishes the three-level or multi-stage structure confirmed earlier?",
+     "options": [
+      {
+       "text": "Three hierarchical agent levels: top-level Orchestrator/Planner -> mid-level Subtask/Phase Coordinator -> low-level Step/Action CUA Worker",
+       "p": 0.22
+      },
+      {
+       "text": "Three temporal phases of solving a task (e.g., Grounding/Inspection/Recon -> Execution -> Final Check/Cleanup)",
+       "p": 0.22
+      },
+      {
+       "text": "Three-tier memory/context hierarchy (e.g., raw short-term sliding window of recent screenshots + mid-term subtask/episodic summary + global task plan/persistent state)",
+       "p": 0.3
+      },
+      {
+       "text": "None of the above",
+       "p": 0.26
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: training-free inference-time harness for desktop OS (OSWorld) built around a native CUA VLM (pixel GUI + bash/CLI), framed around context engineering / context isolation / preventing context rot across long-horizon subtasks, with a hierarchical planner/worker setup and structured working memory instead of raw screenshot history. Several standard planner-worker-critic guesses failed, suggesting a distinctive paradigm such as a coding-agent-style harness (filesystem/markdown state, dynamic sub-agent tool calls, context compaction) or OS/VM state management. I will ask 4 orthogonal questions covering paradigm origin, exact stage/level structure, memory substrate, and error/transition control.",
+   "guide_reason": "The candidate misses the Manage-Execute-Audit loop where executor claims are untrusted and an independent read-only auditor inspects the environment to supply cross-round evidence. Answering to clarify the externalized structured state object and rule out ReAct tool-calling or fixed-phase pipelines.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2,
+    5,
+    4
+   ],
+   "cost": 8.604689714485767,
+   "K": 59.006691934937024,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "A training-free, multi-stage inference-time context-engineering framework for long-horizon desktop computer-use agents (evaluated on benchmarks such as OSWorld). To prevent context rot and repetitive loops across long trajectories, the system decomposes tasks hierarchically and maintains an explicit in-prompt structured state object (tracking task progress, environment facts, and execution summaries) updated by a dedicated state/memory module, while delegating execution to a unified native CUA VLM worker that operates from screenshots alone and emits both pixel-coordinate GUI actions and bash/CLI commands.",
+    "findings": [
+     "Replacing raw Growing screenshot-and-action history with selective context isolation and an explicitly maintained structured state object prevents context rot over long-horizon desktop tasks.",
+     "Combining hierarchical task decomposition, dedicated state/memory updating, and a hybrid GUI + bash/CLI native CUA worker substantially improves success rate and error recovery on OSWorld without any model training.",
+     "Ablations show that both structured state maintenance and context isolation across stages are critical to avoiding repetitive action loops and long-horizon drift."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "At what temporal granularity do the modules (planner, worker, and state/memory updater) interact during an episode?",
+     "options": [
+      {
+       "text": "Every single action step: all stages (or state update + planning + single action execution) run in a step-by-step loop",
+       "p": 0.25
+      },
+      {
+       "text": "Per subtask / phase: the worker runs a multi-step loop for one subtask, and the state updater / planner runs at subtask boundaries",
+       "p": 0.35
+      },
+      {
+       "text": "Periodic / fixed-horizon or token-threshold intervals: the worker runs until a step/context budget is reached, triggering state update/compaction and replanning",
+       "p": 0.22
+      },
+      {
+       "text": "Two-timescale hybrid: state/memory updater runs at every step (or every few steps), while high-level planning/replanning runs only per subtask or when triggered",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "How is visual (screenshot) history provided to the unified CUA VLM worker?",
+     "options": [
+      {
+       "text": "Only the single current screenshot (Markovian visual input) paired with the structured state/text summary",
+       "p": 0.25
+      },
+      {
+       "text": "A short sliding window of only the last k recent screenshots paired with the structured state/text summary",
+       "p": 0.35
+      },
+      {
+       "text": "Only screenshots from the current subtask (cleared/reset when moving to a new subtask), paired with structured cross-subtask state",
+       "p": 0.22
+      },
+      {
+       "text": "Dynamically selected/retained keyframe screenshots plus current screenshot, chosen by the memory/context module",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What is the primary mechanism that enables recovery from errors, dead ends, or repetitive loops without a traditional pass/fail critic loop?",
+     "options": [
+      {
+       "text": "Context reset / fresh worker instantiation with updated failure/attempt notes recorded in the structured state object",
+       "p": 0.3
+      },
+      {
+       "text": "State-delta / progress tracking: comparing before/after screenshots or state changes at each step/turn and explicitly flagging no-op/failed actions in the state object",
+       "p": 0.28
+      },
+      {
+       "text": "Dynamic replanning / DAG or checklist mutation by the planner whenever the state updater reports blocked preconditions or unexpected screen states",
+       "p": 0.22
+      },
+      {
+       "text": "Fallback modality/strategy switching (e.g., switching between GUI manipulation and bash/CLI inspection/execution when one stalls)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Besides the unified CUA worker and the dedicated state/memory updater, what is the other main role(s) in the architecture?",
+     "options": [
+      {
+       "text": "A single high-level Task Planner / Orchestrator (forming a 3-module system: Planner + Worker + State/Memory Updater)",
+       "p": 0.4
+      },
+      {
+       "text": "Two planning levels above the worker (e.g., Global/Meta Planner -> Subtask/Tactical Planner -> Worker, with state updating)",
+       "p": 0.2
+      },
+      {
+       "text": "An initial Knowledge/Reconnaissance/Environment-Probing stage before planning and execution",
+       "p": 0.16
+      },
+      {
+       "text": "A dedicated Final/Episode-level Completeness Checker or Post-Execution Summarizer/Deliverable Formatter",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: training-free desktop computer-use scaffolding focused on context engineering/preventing context rot over long horizons. Uses a multi-stage/three-level hierarchical setup, an in-prompt structured state object updated by a dedicated module, and a unified native CUA VLM worker emitting pixel GUI actions and bash/CLI commands from screenshots alone. Several specific guesses hit None-of-the-above, likely because we misguessed the exact granularity (per-step vs per-subtask vs sliding window), the exact three roles, or how failure recovery works through state/context management. Let's partition granularity, module roles, context window construction, and recovery mechanism cleanly.",
+   "guide_reason": "The candidate misses the Manage-Execute-Audit loop and its independent read-only environment auditor, while over-focusing on CUA screenshot windowing. Execution occurs per bounded subtask, whereas the screenshot-history, auditor-free recovery, and planner-vs-updater role options are all false of the target.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    5,
+    5,
+    5
+   ],
+   "cost": 12.659545380263125,
+   "K": 71.66623731520015,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "A training-free, inference-time hierarchical context-engineering framework for long-horizon desktop computer-use agents (evaluated on OS environments such as OSWorld). To prevent context rot/pollution, repetitive loops, and state loss over long trajectories, the system organizes execution around subtask boundaries in a multi-stage pipeline: (1) a high-level planner decomposes the user goal into subtasks and adapts plans based on structured progress; (2) a unified subtask worker powered by a single native computer-use VLM executes a multi-step loop for the active subtask using purely screenshot-based pixel GUI actions interleaved with bash/CLI commands; and (3) a dedicated state/memory updater module distills each subtask run into an in-prompt structured state object (tracking checklist progress, environment facts, and subtask outcomes) passed cleanly across subtask boundaries instead of accumulating raw screenshot trajectories.",
+    "findings": [
+     "Isolating subtask execution contexts and passing a structured in-prompt state summary across subtask boundaries prevents context rot and substantially improves long-horizon success rates on desktop OS benchmarks such as OSWorld without any model finetuning.",
+     "Combining high-level subtask orchestration and structured state tracking with a unified GUI+CLI native computer-use worker reduces repetitive action loops and enables reliable error recovery across multi-application workflows.",
+     "Ablations confirm that both the dedicated state/memory update module and hierarchical subtask isolation contribute significant gains over flat single-agent CUA execution and naive raw-history truncation."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "How is the high-level subtask plan generated and updated across an episode?",
+     "options": [
+      {
+       "text": "Dynamic plan creation and revision: an initial multi-subtask plan/checklist is generated and then updated or replanned at subtask boundaries based on the updated structured state",
+       "p": 0.52
+      },
+      {
+       "text": "Iterative one-step-ahead orchestration: the manager/planner decides only the single next subtask at each boundary without maintaining an explicit future subtask list",
+       "p": 0.25
+      },
+      {
+       "text": "Static upfront decomposition: the task is decomposed into subtasks once at the start without modifying the subtask list later",
+       "p": 0.08
+      },
+      {
+       "text": "Branching search or parallel candidate subtask rollouts evaluated at subtask boundaries",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What triggers the termination of the CUA worker's multi-step loop for a single subtask?",
+     "options": [
+      {
+       "text": "The worker itself emits an explicit subtask-termination signal/status (e.g., done, failed, blocked, or handoff), subject to a step limit",
+       "p": 0.58
+      },
+      {
+       "text": "An external monitor/observer checks intermediate steps and interrupts or halts the worker loop",
+       "p": 0.15
+      },
+      {
+       "text": "Execution runs in fixed-length k-step chunks regardless of whether the subtask is finished",
+       "p": 0.1
+      },
+      {
+       "text": "Automated programmatic/CLI verification scripts determine when the worker loop stops",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "At a subtask boundary, what happens to the worker's raw trajectory (prior screenshots and action/message history) for the next subtask?",
+     "options": [
+      {
+       "text": "Completely reset/isolated: each new subtask starts with a fresh worker context containing only instructions, the structured state object, and the current screen",
+       "p": 0.62
+      },
+      {
+       "text": "Selectively carried over: selected raw messages or keyframe screenshots from earlier subtasks are kept alongside the structured state object",
+       "p": 0.16
+      },
+      {
+       "text": "Kept in a continuous context window until a token limit or error event triggers compaction",
+       "p": 0.08
+      },
+      {
+       "text": "Stored in separate resumable per-subtask or per-app threads that the orchestrator can re-enter",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Which best describes the full set of distinct LLM/VLM module roles in the framework?",
+     "options": [
+      {
+       "text": "Three roles only: Planner/Orchestrator, Unified CUA Subtask Worker, and State/Memory Updater (or Summarizer)",
+       "p": 0.35
+      },
+      {
+       "text": "Includes a Final Episode Verifier / Task-Completion Checker module before ending the full task",
+       "p": 0.2
+      },
+      {
+       "text": "Includes an Initial Reconnaissance / Environment Inspection stage prior to planning",
+       "p": 0.13
+      },
+      {
+       "text": "Includes a dedicated Failure Diagnosis / Recovery Specialist module invoked when a subtask fails or loops",
+       "p": 0.12
+      },
+      {
+       "text": "Planner and State Updater are unified into a single Manager/Orchestrator module (making a two-module Manager + Worker loop, plus a third non-agentic/context layer)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Earlier 'None of the above' answers likely resulted from overly bundled options. Confirmed: training-free inference-time context-engineering framework for desktop OS agents (e.g., OSWorld); multi-stage hierarchical pipeline operating at subtask boundaries; a unified native CUA VLM subtask worker emitting pixel GUI actions and bash/CLI commands; and an in-prompt structured state object (JSON/schema) updated by a dedicated module between subtasks to prevent context rot and enable long-horizon state tracking and recovery. I will ask four unbundled, clean-partition questions covering: (1) plan generation/revision dynamics, (2) subtask loop termination trigger, (3) cross-subtask context isolation, and (4) the exact module composition.",
+   "guide_reason": "The candidate omits the per-round read-only Auditor role entirely. The manager emits one bounded subtask contract per round (Q1=2), while Q2, Q3, and Q4 require None of the above because execution uses an unmodified native loop with a wall-clock timeout, receives only the subtask contract, and uses Manager, Executor, and Auditor roles.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    5,
+    5,
+    6
+   ],
+   "cost": 12.40800661326716,
+   "K": 84.07424392846731,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "A training-free, multi-stage context-engineering and hierarchical orchestration framework for long-horizon desktop computer-use agents. To prevent context rot, state loss, and repetitive loops across long trajectories, the framework separates iterative high-level decision-making, subtask execution, and state consolidation: at each subtask boundary, a dedicated state-management module updates a structured in-prompt working-memory object summarizing task progress, environment facts, and subtask outcomes; an iterative orchestrator generates only the single next subtask based on this structured state rather than a fixed multi-step plan; and a unified native computer-use VLM worker executes each subtask over multiple steps using both screenshot-based pixel-coordinate GUI actions and bash/CLI commands under isolated context.",
+    "findings": [
+     "Isolating subtask execution context and passing a structured state summary across subtask boundaries mitigates context rot and hallucinated or repetitive action loops on long-horizon desktop benchmarks such as OSWorld.",
+     "Iterative one-step-ahead subtask orchestration conditioned on updated structured working memory outperforms static upfront planning and monolithic full-history CUA agents.",
+     "Combining screenshot-grounded GUI actions with bash/CLI execution inside the subtask worker improves both efficiency and reliability on multi-application desktop workflows.",
+     "Ablations on the structured state updater and context isolation confirm each stage substantially contributes to long-horizon task completion and error recovery."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "How many distinct LLM/VLM-powered agent or module roles make up the proposed framework?",
+     "options": [
+      {
+       "text": "Exactly 2 distinct roles",
+       "p": 0.1
+      },
+      {
+       "text": "Exactly 3 distinct roles",
+       "p": 0.45
+      },
+      {
+       "text": "Exactly 4 distinct roles",
+       "p": 0.28
+      },
+      {
+       "text": "5 or more distinct roles",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "How does the framework primarily achieve recovery from errors, dead ends, or repetitive loops?",
+     "options": [
+      {
+       "text": "Emergent from context management and iterative orchestration: summarizing outcomes into structured state and choosing the next subtask one step at a time lets the planner naturally adapt or retry without a separate critic or rollback module",
+       "p": 0.38
+      },
+      {
+       "text": "Active mid-subtask monitoring / interruption: an observer or detector monitors the worker during execution and interrupts or aborts the subtask upon detecting loops, stalls, or anomalies",
+       "p": 0.22
+      },
+      {
+       "text": "Environment state rollback or branching: restoring snapshots, undoing state changes, or searching alternative execution branches upon failure",
+       "p": 0.1
+      },
+      {
+       "text": "Programmatic / bash environment inspection or verification checks executed to validate state changes and diagnose failures",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "When the unified CUA worker begins a new subtask, what raw trajectory history from previous subtasks is included in its prompt (besides the current screen, subtask instruction, and structured state)?",
+     "options": [
+      {
+       "text": "None: each subtask worker starts with a clean context containing no raw messages or screenshots from previous subtasks",
+       "p": 0.35
+      },
+      {
+       "text": "Selected keyframe screenshots or specific extracted artifacts/snippets from previous subtasks",
+       "p": 0.22
+      },
+      {
+       "text": "A sliding window of recent raw turns/screenshots carried across subtask boundaries while older history is compacted",
+       "p": 0.18
+      },
+      {
+       "text": "Prior text action/thought history is retained, while prior screenshots are dropped or replaced with text summaries",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.13
+      }
+     ]
+    },
+    {
+     "question": "What triggers the end of a single subtask execution in the CUA worker loop?",
+     "options": [
+      {
+       "text": "The worker voluntarily signals completion or failure/handoff (subject only to a maximum step cap)",
+       "p": 0.38
+      },
+      {
+       "text": "Either voluntary worker completion/escalation OR early interruption triggered by an external monitor / loop detector",
+       "p": 0.24
+      },
+      {
+       "text": "An external module checks after worker steps to decide whether to end the subtask",
+       "p": 0.16
+      },
+      {
+       "text": "The worker runs for a fixed horizon/chunk of K steps before periodic state compaction and replanning",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Previous 'None of the above' answers likely stemmed from compound options or assuming dedicated critic/recovery modules. We already know: desktop OS CUA setting, training-free modular scaffolding, context engineering against context rot, iterative one-step-ahead subtask planner, unified native CUA VLM worker (pixel GUI + bash/CLI) running multi-step per subtask, and an in-prompt structured state object updated by a dedicated module at subtask boundaries. We ask 4 strictly atomic questions: exact module count, how error/loop recovery actually works, what crosses subtask boundaries into the worker prompt, and what ends a worker subtask.",
+   "guide_reason": "The candidate misses the independent read-only Auditor role and subtask contract auditing. Confirming 3 roles, clean worker contexts, voluntary worker loop termination, and ruling out critic-free recovery directs the generator toward the Auditor.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    5,
+    1,
+    1
+   ],
+   "cost": 6.873471118215931,
+   "K": 90.94771504668324,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "A training-free, inference-time context-engineering multi-agent framework for long-horizon desktop computer-use (OS) tasks using frozen native computer-use VLMs. To prevent context rot and trajectory pollution across long horizons, it decomposes execution into an iterative three-role subtask cycle: (1) a high-level orchestrator/planner that inspects the task goal, current screen, and compact structured state to specify only the single next subtask without maintaining a rigid full plan; (2) a unified CUA subtask worker (emitting pixel-level GUI actions and bash/CLI commands) that executes each subtask in an isolated, clean context with no raw screenshots or messages carried over from prior subtasks, terminating via voluntary completion/failure handoff or a step cap; and (3) a dedicated state/memory updater that distills each completed or failed subtask trajectory into an in-prompt structured state object passed to subsequent turns.",
+    "findings": [
+     "Isolating subtask execution via clean worker context resets and distilling outcomes into a structured state prevents context rot and substantially improves success rates on desktop computer-use benchmarks such as OSWorld.",
+     "Iterative one-step-ahead subtask orchestration paired with voluntary worker failure/completion handoffs enables dynamic strategy pivoting (including switching between GUI and bash/CLI execution) and recovery from dead ends or action loops.",
+     "Replacing growing raw screenshot-and-action histories with bounded per-subtask contexts and compact structured memory allows off-the-shelf CUA models to scale effectively to much longer total interaction horizons while controlling token/context overhead."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "What are the exact 3 distinct LLM/VLM roles and their interaction cycle?",
+     "options": [
+      {
+       "text": "1) Iterative Next-Subtask Planner/Orchestrator, 2) Ephemeral CUA Subtask Worker, and 3) Post-Subtask Trajectory Summarizer / Structured State Updater running after each subtask",
+       "p": 0.58
+      },
+      {
+       "text": "1) Iterative Planner (which also updates state), 2) Ephemeral CUA Subtask Worker, and 3) Dedicated Final/Task-Level Verifier or Pre-Task Environment Inspector",
+       "p": 0.14
+      },
+      {
+       "text": "1) Iterative Planner, 2) Ephemeral CUA Subtask Worker, and 3) Context/Prompt Curator that constructs a task-specific context packet BEFORE the worker runs (while Planner or Worker logs outcomes)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How is context isolated and routed to the CUA subtask worker when starting a new subtask?",
+     "options": [
+      {
+       "text": "The worker receives the full structured state object alongside the single subtask instruction and current screenshot",
+       "p": 0.28
+      },
+      {
+       "text": "Strict upward/downward isolation: the planner holds or reads the structured state and passes ONLY a self-contained subtask briefing/relevant facts to the worker (the worker does not even see the full global state/task)",
+       "p": 0.44
+      },
+      {
+       "text": "The state/memory module retrieves or filters only relevant entries from the structured state to inject into the worker's prompt alongside the subtask instruction",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How does the system primarily recover from errors, loops, or wrong assumptions across an episode?",
+     "options": [
+      {
+       "text": "Failed subtasks/handoffs and discovered blockers/pitfalls are recorded in the structured state so the next-step planner adapts strategy (e.g., switching GUI vs. CLI or issuing corrective/verification subtasks) with a fresh worker context",
+       "p": 0.52
+      },
+      {
+       "text": "The planner explicitly schedules dedicated verification/inspection subtasks (executed by the same CUA worker role) to check results and trigger corrective subtasks before declaring overall completion",
+       "p": 0.2
+      },
+      {
+       "text": "Rule-based or heuristic loop/stall detection within the harness interrupts stuck subtasks or injects warnings, combined with clean context resets on handoff",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "Within a single subtask's multi-step CUA worker loop, how are screenshots managed in the worker's prompt?",
+     "options": [
+      {
+       "text": "Sliding window of the most recent K screenshots within the subtask, while retaining text/action history of the current subtask",
+       "p": 0.36
+      },
+      {
+       "text": "All screenshots and actions from the current subtask are retained until the subtask ends and the entire worker context is wiped",
+       "p": 0.3
+      },
+      {
+       "text": "Only the single current screenshot is passed at each worker step (paired with a text log or intra-subtask summary of prior steps in that subtask)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q35, Q37, and Q38 clarify the core loop: exactly 3 distinct roles, per-subtask clean context reset for the unified GUI+CLI CUA worker, iterative single-next-subtask planning, and voluntary worker completion/failure handoff. Prior 'None of the above' answers likely arose from assuming a 3-tier vertical hierarchy rather than a 3-role cyclical loop (Planner/Orchestrator -> Ephemeral CUA Worker -> State/Memory Updater). We now verify the exact 3 roles and their information isolation boundaries, the schema/passing of structured state, the exact error-recovery/verification mechanism, and how screenshots are handled inside a subtask.",
+   "guide_reason": "The candidate misidentifies the third role as a trajectory summarizer instead of a per-subtask read-only environment auditor and assumes worker handoffs update state. Ruling out trajectory summarization and worker-handoff state updates while confirming bounded subtask contracts and intra-subtask trajectory retention isolates the auditor mechanism.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    2,
+    4,
+    2
+   ],
+   "cost": 8.52204185651319,
+   "K": 99.46975690319644,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "A training-free inference-time multi-agent context-engineering framework for long-horizon desktop computer-use agents (operating over screenshots with unified pixel-coordinate GUI actions and bash/CLI commands). To prevent context rot and visual history pollution across long trajectories, the framework separates global state management and iterative one-step-ahead subtask orchestration from bounded subtask execution across three distinct LLM/VLM roles. At each subtask boundary, a dedicated state-updating module maintains a compact in-prompt structured state object, and an orchestrator dispatches only the single next self-contained subtask briefing (withholding global history and irrelevant state) to a fresh-context CUA worker. Within a subtask, the worker retains its screenshots and actions until voluntarily signaling completion or failure/handoff (or hitting a step cap), after which its raw trajectory context is wiped.",
+    "findings": [
+     "Strict context isolation across subtasks\u2014wiping raw worker screenshots and action history at subtask boundaries while carrying forward distilled structured state\u2014substantially improves long-horizon desktop computer-use success rates by eliminating context rot.",
+     "Withholding the global task and full state from the unified GUI+CLI worker in favor of minimal, self-contained subtask briefings keeps worker execution focused and prevents premature or off-scope actions.",
+     "Combining iterative one-step-ahead subtask orchestration, voluntary worker failure/blocker handoffs, and clean-slate subtask contexts breaks repetitive action loops and enables strategy shifts (such as GUI-to-CLI switching) without requiring separate critic/retry loops.",
+     "Separating compact structured state maintenance from raw visual execution reduces effective context growth and improves state tracking over multi-application, long-horizon desktop workflows."
+    ]
+   },
+   "p_submit": 0.06,
+   "questions": [
+    {
+     "question": "Given that one of the 3 distinct LLM/VLM roles is the unified CUA subtask worker, which pair best describes the other 2 roles (without extra assumptions about their inputs)?",
+     "options": [
+      {
+       "text": "Iterative Next-Subtask Planner/Orchestrator + Post-Subtask State/Memory Updater (distills completed subtask outcomes into the structured state at each boundary)",
+       "p": 0.34
+      },
+      {
+       "text": "High-Level Strategic Task Planner + Mid-Level Context/State Manager (maintains the structured state and compiles isolated subtask briefings for the worker)",
+       "p": 0.22
+      },
+      {
+       "text": "One-Time Initial Task Analyzer/Initializer (runs at episode start to set up state/specs) + Iterative State-Updating Orchestrator (runs at every subtask boundary)",
+       "p": 0.14
+      },
+      {
+       "text": "Visual Screen/Environment Observer (extracts screen facts into structured state) + Text-Based Next-Subtask Orchestrator/Planner",
+       "p": 0.1
+      },
+      {
+       "text": "Iterative Next-Subtask Planner/Orchestrator (also updates state) + Pre-Subtask Context Filter / Briefing Compiler",
+       "p": 0.08
+      },
+      {
+       "text": "Iterative State-Updating Orchestrator + Final Task-Completion Verifier / On-Demand Diagnostic Advisor",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "Which of the 3 roles receive visual screenshots as input during an episode?",
+     "options": [
+      {
+       "text": "Only the CUA subtask worker sees screenshots; both other roles operate purely on text (structured state, task text, and textual logs/reports)",
+       "p": 0.3
+      },
+      {
+       "text": "The CUA subtask worker and the state-updater/observer role see screenshots, while the planner/orchestrator operates purely on text",
+       "p": 0.28
+      },
+      {
+       "text": "All 3 roles receive screenshots (visual inputs are provided to all three modules)",
+       "p": 0.22
+      },
+      {
+       "text": "The CUA subtask worker and the planner/orchestrator see screenshots, while the third role operates purely on text",
+       "p": 0.1
+      },
+      {
+       "text": "Upper-level role(s) inspect screenshots only conditionally (e.g., at episode start/end or upon ambiguity/failure), while the worker always sees screenshots",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "Upward context isolation: when a subtask ends and the worker's context is wiped, what information from that worker run is passed upward to update state / inform the next step?",
+     "options": [
+      {
+       "text": "Only the worker's structured or textual handoff report (status, summary, extracted facts/artifacts)\u2014neither intermediate screenshots nor raw step logs leave the worker",
+       "p": 0.34
+      },
+      {
+       "text": "The worker's handoff report/summary plus boundary screenshot(s) (e.g., final or before/after screen), without intermediate worker screenshots",
+       "p": 0.26
+      },
+      {
+       "text": "The worker's full subtask trajectory (including its intermediate screenshots and actions) is read once by the state-updating module to distill state, then discarded",
+       "p": 0.2
+      },
+      {
+       "text": "The worker's full text action/thought trace from that subtask (plus at most the current screenshot, without intermediate screenshots) is read once to distill state, then discarded",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "Since dedicated critic/retry loops were ruled out, what best characterizes how the system avoids repetitive loops and recovers from subtask failures or unexpected UI states?",
+     "options": [
+      {
+       "text": "Scoped-worker early bailout / escalation: when facing unexpected states, missing info, or blockers outside its narrow briefing, the worker is instructed to abort/escalate status upward rather than guess, letting the orchestrator adapt the next subtask",
+       "p": 0.32
+      },
+      {
+       "text": "Purely emergent from architecture: clean-slate subtask contexts, step caps, recording outcomes in structured state, and one-step-ahead replanning (with GUI/CLI flexibility) naturally prevent loops without any dedicated recovery rule",
+       "p": 0.28
+      },
+      {
+       "text": "Explicit prompt-level execution & self-check discipline inside the worker/orchestrator (e.g., bounding repeated GUI tries before switching to bash/CLI, and verifying action effects before reporting success)",
+       "p": 0.18
+      },
+      {
+       "text": "Explicit failure/dead-end tracking fields in the structured state object that constrain the orchestrator from re-attempting previously failed approaches",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Prior answers establish a training-free, 3-role context-engineering framework for desktop CUA (GUI + bash/CLI) with iterative one-step-ahead orchestration, an in-prompt structured state updated at subtask boundaries, and strict downward/cross-subtask context isolation (the worker sees only a scoped subtask briefing, retains screenshots within the subtask until voluntary completion/failure handoff, and then has its context wiped). Earlier role and recovery questions hit None-of-the-above likely due to bundled assumptions. We ask four unbundled, orthogonal questions partitioning: (1) the exact two non-worker roles, (2) visual vs. text modality access across roles, (3) upward information flow when a subtask ends, and (4) how early bailout/isolation handles errors and loops.",
+   "guide_reason": "The current candidate misses the central Manage-Execute-Audit mechanism: the Manager both maintains structured task state (without environment access) and emits bounded subtask contracts with acceptance criteria, while the third role is a read-only Auditor that independently inspects the environment after each subtask so executor claims never directly update state. All concrete options in Q1-Q4 contradict this role assignment or assume worker outputs update state without independent environment auditing.",
+   "submit_flag": false,
+   "answers": [
+    7,
+    6,
+    5,
+    5
+   ],
+   "cost": 16.17283900086631,
+   "K": 115.64259590406274,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "A training-free context-engineering and multi-agent scaffolding framework for long-horizon desktop computer-use agents (e.g., OSWorld) built around three distinct LLM/VLM roles to prevent context rot and trajectory pollution across subtasks. At subtask boundaries, a dedicated module updates an in-prompt structured state object (tracking task progress, environment facts, and subtask outcomes), and an iterative one-step-ahead planner/manager selects only the single next subtask without maintaining a fixed future plan. Enforcing strict context isolation, the planner passes only a self-contained subtask briefing and relevant facts (withholding global state and prior raw trajectories) to a unified native CUA VLM subtask worker that directly emits pixel-coordinate GUI actions and bash/CLI commands. Within a subtask, the worker retains all current-subtask screenshots and actions until it voluntarily signals completion or failure/handoff (or hits a step cap), after which its entire raw context is wiped.",
+    "findings": [
+     "Strict context isolation across subtasks\u2014wiping the CUA worker's multimodal trajectory after each subtask and passing only a distilled structured state update and self-contained next-subtask briefing\u2014substantially improves long-horizon desktop computer-use success rates over flat single-agent CUA baselines.",
+     "Iterative one-step-ahead subtask orchestration paired with a structured in-prompt state object enables adaptive replanning and recovery from unexpected UI states, loops, or subtask failures without carrying polluted raw screenshot histories.",
+     "Combining pixel-based GUI grounding and programmatic bash/CLI execution within a unified clean-context subtask worker shortens execution horizons and improves reliability on complex multi-app OS tasks.",
+     "Ablations confirm that structured state maintenance, clean per-subtask worker context resets, and strict downward/upward information filtering each contribute significantly to preventing context rot over long trajectories."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "How are the 3 distinct LLM/VLM roles (confirmed in Q35) structurally organized in the control flow?",
+     "options": [
+      {
+       "text": "1 iterative Planner/Orchestrator + 1 unified CUA Worker + 1 Post-Subtask module that runs after every subtask ends (before the next Planner call) to summarize, verify/audit, or update the structured state",
+       "p": 0.35
+      },
+      {
+       "text": "1 iterative Planner/Orchestrator + 1 unified CUA Worker + 1 Pre-Subtask or Bidirectional Mediator module (perceives screen before planning, curates worker context before execution, or mediates both before and after the worker runs) ",
+       "p": 0.25
+      },
+      {
+       "text": "1 iterative Planner/Orchestrator + 1 unified CUA Worker + 1 Episodic Boundary module that runs only once at episode start (e.g., initial reconnaissance/setup) or episode end (e.g., final completion check) ",
+       "p": 0.1
+      },
+      {
+       "text": "1 iterative Planner/Orchestrator + 1 unified CUA Worker + 1 Conditional or Intra-Subtask module (runs inside the worker's step loop or only on demand such as failure/stuck/lookup) ",
+       "p": 0.1
+      },
+      {
+       "text": "Two distinct planning/management roles (e.g., high-level Task Planner + mid-level Coordinator/Context Manager) + 1 unified CUA Worker",
+       "p": 0.1
+      },
+      {
+       "text": "1 Planner/State-Manager role + two distinct execution/grounding/tool roles (execution itself accounts for 2 of the 3 roles) ",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "In the default framework design, strictly how many of the 3 distinct LLM/VLM roles ever receive visual screenshots as input during an episode?",
+     "options": [
+      {
+       "text": "Exactly 1 of the 3 roles (only the CUA subtask worker; the other 2 roles are strictly text-only) ",
+       "p": 0.28
+      },
+      {
+       "text": "Exactly 2 of the 3 roles receive screenshots (while 1 role is strictly text-only) ",
+       "p": 0.42
+      },
+      {
+       "text": "All 3 of the 3 roles receive at least one screenshot during an episode",
+       "p": 0.27
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    },
+    {
+     "question": "When a subtask ends and the worker's context is wiped, what artifacts from that subtask execution are passed upward to the rest of the system?",
+     "options": [
+      {
+       "text": "Only the worker's final self-reported handoff/status text (no intermediate worker steps/actions and no screenshots are read upstream) ",
+       "p": 0.16
+      },
+      {
+       "text": "The worker's final self-reported handoff/status text plus boundary/selected screenshot(s) (e.g., current/post-subtask or before-after screens), with no intermediate worker step log",
+       "p": 0.24
+      },
+      {
+       "text": "The worker's text trajectory/action-observation log (intermediate thoughts/actions/CLI outputs + final message), with no intermediate screenshots (text-only or at most boundary screenshot) ",
+       "p": 0.22
+      },
+      {
+       "text": "The worker's multimodal subtask trajectory (including multiple or all subtask screenshots and actions) is read once by an upstream module right before being discarded",
+       "p": 0.16
+      },
+      {
+       "text": "No worker-generated message or log is passed up; upstream modules inspect only the resulting live environment/screen state",
+       "p": 0.08
+      },
+      {
+       "text": "Shared workspace/file artifacts written during execution, or multi-turn interactive querying of the worker before its context is wiped",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "Where does the framework's ability to avoid repetitive loops and recover from errors primarily come from?",
+     "options": [
+      {
+       "text": "Architectural by-design recovery only (no separate loop detector, rollback, branching, or critic): short-horizon clean-context subtasks (voluntary failure/handoff + step cap + context wipe) prevent error buildup while the 1-step-ahead Planner adapts from the updated structured state",
+       "p": 0.42
+      },
+      {
+       "text": "Post-subtask reality-check / independent verification: an upstream module explicitly cross-checks actual environment/screen changes against expected outcomes to catch silent or hallucinated failures so the Planner can retry or pivot",
+       "p": 0.22
+      },
+      {
+       "text": "Intra-worker step-level runtime detection or intervention during a subtask (e.g., duplicate-action/screen-diff detection, injected warning prompts, or forced modality switch) ",
+       "p": 0.12
+      },
+      {
+       "text": "Environment state reset, checkpointing, or undo (e.g., VM/file snapshot restore or app restart upon subtask failure) ",
+       "p": 0.07
+      },
+      {
+       "text": "Parallel execution, branching, or Best-of-N trajectory/plan selection",
+       "p": 0.07
+      },
+      {
+       "text": "Explicit infeasible-task detection and early episode abstention",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Previous questions on the 3 roles, screenshot inputs, upward flow, and error recovery failed due to overly narrow compound assumptions. We now use four mutually exclusive, collectively exhaustive structural partitions: (1) timing/structure of the 3 distinct roles, (2) integer count {1,2,3} of roles receiving screenshots, (3) exact worker artifacts crossing upward at subtask end before wipe, and (4) whether error recovery is purely architectural by-design (clean-context capped subtasks + voluntary failure handoff + adaptive 1-step replanning) versus an auxiliary mechanism.",
+   "guide_reason": "The candidate still misses the post-subtask read-only Auditor that independently inspects the live environment so that executor claims never directly update task state. Answering Q1=1, Q2=2, Q3=7, and Q4=2 reveals this Manage-Execute-Audit verification loop.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    2,
+    7,
+    2
+   ],
+   "cost": 9.714686934455587,
+   "K": 125.35728283851833,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "A training-free, multi-agent context-engineering framework for long-horizon desktop computer-use agents (evaluated on OS environments like OSWorld) designed to prevent context rot, hallucinated progress, and repetitive action loops. The architecture enforces strict upward and downward context isolation across three distinct roles operating at subtask boundaries: (1) an iterative one-step-ahead Planner/Orchestrator that reads a compact in-prompt structured state and dispatches only the single next subtask via a self-contained briefing (hiding the full global task and history from the worker); (2) a unified subtask CUA VLM Worker that starts every subtask with a fresh, wiped context and executes multi-step screenshot-based pixel-coordinate GUI actions interleaved with bash/CLI commands (retaining intra-subtask screenshots until voluntary completion/failure handoff or a step cap); and (3) a Post-Subtask verification and state-management module that runs after each subtask to independently reality-check actual screen/environment changes against expected outcomes\u2014catching silent or hallucinated worker failures\u2014and distill verified observations and outcomes into the structured state before wiping the worker trajectory.",
+    "findings": [
+     "Strict bidirectional context isolation\u2014giving each subtask worker a clean context with only a scoped subtask briefing while distilling subtask trajectories into a compact structured state\u2014prevents long-horizon context pollution and substantially improves desktop task success rates.",
+     "Independent post-subtask reality-checking of actual environment/UI changes against expected subtask outcomes catches silent and hallucinated execution failures, enabling the iterative planner to retry or pivot rather than compounding errors or falling into repetitive loops.",
+     "Combining screenshot-based GUI manipulation with bash/CLI execution inside a unified subtask worker improves execution efficiency and accuracy while keeping noisy low-level multimodal trajectories isolated from high-level orchestration."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "Given that the CUA Worker receives screenshots and strictly 1 of the 3 roles is text-only (Q48), which role is strictly text-only?",
+     "options": [
+      {
+       "text": "The iterative Planner/Orchestrator is strictly text-only (operating purely on the task description and structured state), while the CUA Worker and the Post-Subtask module both receive screenshots",
+       "p": 0.62
+      },
+      {
+       "text": "The Post-Subtask module is strictly text-only, while the iterative Planner/Orchestrator and the CUA Worker both receive screenshots",
+       "p": 0.34
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "How does the Post-Subtask module inspect or receive evidence from a finished subtask to perform its reality-check (Q50)?",
+     "options": [
+      {
+       "text": "Active environment inspection: the Post-Subtask module can actively run read-only/verification commands (e.g., bash/CLI probes or screenshot capture) on the live system in addition to reviewing subtask outputs",
+       "p": 0.28
+      },
+      {
+       "text": "Passive multimodal distillation: it receives selected screenshots (e.g., before/after or final screen) plus textual execution artifacts (e.g., worker handoff report and/or action/CLI output log) without executing new actions",
+       "p": 0.32
+      },
+      {
+       "text": "Zero-trust / trajectory-free visual audit: it evaluates screenshots (e.g., before/after or current screen) directly against the subtask's expected outcome without seeing the worker's internal reasoning or raw action trace",
+       "p": 0.22
+      },
+      {
+       "text": "Full single-subtask trajectory review: it receives the worker's complete sequence of screenshots, actions, and tool outputs from that single subtask before the trajectory is discarded",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How are structured state updates and global task termination divided between the Post-Subtask module and the Planner/Orchestrator?",
+     "options": [
+      {
+       "text": "The Post-Subtask module verifies the subtask outcome and directly updates/rewrites the structured state object; the Planner reads that updated state to decide global completion or formulate the next subtask",
+       "p": 0.48
+      },
+      {
+       "text": "The Post-Subtask module produces a verified subtask audit/observation summary, while the Planner itself updates the structured state and decides global completion or the next subtask",
+       "p": 0.3
+      },
+      {
+       "text": "The Post-Subtask module both updates the structured state and decides global task completion (or immediate retry), calling the Planner only when a new subtask is needed",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What best characterizes the structure of the downward subtask briefing (Q40) and structured state (Q24) that enables context isolation and verification?",
+     "options": [
+      {
+       "text": "Contract-based subtasking (explicit objective, scoped context/facts, constraints, and verifiable expected outcome / success criteria) paired with a structured state logging verified progress, discovered environment facts, and failed attempts",
+       "p": 0.52
+      },
+      {
+       "text": "Dual-memory state separating persistent semantic/environment facts (paths, app states, extracted values) from an episodic log of subtask summaries, from which the Planner synthesizes a minimal prompt per worker",
+       "p": 0.26
+      },
+      {
+       "text": "Pointer/artifact-based state where raw outputs or files are stored externally and only concise handles/summaries are kept in the JSON state and passed to workers",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 13 revealed the core architecture: 3 roles\u2014(1) iterative one-step-ahead Planner/Orchestrator, (2) unified CUA Worker (pixel GUI + bash/CLI, clean wiped context per subtask, seeing only a self-contained briefing and retaining all intra-subtask screenshots until voluntary handoff), and (3) a Post-Subtask module that performs an independent reality-check of actual vs. expected outcomes and updates/informs the structured state. Also, strictly 2 of the 3 roles receive screenshots while 1 is text-only. Next, we pinpoint which role is text-only, what exact inputs/actions the Post-Subtask module uses to verify outcomes, who updates the state/terminates the episode, and how the subtask briefing/state contract is structured.",
+   "guide_reason": "The candidate is close to the Manage-Execute-Audit loop but does not yet specify no-environment-access text-only management, active read-only environment auditing, audit reports feeding manager-maintained state, and subtask contracts with acceptance criteria.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    2,
+    1
+   ],
+   "cost": 5.564997183817285,
+   "K": 130.92228002233563,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "A training-free, inference-time multi-agent scaffolding and context-engineering framework for long-horizon desktop computer-use agents (e.g., OSWorld) using frozen LLMs/VLMs, designed to prevent context rot/pollution, silent or hallucinated subtask completions, and repetitive failure loops. The architecture enforces strict bidirectional context isolation across three distinct roles operating at subtask boundaries: (1) a strictly text-only iterative Planner/Orchestrator that never sees screenshots or raw trajectories, maintains an in-prompt structured state (tracking verified progress, discovered environment facts, and failed attempts), updates this state from post-subtask audits, and performs one-step-ahead orchestration\u2014either declaring global completion or issuing a single contract-based subtask briefing (scoped objective, relevant facts, constraints, and verifiable success criteria) while hiding the global task and full state from the worker; (2) a unified native CUA VLM Subtask Worker (emitting pure screenshot-based pixel-coordinate GUI actions and bash/CLI commands without accessibility trees) that starts every subtask with a clean context, retains current-subtask screenshots and actions until voluntarily signaling completion/failure (or hitting a step cap), and then wipes its context completely; and (3) a multimodal Post-Subtask Verifier/Inspector that reviews subtask outputs and actively executes live read-only verification probes (such as bash/CLI checks and screenshot inspection) to cross-check actual system state against the subtask contract's expected outcomes, distilling a compact verified audit/observation summary upward to the text-only Planner.",
+    "findings": [
+     "Enforcing strict bidirectional context isolation\u2014wiping worker trajectories after each subtask, scoping downward context via self-contained subtask contracts, and keeping the high-level planner purely text-only over a structured state\u2014substantially improves task success on long-horizon desktop computer-use benchmarks (such as OSWorld) without any model training.",
+     "Active post-subtask reality-checking (combining screenshot inspection with live read-only CLI/environment probes against explicit contract criteria) catches silent and hallucinated worker completions, preventing error propagation and repetitive action loops while enabling the planner to accurately update state, retry, or pivot.",
+     "Isolating raw visual and execution histories inside short-lived subtask contexts prevents context rot and keeps high-level orchestration context compact and stable even as total episode step counts scale over long horizons.",
+     "Ablations confirm that structured state tracking, contract-scoped context isolation, hybrid GUI+CLI execution, and active independent verification each contribute meaningfully, while decoupling text-only planning from multimodal execution allows flexible pairing of strong text reasoners with native CUA VLMs."
+    ]
+   },
+   "p_submit": 0.88,
+   "questions": [
+    {
+     "question": "Which statement best captures how the Worker hands off to the Post-Subtask Verifier (or any remaining core design pillar)?",
+     "options": [
+      {
+       "text": "The Worker emits only a compact structured handoff/completion claim (no raw screenshot history), which the Post-Subtask Verifier independently reality-checks via live screenshots and read-only CLI probes against the subtask contract",
+       "p": 0.45
+      },
+      {
+       "text": "The Post-Subtask Verifier inspects the Worker's subtask action/output log alongside live environment/screenshot probes, then distills everything into the text-only verified audit summary for the Planner",
+       "p": 0.25
+      },
+      {
+       "text": "Heterogeneous model routing is a central co-equal pillar: pairing a frontier text-reasoning LLM as the Planner with faster/specialized VLM(s) for the Worker and/or Verifier",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q51-Q54 nailed the complete defining mechanism: (1) a strictly text-only iterative one-step-ahead Planner/Orchestrator maintaining an in-prompt structured state (verified progress, discovered environment facts, failed attempts) and issuing scoped contract-based subtask briefings without exposing global task/state downward; (2) a unified pixel-coordinate GUI + bash/CLI CUA VLM Worker running each subtask in a completely clean context that is wiped upon voluntary completion/failure or step cap; and (3) a multimodal Post-Subtask Verifier/Inspector that actively runs read-only CLI/screenshot probes on the live system to reality-check expected contract outcomes and send a verified text audit summary upward. Honest pass probability is ~0.88; we ask 1 low-cost question in case of rejection.",
+   "guide_reason": "The candidate accurately captures the Manage-Execute-Audit architecture, externalized structured state, fresh-context executor with discarded raw trajectory, contract-based subtasking, and active read-only environment auditing. Option 1 correctly reflects that raw trajectories are discarded and the auditor independently verifies completion claims against the live environment.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate accurately recovers the gold's core Manage-Execute-Audit harness mechanism\u2014decoupling long-horizon execution into an environment-isolated manager that maintains explicit structured state and emits single bounded subtask contracts with acceptance criteria, a fresh-context worker whose raw trajectory is discarded after each subtask, and a read-only environment-probing auditor whose verified report is the sole cross-round signal advancing state\u2014differing only on secondary backend instantiation details."
+   },
+   "cost": 0.18442457113742744,
+   "K": 131.10670459347307,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 20.926190476190474,
+  "in_tok": 110820.25357142858,
+  "out_tok": 22180.411904761902,
+  "latency_s": 2031.8979830741882,
+  "guide_batched": 14,
+  "guide_batch_size_sum": 68,
+  "errors": 0.625
+ },
+ "K_partial": 130.92228002233563,
+ "resumed_from": 14,
+ "resumed_at": 1796088932.88659,
+ "final": {
+  "setting_and_object": "A training-free, inference-time multi-agent scaffolding and context-engineering framework for long-horizon desktop computer-use agents (e.g., OSWorld) using frozen LLMs/VLMs, designed to prevent context rot/pollution, silent or hallucinated subtask completions, and repetitive failure loops. The architecture enforces strict bidirectional context isolation across three distinct roles operating at subtask boundaries: (1) a strictly text-only iterative Planner/Orchestrator that never sees screenshots or raw trajectories, maintains an in-prompt structured state (tracking verified progress, discovered environment facts, and failed attempts), updates this state from post-subtask audits, and performs one-step-ahead orchestration\u2014either declaring global completion or issuing a single contract-based subtask briefing (scoped objective, relevant facts, constraints, and verifiable success criteria) while hiding the global task and full state from the worker; (2) a unified native CUA VLM Subtask Worker (emitting pure screenshot-based pixel-coordinate GUI actions and bash/CLI commands without accessibility trees) that starts every subtask with a clean context, retains current-subtask screenshots and actions until voluntarily signaling completion/failure (or hitting a step cap), and then wipes its context completely; and (3) a multimodal Post-Subtask Verifier/Inspector that reviews subtask outputs and actively executes live read-only verification probes (such as bash/CLI checks and screenshot inspection) to cross-check actual system state against the subtask contract's expected outcomes, distilling a compact verified audit/observation summary upward to the text-only Planner.",
+  "findings": [
+   "Enforcing strict bidirectional context isolation\u2014wiping worker trajectories after each subtask, scoping downward context via self-contained subtask contracts, and keeping the high-level planner purely text-only over a structured state\u2014substantially improves task success on long-horizon desktop computer-use benchmarks (such as OSWorld) without any model training.",
+   "Active post-subtask reality-checking (combining screenshot inspection with live read-only CLI/environment probes against explicit contract criteria) catches silent and hallucinated worker completions, preventing error propagation and repetitive action loops while enabling the planner to accurately update state, retry, or pivot.",
+   "Isolating raw visual and execution histories inside short-lived subtask contexts prevents context rot and keeps high-level orchestration context compact and stable even as total episode step counts scale over long horizons.",
+   "Ablations confirm that structured state tracking, contract-scoped context isolation, hybrid GUI+CLI execution, and active independent verification each contribute meaningfully, while decoupling text-only planning from multimodal execution allows flexible pairing of strong text reasoners with native CUA VLMs."
+  ]
+ },
+ "finished": 1796089141.3038292
+}

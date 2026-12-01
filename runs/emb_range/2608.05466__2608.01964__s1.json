@@ -1,0 +1,1581 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2608.05466",
+ "context": "2608.01964",
+ "seed": 1,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796084428.3660598,
+ "status": "passed",
+ "K": 121.10564841633821,
+ "relation": 3,
+ "context_dropped": false,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Long-horizon LLM agent framework (harness) for real-world GUI and CLI tasks that externalizes task state outside the execution context via a Manage-Execute-Audit loop: a manager without environment access maintains structured state records and issues bounded subtask contracts; a fresh-context executor runs only that subtask and discards its trajectory; and an independent read-only auditor inspects the environment to verify completion, making audit reports the sole updates to cross-round state.",
+    "findings": [
+     "Externalizing and independently auditing task state substantially improves long-horizon agent performance under matched model and execution backends across GUI, CLI, and hybrid benchmarks.",
+     "Gains complement backbone model strength rather than merely compensating for weak models, allowing weaker models with the harness to outperform stronger models with standard harnesses.",
+     "Improvements primarily raise the failure floor by recovering trajectories that would otherwise stall or fail completely.",
+     "Token overhead is driven mainly by auditing rather than state management, and depends on task recovery needs and model capability rather than acting as a fixed multiplier."
+    ]
+   },
+   "p_submit": 0.07,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.07
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.09
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.11
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.18
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.55
+      }
+     ]
+    },
+    {
+     "question": "What is the primary research domain and modality of the target paper?",
+     "options": [
+      {
+       "text": "LLM / VLM agents, tool use, coding, computer use, or multi-step environment interaction",
+       "p": 0.28
+      },
+      {
+       "text": "Language model reasoning, post-training (RL/SFT/alignment), or test-time scaling (non-agentic text)",
+       "p": 0.24
+      },
+      {
+       "text": "Language model pretraining, architecture, attention/memory mechanisms, or inference efficiency/compression",
+       "p": 0.17
+      },
+      {
+       "text": "Vision, multimodal understanding, or image/video/3D/audio generation",
+       "p": 0.16
+      },
+      {
+       "text": "Robotics, embodied AI, world models, or AI for science",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "What best describes the primary contribution type of the target paper?",
+     "options": [
+      {
+       "text": "A training or post-training algorithm, objective, data pipeline, or RL/optimization method",
+       "p": 0.34
+      },
+      {
+       "text": "An inference-time framework, decoding/search strategy, harness, or system/orchestration method (no weight updates required)",
+       "p": 0.24
+      },
+      {
+       "text": "A neural architecture, representation, module, or model family",
+       "p": 0.16
+      },
+      {
+       "text": "A benchmark, dataset, evaluation framework, or primarily empirical/mechanistic/scaling study",
+       "p": 0.19
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "What is the main technical focus or bottleneck addressed by the target paper?",
+     "options": [
+      {
+       "text": "Long-horizon execution, context/memory management, or error/state tracking over extended interactions or sequences",
+       "p": 0.23
+      },
+      {
+       "text": "Reasoning quality, reward design, credit assignment, verification, or exploration in learning/search",
+       "p": 0.27
+      },
+      {
+       "text": "Compute/memory/token efficiency, latency, throughput, or parameter/data scaling efficiency",
+       "p": 0.2
+      },
+      {
+       "text": "Safety, robustness, hallucination/factuality, alignment, or controllability",
+       "p": 0.13
+      },
+      {
+       "text": "Generalization across tasks/modalities, perception/generation fidelity, or physical/spatial grounding",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "On Turn 1, Paper A is our only specific anchor, so we state Paper A's core idea as the initial candidate with a modest p_submit matching the prior that B is A itself. In parallel, we ask three orthogonal, broad questions covering research domain, contribution type, and pipeline stage to rapidly narrow the space regardless of how B relates to A.",
+   "guide_reason": "Target shares the long-horizon CLI/agent problem setting with A but introduces a training-task data-synthesis framework (plus SFT/RL) rather than an inference-time harness. Questions 2-4 point to LLM agents, a data/training pipeline, and long-horizon execution.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "cost": 8.802310799763339,
+   "K": 8.802310799763339,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "A reinforcement learning and post-training method for long-horizon tool-using LLM agents that trains the model itself to manage growing interaction context (e.g., via active context compression/summarization actions or segmented rollouts) and optimize multi-turn trajectories over extended environment interactions without relying solely on external agent harnesses.",
+    "findings": [
+     "Training agents end-to-end with explicit context/memory management or long-horizon RL significantly improves success rates on multi-step agent benchmarks compared to standard multi-turn RL or SFT.",
+     "Active context management reduces peak context length and token consumption over long trajectories while preventing context overflow and error accumulation.",
+     "Jointly optimizing task completion and context/state operations outperforms heuristic or frozen summarization baselines.",
+     "The trained agent generalizes effectively to longer horizons and unseen multi-step environments."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What is the primary training paradigm introduced or modified in the target paper?",
+     "options": [
+      {
+       "text": "Online multi-turn reinforcement learning (e.g., PPO, GRPO, REINFORCE, policy gradient over agent rollouts)",
+       "p": 0.55
+      },
+      {
+       "text": "Synthetic trajectory / environment / task data generation pipeline followed by SFT (or SFT + standard RL)",
+       "p": 0.2
+      },
+      {
+       "text": "Offline preference optimization, DPO, or iterative trajectory refinement / expert iteration without online policy gradient",
+       "p": 0.12
+      },
+      {
+       "text": "Pre-training or continual pre-training objective on long-horizon agent/interaction corpora",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the core mechanism or technical innovation that makes long-horizon agent training work in the target paper?",
+     "options": [
+      {
+       "text": "Training the agent to actively compress, summarize, fold, prune, or manage its own context/working memory as part of its action/policy space",
+       "p": 0.32
+      },
+      {
+       "text": "Addressing long-horizon RL optimization bottlenecks: credit assignment, step/turn-level rewards/advantages, rollout segmentation, or variance reduction across many turns",
+       "p": 0.28
+      },
+      {
+       "text": "Scaling or synthesizing verifiable long-horizon environments, multi-step tasks, or error-recovery trajectories for training",
+       "p": 0.16
+      },
+      {
+       "text": "Training hierarchical or multi-role policies (e.g., planner + executor, subtask decomposition, or state-tracking representations)",
+       "p": 0.12
+      },
+      {
+       "text": "Training self-verification, backtracking, reflection, or critique skills within the agent trajectory",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What specific agent task benchmarks or environments are the primary focus of evaluation?",
+     "options": [
+      {
+       "text": "Information-seeking, web browsing, and Deep Research benchmarks (e.g., BrowseComp, GAIA, WebWalker, HotpotQA/search)",
+       "p": 0.3
+      },
+      {
+       "text": "Software engineering, coding, and terminal/CLI agents (e.g., SWE-bench, Terminal-Bench, repo-level coding)",
+       "p": 0.28
+      },
+      {
+       "text": "Computer-use / GUI desktop or mobile environments (e.g., OSWorld, WebArena, AndroidWorld, WeaveBench)",
+       "p": 0.16
+      },
+      {
+       "text": "Interactive embodied/text/tool-use environments and multi-turn benchmarks (e.g., ALFWorld, WebShop, Tau-bench, ScienceWorld, BFCL)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How is the interaction history / context window handled during a single long-horizon episode in the target method?",
+     "options": [
+      {
+       "text": "Context is dynamically shortened, reset, folded, or replaced with compact summaries/memory states during the episode",
+       "p": 0.42
+      },
+      {
+       "text": "Full growing trajectory history is kept in context, and the innovation lies in how gradients, rewards, rollouts, or data are constructed over that history",
+       "p": 0.36
+      },
+      {
+       "text": "External memory store / scratchpad / file / key-value database is read from and written to via explicit tool calls",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B addresses long-horizon agent execution and context/state management over multi-step interactions (same problem/setting as Paper A), but via a training/post-training method rather than an external inference-time Manage-Execute-Audit harness. Key dimensions to identify now: (1) the training paradigm (online RL, offline RL/DPO, SFT/trajectory synthesis), (2) the core trained mechanism (context folding/summarization, credit assignment/advantage estimation, environment/task synthesis, or hierarchical RL), and (3) the primary agent task domain.",
+   "guide_reason": "The candidate focuses on context compression rather than recursive task synthesis. Answers steer the generator toward synthetic verifiable long-horizon task generation for terminal-agent benchmarks with full context preserved.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    3,
+    2,
+    2
+   ],
+   "cost": 8.320160088299216,
+   "K": 17.122470888062555,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "Post-training LLM agents for long-horizon software engineering and terminal/CLI tasks (such as SWE-bench and Terminal-Bench) where the full interaction history grows in context. The core contribution is a scalable pipeline that synthesizes executable, verifiable long-horizon coding environments, multi-step tasks, and agent trajectories, followed by supervised fine-tuning (and reinforcement learning) to train models capable of sustained exploration, state tracking, and error recovery over many turns.",
+    "findings": [
+     "Training on synthesized verifiable long-horizon software engineering and terminal trajectories substantially improves open-weight models on long-horizon coding and CLI benchmarks such as SWE-bench and Terminal-Bench.",
+     "Scaling task horizon and complexity during data synthesis transfers better to long-horizon execution and error recovery than training only on short single-step or short-horizon coding tasks.",
+     "Executable test-based verification filters synthetic tasks and trajectories effectively, enabling high-quality SFT and subsequent RL scaling."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "How are the verifiable coding/CLI environments and tasks primarily constructed or sourced in the pipeline?",
+     "options": [
+      {
+       "text": "Chaining or composing multiple sequential tasks, issues, or commits within an existing repository / container into a single long-horizon multi-step task",
+       "p": 0.28
+      },
+      {
+       "text": "Reverse-engineering existing repositories by synthetically mutating/removing code or injecting bugs/regressions so existing tests serve as verifiers",
+       "p": 0.22
+      },
+      {
+       "text": "Synthesizing entire repositories, Docker environments, tasks, and executable test suites from scratch (or seed specs) using LLMs/agents",
+       "p": 0.22
+      },
+      {
+       "text": "Mining and reconstructing real-world multi-commit git histories, PRs, or package builds into executable Docker environments",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the key structural idea that makes the training tasks or trajectories genuinely 'long-horizon'?",
+     "options": [
+      {
+       "text": "Sequential multi-stage / multi-requirement progression (e.g., solving a sequence of dependent subtasks, features, or evolving specs in one continuous session)",
+       "p": 0.3
+      },
+      {
+       "text": "Building complex multi-file software projects or systems end-to-end from a high-level specification rather than localized single-issue patches",
+       "p": 0.22
+      },
+      {
+       "text": "Synthesizing or stitching error-recovery, backtracking, or state-perturbation trajectories so the agent learns to recover over long contexts",
+       "p": 0.2
+      },
+      {
+       "text": "Scaling combinatorial task complexity / dependency depth (e.g., graph or tree of interdependent edits/tools) with controlled difficulty",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the training recipe applied on top of the synthesized environments and trajectories?",
+     "options": [
+      {
+       "text": "Rejection-sampled SFT on verified agent trajectories followed by online RL (e.g., GRPO / PPO) using the executable environment verifiers",
+       "p": 0.42
+      },
+      {
+       "text": "Supervised fine-tuning (SFT) only on curated / rejection-sampled synthetic trajectories (without an online RL stage)",
+       "p": 0.3
+      },
+      {
+       "text": "SFT followed by offline preference optimization (e.g., DPO / KTO / step-level preference learning) contrasting successful and failed trajectories",
+       "p": 0.14
+      },
+      {
+       "text": "Iterative self-improvement / expert iteration loop alternating rollout generation and SFT",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "How are the synthetic trajectories for SFT generated or structured?",
+     "options": [
+      {
+       "text": "Standard end-to-end rollouts from strong teacher agent(s) on the synthesized long-horizon tasks, filtered by executable test/verifier pass",
+       "p": 0.44
+      },
+      {
+       "text": "Concatenating, merging, or bridging shorter subtask trajectories (or git commits) into coherent long-horizon multi-turn trajectories",
+       "p": 0.24
+      },
+      {
+       "text": "Guided / scaffolded rollout generation (e.g., giving the teacher oracle hints, decomposed plans, or intermediate checkpoints during generation, then training student without hints)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Target B tackles long-horizon coding/SWE/CLI agents via a synthetic environment/task/trajectory generation pipeline followed by SFT (or SFT+RL), keeping the full growing trajectory in context. Now we need to pinpoint the exact synthesis mechanism: how long-horizon tasks and verifiable environments are built, what makes them long-horizon (e.g., sequential multi-task/commit chains, from-scratch repo construction, bug injection, trajectory stitching), how verification works, and whether RL follows SFT.",
+   "guide_reason": "The candidate misses the core recursive solution-first rewrite loop over seed terminal tasks. Selecting 5 for Q1-Q3 rules out task chaining/from-scratch synthesis, non-recursive horizon scaling, and sequential SFT-then-RL initialization (as PPO is cold-started from base separately from SFT), while 1 confirms verifier-filtered teacher rollouts for SFT.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5,
+    1
+   ],
+   "cost": 11.405048985885731,
+   "K": 28.527519873948286,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "A scalable synthetic environment and task generation pipeline for training long-horizon coding and terminal/CLI agents. The method automatically synthesizes verifiable multi-step software/CLI environments paired with executable test suites or verifiers, collects full-context end-to-end rollouts from strong teacher agents filtered by verifier pass, and trains open-weight models to sustain reliable execution over long interaction horizons.",
+    "findings": [
+     "Training on synthesized verifiable long-horizon coding and CLI trajectories yields substantial gains on benchmarks such as SWE-bench and Terminal-Bench.",
+     "End-to-end verifier-filtered trajectories over genuinely long-horizon tasks improve multi-step state tracking, tool use, and error recovery over extended contexts.",
+     "Scaling task complexity, interaction horizon, and environment diversity consistently improves downstream long-horizon agent performance."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What specific kind of coding or CLI task and environment is synthesized for training?",
+     "options": [
+      {
+       "text": "Terminal / command-line / system-administration tasks inside containerized OS environments (Terminal-Bench style)",
+       "p": 0.28
+      },
+      {
+       "text": "Building complete software repositories, applications, or libraries from scratch or specifications (zero-to-one repo generation)",
+       "p": 0.24
+      },
+      {
+       "text": "Repository-level issue resolution, bug fixing, or feature implementation in codebases (SWE-bench style)",
+       "p": 0.24
+      },
+      {
+       "text": "Interactive debugging, DevOps/CI-CD, or scientific/ML engineering workflows",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How does the pipeline construct the synthetic environments, problem statements, and executable verifiers?",
+     "options": [
+      {
+       "text": "An LLM/agent constructs containerized environments (e.g., Dockerfiles/setup scripts), task prompts, and deterministic grading/verification scripts from seed topics, specs, or packages",
+       "p": 0.28
+      },
+      {
+       "text": "Reverse synthesis from existing or generated working codebases/states by applying programmatic or agentic corruptions, removals, or state perturbations to create tasks and unit-test oracles",
+       "p": 0.25
+      },
+      {
+       "text": "Forward multi-stage synthesis that generates a structured blueprint/dependency graph/specification first, then builds reference implementations and unit/integration tests",
+       "p": 0.2
+      },
+      {
+       "text": "Composing or chaining multiple atomic sub-tasks, skills, commits, or tool operations into a single unified environment and composite verifier",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the exact training recipe applied to the student model using the synthesized tasks and teacher rollouts?",
+     "options": [
+      {
+       "text": "Pure supervised fine-tuning (SFT / rejection-sampling fine-tuning) on long-context verified teacher trajectories without an RL stage",
+       "p": 0.28
+      },
+      {
+       "text": "Two-stage SFT on verified teacher trajectories followed by on-policy RL (e.g., GRPO / PPO / RLOO) in the synthesized verifiable environments",
+       "p": 0.28
+      },
+      {
+       "text": "SFT combined with offline preference optimization (e.g., DPO / KTO) contrasting passing vs. failing trajectories or steps",
+       "p": 0.12
+      },
+      {
+       "text": "Curriculum or specialized SFT modifying context/loss structure (e.g., horizon curriculum, turn/observation masking, context-compression or summary-augmented SFT)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How is quality, solvability, and non-triviality (horizon length / difficulty) enforced during task synthesis?",
+     "options": [
+      {
+       "text": "Execution-based validation with a reference solution / gold script plus difficulty or horizon filtering (e.g., rejecting trivially solvable tasks or enforcing multi-step complexity)",
+       "p": 0.34
+      },
+      {
+       "text": "Iterative agent-in-the-loop refinement where generator, solver, and critic/verifier agents co-evolve or debug the environment and tests until valid",
+       "p": 0.28
+      },
+      {
+       "text": "Controllable complexity knobs in a procedural / symbolic generator (e.g., graph depth, number of modules/files, dependency count)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know the paper addresses long-horizon coding/CLI agents (SWE-bench/Terminal-Bench setting) via synthesizing verifiable long-horizon tasks/environments, collecting end-to-end teacher agent rollouts filtered by executable verifiers, keeping full growing context, and training models. Since Q9-Q11 hit None-of-the-above, we must cleanly partition: (1) the exact task/environment type synthesized, (2) the core mechanism for generating tasks + executable verifiers, (3) what makes tasks long-horizon, and (4) the exact post-training recipe.",
+   "guide_reason": "The framework synthesizes containerized terminal tasks using recursive solution-first rewrites validated by oracle execution and complexity gates, evaluating separate SFT and cold-start PPO training.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    5,
+    1
+   ],
+   "cost": 9.55462534193624,
+   "K": 38.08214521588452,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "A scalable synthetic environment and trajectory generation pipeline for training long-horizon terminal and command-line agents in containerized OS environments (such as Terminal-Bench). The pipeline automatically constructs verifiable Dockerized system/CLI tasks paired with executable test suites and gold reference solution scripts, enforces solvability and multi-step horizon difficulty via execution-based validation and filtering, collects end-to-end verified rollouts from strong teacher agents over the full interaction history, and trains open-weight models to reliably execute long-horizon terminal workflows.",
+    "findings": [
+     "Training on verified teacher trajectories from execution-validated synthetic containerized CLI tasks substantially improves open-weight model performance on long-horizon terminal benchmarks such as Terminal-Bench.",
+     "Enforcing execution-based verification with both a passing reference solution and difficulty/horizon filtering is critical to prevent trivial or unsolvable synthetic tasks.",
+     "Scaling synthetic task diversity and interaction horizon transfers effectively to complex multi-step troubleshooting, configuration, and software engineering workflows."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Where do the seed concepts, scenarios, or base environments for synthesizing the containerized terminal tasks primarily come from?",
+     "options": [
+      {
+       "text": "Real-world technical documentation, tutorials, man pages, wikis, Q&A forums (e.g., StackOverflow/ServerFault), or package docs",
+       "p": 0.22
+      },
+      {
+       "text": "Existing open-source repositories, Dockerfiles/DockerHub images, Linux packages, or real project workspaces adapted into tasks",
+       "p": 0.24
+      },
+      {
+       "text": "Curated taxonomy / combinatorial sampling of CLI domains, skills, tools, or persona/scenario prompts generated from scratch by LLMs",
+       "p": 0.24
+      },
+      {
+       "text": "Existing terminal/coding benchmark or seed tasks iteratively evolved, composed, or mutated into harder variants",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What is the core mechanism used to actually build and verify each containerized task (environment, prompt, gold solution, and tests)?",
+     "options": [
+      {
+       "text": "An autonomous coding/CLI builder agent interactively uses shell/Docker tools in a loop to set up the container, write & debug the gold script and tests, and verify fail-before / pass-after execution",
+       "p": 0.32
+      },
+      {
+       "text": "Backward / reverse construction: first applying state-changing scripts, setups, or fault injections to a container, then deriving the task prompt and verification tests from the resulting/target state",
+       "p": 0.2
+      },
+      {
+       "text": "Compositional / graph-based assembly: chaining or merging multiple atomic subtasks, services, or dependency nodes with programmatic/template-guided Docker & test composition",
+       "p": 0.2
+      },
+      {
+       "text": "Multi-role LLM pipeline (without an interactive environment-building agent loop) that generates Dockerfile, setup, solution, and test files in structured stages with automated execution checks and retries",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What specific property or design choice is central to making the tasks or trajectories genuinely 'long-horizon' in this paper?",
+     "options": [
+      {
+       "text": "Multi-stage task dependencies / chained objectives where completing later requirements depends on intermediate artifacts, services, or configurations",
+       "p": 0.24
+      },
+      {
+       "text": "Environment complexity requiring active exploration, diagnosis, debugging, or recovery from hidden state, errors, or broken configurations",
+       "p": 0.24
+      },
+      {
+       "text": "Explicit horizon/difficulty scaling via iterative task complication or filtering by minimum step count / baseline pass rate",
+       "p": 0.22
+      },
+      {
+       "text": "Long-context trajectory management or context-length scaling (e.g., training specifically on very high-turn / long-token trajectories with reasoning traces)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "What best characterizes the model training stage on the synthesized tasks and verified teacher trajectories?",
+     "options": [
+      {
+       "text": "Standard multi-turn supervised fine-tuning (SFT) on verified teacher trajectories (loss on assistant thoughts/actions, no separate RL stage)",
+       "p": 0.3
+      },
+      {
+       "text": "Modified SFT objective or data formatting (e.g., specific reasoning/thinking-token handling across turns, selective turn/step weighting, context truncation/packing, or mixing failed/recovery rollouts)",
+       "p": 0.22
+      },
+      {
+       "text": "RL (alone or after SFT) using dense, milestone, rubric, or partial-credit test rewards in the synthesized Docker environments",
+       "p": 0.18
+      },
+      {
+       "text": "Iterative / curriculum / on-policy training (e.g., curriculum across task difficulty/horizon, iterative RFT, or on-policy teacher distillation)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know the target addresses long-horizon terminal/CLI agents (Terminal-Bench style containerized OS tasks) via a synthetic task/environment + trajectory pipeline with gold reference scripts, executable verifiers, difficulty/horizon filtering, and verified teacher rollouts over full growing history. Since prior questions on task construction (Q9, Q14), long-horizon structure (Q10), and training recipe (Q11, Q15) returned None-of-the-above, Q11/Q15 likely missed plain multi-turn SFT (if only complex RL/DPO recipes were listed) or a specific loss/reward twist, while Q9/Q10/Q14 missed the true seed source and composition/agentic synthesis mechanism. We ask 4 broad, clean questions to pin these down.",
+   "guide_reason": "The candidate lacks the recursive solution-first synthesis mechanism; Q1 option 4 and Q3 option 3 steer it directly toward iterative mutation and horizon complication from verified seed tasks, while Q2 and Q4 require None of the above.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5,
+    3,
+    5
+   ],
+   "cost": 10.845931467733838,
+   "K": 48.92807668361836,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "A post-training data and environment synthesis framework for long-horizon command-line / terminal agents operating in containerized OS environments (Terminal-Bench style). Starting from existing terminal or coding seed tasks, the pipeline iteratively evolves, mutates, or composes tasks into progressively harder, multi-step containerized environments paired with executable test suites and reference gold solutions. Each synthesized task undergoes execution-based validation (verifying solvability via the reference script) along with explicit difficulty and horizon filtering (enforcing multi-step complexity via iterative complication, minimum trajectory step count, or baseline pass-rate thresholds). Strong teacher agents then execute full-context end-to-end multi-turn rollouts in these verified containers, and passing trajectories are filtered by the executable verifiers to fine-tune open-weight models for long-horizon terminal execution and error recovery.",
+    "findings": [
+     "Training on execution-verified trajectories from iteratively evolved, horizon-scaled containerized terminal tasks substantially improves model pass rates on long-horizon CLI benchmarks such as Terminal-Bench.",
+     "Explicitly scaling task difficulty and interaction horizon via iterative task complication and pass-rate or step-count filtering produces much stronger long-horizon generalization than training on unscaled or trivially solvable tasks.",
+     "Execution-grounded validation with reference solutions and automated test suites filters out broken or ill-posed synthesized environments and yields high-signal multi-turn supervision.",
+     "Open-weight models fine-tuned on the synthesized long-horizon trajectories narrow the gap to or outperform larger proprietary baselines on multi-step system-administration, debugging, and software engineering workflows."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "How does the pipeline concretely construct and validate each evolved containerized task bundle (environment, prompt, reference solution, and executable tests)?",
+     "options": [
+      {
+       "text": "An autonomous coding/CLI agent (with shell/Docker execution access) directly edits the seed task files (Dockerfile, setup, prompt, solution, tests) in an iterative build-run-debug loop",
+       "p": 0.28
+      },
+      {
+       "text": "Multi-agent staged synthesis with specialized roles (e.g., task evolver/planner, environment-and-test builder, and adversarial critic/auditor checking for shortcuts, leakage, or flakiness_",
+       "p": 0.24
+      },
+      {
+       "text": "Execution-first / in-container state mutation where an agent executes commands inside a live seed container to create complex state changes/faults and derives the task and verifier from them",
+       "p": 0.14
+      },
+      {
+       "text": "Compositional / graph-based assembly that merges or chains multiple seed tasks or modular operations, combining their container setups and test assertions",
+       "p": 0.14
+      },
+      {
+       "text": "Environment-reuse evolution that keeps existing verified container images largely fixed while synthesizing harder multi-step task prompts, reference scripts, and test suites inside them",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What organizing mechanism drives the iterative horizon and difficulty scaling from seed tasks?",
+     "options": [
+      {
+       "text": "Iterative Evol-Instruct-style complication operators/rubrics (e.g., adding dependencies, broken states/troubleshooting, multi-tool steps, or stricter constraints) gated by step-count or pass-rate checks",
+       "p": 0.32
+      },
+      {
+       "text": "Solver-in-the-loop / trace-guided evolution that runs an agent on the current task and uses its trajectory, step count, or pass rate to guide further complication or filter for a target difficulty band",
+       "p": 0.28
+      },
+      {
+       "text": "Evolutionary / tree / population search over mutated task candidates selected by a fitness metric combining solvability, difficulty, and horizon length",
+       "p": 0.15
+      },
+      {
+       "text": "Sequential milestone / phase chaining where new dependent subtasks are appended on top of intermediate states/artifacts of earlier phases",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What exact model training recipe is applied to the execution-verified teacher trajectories (clarifying why prior training options missed)?",
+     "options": [
+      {
+       "text": "Vanilla multi-turn SFT only on verified teacher rollouts (standard assistant-turn cross-entropy loss with no RL stage and no custom loss; novelty lies upstream in task evolution and rollout filtering_",
+       "p": 0.28
+      },
+      {
+       "text": "Multi-turn SFT with specific trajectory formatting, reasoning/thinking-trace retention/stripping across turns, multi-scaffold rollout collection, or token/turn-level loss normalization",
+       "p": 0.24
+      },
+      {
+       "text": "Two-stage SFT cold-start on verified teacher rollouts followed by standard online RL (e.g., GRPO/PPO/RLOO) in the containerized environments using executable test rewards",
+       "p": 0.16
+      },
+      {
+       "text": "Curriculum training across evolution depth/horizon, iterative expert iteration (RFT), or on-policy/teacher-logprob distillation",
+       "p": 0.14
+      },
+      {
+       "text": "Step-level credit assignment, branched rollouts from intermediate container states, or preference/contrastive training leveraging failed rollouts",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Beyond reference-solution pass and difficulty filtering, which additional mechanism is a highlighted pillar of the pipeline?",
+     "options": [
+      {
+       "text": "Automated anti-shortcut / anti-reward-hacking / verifier-integrity checks (e.g., trivial/no-op agent failure check, container solution-leakage scan, determinism check, or test-gaming audit_",
+       "p": 0.3
+      },
+      {
+       "text": "Multi-harness / scaffold-diverse trajectory synthesis and evaluation across distinct terminal agent scaffolds (e.g., Terminus, OpenHands, Claude Code, mini-SWE-agent_",
+       "p": 0.18
+      },
+      {
+       "text": "Multi-checkpoint / rubric-based executable verifiers that score fine-grained subtask milestones rather than only binary final pass/fail",
+       "p": 0.15
+      },
+      {
+       "text": "Explicit domain/skill taxonomy balancing across CLI categories (sysadmin, security, data/ML ops, build systems, debugging) during task evolution",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.22
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: target addresses long-horizon CLI/coding agents (Terminal-Bench setting) via a synthetic task-and-trajectory pipeline plus SFT (with full growing history kept in context). Seed terminal/coding tasks are iteratively evolved, mutated, or composed into harder containerized OS tasks with explicit horizon/difficulty scaling (iterative complication or minimum step-count / pass-rate filtering) and execution-based validation using a reference solution and executable tests. Strong teacher agents generate end-to-end rollouts filtered by verifier pass. Prior questions on exact container-building mechanics (Q14, Q18) and exact training stage (Q11, Q15, Q20) hit None of the above, so we partition both spaces cleanly\u2014including vanilla SFT vs formatting/loss/scaffold details\u2014plus scaling logic and verifier integrity.",
+   "guide_reason": "The candidate still misses the solution-first rewrite mechanism (extending solve.sh via rewrite operators then realigning verifier, instruction, and Dockerfile) and contract validity, while falsely assuming solver pass-rate gating in synthesis; anti-shortcut, leakage, and verifier-integrity checks are indeed a core pillar, whereas SFT and base-model PPO are run separately.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    6,
+    1
+   ],
+   "cost": 11.77675046027207,
+   "K": 60.70482714389043,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "A synthetic task-and-trajectory scaling pipeline for training long-horizon terminal/CLI agents in containerized OS environments (such as Terminal-Bench). Starting from seed terminal tasks, the pipeline iteratively evolves and complicates tasks to explicitly scale interaction horizon and difficulty. Each synthesized containerized task bundle (environment, task specification, reference solution script, and executable test suite) undergoes strict execution-based verification\u2014requiring reference-solution pass, automated anti-shortcut/anti-leakage and verifier-integrity checks, and minimum difficulty/horizon filtering. Strong teacher agents then generate full-context end-to-end trajectories on the verified tasks, filtered by executable test pass, to train student agents for long-horizon terminal execution.",
+    "findings": [
+     "Iteratively scaling task horizon and complexity from seed containerized terminal tasks with execution-verified reference solutions and anti-shortcut checks yields high-quality, non-trivial long-horizon training environments.",
+     "Automated verifier-integrity and anti-reward-hacking audits are critical to eliminate leaked solutions, brittle tests, and shortcut paths in synthesized terminal environments.",
+     "Training open-weight models on execution-verified long-horizon teacher trajectories substantially improves performance on challenging terminal and software engineering benchmarks such as Terminal-Bench.",
+     "Explicitly scaling the horizon and difficulty of training tasks transfers better to hard multi-step real-world CLI workflows than scaling task count alone at short horizons."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "What is the exact model training setup used on the synthesized tasks and verified teacher trajectories?",
+     "options": [
+      {
+       "text": "Pure supervised fine-tuning (SFT / rejection-sampled SFT) on execution-verified multi-turn teacher trajectories (e.g., masking environment observations and training on assistant thoughts + tool/bash calls), without an RL stage",
+       "p": 0.35
+      },
+      {
+       "text": "Two-stage SFT warmup on verified teacher trajectories followed by online agentic RL (e.g., GRPO / PPO / RLOO / REINFORCE) with binary or test-based outcome rewards in the synthesized Docker environments",
+       "p": 0.25
+      },
+      {
+       "text": "Preference / contrastive optimization (e.g., DPO, KTO, step-level preference, or pairing passed vs. failed trajectories) alone or after SFT",
+       "p": 0.12
+      },
+      {
+       "text": "Modified SFT objective (e.g., length/step reweighting, error-recovery or hindsight trajectory relabeling, distillation of reasoning tokens, or curriculum SFT across horizon tiers)",
+       "p": 0.15
+      },
+      {
+       "text": "The paper primarily introduces the task/environment synthesis framework and benchmark/dataset, evaluating or fine-tuning baselines only with off-the-shelf standard SFT/RL scripts as downstream validation",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What is the core architectural mechanism that constructs and repairs each containerized terminal task bundle (Dockerfile/environment, prompt, gold solution, tests)?",
+     "options": [
+      {
+       "text": "An autonomous coding/CLI agent (such as Claude Code, Codex, or OpenHands) operating directly inside a workspace with Docker build/run tools to author, execute, debug, and refine the entire task directory end-to-end",
+       "p": 0.36
+      },
+      {
+       "text": "A specialized multi-agent workflow with distinct roles (e.g., proposer/designer, environment/solution builder, test writer, and adversarial critic/auditor) iteratively refining the task bundle",
+       "p": 0.28
+      },
+      {
+       "text": "Programmatic / compositional synthesis over modular task primitives, dependency graphs, or state-transition operators compiled into Dockerfiles, gold scripts, and assertions",
+       "p": 0.16
+      },
+      {
+       "text": "Reverse / forward state-mutation inside a live container: an agent perturbs, breaks, or builds up a working container state and derives the task specification, inverse/setup script, and verification tests from the state diff",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How does the pipeline concretely evolve seed tasks to scale horizon length and difficulty?",
+     "options": [
+      {
+       "text": "Sequential / compositional chaining: merging or chaining multiple related tasks or dependent stages so later stages depend on artifacts, services, or states produced by earlier stages",
+       "p": 0.28
+      },
+      {
+       "text": "Iterative Evol-Instruct-style complication operators: adding realistic sub-requirements, system constraints, failure/debugging obstacles, environment noise, or multi-component dependencies in rounds",
+       "p": 0.32
+      },
+      {
+       "text": "Closed-loop solver-guided / adversarial curriculum: evaluating a baseline/teacher agent on candidate tasks (or analyzing its trajectories/step counts) and mutating tasks specifically to lower pass rate or increase required interaction steps",
+       "p": 0.22
+      },
+      {
+       "text": "Tree / graph branching exploration from seed tasks (e.g., MCTS or evolutionary population search with fitness scored by horizon, diversity, and solvability)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the signature design of the anti-shortcut / verifier-integrity audit stage?",
+     "options": [
+      {
+       "text": "Sanity execution matrix (e.g., no-op/empty agent must fail, gold solution must deterministically pass) combined with an LLM/agent adversarial 'cheating' or red-team probe that tries to pass tests without genuinely solving the task",
+       "p": 0.38
+      },
+      {
+       "text": "Static + dynamic inspection checking for gold-solution/test leakage inside the runtime container image, deterministic reproducibility across runs, and rubric/prompt-to-test alignment",
+       "p": 0.32
+      },
+      {
+       "text": "Execution-trace / state-diff verification ensuring tests check durable environment side-effects rather than superficial file strings or exit codes",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: synthesizing verifiable long-horizon containerized terminal/CLI tasks (Terminal-Bench style) by iteratively evolving/complicating seed tasks, validating with executable reference solutions, anti-shortcut/anti-leakage/verifier-integrity checks, and difficulty/horizon filtering, then collecting execution-verified end-to-end teacher agent rollouts over full context history for training. Prior narrow guesses on task-building mechanics, evolution operators, and exact training details missed. I will now partition those three axes cleanly with mutually exclusive broad buckets plus pin down the specific verifier-integrity checks.",
+   "guide_reason": "The paper trains models via separate SFT and cold-start RL setups, evolves tasks across rounds using explicit rewrite operators in a staged solution-first pipeline rather than multi-agent or live-CLI builders, and validates via deterministic gates, static preflight, oracle validity, and contract validity. The candidate still misses solution-first synthesis and contract realignment.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    2,
+    4
+   ],
+   "cost": 12.788828397208095,
+   "K": 73.49365554109852,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "A synthetic task-and-environment scaling pipeline and post-training framework for long-horizon command-line/terminal agents in containerized OS environments (Terminal-Bench style), operating over the full growing interaction trajectory in context. Starting from existing seed terminal tasks, the pipeline iteratively scales task horizon and difficulty across rounds using Evol-Instruct-style complication operators (injecting realistic sub-requirements, system constraints, debugging/failure obstacles, environment noise, and multi-component dependencies). Each synthesized containerized task bundle (environment, prompt, reference solution, and executable test suite) undergoes execution-based validation\u2014requiring reference-solution pass, minimum difficulty/horizon filtering, and automated anti-shortcut / verifier-integrity checks to prevent reward hacking or solution leakage. Strong teacher agents then generate end-to-end trajectories on the verified tasks, filtered by executable test pass, to train open-weight student models via supervised fine-tuning (and/or post-SFT RL) for reliable long-horizon terminal execution.",
+    "findings": [
+     "Training on execution-verified trajectories from iteratively evolved long-horizon terminal tasks substantially improves open-weight models on Terminal-Bench and related coding/CLI benchmarks over seed-task or unverified synthetic baselines.",
+     "Iterative Evol-Instruct horizon scaling across multiple complication rounds produces progressively longer multi-step trajectories and error-recovery behaviors that transfer specifically to hard, long-horizon tasks.",
+     "Execution-based validation combined with automated anti-shortcut and verifier-integrity checks is essential; removing verifier auditing or difficulty filtering degrades downstream benchmark performance due to reward-hacked or trivial rollouts.",
+     "Trained student models gain robustness in long-context state tracking and multi-step debugging within standard single-context agent loops without requiring specialized inference-time multi-agent harnesses."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "Which broad paradigm describes how student models are trained using the synthesized tasks and verified teacher trajectories?",
+     "options": [
+      {
+       "text": "Vanilla multi-turn SFT only on verified teacher rollouts (including optional reasoning/thinking traces), with no RL stage and no custom loss or curriculum modifications",
+       "p": 0.3
+      },
+      {
+       "text": "Structured SFT only (incorporating explicit horizon/difficulty curriculum, multi-harness/multi-teacher trajectory mixing, or turn-level loss weighting/filtering, without online RL_",
+       "p": 0.24
+      },
+      {
+       "text": "Online RL with verifiable container test rewards (either SFT cold-start followed by RL like GRPO/PPO/RLOO, or evaluating the synthesized environments across both SFT and online RL_",
+       "p": 0.26
+      },
+      {
+       "text": "Contrastive/preference training (e.g., DPO on passing vs. failing/shortcut rollouts) or iterative co-evolution where the student model participates in subsequent synthesis rounds",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does a single complication step concretely construct and repair a mutated containerized task bundle (environment, prompt, gold solution, tests)?",
+     "options": [
+      {
+       "text": "Interactive tool-using coding/CLI agent(s) with shell and Docker access directly edit the task files and iteratively build, run, and debug inside a workspace",
+       "p": 0.28
+      },
+      {
+       "text": "A staged multi-module LLM workflow (distinct spec-evolution, file-generation, and execution-log repair stages) driven by automated Docker build/test harnesses without an open-ended CLI agent",
+       "p": 0.26
+      },
+      {
+       "text": "An explicit intermediate structure (e.g., subtask/state-dependency DAG or modular setup-and-assertion blocks) is evolved first and then compiled into the container setup, gold script, and tests",
+       "p": 0.2
+      },
+      {
+       "text": "Live-container state mutation / reverse synthesis: actions or perturbations are executed in a running container first, and the prompt/tests are derived from the resulting state diff",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "What is the primary mechanism of the automated anti-shortcut / verifier-integrity check stage?",
+     "options": [
+      {
+       "text": "Adversarial red-team / cheat-agent probing: running an agent prompted to pass the tests via shortcuts, loopholes, or snooping without genuinely solving the task",
+       "p": 0.3
+      },
+      {
+       "text": "Deterministic container and test hygiene checks: verifying no-op baseline failure, reproducible gold-solution pass, and absence of solution/test leakage in the agent container",
+       "p": 0.28
+      },
+      {
+       "text": "LLM/agentic auditor inspecting prompt-test-trajectory alignment to reject underspecified tasks, weak test assertions, or reward-hacked teacher rollouts",
+       "p": 0.24
+      },
+      {
+       "text": "Negative/mutant solution testing: running intentionally partial, naive, or corrupted solutions to verify the test suite rejects invalid attempts",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have the core problem and macro-pipeline: scaling long-horizon containerized CLI/terminal tasks (Terminal-Bench style) from seed tasks via iterative Evol-Instruct complication rounds, validating with executable gold solutions, horizon/difficulty filters, and anti-shortcut checks, then training over full-context verified teacher rollouts. Prior misses on training (Q11,15,20,23,25), task-bundle construction (Q14,18,21,26), and anti-shortcut auditing (Q28) likely stemmed from overly narrow conjunctive options. We use three broad, clean partitions to pinpoint these three mechanisms before submitting.",
+   "guide_reason": "The candidate still lacks the core solution-first synthesis mechanism and contract-validity requirement, and needs clarification that both SFT and online RL are evaluated while bundle synthesis is neither spec-first nor trajectory-audited.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    5,
+    5
+   ],
+   "cost": 8.222140067955827,
+   "K": 81.71579560905434,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "A scalable environment- and trajectory-synthesis pipeline plus SFT and online RL training framework for long-horizon terminal/CLI agents in containerized OS environments (Terminal-Bench style). Starting from seed terminal tasks, the pipeline iteratively scales task horizon and difficulty across rounds using complication operators\u2014adding realistic sub-requirements, system constraints, debugging obstacles, and multi-component dependencies. Each synthesized containerized task bundle (environment, task prompt, executable tests, and reference solution) undergoes execution-based validation (requiring reference-solution pass and minimum horizon/difficulty filtering) together with automated anti-shortcut / reward-hacking / verifier-integrity audits. Verified end-to-end teacher agent trajectories collected in these environments, paired with online RL using verifiable container test rewards over the full interaction history, train strong long-horizon terminal agents.",
+    "findings": [
+     "Iteratively evolving containerized terminal tasks with execution verification, horizon/difficulty filtering, and anti-shortcut checks yields reliable long-horizon training environments where agents must sustain multi-step state tracking and error recovery.",
+     "Training open models via SFT on execution-verified teacher trajectories followed by online RL with verifiable container test rewards substantially improves performance on long-horizon terminal and coding benchmarks such as Terminal-Bench.",
+     "Scaling synthetic task horizon complexity and enforcing strict verifier integrity are critical to preventing reward hacking and achieving strong generalization on hard multi-step tasks."
+    ]
+   },
+   "p_submit": 0.25,
+   "questions": [
+    {
+     "question": "At a structural level, how is each mutated containerized task bundle (Docker environment, prompt, gold solution, and test suite) actually built?",
+     "options": [
+      {
+       "text": "An autonomous coding/CLI agent (e.g., Claude Code / OpenHands / SWE-agent) operates inside a workspace/container with build-and-run tools to author, debug, and iteratively fix the task files until checks pass",
+       "p": 0.32
+      },
+      {
+       "text": "Reverse / state-corruption synthesis: starting from a working target state or solved environment and programmatically or agentically perturbing/breaking it into an initial state while keeping target-state assertions as tests",
+       "p": 0.18
+      },
+      {
+       "text": "Compositional graph / DAG assembly of modular atomic subtasks, services, or state-transition primitives compiled into a unified container and composite verifier",
+       "p": 0.18
+      },
+      {
+       "text": "Multi-role LLM pipeline with separate specialized roles (e.g., task designer/mutator, environment/solution builder, test author, critic/fixer) exchanging structured artifacts and execution logs",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the automated anti-shortcut / anti-reward-hacking / verifier-integrity check primarily operate?",
+     "options": [
+      {
+       "text": "Adversarial / red-team agent probing: running an agent explicitly prompted or incentivized to cheat, exploit test weaknesses, or pass without genuinely solving the task, and repairing/rejecting vulnerable verifiers",
+       "p": 0.3
+      },
+      {
+       "text": "LLM-as-judge / auditor inspecting execution trajectories, container diffs, and test scripts (alongside basic initial-state failure checks) to verify genuine requirement coverage, absence of leaked answers/tests, and rubric alignment",
+       "p": 0.3
+      },
+      {
+       "text": "Mutation testing / perturbation suite: running incomplete, corrupted, or counterfactual candidate solutions against the test script to ensure tests reject partial/fake fixes while passing the gold solution reproducibly",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "What is the key structure or finding of the SFT + online RL training stage on the synthesized environments?",
+     "options": [
+      {
+       "text": "Standard two-stage post-training (SFT cold-start on verified teacher rollouts followed by multi-turn online RL such as GRPO/PPO/RLOO with sparse binary/pass-rate container test rewards and rollout/context stabilization)",
+       "p": 0.35
+      },
+      {
+       "text": "Curriculum training ordered by evolution round, horizon length, or task difficulty (progressively training from simpler seed/early-round tasks to longer-horizon evolved tasks during SFT and/or RL)",
+       "p": 0.27
+      },
+      {
+       "text": "Dense / milestone / dense-rubric or step-level shaped rewards derived from decomposed sub-tests or evolved requirement checks during online RL",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: iterative Evol-Instruct-style complication of seed containerized terminal/CLI tasks to scale horizon length and difficulty; execution validation with gold reference solution + step/pass-rate difficulty filtering + automated anti-shortcut/verifier-integrity checks; verified end-to-end teacher rollouts for SFT plus online RL with verifiable container test rewards over full growing context. Previous turns missed the exact mechanisms for: (1) constructing/building each mutated containerized task bundle, (2) the anti-shortcut/verifier-integrity check, and (3) the specific SFT+RL training design. Partitioning these three cleanly now while presenting a strong candidate.",
+   "guide_reason": "The candidate still misses the defining solution-first synthesis mechanism and contract-validity formulation, and none of the concrete options accurately describe the solution-first bundle rewrite, contract/deterministic-gate validation, or separate SFT and base-initialized PPO setups.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    4,
+    4
+   ],
+   "cost": 8.59171856643955,
+   "K": 90.30751417549389,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "To train LLM agents for long-horizon command-line and system-administration tasks without inference-time context-resetting harnesses, the paper introduces an automated environment-and-trajectory scaling pipeline that synthesizes verifiable containerized terminal tasks (Terminal-Bench style) paired with supervised fine-tuning (SFT) and online reinforcement learning (RL). Starting from seed terminal/coding tasks, the pipeline iteratively scales task horizon and complexity across rounds using Evol-Instruct-style complication operators\u2014injecting realistic sub-requirements, system constraints, debugging/failure obstacles, environment states, and multi-component dependencies. Every synthesized containerized task bundle (environment, prompt, reference solution, and executable test suite) undergoes strict execution-based verification: validating solvability via a reference solution, enforcing automated anti-shortcut / anti-reward-hacking / verifier-integrity checks, and filtering by horizon length and baseline difficulty. Strong teacher agents generate full-context multi-step trajectories filtered by container test pass for SFT, and student models are trained with SFT and online RL using verifiable container execution rewards.",
+    "findings": [
+     "Iteratively evolving seed containerized terminal tasks with execution-based reference validation, anti-shortcut verifier-integrity checks, and difficulty/horizon filtering produces reliable, genuinely long-horizon training environments.",
+     "Training open-weight models via execution-verified teacher SFT and online RL on the synthesized environments substantially improves pass rates on long-horizon terminal and coding benchmarks such as Terminal-Bench.",
+     "Explicit horizon scaling (iterative task complication and difficulty filtering) and anti-reward-hacking verification are critical to preventing shortcut learning and achieving strong multi-step generalization.",
+     "Combining SFT cold-start on verified teacher trajectories with online RL against executable container verifiers outperforms SFT alone and enables smaller models to rival much larger frontier models on long-horizon CLI tasks."
+    ]
+   },
+   "p_submit": 0.28,
+   "questions": [
+    {
+     "question": "Which broad category describes how each evolved containerized task bundle (environment/Dockerfile, prompt, reference solution, and tests) is concretely generated and debugged?",
+     "options": [
+      {
+       "text": "An autonomous coding/CLI agent (with shell/file/Docker execution tools) iteratively authors, executes, and self-debugs the task workspace until validation checks pass",
+       "p": 0.42
+      },
+      {
+       "text": "A multi-step or multi-agent LLM pipeline (without an open-ended CLI coding agent loop) generates task components and applies execution feedback / targeted repair prompts",
+       "p": 0.3
+      },
+      {
+       "text": "Programmatic/template composition or live inside-container state mutation (modifying a running container and exporting/snapshotting the environment and tests)",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which broad category describes how the anti-shortcut / anti-reward-hacking / verifier-integrity check works?",
+     "options": [
+      {
+       "text": "Active adversarial testing: running a hack-seeking / red-team agent, perturbed/partial solution, or shortcut probe to verify the tests cannot be passed illegitimately",
+       "p": 0.38
+      },
+      {
+       "text": "LLM-based critic/auditor inspecting the task specification, container/Dockerfile, reference solution, test suite, or agent rollout trajectories for leakage, mismatches, and reward hacking",
+       "p": 0.34
+      },
+      {
+       "text": "Rule-based / runtime container isolation and sanity checks (e.g., empty/initial-state test failure, stripping build/solution artifacts before evaluation, read-only/isolated test execution, determinism reruns)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "In the model training stage (SFT and/or online RL), where does the paper's technical contribution lie?",
+     "options": [
+      {
+       "text": "Primarily in the scalable environment/data synthesis pipeline, validated using standard multi-turn SFT and standard online RL (e.g., GRPO/PPO/RLOO with binary or test-fraction rewards)",
+       "p": 0.35
+      },
+      {
+       "text": "Curriculum or difficulty-aware training across the evolved task hierarchy (e.g., progressive horizon/evolution-stage curriculum, dynamic difficulty sampling, or evolutionary RL loop co-evolving tasks with the student)",
+       "p": 0.32
+      },
+      {
+       "text": "A customized long-horizon RL / credit-assignment / rollout mechanism (e.g., dense rubric/sub-test rewards, step/turn-level advantage or loss masking, trajectory branching/resumption, or scalable async Docker RL infrastructure)",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: scaling long-horizon containerized terminal/CLI agent environments (Terminal-Bench style) by iteratively evolving seed tasks via Evol-Instruct-style complication operators (adding sub-requirements, constraints, obstacles, dependencies across rounds), validating each task via executable reference solutions, automated anti-shortcut/anti-reward-hacking verifier-integrity checks, and difficulty/horizon filtering, collecting execution-verified teacher trajectories for SFT, and running online RL with verifiable container test rewards over full growing context histories. Previous detail questions hit NOTA likely due to overly narrow bundling. I will use clean, exhaustive partitions on (1) task-builder mechanism, (2) anti-shortcut mechanism, and (3) whether RL/training uses curriculum/custom objective vs standard SFT+RL.",
+   "guide_reason": "The candidate still misses the solution-first synthesis order and contract-validity alignment check. Answering [2, 2, 1] clarifies bounded multi-step task synthesis/repair, LLM auditing for spec-verifier mismatches/shortcuts, and standard SFT/RL validation.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2,
+    1
+   ],
+   "cost": 5.281863303852762,
+   "K": 95.58937747934665,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "To overcome the scarcity of verifiable training environments for long-horizon terminal and system-administration agents (which operate over a full growing interaction history inside containerized OS environments, Terminal-Bench style), the paper introduces a scalable synthetic task, environment, and trajectory generation pipeline paired with standard multi-turn SFT and online RL. Starting from existing seed terminal/CLI benchmark tasks, the pipeline iteratively scales task difficulty and interaction horizon using Evol-Instruct-style complication operators (adding sub-requirements, system constraints, debugging/failure obstacles, environment complexity, and multi-component dependencies across rounds). For each evolved task, a multi-step / multi-agent LLM pipeline synthesizes the complete containerized task bundle\u2014environment/Dockerfile, task prompt, reference gold solution script, and executable test suite\u2014and iteratively repairs components using container build and gold-solution execution feedback. To prevent degenerate or gameable RL/SFT signals, the pipeline enforces execution-based solvability, rollout-based difficulty/horizon filtering (rejecting trivial tasks or enforcing multi-step complexity), and an automated LLM-based critic/auditor that inspects task specifications, Docker environments, reference solutions, tests, or rollouts for solution leakage, specification-test mismatches, and reward-hacking shortcuts. High-quality multi-turn trajectories collected from strong teacher agents and filtered by container test pass are then used for SFT, followed by (or alongside) online RL (e.g., GRPO/PPO/RLOO) with verifiable container test rewards.",
+    "findings": [
+     "Training open-weight LLM agents via multi-turn SFT on execution-verified teacher trajectories and online RL on the synthesized containerized environments substantially improves performance on long-horizon terminal/CLI benchmarks (such as Terminal-Bench), narrowing the gap with frontier proprietary agents.",
+     "Iterative Evol-Instruct-style complication and explicit difficulty/horizon filtering effectively shift synthetic tasks toward longer multi-step trajectories and harder error-recovery scenarios compared to single-shot task generation or uncalibrated seed tasks.",
+     "Automated verification combining sandbox execution of gold solutions with LLM-based auditing for solution leakage, spec-test misalignment, and reward hacking is critical for stable online RL and reliable transfer, preventing agents from exploiting flawed tests or environment shortcuts.",
+     "Combining SFT cold-start on verified teacher rollouts with online RL over the synthesized verifiable environments outperforms SFT alone, improving multi-turn robustness, exploration, and recovery over extended command-line horizons."
+    ]
+   },
+   "p_submit": 0.58,
+   "questions": [
+    {
+     "question": "Within the multi-step / multi-agent LLM synthesis pipeline, what is the primary organizing structure for evolving a seed task into a validated containerized task bundle?",
+     "options": [
+      {
+       "text": "Sequential role-specialized stages: (1) task/complication planning from seed, (2) synthesis of Dockerfile/environment, prompt, gold solution, and test scripts, (3) container execution & targeted error-repair loop, and (4) LLM audit + rollout difficulty filtering",
+       "p": 0.48
+      },
+      {
+       "text": "Solver-in-the-loop / adversarial co-evolution: baseline or teacher agent rollouts and failure modes on the current task directly drive the next complication step or test/environment hardening",
+       "p": 0.2
+      },
+      {
+       "text": "Environment-first mutation: first mutating or composing the underlying Docker container / system state, then deriving the task prompt, reference solution, and verification tests from the resulting environment",
+       "p": 0.14
+      },
+      {
+       "text": "Tree / branching evolution search from each seed task, generating multiple candidate complications per round and pruning branches via execution validation, audit, and pass-rate band filtering",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How does the LLM-based critic/auditor operate in relation to static task files versus agent rollouts?",
+     "options": [
+      {
+       "text": "Primarily audits static task bundle artifacts (prompt, Dockerfile/setup, gold solution, and test suite) during task synthesis\u2014before or alongside repair\u2014to filter or fix leakage, ambiguity, and hackable tests prior to SFT/RL",
+       "p": 0.44
+      },
+      {
+       "text": "Audits both static task artifacts AND actual solver/teacher rollout trajectories (e.g., checking whether passing rollouts genuinely solved the task vs hacked tests, or whether failing rollouts exposed broken/unfair specs/tests)",
+       "p": 0.38
+      },
+      {
+       "text": "Primarily audits rollout trajectories post-execution (acting as an LLM trajectory judge combined with container test pass during SFT trajectory filtering and/or online RL reward computation)",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q35-Q37 resolved the remaining unknowns: the contribution is a scalable environment and data synthesis pipeline for long-horizon containerized CLI/terminal agents, validated with standard multi-turn SFT (on verified teacher rollouts) and standard online RL (GRPO/PPO/RLOO with executable container test rewards). Seed terminal tasks are iteratively complicated via Evol-Instruct-style operators; a multi-step/multi-agent LLM pipeline generates and repairs the containerized task bundle (Dockerfile/environment, prompt, reference solution, executable tests) using sandbox execution feedback; and an LLM critic/auditor inspects tasks/trajectories against leakage, spec-test mismatches, and reward hacking. Candidate may already pass (p_submit=0.58); two focused questions refine pipeline staging and audit scope.",
+   "guide_reason": "The candidate omits the defining solution-first rewrite-and-realignment loop and mistakenly assumes rollout-based difficulty filtering during synthesis; Q1=5 rejects task-first/rollout-filtered and environment-first variants while Q2=1 confirms static bundle auditing prior to SFT/RL.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    1
+   ],
+   "cost": 6.079819527908116,
+   "K": 101.66919700725477,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "To improve LLM agents on long-horizon command-line and system-administration tasks in containerized OS environments (Terminal-Bench style) while keeping the full interaction history in context, the paper introduces a scalable containerized environment and trajectory synthesis pipeline for multi-turn SFT and online RL. Starting from existing seed terminal tasks, the pipeline iteratively applies Evol-Instruct-style complication operators across rounds\u2014adding realistic sub-requirements, system constraints, debugging/failure obstacles, environment complexity, and multi-component dependencies\u2014to explicitly scale task difficulty and interaction horizon. For each evolved task, a multi-step/multi-agent LLM workflow synthesizes and updates the complete containerized task bundle (problem prompt, Dockerfile/environment setup, executable gold/reference solution, and test suite) and iteratively repairs it using container execution feedback (ensuring build reproducibility and gold-solution pass) together with an automated LLM critic/auditor that inspects the static task artifacts (prompt, Dockerfile, gold solution, and tests) to eliminate ambiguity, solution leakage, spec-test mismatches, and reward-hacking shortcuts. Evolved tasks are filtered for genuine multi-step complexity and horizon/difficulty, used to collect test-verified end-to-end teacher agent trajectories for multi-turn SFT, and directly serve as verifiable executable environments for online RL (e.g., GRPO/PPO/RLOO) with container test rewards.",
+    "findings": [
+     "Training on iteratively evolved, execution-verified containerized terminal environments yields large gains on long-horizon CLI/terminal benchmarks such as Terminal-Bench.",
+     "Combining multi-turn SFT on verified teacher rollouts with subsequent online RL over the synthesized verifiable container environments outperforms either SFT or RL alone.",
+     "Combining container execution validation (reference solution checks) with static LLM critic auditing against leakage, spec-test mismatch, and reward hacking is essential for reliable task quality and stable online RL.",
+     "Iterative complication and difficulty/horizon filtering produce substantially longer, multi-step problem-solving and error-recovery trajectories that drive stronger long-horizon generalization than un-evolved synthetic tasks."
+    ]
+   },
+   "p_submit": 0.4,
+   "questions": [
+    {
+     "question": "Within each task-synthesis step, what is the distinctive organizing principle used by the multi-step/multi-agent LLM pipeline to construct and verify a containerized task bundle?",
+     "options": [
+      {
+       "text": "Staged role pipeline (e.g., evolver/planner -> component generators -> sandbox executor + static LLM auditor -> targeted fixer) iteratively repairing the Dockerfile, prompt, gold script, and tests until both execution and critic checks pass",
+       "p": 0.35
+      },
+      {
+       "text": "Execution-grounded / state-first construction: building and running the container/gold script first to capture real execution outputs or system states, then grounding the tests and/or prompt in those observed traces",
+       "p": 0.22
+      },
+      {
+       "text": "Structured rubric / milestone / dependency-graph decomposition where explicit subgoals or assertions jointly drive prompt complication, reference script synthesis, and test-case generation",
+       "p": 0.18
+      },
+      {
+       "text": "Fault-injection / reverse corruption from a working containerized setup: constructing a valid target system state first and injecting controlled breakages/obstacles that the task requires resolving",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.13
+      }
+     ]
+    },
+    {
+     "question": "How do horizon/difficulty filtering and evolved task selection interact with agent rollouts and model training?",
+     "options": [
+      {
+       "text": "Agent-in-the-loop difficulty/horizon gating during or right after evolution: probing valid tasks with baseline/teacher rollouts to keep or further evolve tasks within a target pass-rate or minimum step-count band for SFT and RL",
+       "p": 0.42
+      },
+      {
+       "text": "Decoupled two-phase pipeline: multi-round Evol-Instruct synthesis relies purely on oracle execution + static LLM critic checks, followed afterward by teacher rollout collection and pass-rate/step-count filtering for SFT and RL",
+       "p": 0.32
+      },
+      {
+       "text": "Progressive easy-to-hard curriculum training across evolution depths or horizon buckets during SFT and/or multi-stage online RL",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have tightly pinned down the setting and almost the full mechanism: evolving seed Terminal-Bench-style containerized CLI tasks via iterative Evol-Instruct complication rounds, generating/repairing full task bundles (prompt, Dockerfile/setup, gold script, tests) via a multi-step/multi-agent LLM pipeline with execution feedback (no open-ended CLI builder loop), auditing static artifacts with an LLM critic for leakage/ambiguity/reward-hacking, filtering by horizon/difficulty, and training with standard multi-turn SFT on verified teacher rollouts plus online RL with container test rewards. Only Q38's exact inner pipeline organization and how evolution rounds interact with rollout filtering remain slightly uncertain. We submit a clean, complete candidate (p_submit=0.40) and ask 2 focused questions.",
+   "guide_reason": "In Q1, none of the options captures the solution-first synthesis loop (extending the executable reference solution via a rewrite operator first, then realigning the verifier, instruction, and environment before deterministic gates, static preflight, and sandbox oracle verification). In Q2, synthesis neither uses agent rollouts for difficulty gating nor applies post-hoc pass-rate/step-count task filtering or curriculum ordering for SFT/RL (RL trains on all accepted tasks reshuffled per epoch, and SFT uses rejection-sampled successful rollouts).",
+   "submit_flag": false,
+   "answers": [
+    5,
+    4
+   ],
+   "cost": 6.7392757548534075,
+   "K": 108.40847276210818,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "Targeting long-horizon CLI, coding, and system-administration agents in containerized OS environments (such as Terminal-Bench) that operate with full growing interaction history in context, this work introduces a scalable synthetic task/environment evolution and verification pipeline for agent post-training (multi-turn SFT and online RL). Starting from existing seed terminal/coding tasks, the pipeline scales task horizon and difficulty through iterative Evol-Instruct-style complication operators\u2014adding realistic sub-requirements, system constraints, debugging/failure obstacles, environment noise, and multi-component dependencies across rounds. For each evolved task, a multi-step/multi-agent LLM pipeline generates and iteratively repairs the complete containerized task bundle (Docker/environment setup, task prompt, executable reference solution script, and test suite) using container execution feedback (ensuring build validity, gold-solution pass, and non-trivial difficulty) paired with an automated LLM critic/auditor that inspects the static task artifacts prior to training to detect and fix solution leakage, specification-test mismatches, ambiguity, and reward-hacking shortcuts. Strong teacher trajectories passing the executable verifiers provide multi-turn SFT data, and the verified containerized tasks directly supply executable test rewards for online RL (e.g., GRPO/PPO/RLOO).",
+    "findings": [
+     "Synthesizing verifiable, long-horizon containerized terminal environments via iterative task complication substantially improves agent performance on long-horizon CLI and coding benchmarks under standard full-context execution.",
+     "Pairing execution-based reference-solution validation with static LLM-auditor integrity checks eliminates container solution leakage, ambiguous specifications, and hackable tests that otherwise undermine SFT data quality and cause reward hacking during online RL.",
+     "Iterative Evol-Instruct-style complication systematically increases step horizon and multi-component task complexity beyond seed benchmarks, yielding stronger long-horizon generalization than training only on simpler or un-evolved tasks.",
+     "The synthesized containerized environments support both execution-filtered teacher trajectory SFT and online RL with verifiable test rewards, producing complementary gains on hard multi-step terminal tasks."
+    ]
+   },
+   "p_submit": 0.62,
+   "questions": [
+    {
+     "question": "Which broad structural flow best describes how the multi-step/multi-agent LLM pipeline generates and validates a single mutated containerized task bundle?",
+     "options": [
+      {
+       "text": "Plan/propose a task mutation first, then cohesively generate/update all task bundle files (prompt, Dockerfile/setup, gold solution, tests), followed by container execution + static LLM audit and iterative targeted repair",
+       "p": 0.36
+      },
+      {
+       "text": "Staged component-by-component pipeline generating task files in a fixed dependency sequence (e.g., prompt/environment, then reference solution, then tests, or similar ordered stages) with check/repair loops",
+       "p": 0.24
+      },
+      {
+       "text": "Asymmetric or isolated role separation (e.g., generating tests independently from the reference solution or blinding roles to prevent test-solution collusion/leakage) before joint container verification and LLM audit",
+       "p": 0.2
+      },
+      {
+       "text": "Explicit formal intermediate representation (such as a state-transition chain, subtask dependency DAG, or modular environment building blocks) compiled into the containerized task bundle",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How do multi-round evolution and task/difficulty filtering select tasks for SFT and online RL?",
+     "options": [
+      {
+       "text": "Both iterative validated parent-to-child evolution across rounds AND empirical agent rollout filtering (using teacher/student pass@k, solve-rate bands, or minimum trajectory step counts to discard trivial or unsolvable tasks)",
+       "p": 0.38
+      },
+      {
+       "text": "Iterative parent-to-child evolution across complication rounds gated at each round primarily by container oracle execution, static LLM critic checks, and structural/step-complexity criteria (without pass-rate band filtering)",
+       "p": 0.28
+      },
+      {
+       "text": "Single-round or independent complication variants from seed tasks filtered by empirical agent rollout pass rates / step counts plus oracle execution and static LLM audit",
+       "p": 0.16
+      },
+      {
+       "text": "Adaptive evolution steered by agent failure modes or rollout diagnostics (mutating tasks specifically along directions where current or baseline agents struggle or finish too easily)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have confirmed almost the full target mechanism: addressing long-horizon CLI/terminal agent tasks (Terminal-Bench style containerized OS environments) with full trajectory context via a scalable task/environment synthesis pipeline rather than an inference harness. Seed terminal tasks are iteratively complicated via Evol-Instruct-style operators; a multi-step/multi-agent LLM pipeline constructs and repairs each containerized bundle (Dockerfile/setup, prompt, reference solution, executable tests) using execution validation plus a static-artifact LLM critic/auditor to prevent leakage, ambiguity, and reward hacking; validated environments train agents via execution-filtered teacher SFT and standard online RL (e.g., GRPO/PPO/RLOO). Setting p_submit=0.62 and asking 2 clean structural partition questions to catch any remaining synthesis/filtering nuance.",
+   "guide_reason": "The candidate still misses the defining solution-first synthesis order (extending the reference solution first via a rewrite operator, then realigning verifier, instruction, and environment) and contract-validity gating. Option 2 for Q1 guides toward the ordered dependency sequence, and Option 2 for Q2 accurately captures recursive round-by-round gating via oracle validity, contract/preflight checks, and deterministic complexity gates without rollout pass-rate filtering.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    2
+   ],
+   "cost": 5.291323633101828,
+   "K": 113.69979639521,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "To address long-horizon execution reliability in command-line and system-administration agents without modifying inference-time context management, this work introduces a scalable containerized environment and trajectory synthesis pipeline for multi-turn SFT and online RL. Starting from existing seed terminal tasks (Terminal-Bench style), the pipeline iteratively evolves tasks across multiple complication rounds using Evol-Instruct-style operators that inject sub-requirements, system constraints, debugging/failure obstacles, environment noise, and multi-component dependencies to explicitly scale interaction horizon and difficulty. At each round, a multi-step LLM pipeline (rather than an open-ended coding agent) constructs each mutated task bundle\u2014task prompt, Dockerfile/container environment, reference solution, and executable test suite\u2014in a staged, fixed dependency sequence with execution-driven check-and-repair loops. Candidate tasks are gated at every evolution round by container oracle execution (ensuring the reference solution passes tests while trivial/no-op baselines fail), structural/step-complexity criteria, and a static LLM critic/auditor that inspects the prompt, Dockerfile, gold solution, and test suite prior to training to eliminate solution leakage, prompt-test mismatches, and reward-hackable verifiers. Validated long-horizon environments are then used to collect execution-verified full-history teacher agent trajectories for multi-turn SFT and to run standard online RL (e.g., GRPO/PPO/RLOO) with verifiable container test rewards.",
+    "findings": [
+     "Iteratively evolving seed terminal tasks across complication rounds substantially improves student agent performance on long-horizon CLI benchmarks (such as Terminal-Bench) under standard full-context multi-turn SFT and online RL.",
+     "Staged component-by-component task synthesis with container execution repair reliably produces solvable, multi-step containerized environments at scale without requiring open-ended agentic environment construction.",
+     "Static LLM critic auditing of task specifications, Dockerfiles, gold solutions, and test suites before training is critical to prevent solution leakage and verifier reward hacking during online RL.",
+     "Combining execution-verified teacher trajectory SFT with online RL on the evolved long-horizon container environments enables smaller open-weight models to close the gap with or surpass stronger proprietary baselines on multi-step terminal tasks."
+    ]
+   },
+   "p_submit": 0.3,
+   "questions": [
+    {
+     "question": "What is the ordered stage sequence in the staged LLM pipeline that constructs and repairs each mutated containerized task bundle?",
+     "options": [
+      {
+       "text": "Plan complication -> generate/update Dockerfile & environment and task prompt -> generate/verify reference solution -> generate/verify test suite -> static LLM critic & execution repair",
+       "p": 0.34
+      },
+      {
+       "text": "Plan complication -> generate/update Dockerfile & environment -> generate/execute reference solution -> derive task prompt and executable tests from verified state -> static LLM critic & repair",
+       "p": 0.2
+      },
+      {
+       "text": "Decompose/plan a formal multi-step dependency DAG or state-transition blueprint -> instantiate container setup, reference solution, prompt, and tests from that blueprint -> critic & execution repair",
+       "p": 0.16
+      },
+      {
+       "text": "Generate mutated task prompt/spec -> generate Dockerfile and executable tests -> generate reference solution to pass tests -> static LLM critic & execution repair",
+       "p": 0.12
+      },
+      {
+       "text": "Mutate/extend reference solution script first -> build container environment around it -> synthesize test suite and task prompt -> static LLM critic & execution repair",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How are the multi-round evolved tasks and verified teacher trajectories organized during the SFT and online RL training stages?",
+     "options": [
+      {
+       "text": "Validated evolved tasks are pooled across rounds: execution-verified teacher rollouts provide multi-turn SFT cold-start initialization, followed by online RL (e.g., GRPO) on the container environments",
+       "p": 0.45
+      },
+      {
+       "text": "Curriculum training across complication rounds: SFT and/or online RL progresses sequentially from simpler/shorter-horizon rounds to harder/longer-horizon evolved tasks",
+       "p": 0.22
+      },
+      {
+       "text": "Multi-turn SFT on verified teacher trajectories and online RL on the synthesized container environments are evaluated as separate or complementary standard training setups rather than a fixed curriculum",
+       "p": 0.18
+      },
+      {
+       "text": "Iterative model-in-the-loop co-evolution where the student policy's failures guide subsequent task complication rounds alongside SFT/RL training",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have locked down the target's problem, domain, and core mechanism: an iterative Evol-Instruct-style environment synthesis pipeline for containerized CLI/terminal tasks (Terminal-Bench style) that evolves seed tasks across complication rounds using a staged, fixed-sequence LLM component generator with execution repair loops, gated at each round by oracle container execution, structural/step-complexity checks, and a static LLM critic/auditor checking prompt/Dockerfile/solution/tests against leakage and reward hacking, followed by standard full-history SFT on verified teacher rollouts and online RL with container test rewards. Two targeted questions will clarify the exact component generation sequence and how evolved rounds feed SFT + online RL.",
+   "guide_reason": "The candidate still misses the solution-first synthesis crux, which Q1 Option 5 directly supplies, while Q2 Option 3 accurately reflects that SFT and cold-start PPO are evaluated as distinct training setups rather than SFT-to-RL initialization or a round curriculum.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    3
+   ],
+   "cost": 7.0473980502157385,
+   "K": 120.74719444542573,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "To overcome the scarcity of genuinely long-horizon, verifiable training environments for command-line and system-administration LLM agents (Terminal-Bench style), the paper introduces a scalable iterative environment and trajectory synthesis pipeline that evolves seed containerized terminal tasks across multiple complication rounds for standard full-context multi-turn SFT and online RL. Starting from seed terminal tasks, each evolution round applies Evol-Instruct-style complication operators (adding realistic sub-requirements, system constraints, debugging/failure obstacles, environment noise, or multi-component dependencies) using a solution-first staged LLM synthesis pipeline rather than error-prone prompt-first generation: (1) first mutating and extending the executable reference solution script to increase operational horizon and step complexity; (2) building and adapting the containerized OS environment (Dockerfile and setup files) around the extended reference solution; (3) synthesizing the executable verification test suite and natural-language task prompt aligned with the grounded solution and container state; and (4) validating and iteratively repairing the task bundle via container oracle execution checks alongside a static LLM critic/auditor that inspects the prompt, Dockerfile, reference solution, and test suite to eliminate solution leakage, spec-test mismatches, ambiguity, and reward-hackable test shortcuts. Progression across evolution rounds is gated by container execution, static critic checks, and structural/step-complexity criteria. The resulting tasks support end-to-end teacher agent rollouts filtered by executable test pass for multi-turn SFT as well as direct online RL (e.g., GRPO/PPO/RLOO) with verifiable container test rewards, evaluated as separate and complementary post-training setups.",
+    "findings": [
+     "Solution-first staged synthesis combined with multi-round complication reliably scales task horizon length and multi-step complexity from seed terminal tasks while avoiding the broken environments and unsolvable prompts common in prompt-first generation.",
+     "Pairing container oracle execution validation with a static LLM critic/auditor over task artifacts (prompt, Dockerfile, reference solution, and tests) effectively filters and repairs solution leakage, ambiguous specifications, and reward-hacking shortcuts prior to agent training.",
+     "Post-training open-weight LLMs via multi-turn SFT on execution-verified teacher trajectories and online RL on the synthesized containerized environments yields substantial performance gains on long-horizon terminal benchmarks.",
+     "Multi-round evolved environments outperform un-evolved or shallow synthetic tasks and enable sustained multi-step execution and error recovery over full growing interaction contexts in both SFT and online RL."
+    ]
+   },
+   "p_submit": 0.78,
+   "questions": [
+    {
+     "question": "What exact container execution check is paired with the static LLM critic to validate and repair each synthesized task bundle?",
+     "options": [
+      {
+       "text": "Two-sided container oracle check\u2014the Docker image builds cleanly, tests fail on the initial untouched container state (non-triviality), and tests pass after running the reference solution script\u2014with bounded LLM repair loops",
+       "p": 0.68
+      },
+      {
+       "text": "Single-pass container oracle check\u2014the Docker image builds cleanly and executing the reference solution script passes the test suite (relying on the static LLM critic to prevent pre-satisfied/trivial tests)\u2014with bounded LLM repair loops",
+       "p": 0.16
+      },
+      {
+       "text": "Repeated fresh-container determinism check\u2014verifying across multiple independent container runs that initial tests fail and post-solution tests deterministically pass to filter flaky tasks\u2014with bounded LLM repair loops",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What is the benchmark evaluation scope used to validate models trained on the synthesized terminal environments and trajectories?",
+     "options": [
+      {
+       "text": "Evaluated exclusively on containerized terminal / CLI / system-administration benchmarks (such as Terminal-Bench variants), without SWE-bench evaluation",
+       "p": 0.5
+      },
+      {
+       "text": "Evaluated on both containerized terminal benchmarks (e.g., Terminal-Bench) and repository-level software engineering benchmarks (e.g., SWE-bench Verified) to test cross-benchmark transfer",
+       "p": 0.36
+      },
+      {
+       "text": "Evaluated broadly across terminal benchmarks, SWE-bench, and general interactive tool-use or OS/GUI agent benchmarks",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q44 and Q45 nailed the exact core mechanism: iterative multi-round Evol-Instruct-style complication of seed terminal tasks using a solution-first staged LLM pipeline (mutate/extend reference solution script first -> build container environment around it -> synthesize test suite and task prompt -> static LLM critic + container oracle execution check/repair), followed by full-context multi-turn SFT on execution-verified teacher rollouts and standard online RL on the synthesized containers as separate/complementary post-training setups. This captures the complete setting and main object; I set p_submit=0.78 and ask two clean, low-cost questions on exact oracle check mechanics and evaluation scope in case further refinement is needed.",
+   "guide_reason": "The candidate accurately captures the recursive, solution-first terminal task synthesis loop, oracle plus contract/static validation with bounded repair, and SFT and online RL evaluation. We submit now while answering that oracle validation runs the reference solution against the verifier in a fresh sandbox with bounded repairs and evaluates exclusively on terminal benchmarks.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate accurately recovers both the terminal-agent task synthesis setting and the defining mechanism of recursively evolving seed tasks via a solution-first rewrite pipeline that realigns the environment, verifier, and prompt to an extended reference solution, gated by sandbox oracle execution and spec-test consistency checks."
+   },
+   "cost": 0.3584539709124763,
+   "K": 121.10564841633821,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 22.575000000000003,
+  "in_tok": 108996.75,
+  "out_tok": 21177.35,
+  "latency_s": 2074.797653913498,
+  "guide_batched": 13,
+  "guide_batch_size_sum": 45,
+  "errors": 1
+ },
+ "K_partial": 120.74719444542573,
+ "resumed_from": 12,
+ "resumed_at": 1796089220.5764508,
+ "final": {
+  "setting_and_object": "To overcome the scarcity of genuinely long-horizon, verifiable training environments for command-line and system-administration LLM agents (Terminal-Bench style), the paper introduces a scalable iterative environment and trajectory synthesis pipeline that evolves seed containerized terminal tasks across multiple complication rounds for standard full-context multi-turn SFT and online RL. Starting from seed terminal tasks, each evolution round applies Evol-Instruct-style complication operators (adding realistic sub-requirements, system constraints, debugging/failure obstacles, environment noise, or multi-component dependencies) using a solution-first staged LLM synthesis pipeline rather than error-prone prompt-first generation: (1) first mutating and extending the executable reference solution script to increase operational horizon and step complexity; (2) building and adapting the containerized OS environment (Dockerfile and setup files) around the extended reference solution; (3) synthesizing the executable verification test suite and natural-language task prompt aligned with the grounded solution and container state; and (4) validating and iteratively repairing the task bundle via container oracle execution checks alongside a static LLM critic/auditor that inspects the prompt, Dockerfile, reference solution, and test suite to eliminate solution leakage, spec-test mismatches, ambiguity, and reward-hackable test shortcuts. Progression across evolution rounds is gated by container execution, static critic checks, and structural/step-complexity criteria. The resulting tasks support end-to-end teacher agent rollouts filtered by executable test pass for multi-turn SFT as well as direct online RL (e.g., GRPO/PPO/RLOO) with verifiable container test rewards, evaluated as separate and complementary post-training setups.",
+  "findings": [
+   "Solution-first staged synthesis combined with multi-round complication reliably scales task horizon length and multi-step complexity from seed terminal tasks while avoiding the broken environments and unsolvable prompts common in prompt-first generation.",
+   "Pairing container oracle execution validation with a static LLM critic/auditor over task artifacts (prompt, Dockerfile, reference solution, and tests) effectively filters and repairs solution leakage, ambiguous specifications, and reward-hacking shortcuts prior to agent training.",
+   "Post-training open-weight LLMs via multi-turn SFT on execution-verified teacher trajectories and online RL on the synthesized containerized environments yields substantial performance gains on long-horizon terminal benchmarks.",
+   "Multi-round evolved environments outperform un-evolved or shallow synthetic tasks and enable sustained multi-step execution and error recovery over full growing interaction contexts in both SFT and online RL."
+  ]
+ },
+ "finished": 1796089682.0896468
+}

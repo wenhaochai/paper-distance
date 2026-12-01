@@ -1,0 +1,1067 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2608.01964",
+ "context": "2605.05242",
+ "seed": 3,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796083899.4862492,
+ "status": "passed",
+ "K": 70.16353482204582,
+ "relation": 4,
+ "context_dropped": true,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Direct Corpus Interaction (DCI), an index-free retrieval paradigm for agentic search where LLM agents search raw text corpora directly using general-purpose terminal primitives (such as grep/rg, file reads, and shell pipelines) with runtime context management, rather than querying a fixed top-k lexical or dense embedding index.",
+    "findings": [
+     "Replacing a strong dense retriever with direct corpus interaction improves end-to-end agentic search accuracy while reducing inference cost.",
+     "DCI gains stem primarily from higher-resolution localization and verification of spans within surfaced documents rather than higher document-level recall.",
+     "Index-free terminal search transfers competitively to multi-hop QA and reasoning-intensive information retrieval ranking benchmarks.",
+     "Minimal read+grep primitives capture most of the accuracy gains, while performance degrades as corpus breadth scales up into hundreds of thousands of documents."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.08
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.12
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.15
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.15
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.5
+      }
+     ]
+    },
+    {
+     "question": "What is the primary domain and modality of the target paper?",
+     "options": [
+      {
+       "text": "Text / code LLMs: reasoning, tool use, search/RAG, or autonomous agents",
+       "p": 0.34
+      },
+      {
+       "text": "Text / code LLMs: core modeling, pretraining, alignment/RL, or efficient inference (non-agentic)",
+       "p": 0.24
+      },
+      {
+       "text": "Multimodal vision-language models (image/video understanding or VLA/robotics)",
+       "p": 0.18
+      },
+      {
+       "text": "Visual, audio, or 3D generation (diffusion, flow matching, autoregressive media generation)",
+       "p": 0.11
+      },
+      {
+       "text": "AI for science, tabular/graph/time-series, or general deep learning theory",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "Where in the machine learning lifecycle does the paper's main mechanism or contribution primarily operate?",
+     "options": [
+      {
+       "text": "Inference-time / test-time procedure, agent harness, decoding, memory, or retrieval interface (no new weight training required)",
+       "p": 0.3
+      },
+      {
+       "text": "Post-training: reinforcement learning, preference optimization, SFT, distillation, or self-improvement",
+       "p": 0.27
+      },
+      {
+       "text": "Model architecture, attention/state-space layer, tokenization, or pretraining objective/data",
+       "p": 0.2
+      },
+      {
+       "text": "Evaluation benchmark, dataset/environment construction, or empirical/theoretical analysis without a new method",
+       "p": 0.15
+      },
+      {
+       "text": "Systems/hardware efficiency: quantization, pruning, kernel optimization, or distributed serving/training",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.03
+      }
+     ]
+    },
+    {
+     "question": "What best characterizes the central technical object introduced or studied?",
+     "options": [
+      {
+       "text": "An external interaction, search, tool-use, or context/memory management framework around a model",
+       "p": 0.25
+      },
+      {
+       "text": "A training algorithm, loss/reward formulation, or data synthesis/curriculum pipeline",
+       "p": 0.28
+      },
+      {
+       "text": "A neural architecture component, representation/latent space design, or routing/MoE mechanism",
+       "p": 0.18
+      },
+      {
+       "text": "A test-time scaling, search/verification, or multi-model collaboration algorithm over model generations",
+       "p": 0.12
+      },
+      {
+       "text": "A benchmark suite, diagnostic metric, or scaling/mechanistic analysis",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "On Turn 1, Paper B could be Paper A itself (~8% prior), related in mechanism/problem (~27%), or unrelated/broadly in the same area (~65%). Setting the initial candidate to Paper A's core idea allows an immediate win if B=A at minimal non-submit cost (-log2(0.92) \u2248 0.12 bits). Meanwhile, I ask three orthogonal, high-information questions covering primary modality/domain, pipeline locus (pretraining, post-training, inference/systems, or evaluation/theory), and the type of main contribution.",
+   "guide_reason": "The target paper introduces LongHorizon-Harness, an inference-time agent harness and external task-state/context management framework for autonomous LLM agents, sharing only the broad LLM-agent area with paper A.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "cost": 8.15061877057451,
+   "K": 8.15061877057451,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "An inference-time agentic framework around frozen text/code LLMs that structures external context, memory, search, or tool execution\u2014such as offloading long inputs or intermediate state into an external programmatic/memory environment\u2014to solve complex multi-step reasoning, retrieval, or coding tasks without parameter updates.",
+    "findings": [
+     "Offloading or structuring interaction state externally enables frozen LLMs to handle much longer horizons or contexts than standard single-context prompting.",
+     "The inference-time harness improves task accuracy and token efficiency across reasoning, retrieval, or agent benchmarks."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "What is the primary task setting or target problem addressed by the framework?",
+     "options": [
+      {
+       "text": "Long-context processing, document QA, or deep information retrieval / RAG over large inputs or corpora",
+       "p": 0.24
+      },
+      {
+       "text": "General multi-step mathematical, symbolic, or logical reasoning / test-time compute scaling",
+       "p": 0.2
+      },
+      {
+       "text": "Software engineering, code generation/debugging, or terminal/OS/web autonomous agents",
+       "p": 0.22
+      },
+      {
+       "text": "Continual / cross-episode adaptation, lifelong agent memory, or personalization across tasks",
+       "p": 0.16
+      },
+      {
+       "text": "Safety, security, prompt-injection defense, or reliable adherence to constraints/policies",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What best describes the core mechanism of the external framework around the LLM?",
+     "options": [
+      {
+       "text": "Context/memory management: offloading, compressing, paging, or programmatic/REPL access to external text/state",
+       "p": 0.25
+      },
+      {
+       "text": "Search or branching over trajectories/thoughts (e.g., tree/graph search, MCTS, parallel sampling + selection/aggregation, backtracking, or verification loops) ",
+       "p": 0.22
+      },
+      {
+       "text": "Multi-agent coordination, debate, dynamic role assignment, or hierarchical planner-executor delegation",
+       "p": 0.16
+      },
+      {
+       "text": "Experience/skill accumulation: extracting, indexing, or evolving reusable tools, workflows, or textual memories from trajectories",
+       "p": 0.17
+      },
+      {
+       "text": "Structured retrieval / knowledge-graph construction or iterative query-reformulation pipeline",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the scope and persistence of the state managed by the framework?",
+     "options": [
+      {
+       "text": "Strictly intra-instance: state, search tree, or working memory exists only during solving a single query/task instance and resets afterward",
+       "p": 0.52
+      },
+      {
+       "text": "Cross-instance / continual: a persistent memory bank, skill/tool library, or knowledge store is built or updated across multiple queries/episodes",
+       "p": 0.32
+      },
+      {
+       "text": "Offline corpus indexing followed by per-query inference-time traversal/retrieval (static index per corpus, reset per query) ",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: inference-time external interaction, search, tool-use, or context/memory framework around text/code LLMs without weight training. Now we bisect along three orthogonal axes: (1) primary task/application setting, (2) core structural mechanism of the harness/framework, and (3) whether state/memory persists across tasks vs operates within a single task/episode.",
+   "guide_reason": "The candidate is still very broad; identifying terminal/OS autonomous agents, hierarchical role delegation, and intra-instance state narrows the setting toward the Manage-Execute-Audit harness.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    3,
+    1
+   ],
+   "cost": 5.7861968022409,
+   "K": 13.93681557281541,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "An inference-time hierarchical planner-executor multi-agent framework for long-horizon software engineering and autonomous agent tasks, where a high-level orchestrator dynamically delegates subtasks to ephemeral subagents with isolated intra-instance contexts and aggregates distilled outcomes without training model weights.",
+    "findings": [
+     "Isolating subtask execution contexts prevents context window pollution and error accumulation over long-horizon agent trajectories.",
+     "Hierarchical task decomposition and structured inter-agent handoffs improve task resolution rates on repository-level coding or autonomous environment benchmarks compared to monolithic single-agent loops.",
+     "Dynamic role or subtask allocation adapts test-time compute to task complexity without persistent cross-instance state."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which specific task environment is the primary focus of the paper?",
+     "options": [
+      {
+       "text": "Repository-level software engineering, issue resolution, or multi-file codebase editing/debugging (e.g., SWE-bench style) or terminal CLI tasks",
+       "p": 0.42
+      },
+      {
+       "text": "Web browsing, browser automation, or desktop/OS/GUI navigation agents",
+       "p": 0.25
+      },
+      {
+       "text": "Algorithmic / competitive code generation, synthesis, or unit-test-driven standalone coding",
+       "p": 0.15
+      },
+      {
+       "text": "General multi-domain tool-use / agentic benchmarks spanning both coding/terminal and web/information-seeking tasks",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What best describes the structural topology and interaction pattern among the agents within a task instance?",
+     "options": [
+      {
+       "text": "Hierarchical orchestrator/planner spawning or delegating subtasks to ephemeral worker subagents that return summarized results (context isolation / call-stack style natively or via harness scaffolds like Claude Code / subagents / recursive delegation ideas, or manager-worker hierarchy) - specifically tree/star delegation",
+       "p": 0.35
+      },
+      {
+       "text": "Dynamic task graph / DAG or workflow synthesis constructed on-the-fly for the given query and executed by specialized or dynamically instantiated agents",
+       "p": 0.22
+      },
+      {
+       "text": "Multi-agent collaboration with distinct specialized roles (e.g., explorer/navigator, coder/actor, tester/critic/verifier) interacting iteratively in a loop or pipeline",
+       "p": 0.23
+      },
+      {
+       "text": "Parallel multi-agent exploration, debate, or diverse trajectory generation followed by cross-agent critique, voting, or synthesis/merging",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What is the central problem, bottleneck, or design principle that defines the paper's specific multi-agent contribution?",
+     "options": [
+      {
+       "text": "Context management / context isolation: preventing context rot, bloat, or distraction in long-horizon trajectories via scoped subagent contexts or structured state handoffs",
+       "p": 0.28
+      },
+      {
+       "text": "Verification, fault tolerance, or error recovery: catching hallucinations, bugs, or dead-ends via adversarial critique, testing/execution feedback, or backtracking",
+       "p": 0.25
+      },
+      {
+       "text": "Adaptive orchestration / heterogeneity: dynamically routing subtasks across different model sizes/families, roles, or dynamic team topologies to optimize cost/performance",
+       "p": 0.2
+      },
+      {
+       "text": "Concurrency, shared workspace coordination, or conflict resolution: enabling multiple agents to act in parallel or coordinate edits/actions safely without interfering",
+       "p": 0.14
+      },
+      {
+       "text": "Security, sandboxing, or privilege separation (e.g., defending against prompt injection or untrusted environment outputs via separated planner/executor privileges or information flow control) ",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: inference-time multi-agent / hierarchical planner-executor framework around LLMs for SWE, code, or OS/web tasks, with strictly intra-instance state. Still way too broad to submit (p_submit=0.02). Next, we ask 3 orthogonal questions: (1) specific task environment (repo SWE vs web/OS vs code competition), (2) structural topology of the multi-agent coordination (hierarchical subagent delegation with isolated context vs dynamic DAG/workflow generation vs fixed-role pipeline vs parallel candidate ensembles/debate), and (3) primary bottleneck or organizing principle motivating the coordination mechanism.",
+   "guide_reason": "The paper spans coupled GUI+CLI desktop and pure CLI benchmarks rather than a single environment or web search, using iterative specialized roles (Manager, Executor, Auditor) where independent verification prevents error propagation and recovers failing trajectories.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    3,
+    2
+   ],
+   "cost": 8.47136867426459,
+   "K": 22.40818424708,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "An inference-time, intra-instance multi-agent framework for autonomous coding or agentic tasks in which specialized role-based agents (such as planner, actor/implementer, and critic/verifier/tester) collaborate iteratively with structured verification, fault tolerance, and error recovery mechanisms to detect bugs, hallucinations, or dead-ends and guide backtracking or repair.",
+    "findings": [
+     "Separating generation/execution from adversarial verification or automated testing across specialized agents catches errors and prevents cascading failures within a task trajectory.",
+     "Iterative feedback and structured error recovery substantially improve task completion rates over single-agent loops and naive multi-agent baselines without weight updates."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Since standard categories in Q7 were ruled out, what specific task domain or application is the paper centered on?",
+     "options": [
+      {
+       "text": "Cybersecurity, vulnerability discovery/exploitation, penetration testing, CTF, or security patching",
+       "p": 0.22
+      },
+      {
+       "text": "Data science, data analysis/engineering, SQL/database querying, or scientific computing/research code",
+       "p": 0.18
+      },
+      {
+       "text": "End-to-end software project development from scratch (multi-file app/game/web-app generation rather than issue fixing or single-function coding)",
+       "p": 0.18
+      },
+      {
+       "text": "Hardware design (RTL/Verilog/EDA), compilers, low-level systems, GPU kernels, or formal verification/theorem proving",
+       "p": 0.14
+      },
+      {
+       "text": "General multi-agent LLM systems evaluated across diverse agentic/coding/reasoning benchmarks (domain-general fault tolerance / verification)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the primary type of contribution made by the paper?",
+     "options": [
+      {
+       "text": "A novel inference-time multi-agent architecture/protocol designed to improve task performance via its verification/recovery mechanism",
+       "p": 0.62
+      },
+      {
+       "text": "An empirical study, taxonomy of failure modes, or diagnostic benchmark of multi-agent systems paired with a verification/mitigation method",
+       "p": 0.18
+      },
+      {
+       "text": "A systems/fault-tolerance or security/safety framework defending multi-agent workflows against faulty, Byzantine, or adversarial/prompt-injected agents or tool failures",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How does the verification, critique, or error-recovery mechanism primarily operate?",
+     "options": [
+      {
+       "text": "Executable test generation / dynamic execution validation: a tester/verifier agent synthesizes tests, assertions, or reproducers and runs code/tools to ground feedback",
+       "p": 0.3
+      },
+      {
+       "text": "Checkpoint rollback, state snapshots, or explicit backtracking over execution states / subgoals when a monitor/verifier detects a dead-end or failure",
+       "p": 0.22
+      },
+      {
+       "text": "Adversarial critique, cross-examination, or formal/contract-based specification checking between independent agents (e.g., red-team critic, judge, preconditions/postconditions)",
+       "p": 0.24
+      },
+      {
+       "text": "Consensus, voting, redundancy, or fault isolation across agents to detect and recover from erratic/faulty agent steps",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Inference-time, intra-instance multi-agent collaboration framework with distinct specialized roles (e.g., actor/coder, verifier/critic/tester) iterating in a loop/pipeline, focused on verification, fault tolerance, or error recovery within the broad SWE/code/autonomous-agent space, while Q7 ('specific task environment') answered 'None of the above'. Typical Q7 options likely covered repo SWE, competitive coding, OS/Web GUI, and ML engineering. We need to identify: (1) the exact task domain (e.g., cybersecurity/vulnerability, formal verification/proofs, hardware/EDA, data/SQL, or cross-domain multi-agent systems), (2) the exact error-recovery/verification mechanism, and (3) whether this introduces an architectural mechanism vs. failure-mode taxonomy/empirical framework.",
+   "guide_reason": "The paper proposes an inference-time multi-role harness for long-horizon GUI and CLI computer-use tasks where verification relies on a read-only auditor inspecting the resulting environment rather than test synthesis, state rollback, or inter-agent debate.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    1,
+    5
+   ],
+   "cost": 6.8513906050825835,
+   "K": 29.259574852162586,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "An inference-time, training-free multi-agent collaboration framework for LLM-based coding and autonomous agent tasks, where specialized role-based agents interact iteratively within a single task instance under a structured verification and fault-tolerance protocol to detect errors and recover from failures.",
+    "findings": [
+     "Structuring specialized multi-agent interactions around explicit verification and error-recovery mechanisms substantially improves task completion and reliability over standard single-agent and naive multi-agent baselines.",
+     "Intra-instance fault tolerance prevents cascading hallucinations and irreversible action dead-ends across multi-step software or agentic workflows.",
+     "Ablations confirm that both role specialization and the dedicated verification/recovery protocol are critical to performance gains across evaluated benchmarks."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "Which category best captures the actual task setting or evaluation benchmarks of the paper (given Q4 was coding/SE or terminal/OS/web agents)?",
+     "options": [
+      {
+       "text": "Broad/general-purpose autonomous agent or tool-use benchmarks spanning multiple domains (e.g., GAIA, AssistantBench, Tau-bench, ToolBench, general web+code+file tasks)",
+       "p": 0.28
+      },
+      {
+       "text": "Specific software/code sub-domain: SQL/databases, competitive programming/algorithms, ML/AI research engineering (e.g., MLE-bench), or formal theorem proving/verification",
+       "p": 0.22
+      },
+      {
+       "text": "End-to-end multi-file software development / project-level app generation from scratch (e.g., ChatDev/MetaGPT-style full repo/app synthesis rather than issue fixing)",
+       "p": 0.18
+      },
+      {
+       "text": "GUI / mobile / desktop / browser or multi-step API/enterprise workflow automation",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "What is the core nature of the verification, fault-tolerance, or error-recovery mechanism?",
+     "options": [
+      {
+       "text": "Pre-/post-condition contracts, invariants, schemas, or formal/programmatic guardrails checked at agent handoffs or tool boundaries",
+       "p": 0.22
+      },
+      {
+       "text": "State checkpointing, transactional execution, or environment/trajectory rollback & replanning when a step or sub-goal fails",
+       "p": 0.22
+      },
+      {
+       "text": "Root-cause / failure attribution or diagnostic agent that localizes which agent/step caused a failure and triggers targeted repair or role/prompt adjustment",
+       "p": 0.22
+      },
+      {
+       "text": "Redundancy, voting/consensus, cross-verification, or Byzantine/fault-tolerant agreement across parallel or independent agents",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "What triggers or grounds the verification signal during execution?",
+     "options": [
+      {
+       "text": "Purely LLM-based semantic evaluation, rubric checking, or cross-agent interrogation without requiring new external code/test synthesis",
+       "p": 0.28
+      },
+      {
+       "text": "Real environment/tool/compiler/interpreter execution outcomes (errors, observations, state diffs, or synthesized checks) combined with agentic reasoning",
+       "p": 0.42
+      },
+      {
+       "text": "Formal/symbolic verifier, static analyzer, type checker, constraint/SMT solver, or deterministic rule engine",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: training-free inference-time multi-agent architecture/protocol around text/code LLMs within software engineering, coding, or autonomous agent tasks, strictly intra-instance, using specialized roles in an iterative pipeline/loop focused on verification, fault tolerance, or error recovery. Since Q7, Q10, and Q12 hit 'None of the above', we must partition the remaining task settings (e.g., general multi-domain agent benchmarks like GAIA, formal methods, database/SQL, ML engineering, GUI/mobile) and the exact verification/fault-tolerance mechanism (e.g., runtime guardrails/contracts, checkpoint/state rollback, consensus/Byzantine fault tolerance, causal failure attribution, formal specs) with broad, mutually exclusive buckets.",
+   "guide_reason": "The candidate still lacks externalized task-state management, fresh-context subtask execution, and independent read-only auditing. We steer it toward GUI/desktop workflows and subtask contracts checked at handoffs via real environment inspection and agentic reasoning.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    2
+   ],
+   "cost": 6.138713216961686,
+   "K": 35.39828806912427,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "An inference-time multi-agent framework for autonomous multi-step workflow and tool/environment automation (such as enterprise API, web, or OS workflows) where specialized collaborating agents coordinate through explicit pre-condition and post-condition contracts, schemas, or state invariants checked at agent handoffs and tool execution boundaries.",
+    "findings": [
+     "Enforcing explicit pre-/post-condition contracts and invariants grounded in real tool/environment execution outcomes prevents silent error propagation across multi-agent handoffs.",
+     "Combining programmatic or schema-level boundary checks with agentic reasoning enables targeted local recovery, retry, or rollback when intermediate steps fail.",
+     "The contract-governed multi-agent protocol substantially improves task completion and reliability over unconstrained multi-agent collaboration and single-agent baselines without weight updates."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "Within Q13's scope, what is the specific environment or benchmark type targeted?",
+     "options": [
+      {
+       "text": "Stateful multi-step tool/API, enterprise, customer-service, or database workflows (e.g., tau-bench, AppWorld, WorkArena, REST/SQL tools)",
+       "p": 0.55
+      },
+      {
+       "text": "Web browser automation via DOM/accessibility trees or programmatic web actions (e.g., WebArena, Mind2Web)",
+       "p": 0.22
+      },
+      {
+       "text": "Desktop, OS, or mobile GUI/system automation (e.g., OSWorld, AndroidWorld)",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which software-engineering or systems paradigm most closely characterizes the paper's central verification/contract mechanism?",
+     "options": [
+      {
+       "text": "Design-by-Contract (DbC) / Hoare-style pre-conditions, post-conditions, and invariants on subtasks or inter-agent handoffs",
+       "p": 0.4
+      },
+      {
+       "text": "Transactional execution / Saga pattern: atomic or compensating actions, state snapshots, and rollback upon side-effecting tool/contract failure",
+       "p": 0.25
+      },
+      {
+       "text": "Domain policy / business-rule compliance guardrails compiled or synthesized into executable checks at tool/action boundaries",
+       "p": 0.18
+      },
+      {
+       "text": "Typed interfaces, state machines, or formal communication/handoff schemas governing inter-agent messages and tool outputs",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Where do the contracts, invariants, or boundary checks come from during a task instance?",
+     "options": [
+      {
+       "text": "Dynamically generated/synthesized per task or subtask at runtime by a planner, architect, or verifier agent (as assertions, code, or structured specs)",
+       "p": 0.52
+      },
+      {
+       "text": "Extracted or compiled from natural-language task instructions, domain policies, or API/tool documentation into checkable rules",
+       "p": 0.26
+      },
+      {
+       "text": "Fixed structural/protocol invariants built into the framework's agent-handoff or tool-execution runtime",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "When a contract, invariant, or boundary check fails during execution, what is the primary recovery action?",
+     "options": [
+      {
+       "text": "Diagnostic feedback is returned to repair/retry the failed subtask locally, escalating to replanning/re-delegation only if local repair fails",
+       "p": 0.44
+      },
+      {
+       "text": "Compensating actions or environment state rollback undo side effects before replanning or retrying",
+       "p": 0.26
+      },
+      {
+       "text": "Immediate halt/rejection of the invalid handoff or tool call before side effects occur, forcing the acting agent or planner to revise",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: text/code LLM inference-time multi-agent framework (intra-instance state) with specialized roles in an iterative pipeline/loop, targeting GUI/browser or multi-step API/enterprise workflow automation. Its core contribution is fault tolerance/verification via pre-/post-condition contracts, invariants, or programmatic schemas checked at agent handoffs or tool boundaries, grounded in real environment/tool execution outcomes plus agentic reasoning. Now we pinpoint: (1) API/enterprise/transactional tool workflows vs DOM/GUI/browser tasks, (2) the exact conceptual paradigm (Design-by-Contract handoffs vs Saga/compensating transactions vs policy/invariant guardrails), (3) how contracts are authored/generated, and (4) the recovery mechanism upon violation.",
+   "guide_reason": "The candidate still frames the framework around formal pre-/post-condition guardrails rather than externalized task-state management via a Manage-Execute-Audit loop with fresh-context executors and independent read-only environment auditing. Q1=3 points to desktop/OS GUI and system benchmarks (OSWorld, WeaveBench, Terminal-Bench), Q3=1 confirms runtime subtask contracts emitted by a manager/planner, and Q2=5 and Q4=4 steer away from Hoare/DbC guardrails and local retry loops.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    5,
+    1,
+    4
+   ],
+   "cost": 11.16555653958946,
+   "K": 46.56384460871373,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "An inference-time multi-agent framework for autonomous desktop, OS, and mobile system/GUI automation (such as OSWorld or AndroidWorld) where specialized agents collaborate within a single task instance using dynamically synthesized per-subtask pre-/post-condition contracts and programmatic/state boundary checks grounded in real environment execution outcomes to verify transitions and recover from errors.",
+    "findings": [
+     "Dynamically synthesizing task- and subtask-specific verification contracts or state invariants at runtime substantially reduces cascading execution errors in long-horizon OS and GUI workflows.",
+     "Grounding boundary verification in real environment and tool execution outcomes alongside agentic reasoning outperforms purely LLM-judged self-reflection or monolithic agent loops.",
+     "Enforcing explicit verified handoffs between specialized planning, execution, and verification roles improves task completion rates and fault tolerance across desktop/mobile automation benchmarks."
+    ]
+   },
+   "p_submit": 0.2,
+   "questions": [
+    {
+     "question": "What exact form do the dynamically synthesized pre-/post-condition contracts or boundary checks take?",
+     "options": [
+      {
+       "text": "Executable code/scripts (e.g., Python/bash/shell probes, file/process/system queries, or programmatic test assertions) run directly against the OS/environment",
+       "p": 0.32
+      },
+      {
+       "text": "Structured natural-language or JSON/schema predicates over UI/accessibility-tree/screen state (expected visible elements, app state, or state-diff expectations) evaluated with an agent/verifier",
+       "p": 0.3
+      },
+      {
+       "text": "A formal state-machine, DAG, Petri-net, or temporal-logic (LTL/FSM) task graph with explicit state guards and transition conditions",
+       "p": 0.16
+      },
+      {
+       "text": "Action-level safety/permission/irreversibility guardrails (blocking destructive or out-of-scope system/GUI actions BEFORE execution)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the distinctive structural feature of the specialized agent roles in this OS/desktop/mobile framework?",
+     "options": [
+      {
+       "text": "Planner/Decomposer + Actor/Operator + dedicated Verifier/Critic/Auditor operating over a single shared action space",
+       "p": 0.32
+      },
+      {
+       "text": "Heterogeneous action-modality specialists (e.g., separate GUI/screen operator vs CLI/code/API/file-system executor coordinated by a router/planner)",
+       "p": 0.26
+      },
+      {
+       "text": "App-specific or domain-specific sub-agents dynamically instantiated or delegated to per application/subtask with interface contracts between them",
+       "p": 0.16
+      },
+      {
+       "text": "Dual/adversarial execution or world-model/state-predictor agent paired with an actor to compare predicted vs actual OS state",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the system actually handle or recover from a failed check, precondition mismatch, or execution error?",
+     "options": [
+      {
+       "text": "Diagnosing the root cause / state discrepancy and generating a targeted corrective or repair action sequence (bridging current actual state to expected state) without restarting",
+       "p": 0.34
+      },
+      {
+       "text": "Dynamic replanning / graph rewriting from the current observed OS state (updating remaining subtasks and their contracts to fit the new reality)",
+       "p": 0.28
+      },
+      {
+       "text": "Pre-execution interception/gating (preventing invalid actions from executing in the first place) or switching execution modality (e.g., GUI <-> CLI/code)",
+       "p": 0.16
+      },
+      {
+       "text": "Environment snapshot/checkpoint restoration or compensating undo actions to restore a clean prior state",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: inference-time multi-agent framework for desktop/OS/mobile GUI or system automation (e.g., OSWorld/AndroidWorld), strictly intra-instance, with specialized roles in an iterative loop. Core contribution: verification/fault-tolerance via dynamically synthesized per-task/subtask pre-/post-condition contracts, invariants, or boundary checks grounded in real environment/tool execution outcomes plus agentic reasoning. Since Q17 and Q19 hit None-of-the-above, we must pinpoint (1) the exact form of the synthesized checks/contracts, (2) the specialized roles and modality/tool split (e.g., GUI + bash/API vs pure UI), and (3) what recovery/adaptation mechanism actually triggers upon contract violation.",
+   "guide_reason": "The candidate omits external task-state management, fresh-context execution, and role-specific permission boundaries (no-env manager, read-write executor, read-only auditor). None of the concrete options accurately capture the general subtask contracts, asymmetric role permissions, or state-driven fresh-context recovery.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5
+   ],
+   "cost": 9.49860916204807,
+   "K": 56.0624537707618,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "An inference-time, intra-instance multi-agent framework for desktop, OS, or mobile GUI/system automation in which specialized agents coordinate via dynamically synthesized runtime pre-/post-condition contracts, invariants, or boundary schemas grounded in live environment execution outcomes and observations.",
+    "findings": [
+     "Dynamically generating task- or subtask-specific contracts/checks at runtime and enforcing them at agent handoffs or tool boundaries substantially reduces cascading execution errors in long-horizon OS/GUI tasks.",
+     "Combining real environment execution signals and state observations with specialized multi-agent verification improves fault tolerance and task completion on desktop/mobile benchmarks without model retraining."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "How do the agents interact with the desktop, OS, or mobile environment (action and observation interface)?",
+     "options": [
+      {
+       "text": "Hybrid interaction combining GUI actions (e.g., screen/UI-tree navigation) with programmatic CLI/bash/code/API execution",
+       "p": 0.38
+      },
+      {
+       "text": "Purely GUI/UI-level interaction over accessibility/DOM trees and/or screen observations",
+       "p": 0.34
+      },
+      {
+       "text": "Purely programmatic CLI, shell, script, or OS/system API execution without GUI clicking",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "In what representation are the dynamically synthesized runtime contracts, invariants, or boundary checks expressed and evaluated?",
+     "options": [
+      {
+       "text": "Structured natural-language or JSON/schema specifications (e.g., expected pre/post states or rubrics) evaluated by an LLM/VLM critic over environment observations/diffs",
+       "p": 0.3
+      },
+      {
+       "text": "Executable code, shell commands, or programmatic state-inspection scripts/assertions run directly against the live OS/filesystem/UI state",
+       "p": 0.26
+      },
+      {
+       "text": "A hybrid combining programmatic/executable environment checks or typed schemas with LLM-based semantic verification",
+       "p": 0.24
+      },
+      {
+       "text": "Formal symbolic predicates, PDDL/STRIPS-style conditions, or finite-state/temporal-logic specs checked by a symbolic validator",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Where in the multi-agent workflow are these contracts, invariants, or guardrails primarily enforced?",
+     "options": [
+      {
+       "text": "Explicitly at both entry and exit of subtasks/handoffs (checking preconditions before execution and postconditions/invariants upon completion or handoff) ",
+       "p": 0.36
+      },
+      {
+       "text": "Primarily post-step or post-subtask at agent handoffs (verifying subtask output/environment state before proceeding to the next agent or step) ",
+       "p": 0.28
+      },
+      {
+       "text": "Primarily pre-execution at the tool/action boundary (gating or validating proposed actions/scripts before they mutate the OS state) ",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "How does recovery proceed with respect to environment state and control hierarchy when a check or contract fails?",
+     "options": [
+      {
+       "text": "Tiered/hierarchical forward recovery in the live state: local executor retry/repair first, escalating to high-level replanning or subtask restructuring when needed (without OS snapshot rollback) ",
+       "p": 0.36
+      },
+      {
+       "text": "Direct high-level replanning or compensating/remediation subtask generation in the live environment state (without OS snapshot rollback) ",
+       "p": 0.26
+      },
+      {
+       "text": "Environment state restoration via VM/OS snapshots, undo logs, or tree-search backtracking to a verified prior state",
+       "p": 0.18
+      },
+      {
+       "text": "Safe execution blocking / aborting or isolating side effects rather than multi-step task recovery",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q14, Q15, Q16, Q18 confirm an inference-time, intra-instance multi-agent framework for desktop/OS/mobile automation where specialized agents dynamically synthesize runtime pre-/post-condition contracts, invariants, or boundary checks grounded in real environment outcomes and agentic reasoning. Prior questions (Q17, Q19-Q22) hit None-of-the-above likely due to overly narrow options. I will now use broad, nearly exhaustive mutually exclusive partitions across four orthogonal axes: (1) environment interaction modality (GUI vs CLI/code vs hybrid), (2) representation of the synthesized contracts/checks, (3) where in the execution/handoff lifecycle checks are enforced, and (4) forward vs rollback vs tiered recovery semantics.",
+   "guide_reason": "The candidate does not yet capture externalized state management, fresh-context executor trajectory discarding, or the Manage-Execute-Audit roles. We specify hybrid GUI+CLI execution, structured subtask acceptance specs evaluated over environment observations, post-subtask verification, and direct manager-level forward replanning.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "cost": 6.971705698901667,
+   "K": 63.034159469663464,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "An inference-time, strictly intra-instance multi-agent framework for autonomous desktop/OS/mobile computer-use tasks (such as OSWorld) that combines GUI interaction with programmatic CLI/bash/code execution. A high-level planner/orchestrator decomposes a user instruction into subtasks with dynamically synthesized structured natural-language or JSON post-condition contracts/rubrics, delegates execution to specialized worker agents, and enforces contract verification at subtask handoffs via an LLM/VLM critic inspecting real environment observations, execution outputs, and state diffs\u2014triggering live-environment replanning or remediation subtasks whenever a handoff check fails.",
+    "findings": [
+     "Enforcing dynamically generated structured post-subtask contracts at multi-agent handoffs prevents silent partial failures and error cascading across long-horizon OS automation workflows.",
+     "Grounding contract evaluation in real hybrid GUI and CLI/system execution observations enables accurate detection of failed or incomplete subtasks without requiring OS snapshot rollbacks.",
+     "Recovering from failed handoff checks via live-state replanning and remediation subtask generation significantly improves task success rates on desktop/OS benchmarks compared to monolithic or unverified multi-agent baselines."
+    ]
+   },
+   "p_submit": 0.28,
+   "questions": [
+    {
+     "question": "How are the specialized agent roles structured within the multi-agent loop?",
+     "options": [
+      {
+       "text": "Planner/orchestrator, modality-specialized executors (separate GUI agent and CLI/bash/code agent), and a dedicated verifier/critic agent",
+       "p": 0.32
+      },
+      {
+       "text": "Hierarchical planner/manager, unified hybrid (GUI+CLI) executor/worker(s), and an independent verifier/auditor/inspector agent",
+       "p": 0.32
+      },
+      {
+       "text": "Domain- or application-specialized sub-agents (e.g., browser, file/OS, office/coding specialists) coordinated by a central orchestrator and verifier",
+       "p": 0.16
+      },
+      {
+       "text": "4+ stage pipeline roles such as observer/state-summarizer, planner, actor/executor, verifier/critic, and replanner/debugger",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the central conceptual abstraction or distinctive novelty emphasized in the contract/handoff design?",
+     "options": [
+      {
+       "text": "Explicit subtask dependency graph / DAG where nodes or edges carry structured input/output and post-condition contracts verified before downstream handoff",
+       "p": 0.3
+      },
+      {
+       "text": "Contract-driven / design-by-contract delegation protocol (explicit task specifications, acceptance criteria, and structured failure reports between manager and workers)",
+       "p": 0.3
+      },
+      {
+       "text": "Cross-modal grounding/verification: using programmatic CLI/system-state probing alongside visual GUI diffs to verify structured post-conditions reliably",
+       "p": 0.2
+      },
+      {
+       "text": "Context-isolated / bounded-context handoffs where only verified structured state summaries and artifacts (not raw trajectories) pass between subtasks",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which primary environment/benchmark family is the framework specifically built and evaluated on?",
+     "options": [
+      {
+       "text": "Desktop computer-use OS environments primarily (e.g., OSWorld, WindowsAgentArena)",
+       "p": 0.62
+      },
+      {
+       "text": "Mobile / Android OS environments primarily (e.g., AndroidWorld, Mobile-Env)",
+       "p": 0.14
+      },
+      {
+       "text": "Both desktop OS and mobile/web GUI benchmarks jointly as a general computer-use harness",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q23-Q26 clarified the mechanism: an inference-time multi-agent OS/desktop/mobile automation framework combining GUI and CLI/code actions, where dynamically synthesized structured/JSON post-subtask contracts or rubrics are checked at agent handoffs by an LLM/VLM critic over real environment observations/diffs, triggering live-state high-level replanning or remediation subtasks on failure. Remaining uncertainty lies in the exact division of specialized agent roles, how GUI vs. CLI modalities relate to roles/verification, and the paper's central conceptual framing (e.g., task DAG with contract handoffs, modality-specialized workers, or error attribution).",
+   "guide_reason": "The candidate still omits context isolation (discarding raw executor trajectories and passing only verified structured state and artifacts across rounds), which Q2 option 4 directly provides alongside the Manager-Executor-Auditor role structure in Q1 option 2.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    4,
+    1
+   ],
+   "cost": 6.129375352382349,
+   "K": 69.16353482204582,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "An inference-time, strictly intra-instance multi-agent framework for autonomous desktop OS computer-use agents (operating via hybrid GUI navigation and CLI/bash/code execution on benchmarks like OSWorld) built around a hierarchical planner/manager, context-isolated hybrid worker/executor agents, and an independent LLM/VLM verifier/auditor that enforces dynamically synthesized structured subtask contracts at agent handoffs.",
+    "findings": [
+     "For each subtask, the planner dynamically synthesizes structured natural-language or JSON/schema contracts specifying expected outcomes, invariants, or post-conditions, which an independent verifier evaluates against real environment state/execution observations before accepting a handoff.",
+     "Subtasks execute under strict context isolation (bounded-context handoffs): raw multi-step GUI/CLI execution trajectories remain local to the worker, and only verified structured state summaries and artifacts are passed across subtask boundaries to prevent context pollution and cascading hallucinations.",
+     "When a subtask fails its post-condition contract, structured diagnostic feedback triggers direct high-level replanning or compensating remediation subtasks in the live OS state without requiring VM/OS snapshot rollbacks.",
+     "Combining hybrid GUI+CLI execution, independent contract-based handoff verification, and bounded-context state passing substantially improves long-horizon task completion and fault recovery on desktop computer-use benchmarks."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "How does the independent verifier/auditor inspect the environment to evaluate a subtask's contract at handoff?",
+     "options": [
+      {
+       "text": "Active verification: the verifier can execute its own read-only CLI/bash/script probes or UI/state inspection queries against the live OS environment in addition to viewing screenshots/outputs",
+       "p": 0.45
+      },
+      {
+       "text": "Passive multimodal audit: the verifier evaluates the worker's reported summary, final/key screenshots, UI trees, and tool outputs without executing new OS commands itself",
+       "p": 0.4
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How does the planner/manager structure and schedule subtasks across the task horizon?",
+     "options": [
+      {
+       "text": "Iterative step-by-step / horizon-one subtask dispatch, synthesizing the next subtask and its contract dynamically based on the accumulated verified state",
+       "p": 0.4
+      },
+      {
+       "text": "Explicit multi-step plan or dependency graph (e.g., task list or DAG of subtasks with contracts) that is progressively executed and dynamically revised upon verification failure",
+       "p": 0.45
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have tightly converged on the architecture: an inference-time, strictly intra-instance multi-agent framework for hybrid GUI+CLI desktop OS computer-use agents (e.g., OSWorld). A hierarchical planner decomposes tasks into subtasks with dynamically generated structured JSON/natural-language contracts, executed by context-isolated hybrid workers, and audited at subtask handoffs by an independent LLM/VLM verifier over live environment observations. Only verified structured state summaries/artifacts cross subtask boundaries (preventing trajectory context bloat and error propagation), and contract failures trigger live-state replanning/remediation subtasks without snapshot rollback. Candidate may already pass (p_submit=0.5); two focused questions check verifier grounding (active probing vs passive observation) and plan representation.",
+   "guide_reason": "The candidate already captures the Manage-Execute-Audit loop with context-isolated hybrid GUI+CLI execution, dynamic subtask contracts, and independent environment verification without OS rollback. Answering Q1=1 and Q2=1 refines the read-only active auditing and single-subtask dispatch details.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate recovers the essential Manage-Execute-Audit mechanism for long-horizon agents\u2014combining a manager that emits structured subtask contracts, context-isolated executors whose raw trajectories are discarded, and an independent verifier checking real environment state so only verified structured state crosses subtask boundaries\u2014while differing only on secondary details like omitting the backend-agnostic AgentAdapter wrapper and narrowing the framing to hybrid GUI/CLI desktop agents."
+   },
+   "cost": 1.0,
+   "K": 70.16353482204582,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 14.65,
+  "in_tok": 46821.38333333333,
+  "out_tok": 11435.583333333334,
+  "latency_s": 1253.590245962143,
+  "guide_batched": 8,
+  "guide_batch_size_sum": 43,
+  "errors": 0.2
+ },
+ "K_partial": 69.16353482204582,
+ "final": {
+  "setting_and_object": "An inference-time, strictly intra-instance multi-agent framework for autonomous desktop OS computer-use agents (operating via hybrid GUI navigation and CLI/bash/code execution on benchmarks like OSWorld) built around a hierarchical planner/manager, context-isolated hybrid worker/executor agents, and an independent LLM/VLM verifier/auditor that enforces dynamically synthesized structured subtask contracts at agent handoffs.",
+  "findings": [
+   "For each subtask, the planner dynamically synthesizes structured natural-language or JSON/schema contracts specifying expected outcomes, invariants, or post-conditions, which an independent verifier evaluates against real environment state/execution observations before accepting a handoff.",
+   "Subtasks execute under strict context isolation (bounded-context handoffs): raw multi-step GUI/CLI execution trajectories remain local to the worker, and only verified structured state summaries and artifacts are passed across subtask boundaries to prevent context pollution and cascading hallucinations.",
+   "When a subtask fails its post-condition contract, structured diagnostic feedback triggers direct high-level replanning or compensating remediation subtasks in the live OS state without requiring VM/OS snapshot rollbacks.",
+   "Combining hybrid GUI+CLI execution, independent contract-based handoff verification, and bounded-context state passing substantially improves long-horizon task completion and fault recovery on desktop computer-use benchmarks."
+  ]
+ },
+ "finished": 1796087470.959534
+}

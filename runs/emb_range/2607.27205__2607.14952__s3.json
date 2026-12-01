@@ -1,0 +1,752 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2607.27205",
+ "context": "2607.14952",
+ "seed": 3,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796076479.1162584,
+ "status": "passed",
+ "K": 43.782725610314834,
+ "relation": 5,
+ "context_dropped": true,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "An execution transaction for multi-million-token RL post-training (such as GRPO) under a fixed GPU budget that evaluates the shared long prompt once with autograd disabled, retains only architecture-required conditional states in right-sized physical pages, and serially replays group response suffixes under autograd before accumulating gradients.",
+    "findings": [
+     "Serializing response replay after a single no-grad prompt capture turns GRPO group size from a memory axis into a time axis.",
+     "Time-multiplexing rollout and training topologies fits complete multi-million-token online GRPO updates on a fixed GPU cluster.",
+     "Physical allocator page ownership rather than logical view sharding is required for context-parallel state pages to reduce peak memory.",
+     "Architectural sparsity alone shifts rather than removes memory bottlenecks without detached prompt state and whole-layer checkpointing."
+    ]
+   },
+   "p_submit": 0.04,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.06
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.06
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.08
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.2
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.6
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and application domain of the target paper?",
+     "options": [
+      {
+       "text": "Text / language models (LLMs, reasoning, coding, NLP, text agents, retrieval, text RL/alignment, or LLM systems/architectures).",
+       "p": 0.52
+      },
+      {
+       "text": "Vision, video, 3D, or multimodal vision-language / audio-visual generation and understanding.",
+       "p": 0.28
+      },
+      {
+       "text": "Embodied AI, robotics, world models for control, or general reinforcement learning outside text/LLMs.",
+       "p": 0.08
+      },
+      {
+       "text": "AI for science (biology, chemistry, physics, weather, materials), tabular, time-series, or graph learning.",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above (e.g., modality-agnostic deep learning theory, optimization, or general neural architectures).",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "Which stage or problem family best describes the main focus of the target paper?",
+     "options": [
+      {
+       "text": "Post-training, alignment, RL, fine-tuning, distillation, or synthetic data / reward modeling for adapting pretrained models.",
+       "p": 0.26
+      },
+      {
+       "text": "Inference-time methods: test-time compute/search, decoding, prompting, agents/tool use, RAG, or memory at inference.",
+       "p": 0.22
+      },
+      {
+       "text": "Efficiency, systems, hardware-aware kernels, compression/quantization, sparsity, or distributed training/serving infrastructure.",
+       "p": 0.18
+      },
+      {
+       "text": "Pretraining, model architecture design (attention, SSMs, MoE, diffusion/flow backbones), or generative modeling objectives.",
+       "p": 0.2
+      },
+      {
+       "text": "Evaluation, benchmarks, interpretability/mechanistic analysis, safety/red-teaming, or theoretical analysis of learning dynamics.",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above.",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "What is the primary nature of the paper's main contribution?",
+     "options": [
+      {
+       "text": "A new training objective, loss function, RL algorithm, or data/curriculum construction method.",
+       "p": 0.3
+      },
+      {
+       "text": "A new model architecture, layer/module, state representation, or generative formulation.",
+       "p": 0.22
+      },
+      {
+       "text": "An inference/agent algorithm, decoding/routing strategy, or test-time control mechanism.",
+       "p": 0.2
+      },
+      {
+       "text": "A systems/execution framework, memory/compute optimization, or compression/quantization method.",
+       "p": 0.15
+      },
+      {
+       "text": "An empirical/mechanistic study, theoretical result, or benchmark/evaluation framework.",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above.",
+       "p": 0.03
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 1. Most papers are unrelated to Paper A, so I assign modest probability to categories 1-3 in relation_p and most mass to 4-5. Meanwhile, Paper A is the single highest-probability specific paper prior to answers, so I use it as the initial candidate with a very low p_submit. I ask three broad, orthogonal questions covering modality/domain, lifecycle stage, and type of contribution to maximize expected information gain per bit.",
+   "guide_reason": "The target paper is unrelated to LongStraw and focuses on architectural efficiency in embodied robotics via a new lightweight Vision-Language-Action model architecture.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    3,
+    3,
+    2
+   ],
+   "cost": 9.09807123246434,
+   "K": 9.09807123246434,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "An efficient Vision-Language-Action (VLA) robot policy architecture that compresses visual observations via dynamic token pruning/merging and lightweight action decoding to enable high-frequency real-time robotic control.",
+    "findings": [
+     "Reduces visual token redundancy across spatial and temporal dimensions while preserving task-relevant manipulation cues.",
+     "Achieves substantial inference speedup and lower memory footprint without degrading manipulation success rates."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which specific model family or setting is the primary subject of the paper?",
+     "options": [
+      {
+       "text": "Vision-Language-Action (VLA) or multimodal foundation policy for robotic manipulation/navigation",
+       "p": 0.42
+      },
+      {
+       "text": "Diffusion policy, flow-matching policy, or iterative generative action model (non-VLA or general policy learning)}{\"",
+       "p": 0.18
+      },
+      {
+       "text": "World model or predictive environment simulator used for control, planning, or RL",
+       "p": 0.22
+      },
+      {
+       "text": "General reinforcement learning agent/backbone (e.g., RL transformer, recurrent/SSM agent, locomotion, MARL) without VLA or world modeling",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What is the main computational bottleneck or inefficiency that the proposed design directly targets?",
+     "options": [
+      {
+       "text": "Excessive visual, spatial, 3D, or temporal tokens processed per control step",
+       "p": 0.35
+      },
+      {
+       "text": "Slow multi-step iterative sampling or sequential autoregressive action token generation at inference time",
+       "p": 0.22
+      },
+      {
+       "text": "Long-horizon context, history/memory accumulation, or KV-cache growth across episodes/rollouts",
+       "p": 0.16
+      },
+      {
+       "text": "Large parameter count, dense layer FLOPs, or training/simulation compute cost",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Which architectural or representational mechanism is most central to the contribution?",
+     "options": [
+      {
+       "text": "Token pruning, merging, pooling, adaptive routing, or sparse attention over observations/states",
+       "p": 0.32
+      },
+      {
+       "text": "Hierarchical / dual-system / asynchronous architecture (e.g., slow planner/VLM coupled with a fast lightweight controller/head) or early-exit",
+       "p": 0.2
+      },
+      {
+       "text": "Compact latent state / compressed action tokenization / factorized representation or non-Transformer sequence backbone (e.g., SSM/Mamba/RNN/linear attention)}{\"",
+       "p": 0.24
+      },
+      {
+       "text": "One-step / few-step generative formulation, parallel decoding, or speculative/drafting mechanism",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Embodied AI/robotics/world models/RL + Efficiency/compression/sparsity + New architecture/module/state representation/generative formulation. Next, narrow down: (1) exact model class (VLA, diffusion/flow policy, world model, or pure RL policy), (2) primary efficiency bottleneck addressed (visual/spatial token redundancy, iterative denoising steps, autoregressive/KV-cache latency, or parameter/compute footprint), and (3) core architectural mechanism (token pruning/merging, state-space/linear sequence model, hierarchical fast-slow dual-system, or compressed latent state/action space).",
+   "guide_reason": "The target is an efficient VLA manipulation policy addressing the parameter/compute overhead of multi-billion-parameter LLMs, using compact encoders, bidirectional cross-attention fusion, and ACT-style decoding rather than token pruning or dual-system designs.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    4,
+    5
+   ],
+   "cost": 7.076544395875255,
+   "K": 16.174615628339595,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "An efficient Vision-Language-Action (VLA) policy architecture for robotic control that reduces model parameter count, dense compute FLOPs, or training cost via a specialized structural decomposition decoupling heavy multimodal perception/reasoning from lightweight action generation.",
+    "findings": [
+     "Significantly reduces active parameters and compute FLOPs compared to monolithic dense VLA models while preserving or improving robotic manipulation success rates.",
+     "Enables faster inference or substantially lower training/fine-tuning compute requirements on standard robotics benchmarks."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which aspect of the computational cost (from Q5) is the PRIMARY target of the contribution?",
+     "options": [
+      {
+       "text": "Inference-time active parameter count, memory footprint, or per-forward-pass dense FLOPs of the VLA backbone",
+       "p": 0.48
+      },
+      {
+       "text": "Training, pretraining, or fine-tuning compute cost, data/compute scaling efficiency, or gradient memory",
+       "p": 0.32
+      },
+      {
+       "text": "Simulation or rollout throughput / environment-policy interaction compute",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which component or structural level of the VLA model is the main locus of the architectural change?",
+     "options": [
+      {
+       "text": "Decoupling or asymmetric bridging between a VLM backbone and a separate/lightweight action head or policy module",
+       "p": 0.3
+      },
+      {
+       "text": "Internal transformer blocks / FFN or attention layers across the VLA backbone (e.g., sparsity, MoE, parameterization, layer pruning/sharing natively inside blocks)",
+       "p": 0.3
+      },
+      {
+       "text": "Action representation / action tokenization or the generative formulation mapping features to continuous actions",
+       "p": 0.18
+      },
+      {
+       "text": "Vision encoder / multimodal fusion or state representation fed into the policy",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which family of architectural or mathematical mechanisms best describes the core idea?",
+     "options": [
+      {
+       "text": "Conditional computation: Mixture-of-Experts (MoE), dynamic layer/block skipping, early exit, or adaptive routing",
+       "p": 0.24
+      },
+      {
+       "text": "Low-rank, tensor/matrix factorization, parameter sharing, recursive/looped layers, or compact parameterization",
+       "p": 0.18
+      },
+      {
+       "text": "Pruning, model slimming, architecture distillation, or sub-network extraction into a smaller architecture",
+       "p": 0.16
+      },
+      {
+       "text": "Low-bit quantization, binary/ternary weights, or quantization-aware architectural redesign",
+       "p": 0.12
+      },
+      {
+       "text": "Frequency-domain, residual/chunked, or flow/autoregressive action space reformulation that simplifies model capacity/training needs",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: VLA / multimodal foundation policy for robotics; focus on efficiency targeting large parameter count, dense layer FLOPs, or training/simulation compute cost; contribution is a new model architecture, layer/module, state representation, or generative formulation. Since Q6 was 'None of the above' (and prior options aren't shown), we shouldn't assume what was ruled out, so we partition the space cleanly across: (1) which component/aspect of the VLA is modified, (2) the core structural mechanism (e.g., MoE/routing, pruning/distillation/slimming, low-rank/factorization, discrete/compact action representation, decoupling VLM and action expert), and (3) whether it targets inference FLOPs/memory vs training efficiency.",
+   "guide_reason": "The candidate still misses removing the LLM in favor of independent compact vision and text encoders fused via bidirectional cross-attention before an ACT-style action-chunk decoder. TurboVLA targets inference-time parameter/VRAM/FLOPs overhead via lightweight multimodal fusion rather than standard compression/MoE families.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    4,
+    6
+   ],
+   "cost": 6.805586915469458,
+   "K": 22.980202543809053,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "An efficient Vision-Language-Action (VLA) robotic policy architecture that redesigns the visual encoding, multimodal fusion, or compact state representation fed into the policy to substantially reduce inference-time parameter count, memory footprint, and per-pass dense FLOPs.",
+    "findings": [
+     "Replacing or restructuring heavy visual encoding and multimodal fusion slashes active parameters, memory footprint, and per-forward-pass compute in VLA inference.",
+     "Feeding a structured, compact multimodal state representation into the policy preserves robotic manipulation or navigation success rates at a fraction of standard VLA model size and FLOPs."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Within 'vision encoder / multimodal fusion or state representation fed into the policy', where does the core architectural change primarily sit?",
+     "options": [
+      {
+       "text": "Removing separate pretrained vision encoders altogether (encoder-free VLA) or replacing heavy/dual ViTs with a lightweight native visual frontend",
+       "p": 0.24
+      },
+      {
+       "text": "A new multimodal fusion module or conditioning interface that injects language and vision without running a large dense VLM backbone per pass",
+       "p": 0.24
+      },
+      {
+       "text": "Constructing an explicit compact intermediate state representation (e.g., 3D/spatial, object/affordance, keypoints, latent world/scene state) fed to a small policy",
+       "p": 0.24
+      },
+      {
+       "text": "Modifying internal layers or computation inside the vision encoder itself (e.g., dynamic/selective blocks, multi-scale/foveated path, or temporal delta reuse across frames/views) ",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the proposed architecture directly achieve lower inference-time parameter count, memory footprint, or per-forward-pass FLOPs?",
+     "options": [
+      {
+       "text": "Eliminating or shrinking a major pretrained model component (e.g., dropping heavy ViT(s) or replacing the multi-billion LLM backbone with a compact fused network) thanks to the new representation/fusion",
+       "p": 0.3
+      },
+      {
+       "text": "Input-adaptive / conditional computation that activates only a subset of visual branches, scales, layers, views, or experts per forward pass",
+       "p": 0.22
+      },
+      {
+       "text": "Sharing parameters across modalities/layers/views or factoring dense multimodal projections/layers into structured lightweight operators",
+       "p": 0.2
+      },
+      {
+       "text": "Amortizing heavy visual/multimodal backbone computation across time or views and updating state via a tiny incremental module per control step",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which domain-specific structure or signal plays a defining role in the proposed module or state representation?",
+     "options": [
+      {
+       "text": "3D geometry, depth, point clouds, multi-view correspondence, or explicit spatial/pose coordinates",
+       "p": 0.22
+      },
+      {
+       "text": "Task-conditioned / language-guided visual selection, grounding, affordances, or object-centric slots/keypoints",
+       "p": 0.24
+      },
+      {
+       "text": "Frequency-domain, multi-resolution / foveated, patch-hierarchy, or convolutional/local-global hybrid visual processing",
+       "p": 0.18
+      },
+      {
+       "text": "Temporal dynamics, motion / optical-flow / frame-difference signals, or predictive latent state transitions",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "From Q1-Q8, the paper proposes a new architecture, module, or state representation for Vision-Language-Action (VLA) policies, specifically located in the vision encoder, multimodal fusion, or state representation fed into the policy, targeting inference-time active parameters, memory footprint, or per-forward-pass dense FLOPs (rather than sequence/token length or action decoding steps). Because Q6 and Q9 hit None of the above, standard generic mechanisms (likely MoE, quantization/low-rank, linear attention/SSM, or simple token pruning) were ruled out. We now pinpoint: (1) whether it replaces/eliminates the vision encoder, changes multimodal fusion, or builds a compact state representation; (2) the core efficiency mechanism; and (3) the structural/inductive bias used.",
+   "guide_reason": "Steering the candidate toward replacing the multi-billion-parameter LLM backbone with a compact multimodal fusion interface (bidirectional V-L cross-attention) without explicit 3D, slot, or token-selection representations.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1,
+    5
+   ],
+   "cost": 6.3137338191397845,
+   "K": 29.293936362948838,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "An efficient Vision-Language-Action (VLA) policy architecture for robotic control that replaces or shrinks the heavy dense VLM/LLM backbone per forward pass using a compact multimodal fusion and conditioning interface to combine visual observations and language instructions for action generation.",
+    "findings": [
+     "Significantly reduces inference-time active parameter count, memory footprint, and per-pass dense FLOPs compared to multi-billion-parameter VLA models.",
+     "Demonstrates that a compact multimodal fusion interface can preserve strong language-conditioned manipulation performance without executing a full large dense VLM per control step.",
+     "Achieves competitive or superior success rates and much faster real-time inference on robotic manipulation benchmarks."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which pretrained component of a standard VLA is primarily eliminated, shrunk, or avoided per control step?",
+     "options": [
+      {
+       "text": "The multi-billion-parameter LLM/VLM backbone is completely replaced by a compact non-LLM fusion network paired with lightweight/frozen vision and text encoders",
+       "p": 0.34
+      },
+      {
+       "text": "A pretrained VLM is used, but a large fraction of its upper/deep transformer layers are truncated or bypassed, keeping only shallow/early layers for fusion",
+       "p": 0.2
+      },
+      {
+       "text": "Heavy pretrained Vision Transformer(s) (e.g., dual/large ViTs) are eliminated or replaced by a lightweight vision encoder/stem fused with language",
+       "p": 0.16
+      },
+      {
+       "text": "The large VLM/language model runs only once per instruction/episode (or asynchronously) to emit compact conditioning parameters/embeddings, avoiding per-step VLM passes",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "What architectural mechanism best describes how the proposed multimodal fusion module or conditioning interface combines vision and language?",
+     "options": [
+      {
+       "text": "Cross-attention or learnable query bottleneck (e.g., Perceiver/Q-Former/latent queries) attending to visual and language features",
+       "p": 0.26
+      },
+      {
+       "text": "Feature-wise modulation, gating, AdaLN/FiLM, or dynamic parameter/kernel generation where language/vision modulates network activations or weights",
+       "p": 0.24
+      },
+      {
+       "text": "Early or intermediate language injection directly inside the vision encoder stages so visual encoding itself becomes language-conditioned",
+       "p": 0.2
+      },
+      {
+       "text": "Direct algebraic/bilinear/contrastive fusion in a shared embedding space (without deep concatenated self-attention)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "What type of action head or policy formulation generates actions from the fused representation?",
+     "options": [
+      {
+       "text": "Continuous iterative generative head using flow matching or diffusion over action chunks",
+       "p": 0.45
+      },
+      {
+       "text": "Single-pass regression head (MLP or lightweight action transformer predicting continuous actions/chunks via L1/MSE or mixture loss)",
+       "p": 0.28
+      },
+      {
+       "text": "Discrete action token prediction (autoregressive or parallel classification over binned or VQ-tokenized actions)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the main structural insight motivating why this design matches large dense VLAs at a fraction of the compute?",
+     "options": [
+      {
+       "text": "Deep autoregressive language generation layers are redundant for low-level motor control; compact semantic alignment or shallow multimodal representations suffice",
+       "p": 0.34
+      },
+      {
+       "text": "Conditioning visual processing early on task instructions extracts compact task-relevant features and avoids processing large unconditioned visual token sequences in a heavy backbone",
+       "p": 0.26
+      },
+      {
+       "text": "Decoupling static/slow semantic instruction encoding from fast high-frequency visuomotor control removes redundant per-frame language/VLM computation",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q10 and Q11 pinpoint the core setup: an efficient Vision-Language-Action (VLA) architecture for robotics that lowers per-pass active parameters, memory, and dense FLOPs by introducing a multimodal fusion module or conditioning interface that injects vision and language without running a large dense VLM backbone per step, eliminating or shrinking a major pretrained component. Q6, Q9, and Q12 ruled out standard sparsity/token-pruning tropes and domain-specific 3D/flow/object priors. Next, I must identify: (1) which exact pretrained component is eliminated/shrunk, (2) the exact fusion/conditioning mechanism, (3) the action head type, and (4) the core design principle.",
+   "guide_reason": "The candidate does not yet commit to complete LLM removal, cross-attention V-L fusion, and single-pass continuous action-chunk regression. Answers 1, 1, 2, and 1 directly identify full LLM replacement, cross-attention fusion, a lightweight single-pass L1 action transformer, and the motivation that generative LLMs are unneeded for motor execution.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    2,
+    1
+   ],
+   "cost": 6.93664778398712,
+   "K": 36.23058414693596,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "An efficient Vision-Language-Action (VLA) policy architecture for robotic control built on the insight that deep autoregressive language-generation layers in multi-billion-parameter VLMs/LLMs are redundant for low-level motor control. The model completely replaces the heavy LLM backbone with lightweight/frozen pretrained vision and language encoders coupled via a compact cross-attention / learnable-query bottleneck fusion network, followed by a single-pass regression head (MLP or lightweight action transformer) that directly predicts continuous actions or action chunks.",
+    "findings": [
+     "Eliminating the multi-billion-parameter LLM backbone drastically reduces inference-time parameter count, memory footprint, per-step FLOPs, and control latency.",
+     "Matches or exceeds the task success rates of large dense LLM-based VLAs across robotic manipulation benchmarks.",
+     "Shows that shallow multimodal representations and compact semantic alignment via cross-attentive query fusion are sufficient to ground language instructions into continuous robot actions."
+    ]
+   },
+   "p_submit": 0.35,
+   "questions": [
+    {
+     "question": "How do queries, visual tokens, and language tokens specifically interact inside the compact cross-attention fusion module?",
+     "options": [
+      {
+       "text": "Learnable latent or action-chunk queries cross-attend to visual and language tokens (e.g., Perceiver, Q-Former, or DETR/ACT-style decoder queries) to bottleneck multimodal context for action prediction",
+       "p": 0.42
+      },
+      {
+       "text": "Language tokens or instruction embeddings serve as (or directly condition) queries that cross-attend to spatial visual tokens to extract task-relevant visual features",
+       "p": 0.28
+      },
+      {
+       "text": "Bidirectional or stacked cross-attention layers directly fuse visual and language token sequences with each other before feeding the policy head",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What pretrained vision and language encoders supply features to the compact fusion network?",
+     "options": [
+      {
+       "text": "A single pretrained vision-language dual encoder (e.g., CLIP or SigLIP) providing jointly aligned visual and text features",
+       "p": 0.38
+      },
+      {
+       "text": "Multiple complementary vision encoders (e.g., combining semantic CLIP/SigLIP with dense/geometric DINOv2) paired with a pretrained text encoder",
+       "p": 0.27
+      },
+      {
+       "text": "A standard vision backbone (e.g., ViT or ResNet) paired with a standalone pretrained text encoder (e.g., T5, BERT, or frozen LLM token embeddings) without shared vision-language pretraining",
+       "p": 0.18
+      },
+      {
+       "text": "Only the vision encoder and shallow early layers/projector of a pretrained VLM, discarding the deep LLM layers",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What training objective and regime are used to train this compact VLA architecture?",
+     "options": [
+      {
+       "text": "Direct supervised action regression (e.g., L1, MSE, or Gaussian mixture loss on actions/chunks) on target robot demonstrations without auxiliary distillation or auxiliary world-modeling losses",
+       "p": 0.46
+      },
+      {
+       "text": "Large-scale cross-embodiment robot pretraining with continuous action regression followed by downstream fine-tuning",
+       "p": 0.22
+      },
+      {
+       "text": "Action regression augmented with auxiliary representation alignment, teacher distillation from a large VLM/VLA, or future-state/visual prediction losses",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q13-Q16 tightly define the core idea: an efficient VLA policy premised on the insight that deep autoregressive LLM/VLM layers are redundant for low-level motor control. It completely replaces the multi-billion-parameter LLM backbone with lightweight/frozen vision and text encoders, a compact cross-attention / learnable-query bottleneck fusion module, and a single-pass continuous action regression head. Before raising p_submit high, we ask three focused questions to pin down (1) the exact query/cross-attention topology, (2) the specific vision/text encoder setup (e.g., dual-encoder CLIP/SigLIP vs multi-backbone vs truncated VLM), and (3) whether training relies purely on supervised action regression or includes pretraining/distillation/auxiliary losses.",
+   "guide_reason": "The current candidate assumes a learnable-query bottleneck rather than the target's defining bidirectional vision-language cross-attention fusion layers, so we hold off on submitting and steer Q1-Q3 directly to bidirectional cross-attention, separate ViT + BERT encoders, and direct L1 action-chunk regression.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    3,
+    1
+   ],
+   "cost": 6.689644987128807,
+   "K": 42.92022913406477,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "An efficient Vision-Language-Action (VLA) policy architecture for robotic control that eliminates the multi-billion-parameter autoregressive LLM/VLM backbone, replacing it with a compact multimodal fusion network built of stacked/bidirectional cross-attention layers that directly fuse token sequences from a standard vision encoder and a standalone pretrained text encoder (without shared vision-language pretraining), followed by a lightweight single-pass continuous action/chunk regression head trained end-to-end via supervised demonstration losses.",
+    "findings": [
+     "Deep autoregressive language-generation backbones in standard VLAs are largely redundant for low-level visuomotor control; shallow cross-attentive semantic alignment between standalone vision and text features suffices.",
+     "Eliminating the multi-billion-parameter VLM backbone drastically reduces inference-time active parameter count, memory footprint, and per-step dense FLOPs, enabling fast real-time control.",
+     "Trained directly with supervised continuous action regression on robot demonstrations (without VLM distillation or world-model losses), the compact cross-attention VLA matches or outperforms large multi-billion-parameter VLA policies."
+    ]
+   },
+   "p_submit": 0.55,
+   "questions": [
+    {
+     "question": "What specific architectural design characterizes the cross-attention fusion module and its interface with the vision and text encoders?",
+     "options": [
+      {
+       "text": "Symmetric bidirectional cross-attention blocks (vision-to-text and text-to-vision) updating both streams jointly, similar to a bi-directional feature enhancer",
+       "p": 0.32
+      },
+      {
+       "text": "Unidirectional stacked cross-attention where visual tokens repeatedly attend to (or are modulated by) frozen text tokens without updating text representations",
+       "p": 0.25
+      },
+      {
+       "text": "Multi-scale or multi-layer feature extraction from intermediate layers of the vision and/or text encoders fused via cross-attention",
+       "p": 0.18
+      },
+      {
+       "text": "Gated or FiLM-modulated cross-attention blocks with adaptive layer norm conditioning from text/proprioception",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How does the lightweight single-pass regression head map the fused multimodal tokens and robot state into continuous actions?",
+     "options": [
+      {
+       "text": "A DETR/ACT-style transformer decoder where learnable action-chunk query tokens (plus proprioception) cross-attend to the fused vision-language tokens to regress an action chunk",
+       "p": 0.42
+      },
+      {
+       "text": "Token pooling (e.g., CLS/attention pooling or concatenation with proprioception) fed directly into an MLP or residual MLP head regressing single-step actions or chunks",
+       "p": 0.3
+      },
+      {
+       "text": "A causal/temporal transformer over a short observation/proprioception history and fused multimodal tokens predicting continuous actions",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have tightly localized the paper: an efficient VLA policy for robotic control that completely replaces the multi-billion-parameter LLM/VLM backbone with a compact non-LLM cross-attention fusion module over standalone vision (e.g., ViT/ResNet) and text (e.g., T5/BERT/LLM embedding) encoders lacking shared VL pretraining, paired with a single-pass continuous action regression head trained directly via supervised imitation. Before raising p_submit near 1, we check whether the fusion module or regression head has a specific defining architectural sub-mechanism (e.g., asymmetric vs symmetric bidirectional cross-attention, multi-layer encoder features, or ACT/DETR-style action-chunk query decoding) so the candidate unmistakably captures the defining mechanism.",
+   "guide_reason": "The candidate accurately captures the defining mechanism: eliminating the LLM/VLM backbone and fusing standalone vision and text token streams via stacked bidirectional cross-attention layers followed by single-pass supervised continuous action-chunk regression. We set submit=true and confirm symmetric bidirectional feature-enhancer fusion and the ACT-style decoder.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate captures both the exact setting and the defining architectural mechanism of the gold paper: removing the multi-billion-parameter LLM backbone in VLA policies in favor of independent vision and text encoders fused via stacked bidirectional cross-attention layers and decoded in a single pass into continuous action chunks via supervised imitation learning."
+   },
+   "cost": 0.862496476250065,
+   "K": 43.782725610314834,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 9.785714285714286,
+  "in_tok": 28275.785714285714,
+  "out_tok": 7035.25,
+  "latency_s": 737.9922950267792,
+  "guide_batched": 6,
+  "guide_batch_size_sum": 46
+ },
+ "K_partial": 42.92022913406477,
+ "resumed_from": 3,
+ "resumed_at": 1796077032.3180285,
+ "final": {
+  "setting_and_object": "An efficient Vision-Language-Action (VLA) policy architecture for robotic control that eliminates the multi-billion-parameter autoregressive LLM/VLM backbone, replacing it with a compact multimodal fusion network built of stacked/bidirectional cross-attention layers that directly fuse token sequences from a standard vision encoder and a standalone pretrained text encoder (without shared vision-language pretraining), followed by a lightweight single-pass continuous action/chunk regression head trained end-to-end via supervised demonstration losses.",
+  "findings": [
+   "Deep autoregressive language-generation backbones in standard VLAs are largely redundant for low-level visuomotor control; shallow cross-attentive semantic alignment between standalone vision and text features suffices.",
+   "Eliminating the multi-billion-parameter VLM backbone drastically reduces inference-time active parameter count, memory footprint, and per-step dense FLOPs, enabling fast real-time control.",
+   "Trained directly with supervised continuous action regression on robot demonstrations (without VLM distillation or world-model losses), the compact cross-attention VLA matches or outperforms large multi-billion-parameter VLA policies."
+  ]
+ },
+ "finished": 1796078373.408519
+}
