@@ -1,0 +1,2734 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2608.28281",
+ "context": "2608.01964",
+ "seed": 5,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796068725.2916605,
+ "status": "passed",
+ "K": 223.5710984895541,
+ "relation": 3,
+ "context_dropped": false,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "Long-horizon LLM/VLM agent execution harness (LongHorizon-Harness) that externalizes task state outside the execution context via a Manage-Execute-Audit loop: a manager maintains structured state records and issues bounded subtask contracts, a fresh-context executor runs each subtask (discarding raw trajectories), and an independent read-only auditor verifies completion directly from the environment before updating state.",
+    "findings": [
+     "Externalizing and independently auditing task state yields large gains across long-horizon GUI and CLI benchmarks under matched backbones and execution loops.",
+     "The harness is complementary to backbone capability, enabling a weaker model with the harness to outperform a stronger model in a standard single-context harness.",
+     "Improvements primarily come from raising the failure floor by recovering trajectories that would otherwise stall or fail completely.",
+     "Token overhead is dominated by auditing rather than state management, and overall token cost can even decrease for strong models due to fewer wasted steps."
+    ]
+   },
+   "p_submit": 0.07,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.07
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.11
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.14
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.2
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.48
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and application domain of the target paper B?",
+     "options": [
+      {
+       "text": "LLM / VLM autonomous agents, tool use, coding, CLI, or GUI/computer-use workflows",
+       "p": 0.34
+      },
+      {
+       "text": "Text-only LLMs: reasoning, math, language modeling, alignment, or general NLP (not environment-interacting agents)",
+       "p": 0.26
+      },
+      {
+       "text": "Multimodal / Vision-Language understanding or visual/video/3D/audio generation & representation learning",
+       "p": 0.2
+      },
+      {
+       "text": "Robotics, embodied AI in physical/3D simulation, or reinforcement learning control policies",
+       "p": 0.08
+      },
+      {
+       "text": "AI for Science (biology, chemistry, weather, PDEs), tabular/graph/time-series, or pure ML theory/optimization",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What is the main technical stage or methodological locus of the contribution in paper B?",
+     "options": [
+      {
+       "text": "Inference-time framework, agent harness/scaffolding, test-time compute/search, or memory/context management (no weight updates required)",
+       "p": 0.3
+      },
+      {
+       "text": "Post-training: reinforcement learning (e.g., RLVR, GRPO, PPO), preference optimization, SFT, or synthetic data/environment generation for training",
+       "p": 0.28
+      },
+      {
+       "text": "Model architecture, attention/state-space mechanism, tokenization, or pretraining objective/scaling",
+       "p": 0.18
+      },
+      {
+       "text": "Model efficiency & systems: quantization, pruning, distillation, speculative decoding, KV-cache compression, or distributed systems",
+       "p": 0.11
+      },
+      {
+       "text": "Benchmark, dataset, evaluation methodology, or empirical/mechanistic interpretability study without proposing a new training/inference algorithm",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "Which theme best characterizes the core problem or bottleneck addressed by paper B?",
+     "options": [
+      {
+       "text": "Long-horizon execution, context length/degradation, state/memory management, or multi-step error accumulation",
+       "p": 0.3
+      },
+      {
+       "text": "Reasoning capability, exploration, credit assignment, reward design, or verification/self-correction quality",
+       "p": 0.25
+      },
+      {
+       "text": "Computational, memory, latency, or sample/data efficiency",
+       "p": 0.18
+      },
+      {
+       "text": "Safety, robustness, hallucination/factuality, alignment, security, or controllability",
+       "p": 0.12
+      },
+      {
+       "text": "Representation quality, multimodal grounding/fusion, or generation fidelity/controllability",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 1: Most papers are unrelated to A, so set relation_p with highest mass on category 5 and moderate mass on 1-4. Use Paper A as initial candidate with low p_submit (~0.07). Ask 3 orthogonal broad questions covering primary research domain/modality, type of contribution, and stage/regime (pretraining, post-training/RL, inference/test-time/harness, etc.) to rapidly narrow down B regardless of relation to A.",
+   "guide_reason": "The target paper is a benchmark (LoopArena) rather than an inference harness algorithm, evaluating models as runtime controllers in the same multi-round long-horizon agent control setting as the context paper.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    5,
+    1
+   ],
+   "cost": 9.708488777406817,
+   "K": 9.708488777406817,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "A benchmark and evaluation framework for long-horizon autonomous LLM/VLM agents operating on realistic computer-use workflows (such as coupled GUI and CLI desktop tasks), designed to evaluate multi-step execution, cross-application state management, and trajectory compliance.",
+    "findings": [
+     "Frontier models and agent harnesses struggle significantly as task horizon, cross-interface coordination, and state-tracking complexity increase.",
+     "Fine-grained or trajectory-aware evaluation reveals failure modes such as partial completion, shortcutting, and self-assessment errors missed by binary end-state checks.",
+     "Performance varies substantially across agent scaffolds/harnesses and task domains."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What is the primary form of Paper B's contribution?",
+     "options": [
+      {
+       "text": "A new benchmark / task suite and execution environment for evaluating long-horizon agents",
+       "p": 0.55
+      },
+      {
+       "text": "An empirical, diagnostic, or scaling study analyzing why/how long-horizon agents fail or how harnesses/contexts behave",
+       "p": 0.25
+      },
+      {
+       "text": "A new evaluation methodology, judge, or verifier framework applied to existing agent benchmarks/trajectories",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What best describes the task environment and action interface studied in Paper B?",
+     "options": [
+      {
+       "text": "Coupled / hybrid GUI and CLI (terminal/code + desktop applications) workflows in a unified computer environment",
+       "p": 0.32
+      },
+      {
+       "text": "Software engineering, repository-level coding, or pure CLI / terminal / DevOps environments",
+       "p": 0.26
+      },
+      {
+       "text": "Primarily GUI desktop, OS, or web-browser tasks (without coupling CLI as the defining theme)",
+       "p": 0.18
+      },
+      {
+       "text": "Multi-session, interactive, enterprise/productivity, or deep-research tool-use workflows (APIs, files, databases, or user interaction)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How is task performance or agent behavior primarily measured or judged in Paper B?",
+     "options": [
+      {
+       "text": "Programmatic / rule-based / unit-test verification of environment end-states, artifacts, or checkpoints",
+       "p": 0.34
+      },
+      {
+       "text": "Hybrid or LLM/VLM-as-a-judge evaluation (e.g., rubric-based, trajectory-aware, or combining artifact inspection with process compliance)",
+       "p": 0.34
+      },
+      {
+       "text": "Human-time / horizon-length scaling metrics, survival/reliability curves, or step-level error/context diagnostics",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which distinguishing structural aspect is most central to Paper B's tasks or analysis?",
+     "options": [
+      {
+       "text": "Interleaving/weaving multiple applications, modalities, or GUI+CLI interfaces within single complex real-world workflows",
+       "p": 0.28
+      },
+      {
+       "text": "Evolving tasks over time/sessions: persistent memory, sequential task dependencies, specification changes, or lifelong/continual workspace state",
+       "p": 0.24
+      },
+      {
+       "text": "Controlled scaling or Controlled stress-testing of task horizon, step count, distraction/noise, or context length",
+       "p": 0.22
+      },
+      {
+       "text": "Comparing or dissecting agent harnesses/scaffolds, tool boundaries, context compaction, or human-time-calibrated professional tasks",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B addresses long-horizon LLM/VLM real-world agents (same problem/setting as Paper A) and contributes a benchmark, evaluation framework, or empirical study rather than a new algorithm. Notice Paper A evaluates on WeaveBench (coupled GUI+CLI workflows with trajectory-aware judging), OSWorld 2.0, and Terminal-Bench 2.1, or B could be a systematic empirical study of long-horizon agent failure modes, context degradation, or harness designs. I will ask orthogonal questions on: (1) exact contribution type, (2) task environment/interface structure, (3) evaluation/grading methodology, and (4) core novelty or diagnostic focus.",
+   "guide_reason": "The candidate currently focuses on coupled GUI+CLI agents rather than isolating models as runtime controllers over a fixed coding worker via Evidence Packets and Loop Contracts, so submit is false. Q1 and Q4 require None of the above because the benchmark evaluates runtime loop controllers rather than full long-horizon agents or harness comparisons, while Q2 is software engineering/coding and Q3 uses programmatic/unit-test verification.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    2,
+    1,
+    5
+   ],
+   "cost": 10.509537452407702,
+   "K": 20.21802622981452,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "A benchmark and empirical evaluation study of long-horizon LLM coding/CLI agents in software engineering or terminal environments, using programmatic test-based verification to measure how agent performance degrades over extended task horizons, multi-step repository evolution, or growing context demands.",
+    "findings": [
+     "Frontier LLM agents degrade substantially as task horizon, step count, or repository complexity increases, even when single-step coding capability is high.",
+     "Context accumulation, state-tracking errors, and early architectural or execution mistakes compound across long-horizon trajectories.",
+     "Controlled programmatic evaluation across task horizons or intermediate checkpoints reveals distinct failure modes and scaling trends across models and agent scaffolds."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which exact category best describes Paper B's primary contribution?",
+     "options": [
+      {
+       "text": "A new static curated benchmark / task suite of real-world or expert-authored long-horizon coding or CLI tasks",
+       "p": 0.3
+      },
+      {
+       "text": "An automated / scalable task-generation or environment-synthesis pipeline that creates controllable or verifiable long-horizon coding/CLI tasks",
+       "p": 0.25
+      },
+      {
+       "text": "An empirical, diagnostic, or scaling study (e.g., measuring time-horizon laws, harness/scaffolding design choices, or context-management failures) primarily on existing or adapted benchmarks",
+       "p": 0.22
+      },
+      {
+       "text": "A new evaluation methodology or re-framing of existing benchmarks (e.g., transforming isolated tasks into sequential/lifelong/stateful sessions or adding fine-grained checkpoint/rubric metrics)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary nature of the tasks in Paper B?",
+     "options": [
+      {
+       "text": "Sequential / continual / multi-commit repository evolution where an agent handles a stream of ordered features, PRs, or issues in a persistent codebase",
+       "p": 0.26
+      },
+      {
+       "text": "Building complete software repositories, applications, or systems from scratch (zero-to-one specification-to-repo development)",
+       "p": 0.2
+      },
+      {
+       "text": "Single-goal but large-scale modifications in existing repositories (e.g., multi-file refactoring, feature implementation, migration, or multi-PR git histories)",
+       "p": 0.22
+      },
+      {
+       "text": "Terminal / CLI / DevOps / system-administration or containerized command-line workflows (such as Terminal-Bench-style environments)",
+       "p": 0.18
+      },
+      {
+       "text": "Synthetic or algorithmic state-tracking / procedural coding tasks designed specifically to isolate horizon length and error compounding",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the central conceptual focus or defining crux of Paper B?",
+     "options": [
+      {
+       "text": "Quantifying maximum solvable task horizon (e.g., human time-equivalent duration or step count) and analyzing why/when agents fail as horizon grows",
+       "p": 0.24
+      },
+      {
+       "text": "Cross-task state persistence, technical debt, or regression accumulation when an agent repeatedly modifies the same evolving environment/repository over time",
+       "p": 0.24
+      },
+      {
+       "text": "Comparing or dissecting agent harness / context-management / memory / sub-agent / compaction strategies under controlled long-horizon settings",
+       "p": 0.2
+      },
+      {
+       "text": "Composing or chaining simpler verifiable subtasks/commits into arbitrarily long or difficulty-tunable long-horizon tasks",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Paper B addresses long-horizon agent execution in software engineering / repository-level coding / CLI environments, evaluated via programmatic/unit-test verification, and falls under benchmark/dataset, evaluation methodology, or empirical study rather than a new training/inference algorithm. Because Q5 and Q8 hit 'None of the above', we should cleanly partition: (1) exact contribution type (new benchmark vs synthesis pipeline vs empirical study vs evaluation framework), (2) how tasks originate/are structured (sequential multi-task repo evolution vs from-scratch repo building vs GitHub commit/PR history vs synthetic/controllable generation vs sysadmin/CLI containers), and (3) the core conceptual crux/phenomenon.",
+   "guide_reason": "LoopArena introduces a new benchmark and evaluation methodology built upon tasks from existing coding benchmarks (SlopCodeBench and BeyondSWE), while neither the specific task categories in Q2 nor the conceptual focuses in Q3 capture its core mechanism of isolating models as runtime controllers over a fixed coding worker.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    6,
+    5
+   ],
+   "cost": 9.261266399245649,
+   "K": 29.47929262906017,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "An evaluation methodology and benchmark transformation for long-horizon software engineering and CLI coding agents that converts isolated repository/terminal tasks into persistent, multi-step or sequential coding evaluations verified programmatically via unit tests and environment state.",
+    "findings": [
+     "Agents that perform strongly on standard single-task software engineering benchmarks degrade sharply as task horizon, sequential task count, or persistent state complexity grows.",
+     "Accumulated repository state changes, regressions across earlier requirements, and context growth become primary bottlenecks over long horizons.",
+     "Fine-grained programmatic verification of intermediate and cumulative test suites reveals failure dynamics invisible in isolated single-issue evaluations."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "How does Paper B construct or transform existing tasks to create its long-horizon evaluation?",
+     "options": [
+      {
+       "text": "Chaining or sequencing multiple issues/PRs/commits sequentially within the same persistent repository or environment state (continual / multi-task / evolutionary repo progression)",
+       "p": 0.34
+      },
+      {
+       "text": "Merging or bundling multiple independent or related tasks/bugs into a single composite task or multi-objective prompt",
+       "p": 0.16
+      },
+      {
+       "text": "Building repositories from scratch or completing large feature/module implementations via decomposed milestones/checkpoints extracted from real repos",
+       "p": 0.16
+      },
+      {
+       "text": "Injecting Controlled perturbations, distractions, noisy context, or environment changes/drift into existing benchmark tasks to test horizon scaling",
+       "p": 0.12
+      },
+      {
+       "text": "Re-evaluating existing single-task benchmarks under varied step/token/time budgets, resume/reset protocols, or harness configurations without altering task definitions",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which existing benchmark family or source data is primarily adapted, extended, or analyzed in Paper B?",
+     "options": [
+      {
+       "text": "SWE-bench (or SWE-bench Verified / Lite / Multimodal / Live) GitHub issue-resolution tasks",
+       "p": 0.42
+      },
+      {
+       "text": "Terminal-Bench or Dockerized CLI / shell / system-administration task suites",
+       "p": 0.18
+      },
+      {
+       "text": "Commit history / git logs of real open-source repositories (outside SWE-bench's issue-PR pairs, e.g., chronological commit sequences or release histories)",
+       "p": 0.16
+      },
+      {
+       "text": "Synthetic or procedurally generated coding/CLI tasks with controllable horizon length or state dependencies",
+       "p": 0.1
+      },
+      {
+       "text": "Multiple heterogeneous agent benchmarks jointly (e.g., combining coding, terminal, and other agent suites under one unified protocol)",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What specific long-horizon dimension or failure dynamic is the primary focus of Paper B's evaluation metrics and analysis?",
+     "options": [
+      {
+       "text": "Cross-task regression, technical debt, or breaking previously passed tests/features while solving subsequent tasks in a persistent codebase",
+       "p": 0.3
+      },
+      {
+       "text": "Context-window pollution, memory management, or session boundary handling across multi-turn / multi-session agent trajectories",
+       "p": 0.22
+      },
+      {
+       "text": "Scaling laws or survival/reliability curves as a function of task horizon length, human completion time, or number of sequential steps/subtasks",
+       "p": 0.2
+      },
+      {
+       "text": "Partial progress vs. end-to-end completion measured via fine-grained intermediate checkpoints, sub-tests, or milestone rubrics",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "How is the agent's context or memory treated across the long-horizon evaluation in Paper B?",
+     "options": [
+      {
+       "text": "A single continuous conversation/trajectory (possibly with standard compaction/summarization or memory tools) spanning the entire horizon",
+       "p": 0.32
+      },
+      {
+       "text": "Fresh or reset agent sessions per sequential task/stage while the underlying codebase/environment state persists across tasks (comparing stateful vs. stateless repo)",
+       "p": 0.28
+      },
+      {
+       "text": "Explicit comparison across multiple context/memory regimes (e.g., continuous context vs. session reset vs. external memory/handover notes)",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q1-Q9 confirm B addresses long-horizon software engineering / repository coding / CLI agents via a new evaluation methodology or re-framing of existing benchmarks, verified programmatically via unit tests / environment state, without proposing a new training/inference algorithm. Since Q10 and Q11 returned None of the above, I must pinpoint: (1) how existing tasks/repositories are transformed into long-horizon evaluations, (2) what base benchmark/source is adapted, (3) what key failure mode or phenomenon is exposed, and (4) how horizon length or state persistence is operationalized.",
+   "guide_reason": "The generator is currently pursuing a continual/sequential SWE-bench task-chaining hypothesis, whereas the target benchmarks models as runtime Controllers managing a fixed coding Worker via structured Loop Contracts and Reporter Evidence Packets across SlopCodeBench and BeyondSWE tasks (full tasks, slices, and frozen 4-way choices). Every concrete option in Q1-Q4 mischaracterizes the benchmark construction, source suites, focus, and two-agent architecture, so 'None of the above' is required for all four.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    6,
+    5,
+    4
+   ],
+   "cost": 12.227050683907736,
+   "K": 41.7063433129679,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "An evaluation methodology and benchmark re-framing for long-horizon software engineering and CLI coding agents, using programmatic unit-test verification of environment states and artifacts to measure how agent performance scales or degrades over extended task horizons.",
+    "findings": [
+     "Standard isolated single-task benchmarks overestimate agent capability on realistic long-horizon software engineering workflows.",
+     "Programmatic verification across extended horizons reveals systematic degradation due to state accumulation, regressions, or compounding errors.",
+     "Scaling compute, context, or backbone capability yields distinct trends on short-horizon accuracy versus sustained long-horizon reliability."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "In Paper B's evaluation setup, what is the temporal/structural organization of a single evaluation episode?",
+     "options": [
+      {
+       "text": "A sequential stream of multiple tasks, commits, PRs, or user requests executed consecutively in a persistent, evolving codebase or container environment",
+       "p": 0.35
+      },
+      {
+       "text": "A single complex task (e.g., building a repo/system from scratch or a large feature/migration) evaluated via multiple intermediate checkpoints, milestones, or fine-grained test suites",
+       "p": 0.25
+      },
+      {
+       "text": "Standard single-task episodes where the evaluation systematically varies environment conditions, context/history injection, perturbations, budgets, or scaffold configurations",
+       "p": 0.22
+      },
+      {
+       "text": "Parameterized or procedurally scalable tasks whose horizon length, compositional depth, or number of required steps can be dialed continuously",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the primary raw source of the software/CLI tasks and tests used in Paper B?",
+     "options": [
+      {
+       "text": "Real-world GitHub repositories and their commit histories, pull requests, issues, and regression test suites (including SWE-bench-style or commit-history repos)",
+       "p": 0.42
+      },
+      {
+       "text": "Existing CLI/terminal or coding agent benchmarks (such as Terminal-Bench, SWE-bench, InterCode, BigCodeBench, or HumanEval/MBPP) directly re-packaged or re-protocolized",
+       "p": 0.25
+      },
+      {
+       "text": "Procedurally generated, synthetic, or controlled algorithmic/state-tracking/software environments designed for exact controllability",
+       "p": 0.15
+      },
+      {
+       "text": "Expert-authored end-to-end software projects, specifications, or DevOps/sysadmin scenarios written specifically for the study",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What is the main analytical concept, metric, or phenomenon that Paper B introduces or centers its study around?",
+     "options": [
+      {
+       "text": "Software evolution, technical debt, or regression: maintaining prior functionality (pass-to-pass / non-regression) while implementing new features or fixes over time",
+       "p": 0.28
+      },
+      {
+       "text": "Quantitative horizon scaling laws: modeling success probability as a function of task length/human-time/step count, step-level error rates, or pass@k / compute scaling",
+       "p": 0.24
+      },
+      {
+       "text": "Disentangling context/memory/harness effects from model capability (e.g., context rot, compaction/resetting, trajectory handoffs, or scaffold ablations)",
+       "p": 0.22
+      },
+      {
+       "text": "Benchmark validity, contamination, test-suite leakage, reward hacking, or grading flaws in existing coding/CLI evaluations",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How do agents interact with prior history or trajectories during Paper B's evaluation?",
+     "options": [
+      {
+       "text": "Agents operate on the mutated workspace/codebase left by their own previous steps/tasks, while chat context may be reset, compacted, or managed per task/turn",
+       "p": 0.34
+      },
+      {
+       "text": "Agents run one continuous multi-turn agent loop until completion, timeout, or context exhaustion (standard agent harness execution)",
+       "p": 0.28
+      },
+      {
+       "text": "Evaluation explicitly compares or manipulates trajectory handoffs, partial-trajectory resumption, or synthetic/corrupted prior histories",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Paper B addresses long-horizon SWE/coding/CLI agents via an evaluation methodology or re-framing of existing benchmarks, using programmatic/unit-test verification, without proposing a new training/inference algorithm. Since prior 'None of the above' options are hidden, I will ask broad, well-partitioned structural questions about (1) whether tasks run in a persistent evolving state vs isolated single tasks, (2) the source of tasks (git history/PRs vs synthetic/curated vs existing agent benchmarks), (3) the core variable manipulated or measured, and (4) how context/agent harness is handled.",
+   "guide_reason": "The benchmark draws tasks from existing coding agent benchmarks (SlopCodeBench and BeyondSWE) and re-protocolizes them into a two-agent Controller-Worker/Reporter loop-control benchmark across three execution scopes, so only Q2 option 2 holds while Q1, Q3, and Q4 require None of the above.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2,
+    5,
+    4
+   ],
+   "cost": 11.375752414262536,
+   "K": 53.08209572723044,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "An evaluation methodology and empirical study of long-horizon software engineering / CLI agents that re-protocolizes existing coding/terminal agent benchmarks with programmatic unit-test verification to systematically measure how agent performance scales or degrades over extended execution horizons.",
+    "findings": [
+     "Re-framing existing coding/CLI benchmarks under controlled long-horizon protocols reveals substantial performance degradation that standard single-task pass rates obscure.",
+     "Agent performance over extended horizons is bottlenecked by state/context degradation and multi-step error accumulation rather than single-step coding capability.",
+     "Scaling inference budgets or interaction steps yields diminishing or negative returns once agents lose track of environment or repository state."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which specific existing benchmark is the primary basis that Paper B re-packages or re-protocolizes?",
+     "options": [
+      {
+       "text": "SWE-bench (or SWE-bench Verified / Lite / Multimodal)",
+       "p": 0.35
+      },
+      {
+       "text": "Terminal-Bench (or InterCode / bash / OS CLI benchmarks)",
+       "p": 0.22
+      },
+      {
+       "text": "Function/file-level coding benchmarks (e.g., HumanEval, MBPP, BigCodeBench, LiveCodeBench, ClassEval)",
+       "p": 0.15
+      },
+      {
+       "text": "A combination of multiple distinct coding/CLI agent benchmarks evaluated under one unified protocol",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How does Paper B's evaluation protocol structurally modify or run the underlying benchmark tasks?",
+     "options": [
+      {
+       "text": "Combines or chains multiple tasks/issues into sequential, multi-task, or persistent stateful sessions within a shared environment/repo",
+       "p": 0.25
+      },
+      {
+       "text": "Keeps each benchmark task isolated as a single episode, but modifies the environment, task specification, starter state, or evaluation checkpoints/tests",
+       "p": 0.25
+      },
+      {
+       "text": "Keeps each benchmark task isolated and unmodified, varying or intervening on the agent harness, context/memory, step/token budget, or interruptions/resumptions",
+       "p": 0.25
+      },
+      {
+       "text": "Composes or synthesizes larger/harder composite tasks (e.g., from commits, PR sequences, or full repo build-from-scratch) out of existing tasks/repos",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the primary independent variable or condition systematically varied or controlled in Paper B's experiments?",
+     "options": [
+      {
+       "text": "Task horizon / complexity (e.g., number of chained tasks/commits, human time-to-solve, lines/files changed, or subgoal count)",
+       "p": 0.28
+      },
+      {
+       "text": "Test-time compute / interaction budget (e.g., max turns/steps, token budget, wall-clock time, or parallel rollouts)",
+       "p": 0.22
+      },
+      {
+       "text": "Context, history, or environment perturbations (e.g., context length/compaction, injected noise/distractors, interruptions/handoffs, or dynamic requirement changes)",
+       "p": 0.25
+      },
+      {
+       "text": "Agent scaffold / memory / tool design choices compared across a fixed long-horizon protocol",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What best characterizes the central focus of Paper B's main metrics and findings?",
+     "options": [
+      {
+       "text": "Scaling laws or quantitative curves relating solve rate to horizon length, human completion time, or compute/token budget",
+       "p": 0.25
+      },
+      {
+       "text": "Regression / side-effect / state-corruption analysis (e.g., breaking previously passing tests/tasks, technical debt, or irreversible environment damage)",
+       "p": 0.25
+      },
+      {
+       "text": "Fine-grained partial-progress, subgoal/checkpoint, or trajectory-level diagnosis of where and why agents stall, loop, or fail",
+       "p": 0.25
+      },
+      {
+       "text": "Memory, context-rot, or cross-session transfer/handoff fidelity (e.g., resuming work, retaining project knowledge, or compaction loss)",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Paper B addresses long-horizon software/CLI agents via a new evaluation methodology/re-protocolization of existing coding or CLI agent benchmarks (e.g., SWE-bench, Terminal-Bench, InterCode, BigCodeBench, HumanEval/MBPP) using programmatic/unit-test verification, without proposing a new training/inference algorithm. Because prior 'None of the above' options are hidden, I will ask four clean partitioning questions covering: (1) which exact benchmark is re-protocolized, (2) how individual tasks or episodes are structurally modified, (3) what horizon/resource variable is controlled or scaled, and (4) the primary empirical phenomenon discovered.",
+   "guide_reason": "LoopArena combines two distinct benchmarks (SlopCodeBench and BeyondSWE) under one unified protocol (Q1=4), while its core design\u2014holding a coding Worker fixed to benchmark different LLM Controllers across three execution scopes (frozen contract choice, intermediate task slice, full task)\u2014is not captured by any concrete option in Q2, Q3, or Q4.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    5,
+    5,
+    5
+   ],
+   "cost": 12.468861818654014,
+   "K": 65.55095754588446,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "An evaluation methodology and unified protocol for long-horizon software engineering and CLI/terminal agents that re-packages tasks from multiple existing coding and terminal benchmarks under standardized programmatic verification to systematically measure long-horizon agent reliability, state/context management, and scaffold-versus-model behavior.",
+    "findings": [
+     "Evaluating diverse coding and CLI benchmarks under a single unified long-horizon protocol reveals failure modes obscured by standard isolated single-task benchmark evaluations.",
+     "Agent performance over extended horizons depends critically on execution harness and context/state management choices in addition to raw backbone model capability.",
+     "Standardizing programmatic verification and execution budgets across benchmarks alters relative rankings and exposes systematic degradation as horizon increases."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What is the primary subject of comparison or evaluation under Paper B's unified protocol?",
+     "options": [
+      {
+       "text": "Agent harnesses, scaffolds, or context/memory management strategies (e.g., compaction, summarization, sub-agents, state files) holding models controlled",
+       "p": 0.28
+      },
+      {
+       "text": "Frontier LLMs evaluated under a standardized/unified agent harness to measure intrinsic model long-horizon capability (e.g., time-horizon or step scaling)",
+       "p": 0.25
+      },
+      {
+       "text": "Agent trajectories, checkpoints, or failure modes (diagnostic/taxonomy/predictability analysis of existing or collected runs)",
+       "p": 0.17
+      },
+      {
+       "text": "Multi-agent / handoff / human-or-simulator interaction protocols (e.g., session handoffs, mid-task updates, collaborative roles)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "How does Paper B's unified protocol define or operationalize the 'long-horizon' aspect using the combined benchmarks?",
+     "options": [
+      {
+       "text": "Chaining, batching, or interleaving multiple benchmark tasks into one shared persistent environment or continuous multi-task session",
+       "p": 0.24
+      },
+      {
+       "text": "Keeping tasks individual/isolated, but selecting, stratifying, or scaling tasks by horizon length (human completion time, steps, tokens, or timeout/compute budgets)",
+       "p": 0.24
+      },
+      {
+       "text": "Splitting or interrupting execution across sessions/contexts (e.g., context resets, handoffs, resume-from-state, or compaction boundaries)",
+       "p": 0.2
+      },
+      {
+       "text": "Modifying task specifications or environments (e.g., underspecified prompts, evolving requirements, injected faults/noise, or decomposed sub-checkpoints)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "Which specific benchmarks are combined in Paper B's unified evaluation suite?",
+     "options": [
+      {
+       "text": "SWE-bench (or variants like Verified/Pro/Multilingual) combined with Terminal-Bench",
+       "p": 0.3
+      },
+      {
+       "text": "Multiple SWE-bench variants / repo-coding benchmarks only (e.g., SWE-bench, SWE-Gym, Multi-SWE-bench, Commit0, PaperBench, etc., without Terminal-Bench)",
+       "p": 0.18
+      },
+      {
+       "text": "A broad suite of 3+ heterogeneous coding, CLI, cybersecurity/CTF, ML engineering, or research benchmarks (e.g., SWE-bench, Cybench, MLE-bench, GAIA/InterCode/etc.)",
+       "p": 0.25
+      },
+      {
+       "text": "Small function/file coding benchmarks (e.g., HumanEval, MBPP, BigCodeBench, LiveCodeBench) combined into larger workflows",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "What is the headline takeaway or central empirical finding of Paper B?",
+     "options": [
+      {
+       "text": "Existing context management / compaction / memory methods fail to prevent degradation (or provide surprisingly small/inconsistent gains) compared to simple baselines or fresh resets",
+       "p": 0.22
+      },
+      {
+       "text": "A quantitative law or metric (e.g., 50%-success horizon, step-wise hazard/survival rate, or compute-horizon frontier) governs when and why agents fail over long horizons",
+       "p": 0.22
+      },
+      {
+       "text": "Harness/scaffold design (or tool/environment configuration) accounts for variance comparable to or larger than model differences, confounding standard leaderboards",
+       "p": 0.2
+      },
+      {
+       "text": "Agents struggle severely with cross-task / cross-session state persistence, collateral side effects, or handoffs even when they easily solve each task in isolation",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Paper B addresses long-horizon coding/CLI agent execution via a new evaluation methodology/unified protocol combining multiple existing coding/CLI benchmarks (e.g. SWE-bench, Terminal-Bench, etc.) verified programmatically, without proposing a new training/inference algorithm. Since prior specific guesses hit 'None of the above', I should partition the space cleanly across: (1) what the unified protocol specifically changes or standardizes vs stock benchmarks, (2) what main subject/system component is being evaluated/compared, (3) how task horizon is operationalized/measured, and (4) the core empirical thesis.",
+   "guide_reason": "The benchmark evaluates models specifically as runtime loop controllers over a fixed coding worker across three execution scopes (single contract choice, intermediate slice, full task) on SCBench and BeyondSWE, so options in Q1, Q2, and Q4 do not capture the core setup or findings while Q3 option 2 matches repo/project coding benchmarks without Terminal-Bench.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    2,
+    5
+   ],
+   "cost": 9.939668100917245,
+   "K": 75.4906256468017,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "An evaluation methodology and unified protocol for long-horizon repository-level coding agents that combines multiple existing software-engineering benchmarks under standardized programmatic test verification to measure long-horizon agent execution behavior.",
+    "findings": [
+     "Evaluating repository-level coding agents under a unified long-horizon protocol across multiple existing coding benchmarks reveals systematic performance dynamics masked by isolated single-benchmark evaluations.",
+     "Long-horizon execution bottlenecks emerge consistently across repository-level software engineering tasks as task complexity, duration, or state management demands grow."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which group best matches the specific existing repo-coding benchmarks combined in Paper B's evaluation?",
+     "options": [
+      {
+       "text": "Benchmarks spanning different task granularities/horizons (e.g., SWE-bench / SWE-bench Verified paired with longer-horizon repo builds like Commit0, FeatureBench, PaperBench, SWE-Lancer, or RepoBench)",
+       "p": 0.35
+      },
+      {
+       "text": "Multiple variants within the SWE-bench family specifically (e.g., SWE-bench Verified, SWE-bench Lite, SWE-bench Multimodal, SWE-bench Multilingual, Multi-SWE-bench, SWE-rebench, or SWE-Gym)",
+       "p": 0.3
+      },
+      {
+       "text": "Code generation and repo-level benchmarks pairing function/file-level tasks (e.g., HumanEval, MBPP, BigCodeBench, LiveCodeBench) with repo-level tasks (e.g., SWE-bench)",
+       "p": 0.15
+      },
+      {
+       "text": "Agentic software/ML engineering benchmarks including ML/research repo tasks (e.g., MLE-bench, ScienceAgentBench, MLAgentBench, PaperBench, CORE-Bench alongside SWE-bench)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How does Paper B's unified protocol execute tasks compared to standard isolated single-task SWE-bench runs?",
+     "options": [
+      {
+       "text": "Tasks are still run individually in isolated containers, but standardized under a unified harness/environment, budget/horizon metric, or diagnostic instrumentation across benchmarks",
+       "p": 0.28
+      },
+      {
+       "text": "Multiple tasks on the same repository (or across repos) are executed sequentially in one persistent workspace/environment where earlier edits, git state, or side effects carry over",
+       "p": 0.24
+      },
+      {
+       "text": "Tasks are modified, composed, perturbed, or interrupted during execution (e.g., changing requirements, injected bugs/regressions, partial trajectories, human/reviewer feedback, or environment resets)",
+       "p": 0.2
+      },
+      {
+       "text": "Multiple tasks or subtasks are interleaved, batched, or worked on concurrently / across multi-session or multi-agent handoffs",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "What is the primary target of comparison or scientific question investigated using this unified protocol?",
+     "options": [
+      {
+       "text": "Comparing context-management, memory, compaction, summarization, or state-tracking mechanisms in long-horizon coding agents",
+       "p": 0.24
+      },
+      {
+       "text": "Quantifying scaling laws, task-horizon limits (e.g., human-time / step / token horizon), or test-time compute scaling across frontier models",
+       "p": 0.22
+      },
+      {
+       "text": "Comparing agent scaffolds / harnesses / toolsets vs. underlying LLM backbones (disentangling harness design from model capability)",
+       "p": 0.2
+      },
+      {
+       "text": "Diagnosing failure modes, trajectory dynamics, self-correction/recovery, regression/breakage of existing tests, or evaluation/benchmark flaws (e.g., weak tests, leakage, overfitting)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "Which quantitative metric or analytical construct is most central to Paper B's evaluation framework?",
+     "options": [
+      {
+       "text": "Time-horizon / complexity-horizon metrics (e.g., 50% completion horizon in human hours, LOC/files touched, or step count vs. solve rate curves)",
+       "p": 0.22
+      },
+      {
+       "text": "Sequential / continual metrics (e.g., retention/regression rate on previously solved tests, cumulative pass rate, forward/backward transfer, or workspace degradation over k tasks)",
+       "p": 0.22
+      },
+      {
+       "text": "Fine-grained intermediate progress, milestone/subgoal checkpoints, trajectory efficiency, or cost/token-normalized solve rates",
+       "p": 0.2
+      },
+      {
+       "text": "Reliability, consistency, or verification gap metrics (e.g., pass^k vs. pass@k, false-positive patches under stricter tests, or self-verification accuracy)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Paper B addresses long-horizon software engineering / repo-coding agents via a new evaluation methodology / unified protocol combining multiple existing repo-coding benchmarks (without Terminal-Bench), verified by programmatic unit tests, without proposing a new training/inference algorithm. Because many prior hypotheses failed, we must broaden and partition the space systematically across: (1) what the unified protocol changes about task execution/evaluation, (2) which repo-coding benchmarks are combined, (3) what dimension/subject is evaluated, and (4) what main metric or analytical lens defines the paper.",
+   "guide_reason": "The candidate still assumes a generic unified multi-benchmark harness rather than LoopArena's fixed-Worker/Reporter/Controller loop-engineering benchmark across Type I/II/III scopes, and all concrete options in Q1-Q4 misstate the source benchmarks, execution protocol, comparison target, and central metrics.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "cost": 11.667933165755846,
+   "K": 87.15855881255754,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "An evaluation methodology and unified protocol for long-horizon repository-level software engineering agents that combines multiple existing repo-coding / SWE-bench-style benchmarks under programmatic unit-test verification to systematically measure long-horizon agent execution, state management, and scaling behavior.",
+    "findings": [
+     "Unifying multiple repository-level coding benchmarks under a standardized long-horizon evaluation protocol exposes systematic reliability bottlenecks as task horizon and complexity grow.",
+     "Programmatic verification across the unified suite reveals distinct long-horizon failure dynamics and performance gaps across frontier models and agent scaffolds."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "In Paper B's unified protocol, how many original benchmark task instances are involved in a single agent evaluation episode/session?",
+     "options": [
+      {
+       "text": "Exactly one original benchmark task per isolated episode (tasks are not chained or merged together across an episode)",
+       "p": 0.42
+      },
+      {
+       "text": "Multiple distinct tasks/issues/commits executed sequentially or concurrently within a persistent/shared repository, workspace, or agent memory session",
+       "p": 0.35
+      },
+      {
+       "text": "One original task decomposed or restructured into multi-stage checkpoints, sub-tasks, or multi-turn user/reviewer interactions",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How does Paper B treat the underlying task prompts and repository states from the source benchmarks?",
+     "options": [
+      {
+       "text": "Source tasks, prompts, and initial repos are kept essentially intact; the protocol standardizes execution budgets, harnesses, logging, or statistical/horizon analysis over them",
+       "p": 0.36
+      },
+      {
+       "text": "Repository states evolve, accumulate changes/regressions, or have more code removed/reverted so the agent faces a larger or stateful engineering scope",
+       "p": 0.28
+      },
+      {
+       "text": "Task specifications/prompts or interaction rules are modified (e.g., underspecified/ambiguous instructions, changing requirements, code review feedback, or hidden environment perturbations)",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the central scientific construct or primary evaluation target of Paper B?",
+     "options": [
+      {
+       "text": "Quantifying effective task horizon / scaling laws (e.g., success rate as a function of human time, intrinsic task complexity, token/step/compute budget, or trajectory length)",
+       "p": 0.3
+      },
+      {
+       "text": "Benchmarking frontier LLMs or agent scaffolds on continual/lifelong repo maintenance, cross-task memory, or regression-free multi-step evolution",
+       "p": 0.28
+      },
+      {
+       "text": "Diagnosing internal trajectory failure modes, context degradation/rot, state-tracking drift, or verification/test-gaming gaps in long-horizon coding runs",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "What distinguishes the set of existing repo-coding benchmarks combined in Paper B?",
+     "options": [
+      {
+       "text": "They span different task granularities/horizons of repo coding (e.g., localized bug fixes like SWE-bench combined with larger feature implementation, from-scratch repo building, or ML/scientific repo benchmarks)",
+       "p": 0.42
+      },
+      {
+       "text": "They are multiple issue-resolution / PR benchmarks across different languages, repository collections, or temporal splits (e.g., SWE-bench Verified, SWE-bench Multilingual/Multi, SWE-bench Live, SWE-Gym, SWE-rebench)",
+       "p": 0.34
+      },
+      {
+       "text": "They pair code-generation/issue-fixing benchmarks with debugging, code-review, refactoring, test-generation, or security/vulnerability repo benchmarks",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Paper B addresses long-horizon repo-level software engineering agents via a new evaluation methodology/unified protocol built on multiple existing repo-coding/SWE-style benchmarks (without Terminal-Bench), verified by programmatic unit tests, without proposing a new training/inference algorithm. Because prior narrow guesses hit None-of-the-above, I will use clean, near-exhaustive structural partitions across four orthogonal axes: (1) task cardinality/granularity per episode, (2) how original benchmark instances are modified vs. kept intact, (3) primary object/axis of evaluation (models vs. memory/harnesses vs. time-horizon/scaling laws vs. trajectory/reliability analysis), and (4) the mix of repo-coding benchmark types combined.",
+   "guide_reason": "Each evaluation run operates on a single isolated benchmark task (either full task, prepared intermediate slice, or single frozen control point) without chaining tasks, while the core construct\u2014benchmarking models as runtime loop Controllers over a fixed coding Worker across SCBench and BeyondSWE\u2014is not captured by the options in Q2-Q4.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    4,
+    4,
+    4
+   ],
+   "cost": 10.498008164313532,
+   "K": 97.65656697687108,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 10,
+   "candidate": {
+    "setting_and_object": "An evaluation methodology and unified benchmark protocol for long-horizon software engineering / repository-level coding agents that re-protocolizes tasks drawn from multiple existing repo-coding benchmarks into isolated single-task episodes verified programmatically via unit tests, systematically measuring long-horizon execution reliability, context/state management, and multi-step degradation.",
+    "findings": [
+     "Unified evaluation across multiple repository-level coding benchmarks reveals systematic long-horizon degradation patterns that standard single-benchmark pass rates obscure.",
+     "Controlled protocol analysis disentangles model capability limits from context growth, state tracking, and multi-step error accumulation bottlenecks.",
+     "Programmatic verification under the unified long-horizon protocol exposes substantial performance gaps across frontier coding models and agent scaffolds."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "In Paper B's protocol, how are the initial task prompt and initial repository state of each source benchmark task treated before the episode starts?",
+     "options": [
+      {
+       "text": "Neither the initial prompt nor the initial repository is substantially altered; the protocol operates through how the episode is executed, budgeted, managed in context, or measured",
+       "p": 0.34
+      },
+      {
+       "text": "The initial prompt/specification is modified (e.g., underspecified, withheld, decomposed, obfuscated, or augmented), while the initial repository codebase stays intact",
+       "p": 0.22
+      },
+      {
+       "text": "The initial repository/environment is modified (e.g., reverted further back, stripped of code/tests, expanded with distractor context, or pre-seeded with defects), while the prompt stays essentially standard",
+       "p": 0.2
+      },
+      {
+       "text": "Both the initial task prompt/specification and the initial repository state are modified to construct each evaluation instance",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "During a single-task episode in Paper B, what best describes the execution dynamics between start and end?",
+     "options": [
+      {
+       "text": "An uninterrupted autonomous agent session on a static task specification (evaluated at termination and/or via trajectory/checkpoint analysis)",
+       "p": 0.34
+      },
+      {
+       "text": "A multi-phase, interrupted, resumed, or handoff execution where context/session memory is reset, compacted, summarized, or transferred mid-task",
+       "p": 0.26
+      },
+      {
+       "text": "An interactive multi-turn episode where a simulated user, reviewer, or environment supplies feedback, clarifications, or evolving requirements mid-task",
+       "p": 0.2
+      },
+      {
+       "text": "An execution with controlled mid-episode perturbations or interventions (e.g., injected trajectory errors, context noise/distractors, tool failures, or forced rollbacks)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "What is the primary target of comparison or central phenomenon being evaluated across Paper B's main experiments?",
+     "options": [
+      {
+       "text": "Context-management, memory, compaction, summarization, or agent-harness strategies under long-horizon execution",
+       "p": 0.32
+      },
+      {
+       "text": "Frontier/open LLM capabilities and scaling behavior (e.g., task time-horizon scaling, token/step budget scaling, or model leaderboard rankings)",
+       "p": 0.28
+      },
+      {
+       "text": "Agent trajectory dynamics, failure modes, state-tracking breakdown, or error accumulation patterns across long-horizon runs",
+       "p": 0.22
+      },
+      {
+       "text": "Benchmark/verifier validity, test-suite quality, contamination, determinism, or evaluation-harness design choices themselves",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "What best characterizes the specific collection of existing repo-coding benchmarks unified in Paper B?",
+     "options": [
+      {
+       "text": "Multiple variants/splits within the SWE-bench family (e.g., SWE-bench Verified, Lite, Pro, Live, Multilingual, Multimodal, or SWE-rebench)",
+       "p": 0.3
+      },
+      {
+       "text": "Benchmarks spanning distinct task complexity levels or time horizons from localized bug fixes to large feature additions or full-repo synthesis (e.g., SWE-bench alongside Commit0, FeatureBench, SWE-Lancer, or Aider/BigCodeBench)",
+       "p": 0.3
+      },
+      {
+       "text": "Benchmarks covering distinct software-engineering task types such as bug fixing, feature development, refactoring, environment setup, test generation, or performance optimization",
+       "p": 0.24
+      },
+      {
+       "text": "Software-engineering benchmarks paired with ML/scientific/research repository coding benchmarks (e.g., PaperBench, MLE-bench, ScienceAgentBench, or ResearchCodeBench)",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Previous turns confirmed Paper B addresses long-horizon repo-coding agents via a new evaluation methodology/protocol combining multiple repo-coding/SWE-bench-style benchmarks, running one original task per isolated episode with programmatic unit-test verification, without proposing a new training/inference algorithm. Many prior questions hit 'None of the above', so we now use four clean, logically exhaustive partitions covering: (1) whether initial prompts vs. repos are modified, (2) the primary experimental variable/evaluation target, (3) what defines the combined repo-coding benchmark suite, and (4) the episode execution dynamics.",
+   "guide_reason": "Q2 option 2 truthfully captures the multi-cycle handoff execution where a Reporter summarizes Worker progress into an Evidence Packet for the Controller between bounded segments. For Q1, Q3, and Q4, every concrete option misstates or overclaims across the three execution scopes (Type I/II/III), the controller-vs-worker isolation target (no scaling study or harness comparison), or the source benchmarks (SlopCodeBench and BeyondSWE), requiring None of the above.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2,
+    5,
+    5
+   ],
+   "cost": 15.304522109931764,
+   "K": 112.96108908680284,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 11,
+   "candidate": {
+    "setting_and_object": "An evaluation methodology and unified protocol built on existing repository-level software engineering benchmarks (SWE-bench variants) that evaluates long-horizon coding agents under mid-task session interruptions, context resets/compaction, or session handoffs within a single task episode, testing how well agents preserve, transfer, or reconstruct task state across session boundaries verified via unit tests.",
+    "findings": [
+     "Mid-task session resets, compactions, or handoffs cause substantial performance degradation or redundant re-exploration compared to uninterrupted execution unless explicit state/handoff artifacts are maintained.",
+     "Agent success after a session boundary strongly depends on how progress, failed attempts, and repository state are captured or reconstructed across the reset."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What is the exact nature of the mid-task boundary in Paper B's evaluation protocol?",
+     "options": [
+      {
+       "text": "Session handoff / continuation: a first agent session works partway on the task and stops, and a fresh second agent session must pick up and finish the task",
+       "p": 0.35
+      },
+      {
+       "text": "Repeated periodic context resets, compactions, or sliding/summarized memory turnovers throughout a single agent's multi-session run on the task",
+       "p": 0.25
+      },
+      {
+       "text": "Mid-task task-specification shift, requirement change, code review feedback, or environment perturbation combined with a new phase/session",
+       "p": 0.14
+      },
+      {
+       "text": "Explicit separation into distinct functional phases (e.g., exploration/localization/planning session followed by a fresh-context implementation/testing session)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How is the mid-task interruption or transition point triggered or constructed in Paper B?",
+     "options": [
+      {
+       "text": "Offline pre-generated partial states/trajectories (e.g., truncating existing trajectories or applying partial patches/corruptions before launching the evaluated agent)",
+       "p": 0.26
+      },
+      {
+       "text": "Online budget-based trigger during live execution (e.g., interrupting/resetting when context tokens, step count, or turn limit hits a threshold)",
+       "p": 0.3
+      },
+      {
+       "text": "Agent-initiated or milestone-based transition (the agent itself decides when to checkpoint/compact/hand off, or transitions occur at natural workflow stages)",
+       "p": 0.2
+      },
+      {
+       "text": "Stochastic / adversarial fault injection (killing or interrupting the process/container at random or critical points to test crash/resume recovery)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Across a session reset or handoff in Paper B, what information is passed to the newly resumed/next session alongside the workspace/repository state?",
+     "options": [
+      {
+       "text": "Only the original task prompt and the modified repository/filesystem state (zero trajectory history or summary, forcing pure state reconstruction from the repo)",
+       "p": 0.22
+      },
+      {
+       "text": "A structured or unstructured handoff artifact / summary / scratchpad / git commit log explicitly written or generated to bridge sessions",
+       "p": 0.34
+      },
+      {
+       "text": "Different memory/transfer conditions are systematically compared against each other (e.g., repo-only vs. summary vs. full/compacted history)",
+       "p": 0.28
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "What is the primary goal or central Framing of Paper B's evaluation study?",
+     "options": [
+      {
+       "text": "Benchmarking 'work continuation / agent handoff'\u2014how effectively agents hand off unfinished coding tasks to another agent (same or different model) or resume partial work",
+       "p": 0.34
+      },
+      {
+       "text": "Benchmarking 'context management / compaction / long-session persistence'\u2014how coding agents cope when tasks exceed or repeatedly hit context window limits",
+       "p": 0.3
+      },
+      {
+       "text": "Diagnosing whether agents genuinely rely on accumulated conversation history versus being able to infer state directly from the codebase/environment",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q37 hit! Each episode runs a single task from multiple repo-coding benchmarks under a multi-phase, interrupted, resumed, or handoff protocol where context/session memory is reset, compacted, summarized, or transferred mid-task. Next, we pinpoint: (1) the exact mid-task transition mechanism (agent handoff vs. context reset/compaction vs. staged prompt/spec change vs. checkpoint resume), (2) how the transition point and initial state are constructed, (3) what capability/object is primarily benchmarked, and (4) the core comparative metric.",
+   "guide_reason": "All concrete options assume single-agent session handoff, compaction, or work continuation rather than benchmarking a repository-blind runtime Controller that directs a fixed coding Worker across rounds via Reporter Evidence Packets and structured Loop Contracts.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5,
+    4,
+    4
+   ],
+   "cost": 11.449443105244185,
+   "K": 124.41053219204703,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 12,
+   "candidate": {
+    "setting_and_object": "An evaluation framework and empirical study of long-horizon repository-level coding agents built by unifying multiple existing SWE-bench-style software engineering benchmarks under a multi-phase / session-interrupted execution protocol, evaluating how coding agents and context-management mechanisms handle mid-task context resets, compaction, or state handoffs verified via programmatic test suites.",
+    "findings": [
+     "Agents experience significant performance or efficiency shifts across mid-task context boundaries compared to uninterrupted single-session execution.",
+     "Workspace artifacts and structured state transfer affect recovery and task completion after context resets or compaction.",
+     "Performance trends vary systematically across models, scaffolds, and task complexity in long-horizon repository coding."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "In Paper B's single-task episode, what happens to the task specification (user prompt/requirements) or repository environment before or during execution?",
+     "options": [
+      {
+       "text": "The original benchmark task prompt and initial repo are unchanged, and no new external task requirements or environment perturbations are injected mid-task",
+       "p": 0.25
+      },
+      {
+       "text": "The task specification is split, withheld, or changed across phases (e.g., incremental/ambiguous user turns, changing requirements, follow-up feature/bug requests, or human feedback)",
+       "p": 0.28
+      },
+      {
+       "text": "The repository environment, codebase, or git history is externally mutated, corrupted, pre-modified with partial/buggy work, or updated mid-task",
+       "p": 0.22
+      },
+      {
+       "text": "The original task is decomposed beforehand into explicit sequential subtasks, milestones, or sub-issues with intermediate checkpoints",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Who or what executes the phases across the context reset, compaction, or handoff within a single task episode?",
+     "options": [
+      {
+       "text": "A single autonomous coding agent continuing its own work across context compaction, summarization, memory retrieval, or context-window resets",
+       "p": 0.35
+      },
+      {
+       "text": "Different agents, models, or specialized roles handing off work to one another (e.g., planner/coder/reviewer, strong-to-weak model handoff, or multi-agent relay)",
+       "p": 0.28
+      },
+      {
+       "text": "An autonomous agent interacting across multiple turns/sessions with a simulated human user, developer, or code reviewer",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.17
+      }
+     ]
+    },
+    {
+     "question": "What is the primary object being benchmarked, compared, or diagnosed by Paper B's evaluation protocol?",
+     "options": [
+      {
+       "text": "Frontier LLMs' intrinsic ability to solve long-horizon repo-coding tasks under this protocol (a model leaderboard / capability benchmark)",
+       "p": 0.28
+      },
+      {
+       "text": "Context-management, compaction, summarization, or external memory mechanisms/strategies for coding agents",
+       "p": 0.28
+      },
+      {
+       "text": "Production coding agent harnesses/scaffolds (e.g., Claude Code, SWE-agent, OpenHands, Codex, Cursor) or multi-agent handoff protocols",
+       "p": 0.24
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Paper B is an evaluation methodology/benchmark study (no new algorithm) on long-horizon software engineering / repo-coding agents, unifying multiple existing SWE/repo-coding benchmarks with programmatic unit-test grading. Each episode runs a single benchmark task (not chained tasks), featuring multi-phase/interrupted/resumed/handoff execution where context/session memory is reset, compacted, summarized, or transferred mid-task. Earlier questions on initial prompt/repo treatment and mid-task boundaries hit None-of-the-above, suggesting either phased/evolving requirements, partial trajectories, multi-agent/human handoffs, or specific harness-native compaction/memory mechanisms. Let's use clean, exhaustive partitions to pinpoint the exact episode structure, prompt/repo modification, and primary evaluation subject.",
+   "guide_reason": "LoopArena uses three evaluation scopes (including prepared intermediate workspaces in Type II and frozen control points in Type I, so Q1=5) in a multi-role Controller/Worker-Reporter handoff harness (Q2=2) that specifically isolates and benchmarks models as runtime Controllers rather than end-to-end coding solvers, memory mechanisms, or scaffolds (Q3=4).",
+   "submit_flag": false,
+   "answers": [
+    5,
+    2,
+    4
+   ],
+   "cost": 7.509503803151361,
+   "K": 131.9200359951984,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 13,
+   "candidate": {
+    "setting_and_object": "An evaluation methodology and unified protocol across multiple repository-level software engineering benchmarks that studies long-horizon coding execution by running each single benchmark task across multi-phase handoffs with context resets between different agents, models, or specialized roles, verified programmatically via unit tests.",
+    "findings": [
+     "Multi-phase handoffs across agents or roles expose failure modes in state transfer, partial work inheritance, and long-horizon coordination that standard monolithic single-agent SWE-bench evaluations miss.",
+     "Performance depends distinctively on both how effectively upstream agents externalize state/progress and how reliably downstream agents verify and build upon inherited repository states."
+    ]
+   },
+   "p_submit": 0.01,
+   "questions": [
+    {
+     "question": "What primarily distinguishes the multiple agents, models, or roles that hand off work within a single task episode in Paper B?",
+     "options": [
+      {
+       "text": "Different foundation models or agent scaffolds/harnesses handing off work (heterogeneous cross-model or cross-agent handoff/interoperability)",
+       "p": 0.22
+      },
+      {
+       "text": "Distinct functional software-engineering roles in a structured workflow (e.g., planner/architect, coder/implementer, tester, reviewer/auditor)",
+       "p": 0.24
+      },
+      {
+       "text": "Sequential developer 'shifts' or generational relays of peer coding agents taking over an in-progress task across session resets",
+       "p": 0.18
+      },
+      {
+       "text": "Strong/frontier vs. weak/cheaper models (e.g., architect-editor, mentor-student, or asymmetric capability routing/handoff)",
+       "p": 0.12
+      },
+      {
+       "text": "An upstream agent that introduces flaws, partial/buggy attempts, or adversarial/noisy changes paired with a downstream fixer/recovery agent",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How is a single benchmark task operationally split or transitioned from one agent/phase to the next in Paper B's protocol?",
+     "options": [
+      {
+       "text": "An upstream agent runs until a step/token/time limit or stopping point on the workspace, and the next agent inherits the modified repo to continue",
+       "p": 0.24
+      },
+      {
+       "text": "One role performs non-implementation work (e.g., exploration, localization, specification, planning, or test writing) and hands artifacts to an implementation/coding role",
+       "p": 0.22
+      },
+      {
+       "text": "Agents iterate in a multi-round feedback loop (e.g., implement -> review/test/audit -> revise) with fresh or scoped contexts per role",
+       "p": 0.18
+      },
+      {
+       "text": "The original task or target change is decomposed into sequential sub-tasks, milestones, or PR stages executed one after another",
+       "p": 0.14
+      },
+      {
+       "text": "Multiple agents work in parallel on branches/subcomponents and hand off to an integration or merge phase",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "What is the primary capability, phenomenon, or research question that Paper B's evaluation protocol is built to measure?",
+     "options": [
+      {
+       "text": "Handoff / takeover competence: both leaving helpful state/handoff artifacts as a predecessor and resuming/inheriting another agent's in-progress work",
+       "p": 0.26
+      },
+      {
+       "text": "Disentangling role-specific bottlenecks (e.g., separating planning/localization, coding, testing, and verification/review abilities across models)",
+       "p": 0.22
+      },
+      {
+       "text": "Multi-agent orchestration vs. single-agent scaling laws, token/cost efficiency, or context-degradation mitigation on long-horizon coding",
+       "p": 0.18
+      },
+      {
+       "text": "Robustness and recovery when inheriting degraded, broken, or misleading intermediate repository states from prior agent trajectories",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.19
+      }
+     ]
+    },
+    {
+     "question": "Which description best matches the specific set of existing repo-coding benchmarks unified in Paper B?",
+     "options": [
+      {
+       "text": "Long-horizon / complex SWE benchmarks beyond simple bug fixes (e.g., SWE-bench Pro, FeatureBench, Commit0, SWE-Lancer, PaperBench, Multi-SWE-bench, etc.)",
+       "p": 0.3
+      },
+      {
+       "text": "Multiple SWE-bench splits/variants focused on GitHub issue resolution (e.g., SWE-bench Verified, Lite, Live, Multilingual/Multi-SWE-bench, Multimodal)",
+       "p": 0.28
+      },
+      {
+       "text": "Complementary repo-level benchmarks spanning distinct SE activities (e.g., bug fixing + test generation + code review / feature addition / security)",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: Paper B addresses the same long-horizon agent execution/state problem as Paper A via an evaluation methodology that unifies multiple existing repository-level coding benchmarks (without Terminal-Bench), evaluated programmatically via tests. Each isolated episode runs a single original benchmark task through a multi-phase handoff/reset protocol where different agents, models, or specialized roles hand off work to one another across context resets or transfers. Next, we pinpoint: (1) how the participating agents differ, (2) how the single task is split or handed off across phases, (3) what capability/phenomenon the protocol measures, and (4) what characterizes the unified repo-coding benchmark suite.",
+   "guide_reason": "The harness pairs a varied runtime Controller (no repo access) with a fixed coding Worker and temporary Reporter in a multi-round control loop over long-horizon SWE benchmarks (SlopCodeBench and BeyondSWE), rather than peer developer shifts or standard SE waterfall roles.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    3,
+    5,
+    1
+   ],
+   "cost": 9.35829062269108,
+   "K": 141.27832661788946,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 14,
+   "candidate": {
+    "setting_and_object": "An evaluation framework and unified protocol over complex long-horizon repository-level software engineering benchmarks (such as Commit0, FeatureBench, SWE-bench Pro, or PaperBench) that evaluates LLM agents in a multi-round, role-separated iterative loop (such as lead/reviewer/manager and coding executor with fresh or scoped contexts per round) on single-task episodes verified by programmatic test suites.",
+    "findings": [
+     "Separating roles across iterative implementation and review/feedback rounds with scoped contexts reveals sharp capability differences from standard single-agent long-horizon execution.",
+     "Performance in supervisory, planning, or review roles scales differently across frontier models than raw single-agent coding execution.",
+     "Iterative multi-round feedback loops substantially alter long-horizon completion rates and failure modes across complex repository-level benchmarks."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "In Paper B's multi-round loop, which role represents the primary subject/model being benchmarked (varied across evaluated models)?",
+     "options": [
+      {
+       "text": "A supervisory / non-coding role (e.g., manager, tech lead, architect, planner, or code reviewer/auditor) paired with a fixed coding executor",
+       "p": 0.35
+      },
+      {
+       "text": "The coding / implementing agent itself, interacting with a fixed automated reviewer, judge, user simulator, or client agent",
+       "p": 0.28
+      },
+      {
+       "text": "Both / all roles together (comparing homogeneous vs. heterogeneous model teams, harnesses, or orchestration architectures)",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What are the concrete roles in Paper B's multi-round feedback loop?",
+     "options": [
+      {
+       "text": "Manager / Planner / Tech Lead (decomposes, delegates, or reviews) and Worker / Developer / Coding Sub-agent (implements)",
+       "p": 0.32
+      },
+      {
+       "text": "Developer / Author (writes code / submits PR) and Code Reviewer / Maintainer / QA Tester (critiques diffs or runs checks without editing target code)",
+       "p": 0.28
+      },
+      {
+       "text": "Client / Product Manager / User Simulator (holds full hidden requirements and gives iterative feedback) and Developer Agent",
+       "p": 0.22
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "How is the original benchmark task specification (prompt) handled in Paper B's protocol?",
+     "options": [
+      {
+       "text": "Given in full only to the lead/manager/reviewer/client role, which communicates subtasks, specs, or feedback to the coding role without exposing the raw prompt",
+       "p": 0.32
+      },
+      {
+       "text": "Transformed, decomposed, or hidden/underspecified initially (e.g., stripped into vague user requests or staged requirements revealed over rounds)",
+       "p": 0.28
+      },
+      {
+       "text": "Given directly in its original form to the implementing agent, with subsequent rounds driven by review/test/audit feedback artifacts",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Which specific long-horizon repo-coding benchmarks are included in Paper B's unified benchmark suite?",
+     "options": [
+      {
+       "text": "Includes SWE-bench Pro (or SWE-bench Verified/Live) alongside repository-from-scratch or feature benchmarks like Commit0 and/or FeatureBench",
+       "p": 0.32
+      },
+      {
+       "text": "Includes PaperBench and/or replication/research-engineering benchmarks alongside software repo benchmarks",
+       "p": 0.2
+      },
+      {
+       "text": "Includes SWE-Lancer and/or Multi-SWE-bench alongside other SWE-bench variants",
+       "p": 0.23
+      },
+      {
+       "text": "None of the above",
+       "p": 0.25
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Paper B unifies existing long-horizon complex repo-coding benchmarks (like Commit0, FeatureBench, SWE-bench Pro, PaperBench, etc.), running one original task per episode, where multiple agents/models/roles iterate in a multi-round feedback loop (implement -> review/test/audit -> revise) with fresh/scoped contexts, evaluated via programmatic unit tests. Need to pinpoint: (1) which exact roles interact in the loop, (2) whether one role is the evaluated target while other roles are fixed scaffolds/simulators, (3) how information/prompts flow between roles, and (4) the exact benchmarks unified.",
+   "guide_reason": "Q1=1 confirms the central setup of evaluating a non-coding supervisory/controlling model while holding the coding executor fixed. For Q2-Q4, the concrete options misstate the Controller/Worker/Reporter Loop-Contract protocol, the multi-scope (Type I/II/III) task handling, and the source benchmarks (SlopCodeBench and BeyondSWE), so None of the above is required.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    4,
+    4,
+    4
+   ],
+   "cost": 8.754616300987893,
+   "K": 150.03294291887735,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 15,
+   "candidate": {
+    "setting_and_object": "An evaluation framework and unified benchmark protocol over multiple complex, long-horizon repository-level software engineering benchmarks that isolates and evaluates an LLM's supervisory/management capability separately from direct code implementation. In each single-task episode, the evaluated model acts in a non-coding supervisory role (such as engineering manager, tech lead, planner, or reviewer) operating in a multi-round feedback and handoff loop with a held-fixed coding executor agent under scoped contexts, scored via programmatic test verification of the final repository state.",
+    "findings": [
+     "Evaluating diverse LLMs in the supervisory role while holding the coding executor fixed reveals distinct capability rankings and failure modes between software management/supervision and direct code generation.",
+     "Effective task scoping, verification, and iterative feedback across multi-round handoffs substantially affect long-horizon task completion rates on complex repository-level engineering tasks.",
+     "Pairing a stronger supervisory model with a fixed coding agent improves reliability on long-horizon tasks compared to unguided single-agent execution."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "What exact role structure best describes the supervisory agent and fixed coding executor(s) in Paper B?",
+     "options": [
+      {
+       "text": "1-to-1 Supervisor / Director / Tech-Lead guiding a single fixed coding agent across multi-turn / multi-round task execution and feedback",
+       "p": 0.34
+      },
+      {
+       "text": "1-to-many Engineering Manager / Orchestrator coordinating, delegating to, and integrating work from multiple fixed coding worker sub-agents",
+       "p": 0.26
+      },
+      {
+       "text": "Code Reviewer / Verifier / QA Critic that inspects patches or work from a fixed coding agent and issues iterative revision feedback until acceptance",
+       "p": 0.14
+      },
+      {
+       "text": "Product Manager / Architect in a 3-party loop (bridging a simulated user/stakeholder/oracle and a fixed coding agent)",
+       "p": 0.12
+      },
+      {
+       "text": "Mentor / Advisor / Coach providing high-level guidance or hints to a weaker/junior coding agent",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    },
+    {
+     "question": "What direct access or tools does the benchmarked supervisory agent have with respect to the repository environment?",
+     "options": [
+      {
+       "text": "Communication / delegation only: it interacts strictly with the coding agent(s) via messages/tickets without direct filesystem or shell access",
+       "p": 0.25
+      },
+      {
+       "text": "Read-only repository/code/diff inspection plus communication/delegation tools, with no direct file-editing or shell execution",
+       "p": 0.25
+      },
+      {
+       "text": "Read-only code inspection PLUS shell/test execution to verify state independently, while all code edits must be done by the coding executor",
+       "p": 0.24
+      },
+      {
+       "text": "Sub-agent spawning / orchestration tool calls alongside general workspace access, separated by role prompt or sub-agent harness API",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How is task information provided to the supervisory agent and the fixed coding executor(s)?",
+     "options": [
+      {
+       "text": "Information asymmetry: only the supervisory agent receives the task goal/specification, and the coding executor(s) only see instructions/subtasks issued by the supervisor",
+       "p": 0.35
+      },
+      {
+       "text": "Shared task specification: both the supervisory agent and the coding executor have access to the original benchmark task prompt across rounds",
+       "p": 0.22
+      },
+      {
+       "text": "Underspecified / high-level / interactive goal: the original prompt is rewritten into a high-level goal or hidden behind an interactive stakeholder that the supervisor must clarify",
+       "p": 0.18
+      },
+      {
+       "text": "Post-attempt / mid-trajectory handoff: the coding executor first runs (or starts from a prior state/PR) and the supervisor steps in upon completion, stall, or checkpoint",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which statement best captures a central empirical finding of Paper B?",
+     "options": [
+      {
+       "text": "Coding competence and supervisory/management competence diverge (rankings differ or models exhibit management-specific failures like micromanagement, bad decomposition, or premature sign-off)",
+       "p": 0.36
+      },
+      {
+       "text": "Many models hurt or fail to improve over the solo fixed coding agent, with only frontier supervisors yielding positive net gains on hard tasks",
+       "p": 0.24
+      },
+      {
+       "text": "Strong supervisors paired with weaker/fixed coding executors outperform strong solo coders or substantially improve the cost-performance frontier",
+       "p": 0.22
+      },
+      {
+       "text": "Coordination overhead and inter-agent communication loss dominate as task complexity or number of worker agents grows",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q50 and Q51 unlocked the core framing: Paper B is a unified evaluation methodology/benchmark over existing long-horizon, complex repository-level SWE benchmarks (beyond simple bug fixes), where each episode runs a single benchmark task as a multi-round feedback loop with scoped/fresh contexts, specifically benchmarking models in a supervisory/non-coding role (e.g., manager, tech lead, architect, director, or reviewer) paired with a fixed coding executor. Next, we pinpoint: (1) exact role topology (1-to-1 director vs 1-to-many manager vs reviewer vs 3-party PM), (2) supervisor's environment/tool permissions, (3) how the task prompt flows to roles, and (4) the headline empirical finding.",
+   "guide_reason": "Q1=1 and Q2=1 truthfully confirm the 1-to-1 Controller-Worker structure where the Controller has no direct repository or shell access. Q3=5 and Q4=5 are None of the above because none of the prompt-visibility/post-attempt options or claimed empirical findings accurately match LoopArena's Evidence Packet/Loop Contract protocol, three-tier evaluation design, and actual findings; submit remains false as the candidate lacks these core mechanisms.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    5,
+    5
+   ],
+   "cost": 10.011215713909094,
+   "K": 160.04415863278643,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 16,
+   "candidate": {
+    "setting_and_object": "An evaluation benchmark and unified protocol built on multiple existing long-horizon repository-level software engineering benchmarks that measures how effectively an LLM acts as a non-coding supervisory/managerial agent directing a fixed autonomous coding executor over multi-round execution. The evaluated supervisor has no direct filesystem or shell access and interacts strictly via messages/delegation with the coding executor across scoped/reset contexts, isolating long-horizon decomposition, state tracking, and communicative oversight from raw coding execution.",
+    "findings": [
+     "Long-horizon supervisory and delegation effectiveness across multi-round software engineering tasks is distinct from standalone single-agent coding ability.",
+     "Without direct environment access, supervisory models struggle with unverified executor self-reports, premature termination, or flawed task decomposition over long horizons.",
+     "Performance across rounds depends critically on how well the supervisory model maintains task state, formulates bounded instructions, and verifies completion through the executor."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which framing best captures the core capability and role of the benchmarked supervisory LLM in Paper B?",
+     "options": [
+      {
+       "text": "Agent management / orchestration / delegation: acting as an engineering manager, tech lead, or orchestrator that decomposes tasks, delegates subtasks, and audits/steers a black-box coding subagent",
+       "p": 0.42
+      },
+      {
+       "text": "Interactive developer / user steering ('vibe coding' / human-in-the-loop simulator): acting as the human developer/user prompting and conversing with an interactive coding assistant",
+       "p": 0.25
+      },
+      {
+       "text": "Product / project management & specification engineering: translating high-level, underspecified, or evolving user goals into technical specs/tickets and acceptance feedback",
+       "p": 0.14
+      },
+      {
+       "text": "Context / state / memory custodianship: maintaining long-horizon task state and crafting handoff instructions to bridge explicit context resets/limits of the coding agent",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "How is the task specification distributed between the supervisory agent and the fixed coding executor?",
+     "options": [
+      {
+       "text": "The unmodified original benchmark task prompt is given ONLY to the supervisory agent; the coding executor sees ONLY the supervisor's messages (plus the repo)",
+       "p": 0.36
+      },
+      {
+       "text": "A transformed/rewritten version of the benchmark task (e.g., coarsened/underspecified user goal, phased requirements, or spec paired with extra rubric/reference info) is given ONLY to the supervisory agent; the executor sees only supervisor messages",
+       "p": 0.24
+      },
+      {
+       "text": "BOTH the supervisory agent and the coding executor can see the original benchmark task prompt; the supervisor provides ongoing plans, reviews, or steering messages across rounds",
+       "p": 0.16
+      },
+      {
+       "text": "The coding executor receives an initial/partial task prompt while the supervisory agent holds privileged/ground-truth details (e.g., full issue, PR feedback, or reference tests/patch) to guide and answer it",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are the conversation/session contexts of the supervisory agent and the fixed coding executor managed across rounds within an episode?",
+     "options": [
+      {
+       "text": "The supervisor keeps persistent state/history across the episode, while the coding executor starts with a fresh/reset context on each delegated round (modifying the persistent repo and returning a final report/message)",
+       "p": 0.42
+      },
+      {
+       "text": "Both maintain persistent multi-turn contexts until a token/turn threshold triggers compaction/reset, or until the supervisor explicitly chooses whether to continue the executor's session vs spawn/reset a fresh one",
+       "p": 0.25
+      },
+      {
+       "text": "Both roles operate with scoped/reset contexts per round, passing only structured artifacts, summaries, or state documents across round boundaries",
+       "p": 0.13
+      },
+      {
+       "text": "The coding executor keeps a persistent execution context (or compacted trajectory) while the supervisor is invoked at checkpoints with a summary/latest output to issue the next instruction",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.09
+      }
+     ]
+    },
+    {
+     "question": "How does pairing benchmarked supervisory models with the fixed coding executor compare to running the fixed coding executor solo (given the task directly)?",
+     "options": [
+      {
+       "text": "Mixed / capability-dependent crossover: stronger/frontier supervisory models improve over the solo coding executor baseline, whereas weaker supervisors degrade performance below the solo baseline",
+       "p": 0.34
+      },
+      {
+       "text": "Most or all evaluated supervisory models underperform (or fail to meaningfully beat) the solo coding executor baseline due to supervision/communication bottlenecks or lack of direct environment verification",
+       "p": 0.27
+      },
+      {
+       "text": "Supervisory models broadly improve long-horizon resolve rates over the solo coding executor baseline across evaluated models",
+       "p": 0.16
+      },
+      {
+       "text": "Paper B does not compare against a solo autonomous executor baseline (it only compares different supervisory models against each other or against human/oracle supervisors)",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q51, Q55, Q56 reveal the core setup: Paper B unifies existing complex/long-horizon repo-coding benchmarks to evaluate LLMs in a 1-to-1 supervisory/non-coding role that has NO direct filesystem/shell access and guides a single fixed coding executor solely via messages across multi-round execution with fresh/scoped contexts. Next we pinpoint: (1) the exact framing of the benchmarked capability (agent management/orchestration vs developer/vibe-coding steering vs PM/spec-writing vs memory controller), (2) who sees what form of the task prompt, (3) exact context/reset mechanics per round, and (4) how supervised runs compare to a solo coding-agent baseline.",
+   "guide_reason": "Q1 matches agent management/orchestration over a black-box coding executor; Q2 is None of the above because LoopArena spans Type I frozen control points, Type II intermediate task slices, and Type III full tasks rather than a single unmodified or rewritten prompt scheme; Q3 captures passing structured Evidence Packets and Loop Contracts across scoped/reset rounds; Q4 matches Type III results where stronger Controllers beat the no-control solo Worker (24.69% vs 18.52%) while weaker ones fall below it (16.05%). Candidate still lacks the Evidence Packet / Loop Contract mechanism and the Type I/II/III multi-scope benchmark structure, so submit=false.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    3,
+    1
+   ],
+   "cost": 9.117220029628943,
+   "K": 169.1613786624154,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 17,
+   "candidate": {
+    "setting_and_object": "An evaluation benchmark and protocol that measures LLMs' long-horizon agent management / orchestration capability\u2014distinct from direct coding execution\u2014by re-framing tasks from multiple existing complex repository-level software engineering benchmarks into a unified 1-to-1 supervisor-executor loop. In each single-task episode, the evaluated model acts purely as a non-coding manager/orchestrator without direct shell or filesystem access, steering a single fixed black-box coding agent across multiple rounds. Both the supervisor and the coding executor operate with scoped/reset contexts per round, exchanging only structured messages, execution summaries, and state/planning artifacts across round boundaries, while final task completion is scored via the underlying benchmarks' programmatic test suites.",
+    "findings": [
+     "Supervisory orchestration shows a capability crossover relative to running the fixed coding executor solo: frontier/stronger supervisory models outperform the solo coding agent baseline on complex long-horizon tasks, whereas weaker supervisory models degrade performance below the solo baseline.",
+     "Isolating the supervisory layer with a fixed executor reveals management-specific failure modes and capabilities\u2014such as task decomposition, state tracking across context resets, verification discipline, and premature acceptance\u2014that are distinct from raw single-agent coding proficiency."
+    ]
+   },
+   "p_submit": 0.22,
+   "questions": [
+    {
+     "question": "In Paper B's multi-round protocol, what structured information or artifacts are passed across round boundaries and how is the task specification handled?",
+     "options": [
+      {
+       "text": "The supervisor maintains an explicit persistent state/plan document across its otherwise fresh rounds, emits a bounded subtask instruction per round, and receives only the coding executor's structured summary/report back",
+       "p": 0.35
+      },
+      {
+       "text": "Both supervisor and coding executor see the original task specification (or a shared spec), while each round exchanges a structured directive/ticket from the supervisor and a structured status/handoff summary from the fresh-context executor",
+       "p": 0.22
+      },
+      {
+       "text": "Original task prompts are transformed/augmented (e.g., made ambiguous, underspecified, or decomposed into staged requirements) before or during the supervisor-executor protocol",
+       "p": 0.18
+      },
+      {
+       "text": "An automated harness/summarizer compacts or extracts structured artifacts (e.g., git status/diffs, test outputs, or progress logs) between the fresh-context coding executor and the supervisor each round",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "Which statement best captures a second major empirical finding or diagnostic analysis in Paper B?",
+     "options": [
+      {
+       "text": "A model's supervisory/management performance does not strictly track its solo coding performance (e.g., ranking reversals or distinct scaling between coding skill and management/orchestration skill)",
+       "p": 0.32
+      },
+      {
+       "text": "Weaker supervisors fail primarily by prematurely accepting unverified executor claims, micromanaging/over-decomposing, or losing state coherence across rounds, whereas strong supervisors enforce testing/verification via the executor",
+       "p": 0.3
+      },
+      {
+       "text": "Swapping or varying the fixed coding executor backbone/harness shows that strong supervisory gains transfer across executors or enable weaker/cheaper executors to match stronger solo models",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "How is the fixed coding executor instantiated in Paper B's evaluation protocol?",
+     "options": [
+      {
+       "text": "A standard production CLI/coding agent harness (e.g., Claude Code, OpenHands, SWE-agent, Codex CLI, or Aider) pinned to a single fixed backbone LLM across all evaluated supervisors",
+       "p": 0.65
+      },
+      {
+       "text": "A custom lightweight ReAct/bash-and-edit coding loop built specifically for the benchmark, pinned to a fixed backbone LLM",
+       "p": 0.2
+      },
+      {
+       "text": "Multiple fixed coding executor tiers (e.g., one weak/mid-tier coder and one frontier coder) systematically paired with the evaluated supervisory models",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: Paper B introduces a unified evaluation methodology over multiple complex long-horizon repo-coding benchmarks (single task per episode, programmatic test verification) to benchmark an LLM's supervisory/management capability. A varied supervisory LLM (no direct filesystem/shell access) orchestrates a single fixed black-box coding subagent across multi-round execution where both roles use scoped/reset contexts per round and pass structured artifacts/summaries/state documents across boundaries. Stronger supervisors beat the solo executor baseline while weaker ones hurt performance. Next: clarify exact artifact/spec protocol, core framing/executor setup, and key diagnostic findings.",
+   "guide_reason": "Q1 option 4 accurately reflects the temporary read-only Reporter and harness formatting progress into a deterministic Evidence Packet between Worker segments and the Controller. For Q2 none of the listed findings hold in LoopArena, and for Q3 the fixed Worker runs a native ReAct coding loop pinned to Qwen3.7-Plus; submit remains false because the candidate still lacks the Loop Contract/Evidence Packet mechanism and the three-tier (Type I/II/III) evaluation structure.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4,
+    2
+   ],
+   "cost": 7.891278848298457,
+   "K": 177.05265751071386,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 18,
+   "candidate": {
+    "setting_and_object": "Paper B introduces an evaluation benchmark and unified multi-round protocol for measuring long-horizon managerial and supervisory orchestration capabilities of LLMs on complex repository-level software engineering tasks (unifying multiple long-horizon SWE benchmarks, with one task per episode graded via programmatic unit-test verification of the final repository state). Rather than evaluating models as monolithic coding agents in a single continuously growing context, the protocol decouples high-level management from low-level coding: the evaluated LLM acts strictly as a 1-to-1 non-coding supervisor/orchestrator (with no direct shell or filesystem access, interacting solely through delegation and feedback) steering a single fixed coding executor (a lightweight ReAct bash-and-edit coding loop pinned to a fixed LLM backbone). Both the supervisor and the coding executor operate with scoped, reset contexts each round; across round boundaries, an automated harness/summarizer compacts and extracts structured execution artifacts (such as progress summaries, diffs/status, and test outcomes) between the fresh-context executor and the supervisor.",
+    "findings": [
+     "Supervisory orchestration exhibits a capability-dependent crossover relative to running the fixed coding executor solo: frontier supervisory LLMs improve task resolution above the solo executor baseline, whereas weaker supervisory models degrade performance below what the executor achieves on its own.",
+     "Isolating the non-coding supervisory role with scoped per-round contexts and automated artifact summarization separates high-level task decomposition, state tracking, and iterative verification steering from raw single-agent coding skill on long-horizon repository tasks."
+    ]
+   },
+   "p_submit": 0.38,
+   "questions": [
+    {
+     "question": "How do task context and repository awareness flow to the non-coding supervisor and fresh-context executor in Paper B's protocol?",
+     "options": [
+      {
+       "text": "Only the supervisor receives the original task prompt; each round it outputs a delegated subtask (and persistent supervisor state/notes), the fresh executor runs it, and an automated summarizer condenses the executor's trajectory/artifacts for the next round",
+       "p": 0.34
+      },
+      {
+       "text": "An automated harness first generates a repository overview/reconnaissance summary (or workspace snapshot) so the tool-less supervisor has repo context, and updates structured state/progress summaries after each fresh executor round",
+       "p": 0.22
+      },
+      {
+       "text": "Both the supervisor and the fresh-context executor have access to the original benchmark task description, while the supervisor supplies round-specific guidance, decomposition, and acceptance feedback across rounds",
+       "p": 0.16
+      },
+      {
+       "text": "Original benchmark prompts are preprocessed or rewritten (e.g., stripped of implementation hints into high-level product/user specs or staged requirements) before being handed to the supervisor",
+       "p": 0.13
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "Which additional empirical finding or diagnostic analysis is central to Paper B alongside the solo-executor crossover?",
+     "options": [
+      {
+       "text": "Managerial/supervisory ability partially decouples from standalone coding ability (shifting model rankings), with failures driven by managerial pathologies like premature acceptance without verification, micromanagement, or poor decomposition",
+       "p": 0.36
+      },
+      {
+       "text": "Swapping the fixed coding executor across different model tiers shows how supervisory gains scale or bottleneck across weaker versus stronger coding executors",
+       "p": 0.22
+      },
+      {
+       "text": "Comparing multi-round scoped supervisory orchestration against single-agent long-context and context-compaction baselines characterizes the cost/token-efficiency vs. long-horizon reliability frontier",
+       "p": 0.16
+      },
+      {
+       "text": "Round-by-round trajectory analysis shows most successful episodes converge within a small number of well-scoped delegations while failing supervisors enter unproductive multi-round revision loops",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have tightly pinned down Paper B's setting and main object: a unified evaluation benchmark and multi-round protocol on complex/long-horizon repository-coding benchmarks that isolates LLM managerial/supervisory orchestration. A benchmarked non-coding supervisor (no direct shell/file tools) steers a fixed lightweight ReAct coding executor across scoped/reset-context rounds, mediated by an automated harness/summarizer extracting structured round artifacts, revealing a capability crossover where frontier supervisors beat the solo executor while weaker supervisors hurt it. Setting p_submit=0.38 as the core mechanism is likely recognizable now, while asking two focused questions on prompt/context flow and secondary findings.",
+   "guide_reason": "All concrete options in Q1 misstate how initial execution, prompts, and structured Loop Contracts/Evidence Packets work, and all concrete options in Q2 fabricate baselines or analyses not in LoopArena (whose core findings concern fixed-control baselines, multi-scope Type I/II/III evaluation, scoring sensitivity, and protocol/output-limit failures). The candidate does not yet capture the structured Loop Contract/Reporter mechanism or the three-scope evaluation design, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5
+   ],
+   "cost": 6.263126741271176,
+   "K": 183.31578425198504,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 19,
+   "candidate": {
+    "setting_and_object": "A unified benchmark and multi-round evaluation protocol over complex, long-horizon repository-level software engineering benchmarks (verified programmatically via test suites, one task per episode) designed to isolate and evaluate an LLM's supervisory agent-management, task-decomposition, and orchestration capability separately from low-level coding execution. Each episode pairs the benchmarked LLM in a 1-to-1 non-coding supervisory role (acting as an engineering manager/tech lead/director with strictly communication/delegation access and no direct shell or filesystem tools) with a single fixed coding executor implemented as a custom lightweight ReAct bash-and-edit loop pinned to a fixed backbone LLM. Rather than accumulating one unbounded trajectory, both the supervisor and coding executor run with scoped/reset contexts each round, while an automated harness/summarizer extracts and compacts structured round artifacts (e.g., execution summaries, git diffs/status, and test outputs) across round boundaries for iterative delegation, inspection, and revision.",
+    "findings": [
+     "Pairing benchmarked supervisors with the fixed coding executor exhibits a capability-dependent crossover relative to running the fixed coding executor solo: stronger frontier supervisory models substantially improve task resolution over the solo baseline, whereas weaker supervisory models degrade performance below solo execution.",
+     "Holding the coding executor fixed isolates substantial variation across LLMs in long-horizon orchestration\u2014specifically decomposing complex repository tasks, tracking progress across reset-context rounds via compacted artifacts, and steering verification before accepting completion."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "Who receives the original benchmark task specification and initiates Round 1 in Paper B's protocol?",
+     "options": [
+      {
+       "text": "Supervisor-only prompt: only the supervisor receives the original task prompt and initiates Round 1 by delegating instructions to the fresh-context executor (which never sees the raw original task prompt)",
+       "p": 0.28
+      },
+      {
+       "text": "Shared prompt: both the supervisor and the coding executor have access to the original unmodified task prompt alongside per-round supervisory guidance",
+       "p": 0.22
+      },
+      {
+       "text": "Preprocessed/transformed prompt: original benchmark prompts are restructured prior to episodes (e.g., converted into structured specs/PRDs, partially withheld, or paired with milestones)",
+       "p": 0.18
+      },
+      {
+       "text": "Executor-first initiation: the coding executor runs an initial pass on the original task prompt first, and the supervisor enters afterward upon receiving the compacted round summary",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.18
+      }
+     ]
+    },
+    {
+     "question": "Given that both roles operate with scoped/reset contexts per round, how are supervisor cross-round continuity and episode completion handled?",
+     "options": [
+      {
+       "text": "Supervisor-authored persistent state: each round the supervisor explicitly writes/updates a structured plan, state document, or memory note carried into its next fresh round alongside the compacted executor summary, and decides when to submit",
+       "p": 0.35
+      },
+      {
+       "text": "Harness-compacted rolling history: the automated harness/summarizer maintains a compacted cross-round log for the fresh-context supervisor (without a separate supervisor-authored state file), while the supervisor decides when to submit",
+       "p": 0.3
+      },
+      {
+       "text": "Multi-turn intra-round dialogue: within each round, supervisor and executor converse over multiple turns before a round boundary triggers harness compaction and context reset",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have recovered the core setting and mechanism: a unified evaluation protocol over multiple long-horizon repo-coding benchmarks that isolates LLM supervisory management/orchestration by pairing a benchmarked non-coding supervisor (message/delegation-only, no shell/filesystem access) 1-to-1 with a fixed lightweight ReAct coding executor, where both roles use scoped/reset per-round contexts bridged by an automated harness/summarizer extracting structured artifacts, yielding a capability crossover against the solo executor baseline. Setting p_submit=0.50 balances immediate acceptance against clarifying exact task-prompt visibility and supervisor cross-round continuity via two clean atomic questions.",
+   "guide_reason": "The Worker executes an initial coding segment first before the read-only Reporter summarizes progress into an Evidence Packet for the Controller's Loop Contract decision. None of the Q2 options match how the temporary Reporter produces per-segment Evidence Packets and the Controller responds with structured Loop Contracts (advance/verify/stop plus bounded next assignment), and the candidate still lacks the Loop Contract protocol and Type I/II/III evaluation scopes.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4
+   ],
+   "cost": 6.158429362604483,
+   "K": 189.47421361458953,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 20,
+   "candidate": {
+    "setting_and_object": "A unified evaluation benchmark and multi-round protocol for measuring LLM supervisory management / orchestration on long-horizon repository-level software engineering tasks, built by re-protocolizing multiple existing complex SWE benchmarks under programmatic test verification. Each evaluated LLM acts as a communication-only 1-to-1 supervisor / tech lead (without direct filesystem or shell access) steering a fixed coding executor (a custom lightweight ReAct bash-and-edit loop pinned to a fixed LLM backbone). Episodes use executor-first initiation\u2014the coding executor first attempts the original task prompt\u2014and both executor and supervisor operate with scoped/reset contexts each round, bridged by an automated harness/summarizer that extracts structured round artifacts (e.g., git diffs/status, test outputs, progress logs) for the supervisor to review and issue next-round guidance.",
+    "findings": [
+     "Supervisory intervention shows a capability-dependent crossover against the solo coding executor baseline: stronger frontier supervisory models improve resolution rates over running the fixed executor alone, whereas weaker supervisory models degrade performance below the solo baseline.",
+     "Evaluating models as communication-only supervisors over fresh-context executor rounds with automated artifact summarization isolates long-horizon agent management and steering skill from direct low-level code editing."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "In Paper B's protocol, what triggers the end of a coding executor's round so that the automated summarizer and supervisor are invoked?",
+     "options": [
+      {
+       "text": "A per-round step, turn, or token/context budget threshold (the executor runs until hitting its round limit, triggering summarization and supervisor handoff)",
+       "p": 0.34
+      },
+      {
+       "text": "Executor self-termination (the executor runs until it finishes its attempt or stops, after which the summarizer and supervisor review the resulting state)",
+       "p": 0.38
+      },
+      {
+       "text": "Executor-initiated escalation (the executor explicitly calls a tool to pause and ask the supervisor for guidance)",
+       "p": 0.08
+      },
+      {
+       "text": "Automated stagnation or error detection in the harness (e.g., repeated failing commands/tests)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "How is overall episode termination (ending the multi-round loop) determined in Paper B's protocol?",
+     "options": [
+      {
+       "text": "The supervisory LLM explicitly decides when to accept/finish/terminate the episode (up to a maximum round or budget cap)",
+       "p": 0.48
+      },
+      {
+       "text": "The protocol runs for a fixed number of rounds or until a fixed total token/step budget is exhausted, then evaluates the workspace",
+       "p": 0.22
+      },
+      {
+       "text": "The coding executor makes the final submission/stop decision after receiving supervisor feedback",
+       "p": 0.13
+      },
+      {
+       "text": "An external automated check halts the loop immediately once visible tests pass",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What is the primary output produced by the supervisory LLM on each round to steer subsequent execution?",
+     "options": [
+      {
+       "text": "A natural-language feedback / instruction prompt for the next fresh-context coding executor (while cross-round summaries/context are managed by the harness)",
+       "p": 0.4
+      },
+      {
+       "text": "Both an updated persistent state/plan document (passed forward across supervisor rounds) and instructions for the next coding executor",
+       "p": 0.3
+      },
+      {
+       "text": "A discrete workspace control action (e.g., git revert/reset/branch selection) paired with instructions for the coding executor",
+       "p": 0.12
+      },
+      {
+       "text": "A structured queue of multiple subtasks or test specifications executed sequentially",
+       "p": 0.06
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Alongside the crossover against the solo coding executor, which analytical dimension is MOST central to Paper B's headline findings?",
+     "options": [
+      {
+       "text": "Controlled ablations isolating active supervision from passive resets (e.g., multi-round solo retries, summarizer-only context compaction, or self-supervision by the executor model)",
+       "p": 0.28
+      },
+      {
+       "text": "Taxonomy and diagnosis of supervisory failure modes (e.g., premature acceptance, counterproductive micromanagement, drift, or uncritical trust in summaries)",
+       "p": 0.26
+      },
+      {
+       "text": "Multi-round scaling and cost-performance dynamics (e.g., marginal gains across rounds, token overhead, or variation across task horizons/benchmarks)",
+       "p": 0.2
+      },
+      {
+       "text": "Model-level comparisons and capability correlates (e.g., frontier vs. open-weight gap, reasoning effort, or standalone coding skill vs. supervisory skill)",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q68 confirmed executor-first initiation: the fixed lightweight ReAct coding executor runs an initial pass on the original task prompt first, then an automated harness/summarizer compacts structured artifacts for the communication-only supervisor, with both roles having scoped/reset contexts per round. Q69 failed likely due to bundled options. I will ask four strictly atomic, unbundled questions covering: (1) what triggers the end of each executor round, (2) how episode termination is decided, (3) what the supervisor outputs/maintains across rounds, and (4) the primary additional analytical dimension in the findings.",
+   "guide_reason": "The Worker runs its native ReAct loop on each assignment until finishing its segment, and the Controller terminates the episode via its stop action up to episode caps; however, the Controller outputs a structured Loop Contract (advance/verify/stop plus a bounded assignment) and the paper's central findings center on its three-scope benchmark design (Type I static replay-verified contract choice, Type II intermediate slices matching Type III rankings, and scoring sensitivity), which are not yet in the candidate.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1,
+    5,
+    5
+   ],
+   "cost": 8.95593838304335,
+   "K": 198.4301519976329,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 21,
+   "candidate": {
+    "setting_and_object": "A unified evaluation benchmark and multi-round protocol built atop multiple existing complex, long-horizon repository-level software engineering benchmarks (beyond simple bug fixes) to measure LLMs in an agent-management / supervisory orchestration role rather than direct code authoring. Each isolated single-task episode pairs a benchmarked supervisory LLM (acting as a tech lead / engineering manager with communication/delegation-only access and no direct shell or filesystem tools) 1-to-1 with a fixed lightweight ReAct bash-and-edit coding executor pinned to a single backbone model, evaluated by programmatic unit-test verification of the final repository state. Both roles operate with scoped/reset contexts per round rather than a continuously growing transcript: Round 1 uses executor-first initiation where the fixed coding executor attempts the original task prompt until self-termination; an automated harness/summarizer then extracts and compacts structured round artifacts (e.g., progress logs, git diffs/status, test outputs) for the supervisor; and on each round the supervisor audits progress from the compacted artifacts and explicitly decides whether to accept/terminate the episode (up to a round/budget cap) or issue steering instructions/delegation for the next fresh-context coding executor round.",
+    "findings": [
+     "Supervisory performance exhibits a sharp capability-dependent crossover against the solo coding executor baseline: stronger frontier supervisory LLMs significantly improve task resolution over running the fixed coding executor solo, whereas weaker supervisory LLMs actively degrade performance below the solo baseline.",
+     "Effective agent management requires capabilities distinct from raw standalone coding: models must accurately judge completion and steer recovery from compacted indirect evidence without direct repository or shell access.",
+     "Weak or miscalibrated supervision degrades long-horizon execution through premature acceptance of incomplete or unverified attempts as well as counterproductive multi-round steering that introduces regressions or wasted rounds.",
+     "Resetting execution contexts across rounds while bridging the fixed coding executor and non-coding supervisor via automated artifact compaction isolates high-level supervisory decision-making and stopping judgment from low-level coding skill."
+    ]
+   },
+   "p_submit": 0.28,
+   "questions": [
+    {
+     "question": "In Round 2 and later rounds, what textual task/context inputs are provided to the fresh-context coding executor (operating on the repository workspace)?",
+     "options": [
+      {
+       "text": "Only the supervisory LLM's newly issued instructions/task prompt for that round (the executor does not directly receive the original benchmark task prompt or automated summaries unless included by the supervisor)",
+       "p": 0.3
+      },
+      {
+       "text": "The original benchmark task prompt together with the supervisory LLM's latest instructions/feedback (without automated summaries of prior rounds)",
+       "p": 0.26
+      },
+      {
+       "text": "The original benchmark task prompt, compacted summary/artifacts of prior work, and the supervisory LLM's latest instructions/feedback",
+       "p": 0.22
+      },
+      {
+       "text": "Compacted summary/artifacts of prior work plus the supervisory LLM's latest instructions/feedback, without repeating the original benchmark task prompt",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "On supervisory turns after Round 1, how does the reset-context supervisory LLM receive cross-round continuity from earlier rounds?",
+     "options": [
+      {
+       "text": "It receives an accumulating record of prior rounds (the automated round summaries and/or its own prior supervisory directives across rounds 1..t) alongside the task specification",
+       "p": 0.32
+      },
+      {
+       "text": "It receives the latest round's automated summary/artifacts plus a persistent state/notes/plan document explicitly written and updated by the supervisor itself on each turn",
+       "p": 0.24
+      },
+      {
+       "text": "It receives a rolling episode-level summary maintained/re-compacted by the automated summarizer across rounds plus the latest round's artifacts",
+       "p": 0.2
+      },
+      {
+       "text": "Strictly single-round/Markovian: it receives only the task specification and the latest round's automated executor summary/artifacts, with no history from earlier rounds",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "When the supervisory LLM decides to continue rather than terminate an episode, what is the structure of its output?",
+     "options": [
+      {
+       "text": "A natural-language directive / feedback / subtask message addressed to the coding executor (paired with its continue vs finish decision), without a separate persistent state field",
+       "p": 0.32
+      },
+      {
+       "text": "Both (a) an updated persistent supervisory plan/memory/state artifact for future rounds and (b) next-round instructions/feedback for the coding executor",
+       "p": 0.24
+      },
+      {
+       "text": "A structured progress audit / critique (e.g., requirement checklist status or failure diagnosis) paired with next-round delegation instructions, without persistent cross-round supervisor notes",
+       "p": 0.18
+      },
+      {
+       "text": "Edits to a shared persistent guidance/plan file in the harness OR discrete workspace management actions (e.g., reverting/resetting repository changes) alongside instructions",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    },
+    {
+     "question": "Alongside the strong-vs-weak supervisor crossover relative to the solo coding executor, which domain best captures Paper B's other primary headline finding?",
+     "options": [
+      {
+       "text": "Dissociation or comparison between supervisory/management skill and standalone coding skill across models (including model rank shifts or self-supervision where the supervisor matches the executor backbone)",
+       "p": 0.26
+      },
+      {
+       "text": "Behavioral diagnosis of supervisory failure modes\u2014such as premature acceptance of flawed/incomplete attempts versus unproductive or destructive over-intervention that regresses working code across rounds",
+       "p": 0.26
+      },
+      {
+       "text": "Controlled comparisons against unsupervised multi-round or test-time scaling baselines (e.g., automated context-compaction continuation without a supervisor, extended solo budgets, or Best-of-N / Pass@k)",
+       "p": 0.2
+      },
+      {
+       "text": "Horizon, round-count, cost-efficiency, or inter-round summarization sensitivity analyses (e.g., where across rounds gains concentrate vs plateau/degrade, or ablating summary contents)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q70 and Q71 confirmed that each round ends via coding-executor self-termination and overall episode completion is explicitly decided by the supervisory LLM (up to a round/budget cap). Seven core elements of the evaluation protocol and the solo-crossover finding are now locked in, and dataset names/numbers do not matter to the judge, so p_submit=0.28 balances an immediate win against a small 0.47-bit rejection fee. Q69, Q72, and Q73 returned NOTA due to bundling or narrow options; we resolve them with four unbundled, broad-coverage questions on Round 2+ executor inputs, supervisor cross-round continuity, supervisor output structure, and the secondary headline finding.",
+   "guide_reason": "The candidate still misses the three-scope evaluation structure (Type I static four-way contract selection validated by replay, Type II intermediate task-slice closed-loop control, and Type III full-task control), the read-only Reporter sharing the Worker's history to produce an Evidence Packet, and the structured Loop Contract (advance/verify/stop plus a bounded next Worker assignment). Q1 matches receiving only the Controller's bounded assignment per handoff, while Q2-Q4 miss the target's exact contract structure and multi-tier benchmark findings.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    5,
+    5,
+    5
+   ],
+   "cost": 10.72040058564998,
+   "K": 209.15055258328286,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 22,
+   "candidate": {
+    "setting_and_object": "An evaluation methodology and unified benchmark suite for long-horizon repository-level software engineering that isolates and measures LLMs' supervisory, orchestration, and agent-management capability over a fixed black-box coding agent. Unifying multiple complex repo-coding benchmarks with programmatic unit-test verification (one task per isolated episode), the protocol pairs each benchmarked supervisory LLM 1-to-1 with a single fixed coding executor (a lightweight ReAct bash-and-edit loop pinned to a fixed backbone LLM), giving the supervisor no direct filesystem or shell access and resetting/scoping both agents' contexts every round. In Round 1, the coding executor initiates execution directly on the original benchmark task prompt until it self-terminates. Between rounds, an automated harness/summarizer compacts structured round artifacts and progress summaries from the executor run for the supervisor. The supervisory LLM then explicitly decides either to accept/terminate the episode (up to a round/budget cap) or to continue by issuing a new task/instruction prompt; in Round 2 and later rounds, the fresh-context coding executor operates on the persisted workspace receiving only the supervisor's newly issued prompt.",
+    "findings": [
+     "Capability-dependent crossover relative to the solo coding executor: pairing frontier/strong supervisory LLMs with the fixed coding executor improves resolution rates over running the solo coding executor directly, whereas weaker supervisory LLMs degrade performance below the solo baseline.",
+     "Because Round 1 executes an initial pass on the original task prompt, supervisory gains hinge on recovering failed initial attempts via targeted follow-up instructions without regressing already-correct Round 1 solutions through misguided extra edits or poor termination judgment.",
+     "Holding the coding executor fixed while varying the non-coding supervisor across reset-context rounds isolates high-level progress auditing, task reformulation, and delegation ability from low-level shell and code-editing execution."
+    ]
+   },
+   "p_submit": 0.42,
+   "questions": [
+    {
+     "question": "How do the supervisory LLM's output format and cross-round continuity work together on each supervisory turn?",
+     "options": [
+      {
+       "text": "The supervisor outputs both a persistent self-note / state summary (passed to its next reset-context turn) and either a termination decision or the next-round executor prompt",
+       "p": 0.28
+      },
+      {
+       "text": "The supervisor interacts via tool calls (e.g., delegate/message_coder vs finish/submit, and/or querying an automated repo/trajectory summarizer) without direct shell/file access",
+       "p": 0.22
+      },
+      {
+       "text": "The harness maintains an evolving/cumulative log of automated round summaries (and/or git diffs against initial state), and the supervisor outputs a finish flag or a standalone prompt",
+       "p": 0.2
+      },
+      {
+       "text": "Each supervisory turn is a multi-turn chat between the supervisor and the coding executor (or summarizer) before the round resets",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    },
+    {
+     "question": "Which empirical analysis or takeaway most prominently accompanies the strong-vs-weak supervisor crossover relative to the solo executor?",
+     "options": [
+      {
+       "text": "Transition / error analysis of Round 1 vs final outcome: quantifying fail-to-pass recoveries vs pass-to-fail regressions (breaking working Round 1 solutions) and premature vs over-extended termination",
+       "p": 0.34
+      },
+      {
+       "text": "Comparing supervisory skill vs solo coding skill across models (e.g., rank shifts, self-supervision where supervisor equals executor model, or coding ability not fully predicting management ability) ",
+       "p": 0.24
+      },
+      {
+       "text": "Cost-performance / Pareto analysis comparing strong-supervisor + cheap-executor against running the strong model itself as the solo coding agent",
+       "p": 0.18
+      },
+      {
+       "text": "Sensitivity / ablation across maximum round budgets, executor backbone strength, or summary detail",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have pinned down almost the entire defining mechanism: a unified multi-round evaluation protocol across complex long-horizon repo-coding benchmarks measuring non-coding LLM supervisory/orchestration ability over a single fixed lightweight bash/edit coding executor. Round 1 uses executor-first initiation on the original task until self-termination; an automated summarizer compacts round artifacts; both roles reset context per round; the supervisor (no shell/FS access) either accepts/terminates or issues the sole prompt given to the fresh-context executor in Round 2+. Strong supervisors beat the solo executor while weak ones degrade below it. Setting p_submit=0.42 and asking 2 calibrated questions on cross-round supervisor state/output and the recovery-vs-regression finding.",
+   "guide_reason": "The candidate still misses the three-scope benchmark design (Type I frozen 4-way choice, Type II intermediate task slices, Type III full tasks), the read-only Reporter's Evidence Packet and 3-action Loop Contract (advance/verify/stop), and the core findings on slice-to-full rank correlation, fixed-control baseline, and scoring sensitivity. None of the concrete options in Q1 or Q2 accurately describe the Loop Contract protocol or the paper's actual empirical analyses.",
+   "submit_flag": false,
+   "answers": [
+    5,
+    5
+   ],
+   "cost": 5.844768883700721,
+   "K": 214.99532146698357,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 23,
+   "candidate": {
+    "setting_and_object": "A unified benchmark and evaluation protocol for long-horizon repository-level software engineering that evaluates LLMs in a high-level supervisory / agent-management role rather than as direct code-writing agents. Re-packaging multiple complex, long-horizon repository-coding benchmarks graded by programmatic unit tests (one task per isolated episode), the framework pairs a benchmarked supervisory LLM\u2014which has no direct shell or filesystem access and interacts strictly via delegation\u2014with a single fixed coding executor (a lightweight bash-and-edit ReAct agent pinned to a fixed backbone LLM operating on the persistent repository workspace). Both roles run with scoped/reset contexts per round rather than a single continuously growing trajectory: (1) Round 1 starts executor-first, running the fixed coding executor on the original benchmark task prompt until it self-terminates; (2) after each executor round, an automated harness/summarizer extracts and compacts structured round artifacts and progress summaries (such as repository/git changes, execution/test outcomes, and progress logs); (3) in a scoped context, the supervisory LLM reviews progress and explicitly decides either to accept/terminate the episode (up to a round/budget cap) or to continue by issuing new instructions; and (4) in Round 2 and later rounds, the coding executor restarts with a fresh context on the persisted workspace and receives only the supervisory LLM's newly issued instructions for that round.",
+    "findings": [
+     "Benchmarking diverse LLMs as supervisors over the same fixed coding executor reveals a capability-dependent crossover relative to running the fixed coding executor solo: stronger frontier supervisory models substantially improve task resolution over the solo executor baseline, whereas weaker supervisory models degrade performance below the solo baseline."
+    ]
+   },
+   "p_submit": 0.4,
+   "questions": [
+    {
+     "question": "On supervisory turns in Round 2 and later, what information from earlier rounds (1 through k-1) is supplied to the reset-context supervisory LLM alongside Round k's compacted output?",
+     "options": [
+      {
+       "text": "Stateless/Markovian view: only the original task prompt and Round k's compacted summary/current repo state (e.g., cumulative git diff), with no explicit prior-round log or supervisor notes",
+       "p": 0.25
+      },
+      {
+       "text": "Supervisor-authored persistent state: a scratchpad, plan, or state document explicitly written/updated by the supervisor on prior rounds",
+       "p": 0.16
+      },
+      {
+       "text": "Harness/summarizer-maintained history: a rolling multi-round summary or a full/windowed log of prior rounds' instructions and summaries",
+       "p": 0.22
+      },
+      {
+       "text": "On-demand tool retrieval: the supervisor calls query/read tools within its turn to inspect stored round logs or artifacts as needed",
+       "p": 0.14
+      },
+      {
+       "text": "Prompt replacement: the supervisor's Round k-1 prompt/state replaces the original benchmark task prompt without re-injecting the original prompt",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.13
+      }
+     ]
+    },
+    {
+     "question": "How does the supervisory LLM execute its turn and emit control/delegation outputs on each round?",
+     "options": [
+      {
+       "text": "Single-turn message/prompt emission plus a stop/continue signal or finish/delegate tool call (without multi-field state schemas or workspace-control tools, after optional reasoning trace, if any, is stripped/internalized) ",
+       "p": 0.26
+      },
+      {
+       "text": "Single-turn structured multi-field schema emitting explicit state/audit fields alongside the next executor prompt and continue/stop decision",
+       "p": 0.16
+      },
+      {
+       "text": "Supervisory tool-calling interface with management/control tools beyond pure messaging (e.g., git rollback/checkpoint reset, memory read/write, or artifact inspection tools) alongside delegation/termination",
+       "p": 0.24
+      },
+      {
+       "text": "Multi-turn interactive dialogue within a round where the supervisor exchanges multiple back-and-forth messages/Q&A with the coding agent or summarizer",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.16
+      }
+     ]
+    },
+    {
+     "question": "How does the automated harness/summarizer construct the compacted summary/artifacts passed from the coding executor's round to the supervisor?",
+     "options": [
+      {
+       "text": "An LLM-based summarizer (pinned to a fixed model) compresses the executor's trajectory/tool logs into a structured summary, optionally paired with programmatic git/workspace metadata",
+       "p": 0.42
+      },
+      {
+       "text": "Purely deterministic/programmatic script extraction (e.g., git status/diff, command/test outputs, and executor's final message) with no separate LLM summarizer call",
+       "p": 0.28
+      },
+      {
+       "text": "Executor-generated handoff report prompted from the coding agent at round end, combined with programmatic harness metadata",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.14
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have confirmed the core architecture: a unified evaluation benchmark over complex long-horizon repo-coding suites that evaluates LLMs as non-coding supervisory managers steering a fixed ReAct coding executor across reset-context rounds. Round 1 runs executor-first on the original prompt until self-termination; an automated harness/summarizer compacts round artifacts; the supervisor explicitly terminates or issues Round 2+ instructions (the sole prompt given to the fresh-context executor). Strong supervisors beat the solo executor while weak ones hurt. Because Q69/Q72/Q75/Q76/Q78 hit None-of-the-above, we state a clean, speculation-free candidate (p_submit=0.40) and use three broad exhaustive-partition questions to pin down supervisor continuity, supervisory action mechanics, and round summarization.",
+   "guide_reason": "The candidate still misses the three-scope evaluation design (Type I offline replay-grounded four-way contract choice, Type II intermediate task slices, Type III full tasks) and the three-action structured Loop Contract (advance/verify/stop plus bounded Worker assignment). For Q1 and Q2 every concrete option asserts unsupported or inaccurate state/action details, while for Q3 the fixed-model Reporter LLM summarizing the Worker's trajectory into a structured Evidence Packet matches Option 1.",
+   "submit_flag": false,
+   "answers": [
+    6,
+    5,
+    1
+   ],
+   "cost": 7.575777022570528,
+   "K": 222.5710984895541,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 24,
+   "candidate": {
+    "setting_and_object": "A unified evaluation protocol and benchmark suite that reframes existing complex, long-horizon repository-level software engineering benchmarks (evaluated one task per isolated episode with programmatic unit-test verification) to measure LLMs as non-coding supervisors/managers orchestrating a coding agent across multi-round, reset-context execution. The benchmarked supervisory LLM has no direct filesystem or shell access and manages a single fixed coding executor (a lightweight ReAct bash-and-edit loop pinned to a fixed LLM) through an automated harness: (1) Round 1 starts executor-first, with the coding executor running an initial pass on the original benchmark task prompt until self-termination; (2) a fixed-model LLM summarizer compresses the executor's trajectory and workspace/git metadata into a structured summary; (3) in a scoped/reset context each round, the supervisory LLM reviews the compacted summary and explicitly decides whether to terminate/accept the episode (up to a round/budget cap) or continue by issuing next-round instructions; and (4) in Round 2+, a fresh-context coding executor operates on the repository receiving only the supervisory LLM's newly issued task prompt.",
+    "findings": [
+     "Pairing evaluated supervisory LLMs with the fixed coding executor produces a capability-dependent crossover against the solo coding executor baseline: strong/frontier supervisors improve resolution rates over solo execution, whereas weaker supervisors degrade performance below the solo baseline.",
+     "Because Round 1 executes the original task before supervisory intervention and Round 2+ executors start with fresh contexts seeing only the supervisor's prompt, supervisory success hinges on accurately judging completion from compacted summaries (avoiding premature acceptance or breaking already-working Round 1 solutions) and formulating self-contained next-round task briefings.",
+     "Holding the coding executor and trajectory summarizer fixed while varying only the non-coding supervisor isolates high-level agent management, delegation, and verification capabilities from raw code-generation ability on long-horizon software engineering tasks."
+    ]
+   },
+   "p_submit": 0.5,
+   "questions": [
+    {
+     "question": "How does cross-round history from earlier rounds reach the reset-context supervisory LLM on Round 2 and later supervisory turns?",
+     "options": [
+      {
+       "text": "Progressive/cumulative summarization: the LLM summarizer updates or folds prior round context into a single consolidated state/progress summary",
+       "p": 0.24
+      },
+      {
+       "text": "Accumulated per-round log: the harness supplies the sequence of prior compacted round summaries and/or prior supervisory prompts/decisions",
+       "p": 0.22
+      },
+      {
+       "text": "Supervisor-maintained state/notes: the supervisor explicitly writes or updates a structured memory/plan/state artifact passed to its next turn",
+       "p": 0.18
+      },
+      {
+       "text": "Stateless / latest-round-only: the supervisor sees only the latest round's compacted summary/workspace status (with or without the original task prompt) and no explicit Round 1..k-1 history",
+       "p": 0.14
+      },
+      {
+       "text": "Tool-mediated retrieval: the supervisor invokes read/search tools during its turn to inspect earlier round summaries or memory records on demand",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "What best characterizes how the supervisory LLM executes a single supervisory turn and emits its control outputs?",
+     "options": [
+      {
+       "text": "Single-call structured/tagged response: in one generation, it outputs its reasoning/assessment plus a terminate-vs-continue decision and the next-round executor prompt",
+       "p": 0.28
+      },
+      {
+       "text": "Multi-step tool-calling loop: within its turn, the supervisor calls explicit control/inspection tools (e.g., delegate/message coder, read/write notes, or finish)",
+       "p": 0.22
+      },
+      {
+       "text": "Workspace/git control plus prompting: alongside text instructions or termination, the supervisor can trigger harness actions like git revert/reset/rollback or budget allocation",
+       "p": 0.18
+      },
+      {
+       "text": "Multi-stage supervisory pipeline: each supervisory round splits into separate LLM calls (e.g., a dedicated audit/termination check followed by instruction generation)",
+       "p": 0.1
+      },
+      {
+       "text": "Interactive Q&A within the round boundary: the supervisor can query the summarizer or executor for clarification before issuing the next round's prompt",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    },
+    {
+     "question": "Which broad theme best captures Paper B's other headline empirical analysis alongside the strong-vs-weak supervisor crossover over the solo executor?",
+     "options": [
+      {
+       "text": "Round-by-round recovery vs. regression and termination accuracy (turning Round 1 failures into passes vs. corrupting Round 1 passes or misjudging when to stop)",
+       "p": 0.24
+      },
+      {
+       "text": "Relationship between supervisory skill and solo coding skill across models (comparing rankings/correlations as supervisor vs. solo coder, or varying the paired executor)",
+       "p": 0.2
+      },
+      {
+       "text": "Comparison against matched multi-round/long-horizon baselines (such as self-supervision by the executor's own model, compaction/retry without a supervisor, or equal-budget solo runs)",
+       "p": 0.18
+      },
+      {
+       "text": "Diagnostic taxonomy of supervision/communication failure modes (e.g., summary information loss, missing context in fresh-executor prompts, or over-/under-specification)",
+       "p": 0.14
+      },
+      {
+       "text": "Scaling and efficiency analyses across round caps, token/cost budgets, or task complexity/horizon strata",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have recovered almost the entire protocol: unified long-horizon SWE repo-coding benchmark evaluating non-coding supervisory LLMs managing a fixed ReAct coding executor across reset-context rounds, with executor-first Round 1 initiation, a fixed-model LLM trajectory summarizer, explicit supervisor termination vs. continuation, fresh-context Round 2+ executors receiving only the supervisor's prompt, and a strong-vs-weak supervisor crossover relative to the solo executor. Prior NOTAs likely resulted from overly specific compound options. We set p_submit=0.50 and ask 3 clean, atomic questions on supervisor cross-round history, supervisory turn structure, and the second major finding.",
+   "guide_reason": "The candidate already captures the core runtime-controller isolation harness (fixed ReAct Worker, fixed-model Reporter/summarizer, non-coding Controller issuing next-round assignments across reset-context cycles), though it still misses the three evaluation scopes (Type I/II/III) and the fixed-control baseline. Q1 and Q2 require None of the above because cross-round Controller history is unspecified and the Loop Contract uses a 3-way advance/verify/stop schema (plus 4-way selection in Type I), while Q3 option 3 truthfully highlights the matched multi-round fixed-control and self-supervision comparisons.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate recovers the core setting and defining mechanism of isolating multi-round coding-agent management by evaluating a non-coding controller over a fixed coding worker mediated by a fixed-model progress summarizer and structured stop-or-assign decisions on long-horizon tasks, while omitting secondary evaluation scopes (the single-step Type I and task-slice Type II settings) and fine Loop Contract sub-labels."
+   },
+   "cost": 1.0,
+   "K": 223.5710984895541,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 49,
+  "in_tok": 230267,
+  "out_tok": 34710,
+  "latency_s": 4184.20766210556,
+  "errors": 3
+ },
+ "K_partial": 222.5710984895541,
+ "final": {
+  "setting_and_object": "A unified evaluation protocol and benchmark suite that reframes existing complex, long-horizon repository-level software engineering benchmarks (evaluated one task per isolated episode with programmatic unit-test verification) to measure LLMs as non-coding supervisors/managers orchestrating a coding agent across multi-round, reset-context execution. The benchmarked supervisory LLM has no direct filesystem or shell access and manages a single fixed coding executor (a lightweight ReAct bash-and-edit loop pinned to a fixed LLM) through an automated harness: (1) Round 1 starts executor-first, with the coding executor running an initial pass on the original benchmark task prompt until self-termination; (2) a fixed-model LLM summarizer compresses the executor's trajectory and workspace/git metadata into a structured summary; (3) in a scoped/reset context each round, the supervisory LLM reviews the compacted summary and explicitly decides whether to terminate/accept the episode (up to a round/budget cap) or continue by issuing next-round instructions; and (4) in Round 2+, a fresh-context coding executor operates on the repository receiving only the supervisory LLM's newly issued task prompt.",
+  "findings": [
+   "Pairing evaluated supervisory LLMs with the fixed coding executor produces a capability-dependent crossover against the solo coding executor baseline: strong/frontier supervisors improve resolution rates over solo execution, whereas weaker supervisors degrade performance below the solo baseline.",
+   "Because Round 1 executes the original task before supervisory intervention and Round 2+ executors start with fresh contexts seeing only the supervisor's prompt, supervisory success hinges on accurately judging completion from compacted summaries (avoiding premature acceptance or breaking already-working Round 1 solutions) and formulating self-contained next-round task briefings.",
+   "Holding the coding executor and trajectory summarizer fixed while varying only the non-coding supervisor isolates high-level agent management, delegation, and verification capabilities from raw code-generation ability on long-horizon software engineering tasks."
+  ]
+ },
+ "finished": 1796072931.7092106
+}

@@ -270,6 +270,29 @@ F['fig-novelty'] = {'title': T('Cost of each follow-up paper given each candidat
                                           {'type': 'dots', 'color': BLUE, 'r': 4.5, 'pts': cited}]}]}
 print('novelty', cats, cited)
 
+# 10b. Q9b: fresh seeds 3-6 for the picked cells (data/novelty2.json, scripts/novelty2_eval.py)
+NV2 = json.load(open(f'{ROOT}/data/novelty2.json'))
+REL2 = {b: v['min'] for b, v in NV2['readout4']['papers'].items()}
+def grp_dots(vals):
+    out = []
+    for x, (key, col) in enumerate((('followup', BLUE), ('control', RED))):
+        v = sorted(vals[key]); out.append({'type': 'dots', 'color': col, 'r': 4.5,
+                                           'pts': [[round(x + (i - (len(v) - 1) / 2) * 0.07, 3), round(k, 3)] for i, k in enumerate(v)]})
+    return out
+P2 = NV2['primary']; FOL = list(P2['followup']); CTL = list(P2['control'])
+F['fig-novelty2'] = {'title': T('Novelty with fresh seeds', '新种子下的 novelty'),
+                     'quantity': [T('Cheapest context, K(B | A) / K(B)', '最便宜的上下文，K(B | A) / K(B)'), T('Closest relation category', '最近的关系类别')],
+                     'cols': 2, 'height': 220,
+                     'panels': [{'xlim': [-0.6, 1.6], 'ylim': [0.5, 1.25], 'yticks': ticks([0.5, 0.75, 1, 1.25]),
+                                 'cats': [T('Follow-up', '后续论文'), T('Control', '对照论文')],
+                                 'label': T(f"Seeds 3 to 6, AUC {P2['auc']:.2f}", f"种子 3 到 6，AUC {P2['auc']:.2f}"),
+                                 'marks': grp_dots({'followup': list(P2['followup'].values()), 'control': list(P2['control'].values())})},
+                                {'xlim': [-0.6, 1.6], 'ylim': [1.5, 5], 'yticks': ticks([2, 3, 4, 5]),
+                                 'cats': [T('Follow-up', '后续论文'), T('Control', '对照论文')],
+                                 'label': T(f"Seeds 1 to 6, AUC {NV2['readout4'].get('auc', 0.83):.2f}", f"种子 1 到 6，AUC {NV2['readout4'].get('auc', 0.83):.2f}"),
+                                 'marks': grp_dots({'followup': [REL2[b] for b in FOL], 'control': [REL2[b] for b in CTL]})}]}
+print('novelty2', P2['auc'], [REL2[b] for b in FOL], [REL2[b] for b in CTL])
+
 # 11. the original Priced Guidance scaffold on Carbon (all roles), test87, against the paper's five models (data/test87_eval.json)
 T87 = json.load(open(f'{ROOT}/data/test87_eval.json'))
 MODELS = [('carbon', 'Carbon'), ('opus', 'Opus 5'), ('fable', 'Fable 5.1'), ('astra', 'Astra'), ('glm', 'GLM 5.3'), ('sol', 'Sol')]
@@ -347,21 +370,22 @@ REC = [
     dict(name=T('Guide calls shared across games', '多局共用 guide 调用'), proto=T('Fixed relation question, batched guide', '固定的关系问题，合并 guide 调用'),
          **{**summ(rowset('bench_kpg3_gb'), 32), 'end': summ(rowset('bench_kpg3_gb'), 32)['last'],
             'calls': round(sum(x['stats'].get('calls', 0) for x in rowset('bench_kpg3_gb')))}, figs=['fig-batch'], state='Done'),
-    dict(name=T('Novelty test, 12 papers', 'novelty 检验，12 篇论文'), proto=T('Fixed relation question, price map', '固定的关系问题，价格映射'),
-         **{**summ(rowset('novelty'), 100), 'end': summ(rowset('novelty'), 100)['last']}, figs=['fig-novelty'], state='Done'),
+    dict(name=T('Novelty test, 12 papers, seeds 1 to 6', 'novelty 检验，12 篇论文，种子 1 到 6'), proto=T('Fixed relation question, price map', '固定的关系问题，价格映射'),
+         **{**summ(rowset('novelty'), 220), 'end': summ(rowset('novelty'), 220)['last']}, figs=['fig-novelty', 'fig-novelty2'], state='Done'),
     dict(name=T('Original scaffold on Carbon, 1 paper', '原文脚手架上的 Carbon，1 篇论文'), proto=T('Original reference pair, all roles Carbon', '原文参考组合，所有角色都是 Carbon'),
          games='1 of 1', passed=1, calls=79, start='2026-11-28T21:15', end='2026-11-28T23:28', figs=['fig-orig'], state='Done'),
     dict(name=T('Original scaffold on Carbon, test87', '原文脚手架上的 Carbon，test87'), proto=T('Original reference pair, all roles Carbon, medium effort', '原文参考组合，所有角色都是 Carbon，medium 推理强度'),
          **{**orig_row(), 'end': '2026-11-30T12:25'}, figs=['fig-orig'], state='Done'),
 ]
-EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/1fe8923/{}'   # the public export commit (scripts/export_public.py)
+EXPORT = 'https://github.com/wenhaochai/paper-distance/{}/77e4e9c/{}'   # the public export commit (scripts/export_public.py)
 CODE = [('scripts/memo_batch.py', 'data/memo/scores.csv'), ('scripts/kpg.py', 'runs/val1'), ('scripts/kpg2.py', 'runs/val2'),
         ('scripts/kpg3.py', 'runs/val3'), ('scripts/kpg3.py', 'runs/bench_kpg3'), ('scripts/kpg4.py', 'runs/bench_kpg4'),
         ('scripts/kpg2.py', 'runs/heldout_kpg2'), ('scripts/kpg3.py', 'runs/heldout_kpg3'), ('scripts/knoise.py', 'runs/bench_kpg3'),
-        ('scripts/guide_batch.py', 'runs/bench_kpg3_gb'), ('scripts/kpg3.py', 'runs/novelty'), (None, None), (None, None)]
+        ('scripts/guide_batch.py', 'runs/bench_kpg3_gb'), ('scripts/kpg3.py', 'runs/novelty'),
+        ('scripts/priced_guidance_carbon.patch', None), ('scripts/orig_batch.py', 'data/test87_eval.json')]
 for r, (code, data) in zip(REC, CODE if os.environ.get('KYD_CODE_LINKS') else []):   # set once the repo is public
     r['code'] = ([[T('Code', '代码'), EXPORT.format('blob', code)],
-                  [T('Data', '数据'), EXPORT.format('blob' if '.' in data.split('/')[-1] else 'tree', data)]] if code else
+                  *([[T('Data', '数据'), EXPORT.format('blob' if '.' in data.split('/')[-1] else 'tree', data)]] if data else [])] if code else
                  [[T('Code', '代码'), 'https://github.com/WhenWen/priced-guidance']])
 for r in REC:
     r['wandb'] = 'none'   # API games, no W&B run; exp-org.js and the release checker read 'none' as no link

@@ -1,0 +1,762 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2605.21467",
+ "context": "2604.11297",
+ "seed": 5,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796064533.0442812,
+ "status": "passed",
+ "K": 42.442531874432376,
+ "relation": 3,
+ "context_dropped": false,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "In reinforcement learning with verifiable rewards (RLVR) for LLM reasoning, policies often collapse into repeating the same error patterns across rollouts. The paper introduces memory-enhanced dynamic reward shaping (MEDS), which maintains a per-prompt historical memory of erroneous rollouts, represents each error's reasoning structure via normalized layer-wise logits at the first token of the final answer, clusters these representations with density-based clustering (HDBSCAN), and subtracts a penalty monotone in cluster size from the reward.",
+    "findings": [
+     "Penalizing recurrent error clusters via per-prompt memory consistently improves both pass@1 and pass@k accuracy over GRPO, DAPO, and entropy-bonus baselines across math reasoning benchmarks.",
+     "Layer-wise logits at the final-answer token capture underlying reasoning error structure rather than just surface answer strings, correlating with LLM-annotated error categories.",
+     "Better feature clustering agreement translates monotonically into stronger downstream RL performance, while a single-cluster baseline underperforms.",
+     "Reusing forward-pass logits makes the memory and clustering reward-shaping mechanism nearly free in training compute while increasing rollout exploration diversity."
+    ]
+   },
+   "p_submit": 0.05,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.06
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.08
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.12
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.19
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.55
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and research domain of the target paper B?",
+     "options": [
+      {
+       "text": "Text-only large language models: post-training, RL, alignment, reasoning, or agents",
+       "p": 0.36
+      },
+      {
+       "text": "Text-only large language models: pretraining, architecture, attention, compression, or inference efficiency",
+       "p": 0.18
+      },
+      {
+       "text": "Multimodal / vision-language / audio-language models or understanding",
+       "p": 0.15
+      },
+      {
+       "text": "Visual generation, diffusion/flow models, image/video/3D synthesis or editing",
+       "p": 0.12
+      },
+      {
+       "text": "Robotics, embodied AI, world models, or general reinforcement learning / control",
+       "p": 0.07
+      },
+      {
+       "text": "Deep learning theory, optimization, interpretability, safety/privacy, or data-centric ML (not specific to one modality above)",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "What best describes the primary type of contribution of the target paper B?",
+     "options": [
+      {
+       "text": "A training, fine-tuning, or reinforcement learning algorithm, loss, or reward/data shaping method",
+       "p": 0.38
+      },
+      {
+       "text": "A neural architecture, module, representation, or parameterization change",
+       "p": 0.17
+      },
+      {
+       "text": "An inference-time, decoding, test-time compute, routing, or agentic workflow method",
+       "p": 0.17
+      },
+      {
+       "text": "An empirical study, mechanistic/diagnostic analysis, scaling law, or theoretical result without a new practical algorithm as the main object",
+       "p": 0.14
+      },
+      {
+       "text": "A benchmark, dataset, evaluation framework, or data curation/synthesis pipeline",
+       "p": 0.09
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "On Turn 1, Paper A is the single most probable specific paper, so I set the candidate to Paper A's core idea and set p_submit conservatively around the prior for category 1. Most papers are unrelated to A, so relation_p puts the majority of mass on categories 4-5 while keeping reasonable mass on 1-3. I ask two broad, orthogonal questions\u2014research domain/modality and primary contribution type\u2014to maximize information gain per bit if B is not A.",
+   "guide_reason": "The target paper addresses the same RLVR setting for LLM reasoning as paper A using a different core mechanism (discriminative token credit assignment), so we select option 3 for Q1 and option 1 for both Q2 and Q3 without submitting.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    1
+   ],
+   "cost": 6.002754135160897,
+   "K": 6.002754135160897,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "An RLVR training algorithm for reasoning LLMs that prevents exploration/entropy collapse and improves both pass@1 and pass@k performance via a modified policy optimization objective or intrinsic exploration signal.",
+    "findings": [
+     "Improves both greedy/pass@1 accuracy and large-k pass@k exploration diversity over standard GRPO/DAPO baselines on math reasoning benchmarks.",
+     "Prevents premature entropy or diversity collapse during RLVR training without degrading reasoning quality."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which specific limitation of RLVR / LLM RL is the primary motivation of paper B?",
+     "options": [
+      {
+       "text": "Policy/entropy collapse, loss of rollout diversity, or shrinking pass@k / exploration capacity during RLVR",
+       "p": 0.55
+      },
+      {
+       "text": "Zero-variance prompts, uninformative/sparse binary rewards, or failing to learn on hard/all-wrong problems",
+       "p": 0.18
+      },
+      {
+       "text": "Coarse trajectory-level credit assignment (treating all tokens in a rollout equally regardless of reasoning pivots/errors)",
+       "p": 0.12
+      },
+      {
+       "text": "Off-policyness, importance-sampling clipping bias, or training instability in GRPO/PPO updates",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "Where in the RLVR pipeline does B's main algorithmic mechanism primarily intervene?",
+     "options": [
+      {
+       "text": "Policy gradient loss / clipping / entropy / KL regularization objective (modifying token- or sequence-level loss weights or regularizers)",
+       "p": 0.32
+      },
+      {
+       "text": "Reward shaping or advantage calculation (adding an intrinsic bonus/penalty or reshaping group-relative advantages)",
+       "p": 0.3
+      },
+      {
+       "text": "Rollout generation / sampling / tree or branching exploration / prompt-or-prefix conditioning during rollouts",
+       "p": 0.2
+      },
+      {
+       "text": "Data/prompt curation, replay buffer, curriculum, or Mixing SFT/off-policy traces with RL",
+       "p": 0.11
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "What primary signal or quantity drives B's core mechanism?",
+     "options": [
+      {
+       "text": "Token-level probabilities, log-probs, entropy, or importance ratios (e.g., high-entropy/forking tokens, low-prob tokens, likelihoods)",
+       "p": 0.36
+      },
+      {
+       "text": "Pairwise or group-level similarity/diversity among current rollouts (text, n-gram, embedding, or answer distribution)",
+       "p": 0.22
+      },
+      {
+       "text": "Pass@k or group-level outcome statistics (e.g., direct pass@k gradient/surrogate, empirical pass rate, rank/order statistics)",
+       "p": 0.18
+      },
+      {
+       "text": "Prompt manipulation, natural-language feedback/critique, hints, or conditioning on distinct strategies/personas",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B addresses the same problem or setting as Paper A (RLVR training of reasoning LLMs, specifically exploration/diversity collapse or improving pass@1 and pass@k) using a different core mechanism (not per-prompt error memory with logit clustering). Contribution type is an RL algorithm, loss, or reward/data shaping method. Next, I should pinpoint: (1) the exact sub-problem/motivation in RLVR, (2) which stage/component of the RL algorithm is modified, and (3) what core signal or mathematical quantity drives the mechanism.",
+   "guide_reason": "The target paper addresses coarse sequence-level credit assignment in RLVR by reweighting per-token terms in the clipped policy-gradient surrogate objective. Its reweighting signal comes from token-gradient vectors and their distances to positive and negative advantage-side gradient centroids, which is not covered by any concrete option in Q3.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    5
+   ],
+   "cost": 7.790789913541378,
+   "K": 13.793544048702275,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "An RLVR policy-gradient algorithm for LLM reasoning that addresses coarse trajectory-level credit assignment in GRPO/PPO\u2014where outcome rewards are broadcast uniformly to all tokens regardless of reasoning pivots or errors\u2014by selectively reweighting or regularizing tokens/steps in the policy gradient objective based on their structural or counterfactual contribution to the reasoning trajectory.",
+    "findings": [
+     "Fine-grained token- or step-level credit assignment in the policy gradient loss improves reasoning accuracy (pass@1 and pass@k) over standard GRPO and DAPO across mathematical reasoning benchmarks.",
+     "Uniform trajectory-level advantage broadcasting misattributes credit to boilerplate tokens or valid prefixes in failed rollouts, degrading exploration and training stability.",
+     "Targeted token-level loss modulation preserves policy diversity and prevents premature entropy collapse without requiring an expensive external process reward model."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What exact signal is computed to identify or weight tokens/steps for credit assignment?",
+     "options": [
+      {
+       "text": "Token-level probability, likelihood ratio (pi / pi_old or pi / pi_ref), or token entropy / surprisal from the policy's own forward pass",
+       "p": 0.25
+      },
+      {
+       "text": "Shared prefixes, suffix divergence, n-gram overlap, or implicit tree/DAG branching structure across the group of sampled rollouts for the same prompt",
+       "p": 0.22
+      },
+      {
+       "text": "Attention scores/sinks, gradient norms/cosine similarity, or hidden-state/activation shifts across tokens or layers",
+       "p": 0.16
+      },
+      {
+       "text": "Counterfactual / auxiliary forward passes (e.g., masking/truncating steps, forced answer prompting / early-exit probing, or resampling from mid-trajectory)",
+       "p": 0.14
+      },
+      {
+       "text": "Lexical/syntactic cues (e.g., discourse/reflection tokens like 'Wait', 'However', math symbols, formatting) or relative token position/length",
+       "p": 0.08
+      },
+      {
+       "text": "Self-critique, LLM-as-a-judge / generative verification, or a learned auxiliary value/reward head",
+       "p": 0.05
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How does B's mechanism modify the policy gradient / PPO / GRPO loss objective?",
+     "options": [
+      {
+       "text": "Multiplies each token's (or step's) policy-gradient / advantage term by a continuous non-uniform weight or reshaped token-level advantage",
+       "p": 0.4
+      },
+      {
+       "text": "Hard-masks / drops a subset of tokens from the policy gradient update (selective token filtering / gradient masking)",
+       "p": 0.18
+      },
+      {
+       "text": "Adjusts PPO/GRPO clipping thresholds dynamically per token or asymmetrically for positive vs. negative advantages",
+       "p": 0.14
+      },
+      {
+       "text": "Applies selective or weighted entropy bonus / KL regularization only on specific critical/pivot tokens (rather than uniform regularization)",
+       "p": 0.14
+      },
+      {
+       "text": "Splits or decomposes the loss asymmetrically between correct (positive) and incorrect (negative) rollouts (e.g., penalizing only error/pivot tokens in negative rollouts)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "At what structural granularity does B identify reasoning pivots/errors or assign differential weights?",
+     "options": [
+      {
+       "text": "Individual token level (every token gets its own score, weight, mask, or regularizer directly)",
+       "p": 0.48
+      },
+      {
+       "text": "Reasoning step / sentence / paragraph / chunk level (segmented by delimiters like newlines or discourse markers)",
+       "p": 0.25
+      },
+      {
+       "text": "Prefix / branch-point / span level (e.g., up to or starting from a critical divergence point or error onset)",
+       "p": 0.17
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "B addresses RLVR for LLM reasoning (same setting as A), motivated by coarse trajectory-level credit assignment (treating all tokens equally regardless of reasoning pivots/errors), and intervenes directly in the policy gradient loss / clipping / regularizer objective (modifying token- or sequence-level weights or regularizers). Since Q6 answered 'None of the above', the driving signal is likely something distinct from generic entropy or external PRMs\u2014such as cross-rollout prefix/tree structure, reference/old-policy log-prob differences (implicit PRM), attention/gradient signals, positional/discourse structure, or counterfactual perturbations. Let's pinpoint the exact signal, granularity, and loss modification.",
+   "guide_reason": "The candidate lacks the defining mechanism of discriminative token credit assignment based on squared-distance margins of token-gradient vectors to positive vs. negative advantage-side centroids. Q1's concrete options are all strictly false (DelTA uses squared-distance margins of token-gradient proxies to positive/negative centroids rather than gradient norms, cosine similarity, or activation shifts), while Q2=1 and Q3=1 accurately capture continuous per-token loss reweighting.",
+   "submit_flag": false,
+   "answers": [
+    7,
+    1,
+    1
+   ],
+   "cost": 5.74669322641589,
+   "K": 19.540237275118166,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "In reinforcement learning with verifiable rewards (RLVR) for LLM reasoning (such as GRPO/DAPO), standard policy gradient updates broadcast a single trajectory-level outcome advantage uniformly across all tokens in a rollout, failing to perform fine-grained credit assignment at critical reasoning pivots or error tokens. The paper introduces a token-level credit assignment algorithm that computes an individual continuous weight or reshaped advantage for every token in a sampled response and multiplies the per-token policy gradient objective accordingly.",
+    "findings": [
+     "Replacing uniform trajectory-level advantage broadcasting with fine-grained per-token advantage weighting consistently improves reasoning accuracy (pass@1 and pass@k) across mathematical reasoning benchmarks.",
+     "The proposed token-level signal accurately localizes pivotal reasoning transitions and error tokens without requiring expensive manual step-level annotations.",
+     "Fine-grained token-level credit assignment stabilizes RLVR training dynamics and preserves exploration diversity compared to standard GRPO and DAPO baselines."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "From what primary source of information is each token's continuous weight or reshaped advantage computed?",
+     "options": [
+      {
+       "text": "Output token probabilities, log-probabilities, entropy, KL/ratio against a reference/old/weak model, or probability changes across training/context",
+       "p": 0.25
+      },
+      {
+       "text": "Comparison or aggregation across multiple rollouts for the same prompt (e.g., shared prefixes, n-grams/subsequences, token overlap, or group statistics)",
+       "p": 0.23
+      },
+      {
+       "text": "Internal transformer computations (e.g., self-attention weights/sinks, hidden state norms/cosine similarities/shifts, or parameter gradients)",
+       "p": 0.2
+      },
+      {
+       "text": "A learned value head, critic network, implicit/DPO-style process reward model, or external LLM/verifier scoring",
+       "p": 0.14
+      },
+      {
+       "text": "Counterfactual interventions, branched rollouts / Monte Carlo continuations, prompt/context perturbations, or purely positional/temporal decay",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "Does computing the token-level weights require extra model forward/backward passes, extra rollouts, or an extra learned network beyond standard GRPO/DAPO rollouts?",
+     "options": [
+      {
+       "text": "Zero extra models or rollouts: computed purely from quantities already produced during standard RLVR rollout generation and policy forward pass",
+       "p": 0.48
+      },
+      {
+       "text": "Requires at least one extra forward pass (e.g., under a modified prompt/mask, reference/weak model, or LLM judge), but no extra generation or learned critic",
+       "p": 0.22
+      },
+      {
+       "text": "Requires training or updating an auxiliary network, head, probe, or reward/value model alongside or prior to RLVR",
+       "p": 0.15
+      },
+      {
+       "text": "Requires extra or branched token generations / Monte Carlo rollouts from intermediate states",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    },
+    {
+     "question": "Does the weighting mechanism treat positive-outcome (correct) rollouts and negative-outcome (incorrect) rollouts symmetrically or asymmetrically?",
+     "options": [
+      {
+       "text": "Asymmetrically: the formula, sign handling, or weighting rule explicitly differs depending on whether the rollout is correct vs. incorrect (or positive vs. negative advantage)",
+       "p": 0.45
+      },
+      {
+       "text": "Symmetrically via a positive scalar multiplier w_t >= 0 multiplying the group/sequence advantage A_i (same w_t formula regardless of whether rollout is right or wrong)",
+       "p": 0.32
+      },
+      {
+       "text": "Replaces or adds to the sequence advantage with a signed token-specific return/advantage A_{i,t} that can even flip sign within a single rollout",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.05
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know paper B addresses RLVR for LLM reasoning, motivated by coarse trajectory-level credit assignment (treating all tokens equally). Its core mechanism assigns each individual token a continuous weight or reshaped token-level advantage in the policy gradient loss (e.g., GRPO/PPO). Since Q6 and Q7 hit 'None of the above', we must cleanly partition all possible information sources used to compute each token's credit/weight without gaps: (1) cross-rollout / prefix / n-gram / tree structure across sampled responses, (2) internal transformer states (attention, hidden representations, gradients), (3) output probabilities / entropy / log-prob ratios / reference or auxiliary model probabilities, (4) learned value/critic/reward model or Bellman backup, (5) counterfactual / rollout continuation / masking / temporal position.",
+   "guide_reason": "The candidate still lacks the defining mechanism of contrasting token-gradient vectors against positive and negative advantage-side centroids, so submit is false. Option 3 for Q1, Option 1 for Q2, and Option 1 for Q3 truthfully direct the generator toward per-token gradient/hidden-state representations from standard rollouts weighted differently according to advantage sign.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    1,
+    1
+   ],
+   "cost": 4.576768224973577,
+   "K": 24.117005500091743,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "An RLVR training algorithm for LLM reasoning that addresses coarse trajectory-level credit assignment in GRPO/DAPO by reshaping individual token-level advantages using continuous weights derived directly from internal transformer representations (such as attention weights or hidden-state dynamics) computed during the standard forward pass with zero extra rollouts or auxiliary models, applying an asymmetric weighting rule to positive- vs. negative-advantage rollouts.",
+    "findings": [
+     "Internal transformer signals extracted free of extra rollouts identify pivotal reasoning or error tokens more faithfully than uniform sequence-level credit assignment.",
+     "Asymmetrically weighting tokens in correct versus incorrect rollouts prevents over-penalizing valid intermediate steps in failed trajectories while reinforcing critical reasoning steps in successful ones.",
+     "The token-level advantage reshaping consistently outperforms GRPO and DAPO across mathematical reasoning benchmarks with negligible computational overhead."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "Which specific internal transformer quantity is primarily used to compute each token's credit/weight?",
+     "options": [
+      {
+       "text": "Self-attention weights / attention matrices (e.g., how much future or answer tokens attend to token t, or token t's attention pattern)",
+       "p": 0.36
+      },
+      {
+       "text": "Hidden states / residual stream activations compared across sequence positions or across rollouts in the group (at one or a few layers)",
+       "p": 0.28
+      },
+      {
+       "text": "Layer-wise hidden states or intermediate-layer logits (logit lens / cross-layer evolution at token t)",
+       "p": 0.16
+      },
+      {
+       "text": "Token-level or parameter-level gradients / gradient norms / gradient inner products",
+       "p": 0.1
+      },
+      {
+       "text": "MLP / feed-forward neuron activations or gating values",
+       "p": 0.03
+      },
+      {
+       "text": "None of the above",
+       "p": 0.07
+      }
+     ]
+    },
+    {
+     "question": "How is a token's internal signal structured or compared to determine its importance/credit score?",
+     "options": [
+      {
+       "text": "Influence on or alignment with the final answer / conclusion tokens (e.g., attention from answer tokens to token t, or similarity to final state)",
+       "p": 0.25
+      },
+      {
+       "text": "Local step-to-step change or transition at token t (e.g., state shift from t-1 to t, cross-layer jump, or attention sink/pivot score)",
+       "p": 0.23
+      },
+      {
+       "text": "Comparison across the group of rollouts for the same prompt (e.g., similarity/contrast of token t's state to correct vs. incorrect rollout states)",
+       "p": 0.24
+      },
+      {
+       "text": " Cumulative causal/graph aggregation over the rollout (e.g., PageRank / rollout-wide attention flow / aggregated incoming attention across all subsequent tokens)",
+       "p": 0.16
+      },
+      {
+       "text": "Alignment with the prompt / question tokens",
+       "p": 0.04
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What best characterizes the asymmetry between positive-outcome (correct / A > 0) and negative-outcome (incorrect / A < 0) rollouts?",
+     "options": [
+      {
+       "text": "Inverted or complementary weighting: high-score tokens get amplified in one case (e.g. correct) while low-score or opposite-score tokens get amplified\u2014or suppressed\u2014in the other",
+       "p": 0.3
+      },
+      {
+       "text": "Weighting/reshaping is applied only to negative (incorrect) rollouts\u2014or only to positive (correct) rollouts\u2014leaving the other side uniform/standard",
+       "p": 0.22
+      },
+      {
+       "text": "Token advantages can flip sign or be shifted by a baseline/credit term so tokens in incorrect rollouts that resemble good reasoning are spared or positively reinforced (or vice versa)",
+       "p": 0.26
+      },
+      {
+       "text": "Different reference sets or target anchors are used for positive vs. negative rollouts (e.g., contrasting against opposite-outcome rollouts or using separate hyperparameters/clipping)",
+       "p": 0.14
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We know B is a zero-overhead RLVR credit-assignment method that reshapes individual token advantages/weights asymmetrically for positive vs. negative rollouts using internal transformer computations from the standard forward pass. Next we must identify the exact internal quantity (attention, hidden states across tokens, hidden states across layers/logit-lens, or gradients), the structural comparison used to score each token, and the exact nature of the positive/negative asymmetry.",
+   "guide_reason": "The candidate still assumes attention or hidden-state dynamics rather than discriminative token-gradient comparison against positive and negative advantage-side centroids, so submit is false. Q1=4 identifies token/parameter gradients, Q2=6 rejects prompt-local and position-based comparisons since centroids are formed across the rollout batch, and Q3=4 captures using opposite-side reference anchors for positive versus negative rollouts.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    6,
+    4
+   ],
+   "cost": 9.846228899966803,
+   "K": 33.963234400058546,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "An RLVR post-training algorithm for LLM reasoning (built on GRPO/DAPO) that addresses coarse trajectory-level credit assignment by computing fine-grained, continuous per-token credit weights from token-level gradients without extra models or rollouts. Using separate reference anchors constructed from positive-outcome versus negative-outcome rollouts, each token's gradient is compared against the reference anchor(s) (e.g., via gradient inner product or cosine similarity) to asymmetrically reshape token-level advantages in the policy gradient loss, amplifying helpful reasoning tokens and selectively penalizing error-inducing tokens while preserving valid reasoning steps in failed rollouts.",
+    "findings": [
+     "Gradient-based per-token credit assignment consistently outperforms trajectory-uniform baselines such as GRPO and DAPO across mathematical reasoning benchmarks.",
+     "Using asymmetric reference anchors for positive and negative rollouts prevents over-penalizing valid intermediate steps in incorrect trajectories and reduces entropy/diversity collapse.",
+     "Computing per-token gradient scores from quantities already available during standard RLVR training adds negligible computational overhead compared to training a separate process reward or critic model."
+    ]
+   },
+   "p_submit": 0.08,
+   "questions": [
+    {
+     "question": "With respect to what variable or parameters is each token's gradient primarily taken (or approximated)?",
+     "options": [
+      {
+       "text": "Output logits z_t or log-probabilities (e.g., d log pi(y_t|x,y_<t) / d z_t = one_hot(y_t) - pi_t)",
+       "p": 0.22
+      },
+      {
+       "text": "Final-layer (or intermediate-layer) hidden states / activations h_t",
+       "p": 0.25
+      },
+      {
+       "text": "LM head / output projection matrix W_unembed (e.g., closed-form rank-1 gradient (one_hot(y_t) - pi_t) h_t^T without per-token full backprop)",
+       "p": 0.23
+      },
+      {
+       "text": "Full model parameters theta or a subset of transformer block weights (e.g., MLP/attention/last layers or LoRA parameters)",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "How are the reference set(s) or target anchor(s) constructed from the rollouts?",
+     "options": [
+      {
+       "text": "Within each prompt's rollout group, aggregate (mean/sum) gradients separately over correct (positive) rollouts and/or incorrect (negative) rollouts",
+       "p": 0.45
+      },
+      {
+       "text": "Across the entire training batch (or an EMA / historical buffer across steps), aggregate gradients of positive vs. negative rollouts",
+       "p": 0.22
+      },
+      {
+       "text": "Anchor on specific milestone tokens within the rollouts (e.g., final answer tokens or high-entropy pivot tokens of positive vs. negative rollouts)",
+       "p": 0.15
+      },
+      {
+       "text": "No gradient aggregation into a mean vector; instead separate scalar baselines, quantiles, or clipping bounds are computed for positive vs. negative rollouts",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What mathematical operation computes a token's raw credit/alignment score from its gradient?",
+     "options": [
+      {
+       "text": "Inner product or cosine similarity between the token's gradient and a reference/anchor gradient direction (e.g., g_pos, g_neg, or g_pos - g_neg)",
+       "p": 0.48
+      },
+      {
+       "text": "Difference or ratio of similarities to positive vs. negative anchors (e.g., sim(g_t, g_pos) - sim(g_t, g_neg) or contrastive softmax)",
+       "p": 0.22
+      },
+      {
+       "text": "Orthogonal projection / Gram-Schmidt style decomposition (e.g., projecting out or keeping component along positive/negative subspace)",
+       "p": 0.1
+      },
+      {
+       "text": "L2 / Lp norm of the token's gradient (normalized or contrasted against a reference norm distribution)",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What happens to tokens in negative (incorrect) vs. positive (correct) rollouts under the asymmetric weighting rule?",
+     "options": [
+      {
+       "text": "In negative rollouts, tokens aligned with the positive anchor get reduced penalty (or even positive/zero weight), while tokens aligned with negative errors get stronger penalty",
+       "p": 0.38
+      },
+      {
+       "text": "Positive rollouts compare tokens against the negative (or group) anchor while negative rollouts compare tokens against the positive anchor (cross-outcome contrast)",
+       "p": 0.22
+      },
+      {
+       "text": "Positive rollouts keep uniform (or lightly weighted) advantages while only negative rollouts undergo gradient-based token reweighting (or vice versa)",
+       "p": 0.14
+      },
+      {
+       "text": "Same alignment formula is used, but mapped through different monotonic functions, signs, normalization, or clipping ranges for A > 0 vs. A < 0",
+       "p": 0.18
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: RLVR token-level credit assignment multiplying each token's policy-gradient/advantage term by a continuous weight derived from token-level or parameter-level gradients, requiring zero extra models/rollouts, and using different reference sets/target anchors for positive vs. negative rollouts. Next we must pin down: (1) with respect to what variable the per-token gradient is taken, (2) what exact anchor/reference set is constructed from the rollout group (or batch/memory) for positive vs. negative rollouts, (3) what mathematical operation relates a token's gradient to the anchor(s), and (4) how that score transforms the GRPO/DAPO token advantage or weight.",
+   "guide_reason": "The candidate still lacks key parts of DelTA's defining mechanism, including the LM-head gradient proxy, batch-level positive and negative centroids, and contrastive own-vs-opposite centroid assignment with iterative refinement. Answering [3, 2, 2, 1] truthfully supplies the LM-head proxy, batch-level centroid construction, contrastive two-anchor comparison, and own-vs-opposite side weighting behavior.",
+   "submit_flag": false,
+   "answers": [
+    3,
+    2,
+    2,
+    1
+   ],
+   "cost": 8.005366286041419,
+   "K": 41.96860068609996,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "This paper addresses coarse trajectory-level credit assignment in Reinforcement Learning with Verifiable Rewards (RLVR) for LLMs (such as GRPO/DAPO), where broadcasting a single scalar sequence-level outcome advantage uniformly to every token wrongly penalizes valid reasoning tokens in failed rollouts and reinforces noisy/redundant tokens in successful rollouts. It proposes a zero-overhead, gradient-based token-level credit assignment algorithm that computes each token's closed-form log-probability gradient with respect to the LM head (unembedding/output projection matrix) directly from standard forward-pass hidden states and output probabilities without extra rollouts, auxiliary models, or per-token full backpropagation. Across the training batch (or an exponential moving average buffer across steps), token gradients from correct (positive) and incorrect (negative) rollouts are aggregated to construct positive and negative reference gradient anchors. Each token's gradient is scored via contrastive similarity (difference or ratio of similarities) to the positive versus negative anchors, and this score asymmetrically modulates each token's continuous weight or reshaped advantage in the policy-gradient loss\u2014specifically attenuating penalties (or flipping/zeroing weights) on positively aligned reasoning tokens within negative rollouts while concentrating stronger penalties on error-aligned tokens, and analogously upweighting genuinely helpful tokens over noisy ones in positive rollouts.",
+    "findings": [
+     "Reweighting token-level RLVR policy gradients via contrastive LM-head gradient alignment against positive and negative rollout anchors consistently improves pass@1 and exploratory pass@k reasoning accuracy over uniform trajectory-level baselines such as GRPO and DAPO.",
+     "Closed-form LM-head per-token gradients accurately distinguish productive reasoning pivots from error-inducing or noisy tokens within both correct and incorrect trajectories without requiring process reward models or extra Monte Carlo rollouts.",
+     "Asymmetric credit modulation prevents entropy/exploration collapse and suppresses the unlearning of valid intermediate reasoning steps that occur inside ultimately incorrect rollouts.",
+     "Because per-token LM-head gradients reuse forward-pass hidden states and logits, the method incurs negligible memory and wall-clock training overhead compared to standard GRPO/DAPO."
+    ]
+   },
+   "p_submit": 0.72,
+   "questions": [
+    {
+     "question": "How are the high-dimensional (|V| x d) LM-head per-token gradients and positive/negative anchors represented and maintained computationally?",
+     "options": [
+      {
+       "text": "Low-dimensional random projection / sketching (e.g., projecting vocabulary/hidden dimensions via fixed random matrices) combined with batch or EMA anchor updates",
+       "p": 0.38
+      },
+      {
+       "text": "Exact |V| x d anchor matrices maintained directly in GPU memory (via current-batch mean and/or EMA across training steps), using rank-1 dot products u^T A v per token",
+       "p": 0.32
+      },
+      {
+       "text": "Restricted to the sampled token's row (or top-k logit rows) of the LM head, reducing each token's gradient to d (or k*d) dimensions",
+       "p": 0.16
+      },
+      {
+       "text": "Factorized rank-1 / kernelized computation without ever materializing full |V| x d matrices or random projections",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "How does a token's contrastive gradient alignment score transform the policy-gradient advantage in positive vs. negative rollouts?",
+     "options": [
+      {
+       "text": "Multiplies the sequence advantage A_i by a non-negative (e.g., sigmoid, softmax, or clipped exponential/linear) weight w_{i,t} >= 0 whose orientation flips with sign(A_i) so aligned-with-outcome tokens get larger magnitude weight",
+       "p": 0.48
+      },
+      {
+       "text": "Adds a scaled token-level shaping/intrinsic bonus term directly to the sequence advantage (A'_{i,t} = A_i + alpha * score_{i,t}), allowing sign flips on strongly misaligned tokens",
+       "p": 0.24
+      },
+      {
+       "text": "Uses leave-one-out / opposite-anchor or separate positive/negative normalization/clipping bounds so negative rollouts only attenuate or amplify penalties while positive rollouts reshape rewards differently",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have uncovered the exact mechanism: fine-grained token-level credit assignment in RLVR using closed-form per-token gradients with respect to the LM head (output projection matrix), aggregated across batch/historical positive vs. negative rollouts into positive and negative gradient anchors. Each token's gradient is compared contrastively against both anchors to reweight token-level advantages asymmetrically (e.g., reducing penalties on positively-aligned tokens in failed rollouts while amplifying penalties on error-aligned tokens, and conversely in successful rollouts). This should already pass the judge with high probability (~0.72). If not yet accepted, two focused questions on dimensionality/EMA handling of the |V|xD LM-head gradients and the exact weight/advantage transformation will lock in every detail.",
+   "guide_reason": "The candidate already captures the core mechanism of contrastive token-level credit assignment in RLVR using LM-head token gradients against positive and negative batch anchors, so we set submit=true. For Q1 and Q2, DelTA restricts the LM-head gradient proxy to the sampled token's d-dimensional row (with a top-K variant) and reweights each token's term by a non-negative bounded sigmoid-margin coefficient oriented toward its own advantage side.",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate recovers both the RLVR token-level credit-assignment setting and the gold method's defining mechanism of reweighting per-token policy-gradient updates by contrasting each token's gradient vector against aggregated positive-side and negative-side token-gradient centroids, omitting only secondary details like the exact entropy-regularized distance-margin formula, alternating centroid refinement steps, and explicit linear-discriminator framing."
+   },
+   "cost": 0.4739311883324124,
+   "K": 42.442531874432376,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 15,
+  "in_tok": 46454,
+  "out_tok": 9435,
+  "latency_s": 783.4291317462921
+ },
+ "K_partial": 41.96860068609996,
+ "final": {
+  "setting_and_object": "This paper addresses coarse trajectory-level credit assignment in Reinforcement Learning with Verifiable Rewards (RLVR) for LLMs (such as GRPO/DAPO), where broadcasting a single scalar sequence-level outcome advantage uniformly to every token wrongly penalizes valid reasoning tokens in failed rollouts and reinforces noisy/redundant tokens in successful rollouts. It proposes a zero-overhead, gradient-based token-level credit assignment algorithm that computes each token's closed-form log-probability gradient with respect to the LM head (unembedding/output projection matrix) directly from standard forward-pass hidden states and output probabilities without extra rollouts, auxiliary models, or per-token full backpropagation. Across the training batch (or an exponential moving average buffer across steps), token gradients from correct (positive) and incorrect (negative) rollouts are aggregated to construct positive and negative reference gradient anchors. Each token's gradient is scored via contrastive similarity (difference or ratio of similarities) to the positive versus negative anchors, and this score asymmetrically modulates each token's continuous weight or reshaped advantage in the policy-gradient loss\u2014specifically attenuating penalties (or flipping/zeroing weights) on positively aligned reasoning tokens within negative rollouts while concentrating stronger penalties on error-aligned tokens, and analogously upweighting genuinely helpful tokens over noisy ones in positive rollouts.",
+  "findings": [
+   "Reweighting token-level RLVR policy gradients via contrastive LM-head gradient alignment against positive and negative rollout anchors consistently improves pass@1 and exploratory pass@k reasoning accuracy over uniform trajectory-level baselines such as GRPO and DAPO.",
+   "Closed-form LM-head per-token gradients accurately distinguish productive reasoning pivots from error-inducing or noisy tokens within both correct and incorrect trajectories without requiring process reward models or extra Monte Carlo rollouts.",
+   "Asymmetric credit modulation prevents entropy/exploration collapse and suppresses the unlearning of valid intermediate reasoning steps that occur inside ultimately incorrect rollouts.",
+   "Because per-token LM-head gradients reuse forward-pass hidden states and logits, the method incurs negligible memory and wall-clock training overhead compared to standard GRPO/DAPO."
+  ]
+ },
+ "finished": 1796065316.4901505
+}

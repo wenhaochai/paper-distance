@@ -1,0 +1,788 @@
+{
+ "protocol": "kpg3-relq",
+ "target": "2606.06492",
+ "context": "2605.23904",
+ "seed": 6,
+ "max_turns": 40,
+ "efforts": [
+  "medium",
+  "medium",
+  "high"
+ ],
+ "started": 1796077666.05224,
+ "status": "passed",
+ "K": 54.8385901723314,
+ "relation": 4,
+ "context_dropped": true,
+ "turns": [
+  {
+   "t": 1,
+   "candidate": {
+    "setting_and_object": "A controllable text-space optimizer (SkillOpt) that trains a portable natural-language skill document for a frozen LLM agent using weight-optimizer-inspired controls: rollout batches, reflection minibatches, a textual learning rate bounding edits per step, a strict held-out validation gate, a rejected-edit buffer, and epoch-wise slow/meta updates.",
+    "findings": [
+     "Outperforms or ties no-skill, human, one-shot, prompt-optimization, and skill-evolution baselines across models, benchmarks, and CLI harnesses.",
+     "Training-loop discipline controls (bounded edit budget, validation gate, rejected-edit buffer, meta/slow update) matter much more than exact batch or schedule hyperparameters.",
+     "Optimized skill documents are compact (often 1-4 accepted edits) and transfer positively across model scales, harnesses, and related benchmarks.",
+     "A stronger offline optimizer LLM improves results, though a target-matched optimizer still captures most of the loop's gains with zero added inference cost."
+    ]
+   },
+   "p_submit": 0.07,
+   "questions": [
+    {
+     "question": "How does the target paper B relate to the context paper A?",
+     "fixed": true,
+     "options": [
+      {
+       "text": "B is paper A itself, or a new version of A",
+       "p": 0.1
+      },
+      {
+       "text": "B shares A's core mechanism or main object (a follow-up, variant, extension, or competitor built on the same mechanism)",
+       "p": 0.15
+      },
+      {
+       "text": "B addresses the same problem or setting as A, with a different core mechanism",
+       "p": 0.15
+      },
+      {
+       "text": "B shares only the broad research area with A (e.g. both are about LLM post-training), not its problem or mechanism",
+       "p": 0.2
+      },
+      {
+       "text": "B is unrelated to A",
+       "p": 0.4
+      }
+     ]
+    },
+    {
+     "question": "What is the primary modality and domain of the target paper?",
+     "options": [
+      {
+       "text": "LLM agents, tool use, coding, or interactive text/web/CLI environments",
+       "p": 0.28
+      },
+      {
+       "text": "Text-only LLMs focusing on reasoning, math, general NLP, or language modeling (non-agentic)",
+       "p": 0.27
+      },
+      {
+       "text": "Multimodal / vision-language models, image/video generation, or 3D/embodied vision",
+       "p": 0.25
+      },
+      {
+       "text": "Audio/speech, scientific ML (bio/chem/physics/time-series), tabular, or graph data",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What best describes the primary contribution type and pipeline stage of the target paper?",
+     "options": [
+      {
+       "text": "Post-training / weight updates: RL, preference optimization, SFT, or distillation",
+       "p": 0.25
+      },
+      {
+       "text": "Inference-time / frozen-model adaptation: prompting, skills/memory, test-time compute, decoding, or routing",
+       "p": 0.26
+      },
+      {
+       "text": "Pretraining, neural architecture, attention/state-space mechanism, or systems/efficiency/compression",
+       "p": 0.22
+      },
+      {
+       "text": "Benchmark, dataset, evaluation framework, safety/alignment analysis, or empirical/theoretical study without a new training/inference algorithm",
+       "p": 0.19
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "Where does the core mechanism or main object primarily operate?",
+     "options": [
+      {
+       "text": "Discrete text/token artifacts outside model weights (prompts, skills, memories, plans, code, or trajectories)",
+       "p": 0.26
+      },
+      {
+       "text": "Loss functions, reward signals, advantage estimation, or data curation/filtering for gradient updates",
+       "p": 0.25
+      },
+      {
+       "text": "Internal model representations, KV cache, attention/layers, latent spaces, or parameterization",
+       "p": 0.25
+      },
+      {
+       "text": "Evaluation protocols, tasks/environments, or statistical/theoretical characterization of model behavior",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Turn 1: Set candidate to Paper A (SkillOpt) with small p_submit in case B=A, while placing balanced prior on relation_p weighted toward unrelated/broadly related. Ask three orthogonal, broad questions covering domain/modality, pipeline stage/contribution type, and technical locus to maximize information per bit regardless of relation to A.",
+   "guide_reason": "The target paper shares only the broad LLM adaptation area with SkillOpt, focuses on coding (Code LMs on repositories), operates on model parameterization via a LoRA-generating hypernetwork, and falls outside the narrow sub-lists of Q3 (as a PEFT hypernetwork framework plus benchmark).",
+   "submit_flag": false,
+   "answers": [
+    4,
+    1,
+    5,
+    3
+   ],
+   "cost": 9.906982931045901,
+   "K": 9.906982931045901,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 2,
+   "candidate": {
+    "setting_and_object": "For LLM agents operating in interactive tool-use or coding environments, a method operating on internal model representations or KV-cache states to manage long-horizon agentic context, latent state tracking, or inter-step communication.",
+    "findings": [
+     "Operating directly on internal representations or KV caches improves performance or efficiency over purely text-based context management in agentic workflows.",
+     "The approach scales effectively across multi-turn tool-use or coding trajectories."
+    ]
+   },
+   "p_submit": 0.02,
+   "questions": [
+    {
+     "question": "Which internal component or representation is the central object of the paper?",
+     "options": [
+      {
+       "text": "KV cache or attention weights/masks (e.g., compression, eviction, sharing, or routing across turns/agents)",
+       "p": 0.28
+      },
+      {
+       "text": "Hidden states / residual stream activations for probing, monitoring, or activation steering/intervention",
+       "p": 0.24
+      },
+      {
+       "text": "Continuous latent tokens, latent reasoning states, or latent communication between agents/steps",
+       "p": 0.2
+      },
+      {
+       "text": "Model weights, adapters (e.g., LoRA), or test-time parameter updates / memory modules",
+       "p": 0.14
+      },
+      {
+       "text": "Learned latent world model or state-transition representations of the environment",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "What is the primary problem or objective addressed by this mechanism?",
+     "options": [
+      {
+       "text": "Inference efficiency, latency, memory footprint, or context-length scaling in multi-turn/multi-agent trajectories",
+       "p": 0.26
+      },
+      {
+       "text": "Safety, security, trustworthiness, prompt-injection defense, or misalignment/hallucination detection",
+       "p": 0.22
+      },
+      {
+       "text": "Improving task success, planning, exploration, or reasoning quality",
+       "p": 0.24
+      },
+      {
+       "text": "Mechanistic interpretability, understanding, or diagnosing how agents/coders represent state or tools",
+       "p": 0.15
+      },
+      {
+       "text": "Continual learning, personalization, or skill acquisition across episodes",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    },
+    {
+     "question": "Which specific sub-domain of LLM agents, tools, or coding is the main focus?",
+     "options": [
+      {
+       "text": "Multi-agent collaboration or communication (multiple LLM instances interacting)",
+       "p": 0.2
+      },
+      {
+       "text": "Code generation, software engineering (SWE), debugging, or program execution",
+       "p": 0.22
+      },
+      {
+       "text": "Function calling / tool use / API invocation or MCP-style tool environments",
+       "p": 0.22
+      },
+      {
+       "text": "General multi-turn interactive agents (web, CLI, OS, or text games/environments)",
+       "p": 0.22
+      },
+      {
+       "text": "Agent security / adversarial environments (e.g., indirect prompt injection in tool outputs)",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.06
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Domain is LLM agents, tool use, coding, or interactive text/web/CLI environments. The core mechanism operates on internal model representations, KV cache, attention/layers, latent spaces, or parameterization. Since Q2's contribution stage was None of the above, we need to pinpoint: (1) which internal representation or component is manipulated or studied, (2) the specific problem/goal (efficiency, capability/latent planning, safety/injection, multi-agent latent communication, or interpretability), and (3) the exact sub-domain within agents/coding/tools.",
+   "guide_reason": "The central object is hypernetwork-generated LoRA adapters (Q1=4) for code LMs in software engineering (Q3=2), addressing repository-level knowledge injection and software evolution rather than multi-turn agent efficiency, reasoning/planning, or episodic RL (Q2=6). The current candidate still misses hypernetwork LoRA generation and repository evolution.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    6,
+    2
+   ],
+   "cost": 9.108965873567632,
+   "K": 19.015948804613533,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 3,
+   "candidate": {
+    "setting_and_object": "In code generation and software engineering (SWE), a method operating on LLM weights or lightweight adapters (such as repository-specific LoRA adapters or parametric memory modules) to encode codebase knowledge or specialize program synthesis/debugging directly in parameter space.",
+    "findings": [
+     "Encoding codebase or execution knowledge into modular weights/adapters improves repository-level code generation and software engineering performance over context-only baselines.",
+     "Parameter-space updates or modular adapter composition allow scalable adaptation without overflowing context windows."
+    ]
+   },
+   "p_submit": 0.03,
+   "questions": [
+    {
+     "question": "What specific form does the weight, adapter, or parametric memory mechanism take?",
+     "options": [
+      {
+       "text": "Test-time training (TTT) or online parameter/memory updates during inference or agent interaction",
+       "p": 0.22
+      },
+      {
+       "text": "Modular adapters (e.g., LoRA) per repository, library, skill, or language, including hypernetworks or text-to-LoRA generation",
+       "p": 0.24
+      },
+      {
+       "text": "Model merging, task arithmetic, weight interpolation, or routing across specialized checkpoints/experts",
+       "p": 0.16
+      },
+      {
+       "text": "Direct weight editing, knowledge editing, or machine unlearning of specific code/facts/behaviors",
+       "p": 0.13
+      },
+      {
+       "text": "Parametric memory bank or neural memory module integrated into the architecture",
+       "p": 0.1
+      },
+      {
+       "text": "Inspection, probing, or perturbation of model weights without proposing a new training/adaptation module",
+       "p": 0.07
+      },
+      {
+       "text": "None of the above",
+       "p": 0.08
+      }
+     ]
+    },
+    {
+     "question": "What specific problem in code generation, SWE, or program execution does the paper address?",
+     "options": [
+      {
+       "text": "Adapting to large/private codebases, repositories, or evolving APIs/documentation beyond context limits",
+       "p": 0.26
+      },
+      {
+       "text": "Continual learning, lifelong skill acquisition, or self-improvement from execution/SWE trajectories without catastrophic forgetting",
+       "p": 0.22
+      },
+      {
+       "text": "Security, backdoors, vulnerabilities, Memorization, copyright, or unlearning in code LLMs",
+       "p": 0.18
+      },
+      {
+       "text": "Combining multiple coding skills, programming languages, or general vs. coding capabilities without degradation",
+       "p": 0.14
+      },
+      {
+       "text": "Simulating program execution, state tracking, or debugging via latent/parametric state",
+       "p": 0.1
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What drives or produces the parameter values, updates, or weight analysis?",
+     "options": [
+      {
+       "text": "Gradient descent on codebase files, documentation, or self-supervised objectives (e.g., next-token prediction on a repo or context distillation into weights/LoRA/TTT; or RL/SFT on execution feedback/unit tests/agent trajectories) \u2014 specifically gradient-based optimization on target code/trajectories",
+       "p": 0.34
+      },
+      {
+       "text": "A forward-pass generator (e.g., hypernetwork, context-to-LoRA, encoder) that maps code/context directly to adapter/weight deltas without gradient steps at deployment",
+       "p": 0.2
+      },
+      {
+       "text": "Closed-form or gradient-free operations in weight space (e.g., SVD, task vectors, merging, pruning, quantization, projection, localized weight surgery/editing)','",
+       "p": 0.22
+      },
+      {
+       "text": "Empirical/theoretical measurement or auditing of existing weights/checkpoints",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: code generation / SWE / debugging / program execution domain, where the central object involves model weights, adapters (e.g., LoRA), test-time parameter updates, or parametric memory modules. Both standard pipeline stages (Q2) and standard objectives (Q5) yielded 'None of the above', pointing toward weight editing, model merging, repo-specific parametric adaptation/hypernetworks, unlearning/copyright/security in weights, or weight-space analysis. Let's pinpoint the exact parameter mechanism, the specific code/SWE objective, and how parameters are created or used.",
+   "guide_reason": "The candidate still lacks the hypernetwork LoRA-generation mechanism and the commit-history/evolution aspect, so we do not submit yet. Options 2, 1, and 2 accurately identify hypernetwork-generated repository LoRAs, adapting to evolving repositories, and forward-pass adapter generation without deployment-time gradients.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    1,
+    2
+   ],
+   "cost": 6.36818160316216,
+   "K": 25.384130407775693,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 4,
+   "candidate": {
+    "setting_and_object": "For repository-level code generation and software engineering over large or private codebases and evolving APIs that exceed LLM context limits, a trained forward-pass hypernetwork (code-to-LoRA generator) encodes repository files, modules, or API documentation directly into low-rank adapter weights (LoRA deltas) injected into a frozen code LLM without requiring gradient updates at deployment.",
+    "findings": [
+     "Amortizing repository adaptation into a single forward pass produces repository-specific LoRA weights orders of magnitude faster than test-time fine-tuning while compressing codebase knowledge beyond context window limits.",
+     "Encoding and aggregating repository chunks or modules into parametric adapters improves repository-level code completion and SWE task accuracy compared to retrieval-augmented generation (RAG) alone or long-context prompting.",
+     "Generated parametric memory complements retrieval by internalizing cross-file conventions, APIs, and repository structure directly into model weights."
+    ]
+   },
+   "p_submit": 0.28,
+   "questions": [
+    {
+     "question": "How does the method scale across a large repository or API collection that exceeds a single encoder context window?",
+     "options": [
+      {
+       "text": "Encodes chunks/files/modules independently and aggregates/pools their embeddings or averages/merges their generated LoRA weights into a single repo-level adapter",
+       "p": 0.35
+      },
+      {
+       "text": "Generates a bank of modular per-file/module/library LoRAs and dynamically retrieves, routes, or composes relevant adapters based on the user query/task",
+       "p": 0.25
+      },
+      {
+       "text": "Uses structural code organization (e.g., AST, call/dependency graph, or hierarchical directory tree) to encode or compose repository representations into adapters",
+       "p": 0.18
+      },
+      {
+       "text": "Processes a repository summary, compressed skeleton/signatures, or documentation/diff stream in a single pass to generate the adapter",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "question": "What is the architecture of the forward-pass weight generator and the form of the generated weights?",
+     "options": [
+      {
+       "text": "A separate code/text encoder (or lightweight transformer/MLP hypernetwork) mapping hidden states to LoRA A/B matrices (or scaling vectors among shared bases) for the target LLM",
+       "p": 0.45
+      },
+      {
+       "text": "The target LLM itself (or a shared backbone) acts as encoder in a prefill pass, using special projection heads/tokens to emit its own LoRA/weight deltas",
+       "p": 0.28
+      },
+      {
+       "text": "Generates prefix/soft-prompt or KV-like rank-1/fast-weight memory matrices directly from layer activations rather than standard LoRA A/B matrices",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How is the forward-pass adapter generator trained and how is it used with retrieval at inference?",
+     "options": [
+      {
+       "text": "Trained end-to-end via next-token / code-completion cross-entropy loss on held-out files/tasks from diverse training repositories (meta-learning across repos), used standalone or alongside RAG",
+       "p": 0.52
+      },
+      {
+       "text": "Trained by distilling/matching either per-repo fine-tuned oracle LoRA weights or the logits/activations of a teacher LLM conditioned on the full/retrieved repo context (context distillation)",
+       "p": 0.33
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: A forward-pass hypernetwork/generator maps code/documentation from large/private repositories or evolving APIs directly into modular adapter weights (e.g., LoRA) without test-time gradient updates, overcoming context limits in code generation/SWE. Now I need to pinpoint: (1) how repository-scale code beyond one context window is encoded, aggregated, or routed into adapters, (2) the exact generator architecture and adapter form, and (3) how the generator is trained.",
+   "guide_reason": "The candidate captures static whole-repository hypernetwork LoRA generation well, but still misses the software-evolution variant (updating a recurrent state over commit diffs to maintain an adapter trajectory) and the accompanying benchmark; all three first options accurately describe the chunked pooling encoder, separate encoder-to-LoRA A/B architecture, and end-to-end LM cross-entropy training across repositories.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    1,
+    1
+   ],
+   "cost": 4.083923926240853,
+   "K": 29.468054334016546,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 5,
+   "candidate": {
+    "setting_and_object": "For repository-level code generation and software engineering on unseen or private codebases that exceed context limits, the paper introduces a meta-learned forward-pass hypernetwork (code-to-LoRA generator) that maps a repository's source files directly into a repository-specific LoRA adapter for a frozen target code LLM without any test-time gradient optimization. To scale to entire repositories, individual files or code chunks are encoded independently by a code encoder and aggregated into a unified repository-level adapter representation (via pooling encoded representations or merging chunk-level weight deltas), trained end-to-end across diverse repositories using next-token cross-entropy loss on held-out target files or code completion tasks.",
+    "findings": [
+     "Generating repository-specific LoRA adapters in a single forward pass eliminates expensive per-repository fine-tuning while internalizing global codebase knowledge beyond a single context window.",
+     "Chunk/file-level independent encoding with permutation-invariant aggregation enables fast, scalable adaptation to large unseen repositories and incremental updates as files change.",
+     "The hypernetwork-generated parametric memory improves repository-level code completion and SWE tasks over zero-shot base models and complements retrieval-augmented generation (RAG) when combined at inference.",
+     "Amortizing repository adaptation into compact LoRA weights significantly reduces inference-time prompt length and KV-cache overhead compared to stuffing long retrieved contexts."
+    ]
+   },
+   "p_submit": 0.72,
+   "questions": [
+    {
+     "question": "At what level does the repository-wide aggregation across files or chunks primarily occur?",
+     "options": [
+      {
+       "text": "Feature/embedding-level pooling (mean/attention/perceiver pooling over file or chunk embeddings) before projecting to a single set of LoRA matrices",
+       "p": 0.55
+      },
+      {
+       "text": "Weight-level aggregation (generating per-chunk/per-file LoRA matrices or rank-1 components and summing/averaging/concatenating them into the repo LoRA)",
+       "p": 0.33
+      },
+      {
+       "text": "Hierarchical / graph-based aggregation following the repository directory tree, AST, or import/dependency graph",
+       "p": 0.08
+      },
+      {
+       "text": "None of the above",
+       "p": 0.04
+      }
+     ]
+    },
+    {
+     "question": "How does the hypernetwork parameterize the LoRA generation across layers and modules of the target LLM to stay parameter-efficient?",
+     "options": [
+      {
+       "text": "Outputs compact layer/module-conditioned embeddings or scaling coefficients over shared LoRA basis matrices (or generates only one side / diagonal / low-rank factors with shared projections)",
+       "p": 0.52
+      },
+      {
+       "text": "Directly predicts full LoRA A and B matrices per target layer via MLP heads or cross-attention queries conditioned on layer/module embeddings",
+       "p": 0.38
+      },
+      {
+       "text": "None of the above",
+       "p": 0.1
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q10, Q11, and Q12 all hit! We now have the core setting, object, scaling mechanism, architecture, and meta-training objective: a hypernetwork/encoder trained across diverse repositories via next-token prediction on held-out files that maps unseen repository files/chunks in a single forward pass (without test-time gradient steps) into a repository-level LoRA adapter for a frozen code LLM by encoding chunks/files independently and aggregating them, functioning standalone or complementary to RAG. This likely already captures the paper's essence, so p_submit should be ~0.72, while asking 2 low-cost questions on aggregation stage (embedding pooling vs weight merging) and parameter-efficient hypernetwork parameterization.",
+   "guide_reason": "Repository aggregation uses chunk/file-level mean and max pooling in embedding space before projecting to LoRA weights (Q1=1), while cross-layer efficiency comes from sharing one directly projected (A,B) pair per module type across all layers rather than basis coefficients or per-layer conditioned heads (Q2=3). We do not submit yet because the candidate omits software evolution via recurrent commit-diff updates.",
+   "submit_flag": false,
+   "answers": [
+    1,
+    3
+   ],
+   "cost": 6.020925838854548,
+   "K": 35.488980172871095,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 6,
+   "candidate": {
+    "setting_and_object": "Zero-shot (gradient-free) repository-level adaptation of code LLMs to large or private codebases beyond context limits via a meta-learned forward-pass hypernetwork that encodes repository files/chunks independently, aggregates their embeddings via feature-level pooling into a single repository representation, and maps it directly to LoRA adapter weights for a frozen target code LLM.",
+    "findings": [
+     "The encoder-pooling-hypernetwork pipeline is meta-trained end-to-end across diverse training repositories using next-token / code-completion cross-entropy loss on held-out repository files or tasks.",
+     "At deployment, a single repository-level LoRA adapter is generated in one forward pass without test-time gradient descent and amortized across all queries to that repository.",
+     "Injecting repository knowledge parametrically via hypernetwork-generated LoRA outperforms zero-shot baselines on repo-level code completion/SWE benchmarks at much lower inference latency/context cost than long-context prompting, while substantially reducing adaptation compute compared to per-repo LoRA fine-tuning.",
+     "The generated repository LoRA provides global codebase context that is complementary to retrieval-augmented generation (RAG), yielding the strongest performance when combined with retrieved local code context."
+    ]
+   },
+   "p_submit": 0.75,
+   "questions": [
+    {
+     "question": "Is there a specific structural or operational mechanism central to how the pooled repository representation or hypernetwork operates that we should emphasize?",
+     "options": [
+      {
+       "text": "Query-agnostic one-time repo encoding (amortized across queries) with direct MLP/linear heads generating LoRA A and B matrices for target LLM layers",
+       "p": 0.38
+      },
+      {
+       "text": "Hierarchical / graph-aware / AST-aware repository encoding (e.g., file-level then repo-level, or dependency-graph aggregation) before LoRA generation",
+       "p": 0.22
+      },
+      {
+       "text": "Query-conditioned or task-conditioned cross-attention over file/chunk embeddings to dynamically synthesize a task-specific repo LoRA per query",
+       "p": 0.16
+      },
+      {
+       "text": "Incremental / streaming updates to the pooled repository representation as files are edited in an evolving codebase without re-encoding the whole repo",
+       "p": 0.12
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed: adapting code LLMs to large/private repositories via a forward-pass hypernetwork that encodes repository files/chunks independently with a separate encoder, pools chunk/file embeddings into a single repository representation, and maps it to LoRA matrices for a frozen code LLM without test-time gradient updates. It is meta-trained end-to-end via next-token/code-completion cross-entropy on held-out files across diverse repositories, and works standalone or alongside RAG. Q14 returned 'None of the above' on specific hypernetwork parameter-sharing tricks, suggesting either direct projection, layer-selective adaptation, or query-agnostic caching as the notable design detail. Our candidate captures the core essence strongly; we set p_submit=0.75 and ask one focused question on any remaining defining twist.",
+   "guide_reason": "The candidate still omits the core software-evolution component (Code2LoRA-Evo updating repository state incrementally across commit diffs) and includes an unsupported RAG-complementarity claim, so we do not submit yet. Option 4 truthfully captures the incremental update of the repository representation under codebase evolution without full re-encoding.",
+   "submit_flag": false,
+   "answers": [
+    4
+   ],
+   "cost": 5.058893689053569,
+   "K": 40.547873861924664,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 7,
+   "candidate": {
+    "setting_and_object": "Repository-level adaptation of frozen code LLMs to large, private, or evolving codebases beyond context window limits using a meta-learned forward-pass hypernetwork (repository-to-LoRA generator). A separate code encoder embeds individual repository files or chunks independently, aggregates them via feature-level pooling into a unified repository representation\u2014enabling fast incremental updates when individual files are added, modified, or deleted without re-encoding the whole repository\u2014and maps this pooled representation in a single forward pass into repository-specific LoRA adapter weights (A and B matrices) injected into the target LLM without any test-time gradient updates. The encoder and hypernetwork are trained end-to-end across diverse repositories using next-token code-completion cross-entropy loss on held-out target files.",
+    "findings": [
+     "Amortizes repository-specific fine-tuning into a single gradient-free forward pass, generating compact repository-level LoRA adapters orders of magnitude faster than per-repository LoRA fine-tuning.",
+     "Independent file/chunk encoding combined with feature-level aggregation allows O(1) or lightweight incremental updates to the repository representation and LoRA weights as codebases evolve.",
+     "Improves repository-level code completion and software engineering accuracy over zero-shot base models and context-limited baselines, and provides complementary gains when combined with retrieval-augmented generation (RAG)."
+    ]
+   },
+   "p_submit": 0.72,
+   "questions": [
+    {
+     "question": "Since Q14 ruled out shared basis combinations, layer-conditioned shared networks, and generating only one LoRA matrix, how does the hypernetwork map the pooled repository representation to LoRA weights across target LLM layers?",
+     "options": [
+      {
+       "text": "Dedicated per-layer/per-module linear or low-rank/bottleneck MLP heads (or tensor/Kronecker factorized projections) mapping the pooled repo vector directly to both LoRA A and B matrices",
+       "p": 0.45
+      },
+      {
+       "text": "A transformer / cross-attention hypernetwork with learnable layer/rank query tokens attending over the repository embeddings to decode LoRA A and B matrices",
+       "p": 0.25
+      },
+      {
+       "text": "Adapter generation targets only a specific subset of LLM weights (e.g., only MLP/FFN down/up projections or only top/middle layers) using direct MLP projections",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How is the feature-level pooling across repository files structured, and is it conditioned on the current query/target file?",
+     "options": [
+      {
+       "text": "Query-agnostic symmetric pooling (e.g., mean, sum, or weighted pooling / DeepSets) over cached file/chunk embeddings, producing one static repo LoRA updated algebraically when files change",
+       "p": 0.5
+      },
+      {
+       "text": "Hierarchical / graph / AST / directory-tree-aware pooling over cached file or module embeddings before generating the repo LoRA",
+       "p": 0.18
+      },
+      {
+       "text": "Query-conditioned or target-file-conditioned attention pooling over cached repository file embeddings, dynamically generating a task/file-tailored LoRA per request without re-encoding files",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.12
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Q13 and Q15 revealed key defining details: file/chunk embeddings from a separate encoder are aggregated at the feature/embedding level before projecting to a single set of repository-specific LoRA matrices, specifically supporting incremental updates as files in an evolving codebase are edited without re-encoding the whole repository. Q14 eliminated shared basis combinations, layer-embedding conditioned shared generators, and generate-B-only schemes. Our candidate captures the core problem, forward-pass repo-to-LoRA hypernetwork, independent file encoding with incrementally updatable feature pooling, and end-to-end meta-training with next-token completion loss alongside RAG. I set p_submit to 0.72 and ask two focused questions on the exact hypernetwork parameterization and pooling/conditioning mechanism.",
+   "guide_reason": "Option 1 in Q1 assumes per-layer heads whereas the target shares one generated (A,B) pair per projection type across all layers, and Q2's concrete options miss both the frozen snapshot pooling (weighted mean + max pool) and the recurrent GRU over commit diffs used for software evolution. The candidate still lacks the static-vs-evolution recurrent commit-diff mechanism and misstates how updates and encoder training work, so submit is false.",
+   "submit_flag": false,
+   "answers": [
+    4,
+    4
+   ],
+   "cost": 7.632360550936895,
+   "K": 48.18023441286156,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 8,
+   "candidate": {
+    "setting_and_object": "Adapting frozen code LLMs to large, evolving software repositories beyond context limits via a meta-learned forward-pass hypernetwork (text/code-to-LoRA generator). The method encodes repository files or code chunks independently with a code/text encoder, aggregates their embeddings at the feature level into a unified repository representation that supports fast incremental updates as individual files are added, modified, or deleted without re-encoding the entire codebase, and maps this pooled repository embedding directly to LoRA adapter weights across the target LLM's layers in a single forward pass (without test-time gradient training), trained end-to-end via next-token prediction loss on held-out files/tasks across repositories.",
+    "findings": [
+     "Amortizes repository adaptation into a single forward pass, eliminating expensive per-repository LoRA fine-tuning by orders of magnitude while adapting to unseen private or large codebases.",
+     "Feature-level aggregation over independently encoded files/chunks enables O(1) or incremental updates to the repository representation and generated LoRA adapter as files are edited in an evolving repository.",
+     "Improves repository-level code completion and software engineering performance over zero-shot base models and standard context window baselines, and provides complementary gains when combined with retrieval-augmented generation (RAG)."
+    ]
+   },
+   "p_submit": 0.55,
+   "questions": [
+    {
+     "question": "What exact aggregation mechanism combines file/chunk embeddings into the incrementally updatable repository representation?",
+     "options": [
+      {
+       "text": "Query-independent symmetric set pooling via running sum, mean, or weighted average (e.g., attention-weighted or norm/gate-weighted sum where numerator and denominator update additively per file)",
+       "p": 0.4
+      },
+      {
+       "text": "Associative or recurrent/state-space sequential/streaming update (e.g., linear attention / RNN / Mamba state or EMA updated as commits/edits arrive)",
+       "p": 0.2
+      },
+      {
+       "text": "Set transformer / Perceiver-style latent cross-attention over cached per-file embeddings (caching file embeddings so only edited files are re-encoded before re-pooling)",
+       "p": 0.25
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How does the hypernetwork generate the target LLM's LoRA matrices from the pooled repository representation?",
+     "options": [
+      {
+       "text": "Separate per-layer/per-module linear or MLP projection heads (or factored rank-wise projections) directly outputting flattened LoRA A and B matrices from the pooled vector",
+       "p": 0.35
+      },
+      {
+       "text": "Cross-attention or transformer hypernetwork where learnable target-layer/module/rank query tokens attend to the repository representation to output each LoRA matrix",
+       "p": 0.3
+      },
+      {
+       "text": "Layer-matched mapping where intermediate layers of the encoder produce representations for corresponding layers of the target LLM",
+       "p": 0.15
+      },
+      {
+       "text": "None of the above",
+       "p": 0.2
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "We have confirmed the core framework: a meta-learned forward-pass hypernetwork for repository-level code generation/SWE that encodes repository files/chunks independently, aggregates their embeddings into a pooled repository representation supporting incremental updates as files change without re-encoding the entire repo, and maps this representation to LoRA A/B adapters for a frozen code LLM trained end-to-end via next-token loss on held-out repo files, complementary to RAG. Q16 and Q17 returned None of the above on specific pooling and hypernetwork projection details. Let's clarify the exact incremental pooling operator and the exact LoRA generation mapping while setting a moderate-high p_submit since the main essence is likely captured.",
+   "guide_reason": "The candidate still misses the recurrent commit-diff state update for software evolution (currently assuming file-level set re-pooling) and erroneously claims RAG complementarity. Answering Q1=2 reveals the recurrent commit/edit streaming state, while Q2=4 truthfully rejects per-layer heads since one (A,B) pair per module type is shared across all LLM layers.",
+   "submit_flag": false,
+   "answers": [
+    2,
+    4
+   ],
+   "cost": 5.795859283219775,
+   "K": 53.976093696081335,
+   "outcome": "ANSWER"
+  },
+  {
+   "t": 9,
+   "candidate": {
+    "setting_and_object": "Zero-shot parametric adaptation of code LLMs to large, evolving software repositories beyond context limits using a meta-trained forward-pass hypernetwork that encodes repository files/chunks independently, aggregates them via an associative or recurrent/state-space streaming repository representation that updates incrementally as files are edited or committed (without re-encoding the entire repository), and projects this pooled repository state directly into repository-specific LoRA adapter weights without test-time gradient steps.",
+    "findings": [
+     "Training the encoder, streaming state aggregator, and LoRA generator end-to-end with next-token code-completion loss on held-out files across diverse repositories enables fast single-forward-pass adaptation to unseen private codebases.",
+     "Maintaining an associative or recurrent/state-space repository state allows O(1) or incremental updates as individual files are added, modified, or deleted across commits, avoiding costly full-repository re-encoding or retraining.",
+     "The generated repository-level LoRA adapters improve repository-level code completion and software engineering tasks over base models and complement retrieval-augmented generation (RAG) at negligible inference latency overhead."
+    ]
+   },
+   "p_submit": 0.55,
+   "questions": [
+    {
+     "question": "What specific form does the associative or recurrent/state-space streaming repository representation take?",
+     "options": [
+      {
+       "text": "An associative matrix memory / linear-attention outer-product state (e.g., sum or delta-rule update of key-value outer products) allowing exact or gated addition, deletion, and replacement when files change",
+       "p": 0.35
+      },
+      {
+       "text": "A state-space model (e.g., Mamba / S4 / gated linear recurrence) or RNN/GRU processing file/chunk embeddings or commit diffs sequentially",
+       "p": 0.3
+      },
+      {
+       "text": "Exponential moving average (EMA) or gated residual fusion updating a fixed-size vector/token bank as repo edits/commits arrive",
+       "p": 0.2
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    },
+    {
+     "question": "How are the target LLM's LoRA matrices parameterized and generated from the repository representation?",
+     "options": [
+      {
+       "text": "Conditioned on the target LLM's base weights (e.g., projecting or attending over the base weight matrix W or its SVD singular vectors to form LoRA A/B)",
+       "p": 0.25
+      },
+      {
+       "text": "Directly reading out, reshaping, or low-rank factorizing a matrix-valued associative memory state into LoRA A and B matrices",
+       "p": 0.22
+      },
+      {
+       "text": "Separate per-layer/per-module linear or MLP projection heads (possibly applied only to a targeted subset of layers/modules such as MLPs or upper layers)",
+       "p": 0.22
+      },
+      {
+       "text": "Tensor decomposition (CP/Tucker/Kronecker/TT) or frequency/random-basis projection (e.g., VeRA / Fourier) generating ultra-compact adapter parameters",
+       "p": 0.16
+      },
+      {
+       "text": "None of the above",
+       "p": 0.15
+      }
+     ]
+    }
+   ],
+   "gen_analysis": "Confirmed so far: zero-shot adaptation of code LLMs to large, evolving repositories via a meta-trained forward-pass hypernetwork. Files/chunks are encoded independently and aggregated into an incrementally updatable repository state via an associative or recurrent/state-space streaming update (allowing efficient updates on edits/commits without re-encoding the whole repo), which is mapped to a repo-level LoRA adapter trained end-to-end with next-token prediction loss on held-out repo files. Q14/Q16/Q19 ruled out prior guesses on the state-to-LoRA mapping. Two focused questions pinpoint the exact streaming state update and the state-to-LoRA projection while setting p_submit=0.55.",
+   "guide_reason": "The candidate already captures the core mechanism of mapping pooled repository embeddings and recurrently updated commit-stream states via a hypernetwork into repository-specific LoRA weights for evolving codebases, so we set submit=true. For Q1 and Q2, Evo uses a GRU over sequential commit diffs (option 2), while LoRA generation shares one (A,B) pair per projection module across all layers with tanh/log-scale heads, matching none of Q2's concrete options (option 5).",
+   "submit_flag": true,
+   "preview": {
+    "recovered": true,
+    "judge_reason": "The candidate accurately captures both the problem setting and the defining mechanism of using an LM-loss-trained hypernetwork to map a repository representation\u2014including a recurrent/streaming state updated incrementally across commits\u2014directly into repository-specific LoRA weights in a single forward pass, differing only on secondary architectural details and omitting the accompanying benchmark release."
+   },
+   "cost": 0.862496476250065,
+   "K": 54.8385901723314,
+   "outcome": "SUBMIT"
+  }
+ ],
+ "stats": {
+  "calls": 19,
+  "in_tok": 49371,
+  "out_tok": 9628,
+  "latency_s": 1005.7906744480133,
+  "errors": 1
+ },
+ "K_partial": 53.976093696081335,
+ "final": {
+  "setting_and_object": "Zero-shot parametric adaptation of code LLMs to large, evolving software repositories beyond context limits using a meta-trained forward-pass hypernetwork that encodes repository files/chunks independently, aggregates them via an associative or recurrent/state-space streaming repository representation that updates incrementally as files are edited or committed (without re-encoding the entire repository), and projects this pooled repository state directly into repository-specific LoRA adapter weights without test-time gradient steps.",
+  "findings": [
+   "Training the encoder, streaming state aggregator, and LoRA generator end-to-end with next-token code-completion loss on held-out files across diverse repositories enables fast single-forward-pass adaptation to unseen private codebases.",
+   "Maintaining an associative or recurrent/state-space repository state allows O(1) or incremental updates as individual files are added, modified, or deleted across commits, avoiding costly full-repository re-encoding or retraining.",
+   "The generated repository-level LoRA adapters improve repository-level code completion and software engineering tasks over base models and complement retrieval-augmented generation (RAG) at negligible inference latency overhead."
+  ]
+ },
+ "finished": 1796078772.384543
+}
