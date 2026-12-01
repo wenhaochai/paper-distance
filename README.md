@@ -1,5 +1,7 @@
 # Distance Between Papers from Priced Guidance
 
+**Result.** With Gemini 4 Carbon in every role, the conditional Priced Guidance cost K(B | A) is not a useful distance between papers: from cosine 0.30 to 0.78 the ratio K(B | A) / K(B) stays within seed noise of 1 whether the context paper is dropped or kept, it does not separate follow-ups from novel papers, and the guide's relation answer that gates it is a thresholded embedding similarity, so papers are better placed by embedding; only the closest pairs we tested, near cosine 0.8, show a reliable effect.
+
 Code and game records for the experiment page
 [Distance Between Papers from Priced Guidance](https://wenhaochai.com/exps/paper-distance.html).
 
